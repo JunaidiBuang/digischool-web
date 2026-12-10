@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Interaktif — DigiSchool.my</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-20">
+
+  <!-- STICKY HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <a href="../dashboard.html" class="text-xs font-bold text-slate-500 hover:text-blue-600">← Kembali</a>
+      <div onclick="scrollToCurrentQuestion()" class="cursor-pointer bg-blue-50 text-blue-700 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border border-blue-200">
+        Skor: <span id="score-display">0</span> / 20 • Soalan Nombor <span id="current-q-display">1</span>
+      </div>
+      <div id="timer-display" class="text-xs font-mono font-bold text-slate-500">00:00</div>
+    </div>
+  </header>
+
+  <!-- TAJUK BAB -->
+  <div class="max-w-3xl mx-auto px-4 pt-6 pb-4">
+    <span id="topic-grade" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800">...</span>
+    <h1 id="topic-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Memuatkan Soalan...</h1>
+    <p class="text-xs text-slate-500 mt-1">Klik nombor soalan di bar atas pada bila-bila masa untuk melompat terus ke soalan semasa.</p>
+  </div>
+
+  <!-- SENARAI 20 SOALAN -->
+  <main id="questions-container" class="max-w-3xl mx-auto px-4 space-y-5">
+    <!-- Dijana oleh JavaScript -->
+  </main>
+
+  <!-- BUTANG HANTAR & KEPUTUSAN AKHIR -->
+  <div class="max-w-3xl mx-auto px-4 mt-8">
+    <button id="btn-finish" onclick="finishQuiz()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-2xl shadow-lg transition text-base">
+      Selesai & Simpan Rekod Markah
+    </button>
+  </div>
+
+  <!-- MODAL PEMBETULAN (TYPEWRITER EFFECT) -->
+  <div id="modal-explanation" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-2 text-red-600 font-extrabold text-base mb-2">
+        <span>✗ Jawapan Kurang Tepat — Mari Semak Jalan Kerja</span>
+      </div>
+      <div id="visual-aid-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-4 text-center"></div>
+      <div id="typewriter-text" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line min-h-[110px] bg-blue-50/50 p-4 rounded-2xl border border-blue-100 font-medium"></div>
+      <div class="flex justify-end gap-2 mt-5">
+        <button onclick="skipTypewriter()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Langkau Animasi</button>
+        <button onclick="closeExplanationModal()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KEPUTUSAN TAMAT KUIZ -->
+  <div id="modal-summary" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl">
+      <div class="text-4xl mb-2">🎉</div>
+      <h2 class="text-2xl font-extrabold text-slate-900">Latihan Selesai!</h2>
+      <p id="summary-subtitle" class="text-xs text-slate-500 mt-1">Rekod telah disimpan ke profil pelajar.</p>
+      <div class="bg-slate-50 rounded-2xl p-5 my-5 border border-slate-200 grid grid-cols-2 gap-4">
+        <div>
+          <div class="text-xs text-slate-500">Markah Akhir</div>
+          <div id="summary-score" class="text-2xl font-extrabold text-blue-600">0 / 20</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500">Masa Diambil</div>
+          <div id="summary-time" class="text-2xl font-extrabold text-slate-800">0s</div>
+        </div>
+      </div>
+      <div class="space-y-2.5">
+        <button onclick="location.reload()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl text-sm">Ulang Set Ini (Soalan Baharu)</button>
+        <a href="../dashboard.html" class="block w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 rounded-xl text-sm">Kembali ke Papan Pemuka</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://uhzjmiqlsaaoavthxjsa.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_PpnjPUoUclkw0WqLuP1xkA_1JWW4ZRl';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const params = new URLSearchParams(window.location.search);
+    const topicSlug = params.get('topic') || 'bundar-puluh';
+    const profileId = params.get('profile');
+
+    const TOPIC_META = {
+      'bundar-puluh': { grade: 'Tahun 2', title: 'Bundarkan kepada Puluh yang Hampir' },
+      'pecahan-tahun4': { grade: 'Tahun 4', title: 'Pecahan & Nombor Bercampur' },
+      'operasi-pecahan-sm': { grade: 'Tingkatan 1', title: 'Operasi Pecahan & Tertib BODMAS' },
+      'rajah-venn-set': { grade: 'Tingkatan 1', title: 'Gambar Rajah Venn & Pengenalan Set' }
+    };
+
+    let questions = [];
+    let score = 0;
+    let answeredCount = 0;
+    let startTime = Date.now();
+    let timerInterval = null;
+    let typewriterTimer = null;
+    let fullExplanationBuffer = '';
+
+    // PENJANA 20 SOALAN RAWAK MENGIKUT TOPIK
+    function generateQuestions(slug) {
+      const list = [];
+      for (let i = 0; i < 20; i++) {
+        if (slug === 'bundar-puluh') {
+          const num = Math.floor(Math.random() * 890) + 11;
+          const sa = num % 10;
+          const lower = num - sa;
+          const upper = lower + 10;
+          const ans = sa >= 5 ? upper : lower;
+          const distractors = new Set([ans]);
+          distractors.add(sa >= 5 ? lower : upper);
+          distractors.add(upper + 10);
+          distractors.add(Math.max(0, lower - 10));
+          while (distractors.size < 4) distractors.add(ans + (distractors.size * 10));
+
+          list.push({
+            prompt: `Bundarkan <strong>${num}</strong> kepada puluh yang hampir.`,
+            options: shuffle(Array.from(distractors).map(String)),
+            answer: String(ans),
+            visual: `<div class="text-xs font-bold text-slate-600 mb-1">Garis Nombor Puluh Terdekat</div>
+                     <div class="flex items-center justify-between text-xs font-mono bg-white p-2.5 rounded-xl border">
+                       <span class="${ans === lower ? 'text-emerald-600 font-extrabold underline' : ''}">${lower}</span>
+                       <span class="text-blue-600 font-bold">← ${num} (sa = ${sa}) →</span>
+                       <span class="${ans === upper ? 'text-emerald-600 font-extrabold underline' : ''}">${upper}</span>
+                     </div>`,
+            explanation: `Langkah 1: Kenal pasti digit di nilai tempat sa bagi ${num}, iaitu ${sa}.\nLangkah 2: Peraturan pembundaran: jika digit sa ialah 5, 6, 7, 8 atau 9, tambah 1 pada nilai tempat puluh ('bundar naik'). Jika 0–4, kekalkan puluh ('bundar turun').\nLangkah 3: Oleh sebab sa ialah ${sa} (${sa >= 5 ? '≥ 5' : '< 5'}), maka ${num} dibundarkan kepada puluh terdekat menjadi ${ans}.`
+          });
+        } else if (slug === 'pecahan-tahun4') {
+          const den = [3, 4, 5, 6, 8, 10][i % 6];
+          const whole = Math.floor(Math.random() * 4) + 1;
+          const num = Math.floor(Math.random() * (den - 1)) + 1;
+          const improperNum = (whole * den) + num;
+          const ans = `${improperNum}/${den}`;
+          const opts = shuffle([ans, `${whole + num}/${den}`, `${(whole * num) + den}/${den}`, `${improperNum + 1}/${den}`]);
+
+          list.push({
+            prompt: `Tukarkan nombor bercampur <strong>${whole} ${num}/${den}</strong> kepada pecahan tak wajar.`,
+            options: opts,
+            answer: ans,
+            visual: `<div class="text-sm font-bold text-blue-700">Formula: (Nombor Bulat × Penyebut) + Pengangka</div>`,
+            explanation: `Langkah 1: Darabkan nombor bulat (${whole}) dengan penyebut (${den}): ${whole} × ${den} = ${whole * den}.\nLangkah 2: Tambahkan hasil darab dengan pengangka (${num}): ${whole * den} + ${num} = ${improperNum}.\nLangkah 3: Kekalkan penyebut asal (${den}), jawapannya ialah ${ans}.`
+          });
+        } else if (slug === 'operasi-pecahan-sm') {
+          const a = (i % 4) + 1;
+          const b = 5;
+          const c = (i % 3) + 1;
+          const ansNum = a + c;
+          const ans = `${ansNum}/${b}`;
+          const opts = shuffle([ans, `${a + c}/${b * 2}`, `${Math.abs(a - c) + 1}/${b}`, `${a * c}/${b}`]);
+
+          list.push({
+            prompt: `Hitung nilai bagi <strong>(-${a}/${b}) + (${c}/${b}) - (-${a}/${b})</strong>.`,
+            options: opts,
+            answer: ans,
+            visual: `<div class="text-xs font-bold text-indigo-700">Ingat Hukum Tanda: Tolak nombor negatif ( - ( - ) ) menjadi Tambah ( + )</div>`,
+            explanation: `Langkah 1: Tukarkan tanda berganda -(-${a}/${b}) kepada +${a}/${b}.\nLangkah 2: Persamaan menjadi (-${a}/${b}) + (${c}/${b}) + (${a}/${b}).\nLangkah 3: (-${a}/${b}) dan (+${a}/${b}) saling menghapuskan (0), meninggalkan jawapan akhir ${ans}.`
+          });
+        } else {
+          const nP = 12 + (i % 5);
+          const nQ = 10 + (i % 4);
+          const inter = 4;
+          const union = nP + nQ - inter;
+          const opts = shuffle([String(union), String(nP + nQ), String(nP + nQ + inter), String(Math.abs(nP - nQ))]);
+
+          list.push({
+            prompt: `Diberi n(P) = ${nP}, n(Q) = ${nQ}, dan bilangan persilangan n(P ∩ Q) = ${inter}. Cari nilai <strong>n(P ∪ Q)</strong>.`,
+            options: opts,
+            answer: String(union),
+            visual: `<div class="text-xs font-bold text-purple-700">Rajah Venn 2 Set: n(P ∪ Q) = n(P) + n(Q) - n(P ∩ Q)</div>`,
+            explanation: `Langkah 1: Unsur dalam persilangan n(P ∩ Q) = ${inter} dikira dua kali jika kita terus tambah n(P) + n(Q).\nLangkah 2: Tolakkan persilangan sekali: ${nP} + ${nQ} - ${inter}.\nLangkah 3: ${nP + nQ} - ${inter} = ${union}.`
+          });
+        }
+      }
+      return list;
+    }
+
+    function shuffle(arr) {
+      return arr.sort(() => Math.random() - 0.5);
+    }
+
+    function renderQuiz() {
+      const meta = TOPIC_META[topicSlug] || TOPIC_META['bundar-puluh'];
+      document.getElementById('topic-grade').textContent = meta.grade;
+      document.getElementById('topic-title').textContent = meta.title;
+
+      questions = generateQuestions(topicSlug);
+      const container = document.getElementById('questions-container');
+
+      container.innerHTML = questions.map((q, idx) => `
+        <div id="q-card-${idx}" class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-400 mb-2">SOALAN ${idx + 1} / 20</div>
+          <p class="text-base font-semibold text-slate-900 mb-4">${q.prompt}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.options.map((opt, oIdx) => `
+              <button type="button" onclick="handleAnswer(${idx}, '${opt.replace(/'/g, "\\'")}', this)"
+                class="q-opt-${idx} text-left px-4 py-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 text-sm font-semibold transition flex items-center justify-between">
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+                <span class="status-icon font-extrabold"></span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      timerInterval = setInterval(() => {
+        const secs = Math.floor((Date.now() - startTime) / 1000);
+        const m = String(Math.floor(secs / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function handleAnswer(qIdx, chosen, btnEl) {
+      const q = questions[qIdx];
+      const allBtns = document.querySelectorAll(`.q-opt-${qIdx}`);
+      if (allBtns[0].disabled) return;
+
+      allBtns.forEach(b => b.disabled = true);
+      answeredCount++;
+
+      const isCorrect = chosen === q.answer;
+      if (isCorrect) {
+        score++;
+        btnEl.classList.remove('border-slate-200');
+        btnEl.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
+        btnEl.querySelector('.status-icon').textContent = '✓';
+      } else {
+        btnEl.classList.remove('border-slate-200');
+        btnEl.classList.add('bg-red-50', 'border-red-500', 'text-red-800');
+        btnEl.querySelector('.status-icon').textContent = '✗';
+
+        allBtns.forEach(b => {
+          if (b.textContent.includes(q.answer)) {
+            b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
+            b.querySelector('.status-icon').textContent = '✓';
+          }
+        });
+        openExplanationModal(q);
+      }
+
+      document.getElementById('score-display').textContent = score;
+      updateCurrentQuestionIndicator();
+    }
+
+    function updateCurrentQuestionIndicator() {
+      for (let i = 0; i < 20; i++) {
+        const firstBtn = document.querySelector(`.q-opt-${i}`);
+        if (firstBtn && !firstBtn.disabled) {
+          document.getElementById('current-q-display').textContent = i + 1;
+          return;
+        }
+      }
+      document.getElementById('current-q-display').textContent = '20 (Tamat)';
+    }
+
+    function scrollToCurrentQuestion() {
+      for (let i = 0; i < 20; i++) {
+        const firstBtn = document.querySelector(`.q-opt-${i}`);
+        if (firstBtn && !firstBtn.disabled) {
+          document.getElementById(`q-card-${i}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+      }
+    }
+
+    // POP-UP TYPEWRITER PEMBETULAN
+    function openExplanationModal(q) {
+      document.getElementById('visual-aid-box').innerHTML = q.visual;
+      const textEl = document.getElementById('typewriter-text');
+      textEl.textContent = '';
+      fullExplanationBuffer = q.explanation;
+
+      document.getElementById('modal-explanation').classList.remove('hidden');
+      document.getElementById('modal-explanation').classList.add('flex');
+
+      let charIdx = 0;
+      clearInterval(typewriterTimer);
+      typewriterTimer = setInterval(() => {
+        if (charIdx < fullExplanationBuffer.length) {
+          textEl.textContent += fullExplanationBuffer.charAt(charIdx);
+          charIdx++;
+        } else {
+          clearInterval(typewriterTimer);
+        }
+      }, 18);
+    }
+
+    function skipTypewriter() {
+      clearInterval(typewriterTimer);
+      document.getElementById('typewriter-text').textContent = fullExplanationBuffer;
+    }
+
+    function closeExplanationModal() {
+      clearInterval(typewriterTimer);
+      document.getElementById('modal-explanation').classList.add('hidden');
+      document.getElementById('modal-explanation').classList.remove('flex');
+    }
+
+    // SIMPAN REKOD KE SUPABASE UNTUK REPORT WHATSAPP & TOP 10
+    async function finishQuiz() {
+      clearInterval(timerInterval);
+      const durationSeconds = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
+      const meta = TOPIC_META[topicSlug] || TOPIC_META['bundar-puluh'];
+
+      const btn = document.getElementById('btn-finish');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan markah...';
+
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (user && profileId) {
+        await supabaseClient.from('quiz_attempts').insert({
+          account_id: user.id,
+          student_profile_id: profileId,
+          grade_level: meta.grade,
+          topic_slug: topicSlug,
+          topic_title: meta.title,
+          total_questions: 20,
+          score: score,
+          duration_seconds: durationSeconds
+        });
+      }
+
+      document.getElementById('summary-score').textContent = `${score} / 20`;
+      document.getElementById('summary-time').textContent = `${durationSeconds} saat`;
+      document.getElementById('modal-summary').classList.remove('hidden');
+      document.getElementById('modal-summary').classList.add('flex');
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>

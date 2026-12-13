@@ -1,0 +1,4 @@
+# Log & fail sementara auto-backup
+logs/
+*.tmp
+~$*

@@ -56,6 +56,32 @@ if ($RegisterTasks) {
     }
 }
 
+function Invoke-Native {
+    param(
+        [string]$Exe,
+        [string[]]$Arguments
+    )
+    $oldEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $raw = & $Exe @Arguments 2>&1
+        $exit = $LASTEXITCODE
+        $lines = @($raw | ForEach-Object {
+            if ($_ -is [System.Management.Automation.ErrorRecord]) {
+                $_.Exception.Message
+            } else {
+                "$_"
+            }
+        })
+        return [pscustomobject]@{
+            ExitCode = $exit
+            Output   = (($lines -join " | ").Trim())
+        }
+    } finally {
+        $ErrorActionPreference = $oldEap
+    }
+}
+
 Write-BackupLog "=== MULA AUTO-BACKUP DIGISCHOOL ($ProjectRoot) ==="
 
 $GDriveStatus = "FAIL"
@@ -89,10 +115,10 @@ try {
         "/XD", ".git", "logs", ".vscode",
         "/XF", "*.tmp", "~$*"
     )
-    $roboOut = & robocopy @roboArgs 2>&1
-    $roboExit = $LASTEXITCODE
+    $roboRes = Invoke-Native -Exe "robocopy" -Arguments $roboArgs
+    $roboExit = $roboRes.ExitCode
     if ($roboExit -ge 8) {
-        throw "Robocopy gagal dengan kod keluar $roboExit. Butiran: $($roboOut -join ' | ')"
+        throw "Robocopy gagal dengan kod keluar $roboExit. Butiran: $($roboRes.Output)"
     }
 
     $GDriveStatus = "OK"
@@ -130,52 +156,69 @@ try {
 
     Push-Location $ProjectRoot
     try {
-        $remoteUrl = & $GitExe remote get-url origin 2>&1
-        if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace("$remoteUrl")) {
+        $env:GIT_TERMINAL_PROMPT = "0"
+        $env:GCM_INTERACTIVE = "never"
+
+        $remoteRes = Invoke-Native -Exe $GitExe -Arguments @("remote", "get-url", "origin")
+        $remoteUrl = $remoteRes.Output
+        if ($remoteRes.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($remoteUrl)) {
             throw "Remote 'origin' GitHub belum ditetapkan. Jalankan: git remote add origin https://github.com/<username>/digischool-web.git"
         }
 
-        $branch = (& $GitExe rev-parse --abbrev-ref HEAD 2>&1).Trim()
-        if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($branch) -or $branch -eq "HEAD") {
+        $branchRes = Invoke-Native -Exe $GitExe -Arguments @("rev-parse", "--abbrev-ref", "HEAD")
+        $branch = $branchRes.Output
+        if ($branchRes.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($branch) -or $branch -eq "HEAD") {
             $branch = "main"
         }
 
-        $statusOut = & $GitExe status --porcelain 2>&1
-        if ($LASTEXITCODE -ne 0) {
-            throw "Arahan 'git status' gagal: $($statusOut -join ' ')"
+        $statusRes = Invoke-Native -Exe $GitExe -Arguments @("status", "--porcelain")
+        if ($statusRes.ExitCode -ne 0) {
+            throw "Arahan 'git status' gagal: $($statusRes.Output)"
         }
 
-        if ($statusOut) {
-            & $GitExe add -A 2>&1 | Out-Null
-            if ($LASTEXITCODE -ne 0) { throw "Arahan 'git add -A' gagal." }
+        if (-not [string]::IsNullOrWhiteSpace($statusRes.Output)) {
+            $addRes = Invoke-Native -Exe $GitExe -Arguments @("add", "-A")
+            if ($addRes.ExitCode -ne 0) { throw "Arahan 'git add -A' gagal: $($addRes.Output)" }
 
             $commitMsg = "Auto-backup " + (Get-Date -Format "yyyy-MM-dd HH:mm")
-            $commitOut = & $GitExe commit -m $commitMsg 2>&1
-            if ($LASTEXITCODE -ne 0) {
-                throw "Arahan 'git commit' gagal: $($commitOut -join ' ')"
+            $commitRes = Invoke-Native -Exe $GitExe -Arguments @("commit", "-m", $commitMsg)
+            if ($commitRes.ExitCode -ne 0) {
+                throw "Arahan 'git commit' gagal: $($commitRes.Output)"
             }
 
-            $pushOut = & $GitExe push -u origin $branch 2>&1
-            if ($LASTEXITCODE -ne 0) {
-                throw "Arahan 'git push origin $branch' gagal (semak kelayakan log masuk GitHub / sambungan internet): $($pushOut -join ' ')"
+            $pushRes = Invoke-Native -Exe $GitExe -Arguments @("push", "-u", "origin", $branch)
+            if ($pushRes.ExitCode -ne 0) {
+                throw "Arahan 'git push origin $branch' gagal (semak kelayakan log masuk GitHub / sambungan internet): $($pushRes.Output)"
             }
             $GitHubStatus = "OK"
             $GitHubDetail = "Perubahan dikesan, commit & push ke '$remoteUrl' ($branch) berjaya."
             Write-BackupLog $GitHubDetail "OK"
         } else {
-            # Semak jika ada commit tempatan yang belum di-push
+            # Semak jika upstream belum ditetapkan atau ada commit tempatan yang belum di-push
+            $upRes = Invoke-Native -Exe $GitExe -Arguments @("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
+            $needsPush = $false
             $unpushed = 0
-            $revOut = & $GitExe rev-list --count "@{u}..HEAD" 2>$null
-            if ($LASTEXITCODE -eq 0 -and $revOut -match '^\d+$') {
-                $unpushed = [int]$revOut
+            if ($upRes.ExitCode -ne 0) {
+                $needsPush = $true
+            } else {
+                $revRes = Invoke-Native -Exe $GitExe -Arguments @("rev-list", "--count", "@{u}..HEAD")
+                if ($revRes.ExitCode -eq 0 -and $revRes.Output -match '^\d+$') {
+                    $unpushed = [int]$revRes.Output
+                    if ($unpushed -gt 0) { $needsPush = $true }
+                }
             }
-            if ($unpushed -gt 0) {
-                $pushOut = & $GitExe push origin $branch 2>&1
-                if ($LASTEXITCODE -ne 0) {
-                    throw "Arahan 'git push origin $branch' gagal: $($pushOut -join ' ')"
+
+            if ($needsPush) {
+                $pushRes = Invoke-Native -Exe $GitExe -Arguments @("push", "-u", "origin", $branch)
+                if ($pushRes.ExitCode -ne 0) {
+                    throw "Arahan 'git push origin $branch' gagal: $($pushRes.Output)"
                 }
                 $GitHubStatus = "OK"
-                $GitHubDetail = "$unpushed commit tempatan berjaya di-push ke '$remoteUrl' ($branch)."
+                $GitHubDetail = if ($unpushed -gt 0) {
+                    "$unpushed commit tempatan berjaya di-push ke '$remoteUrl' ($branch)."
+                } else {
+                    "Commit tempatan berjaya di-push & dipautkan ke '$remoteUrl' ($branch)."
+                }
             } else {
                 $GitHubStatus = "OK"
                 $GitHubDetail = "Tiada perubahan baharu pada repositori ($branch) — sudah selari dengan '$remoteUrl'."

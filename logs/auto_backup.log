@@ -5,3 +5,7 @@
 [2026-12-13 14:28:12] [WARN] === AUTO-BACKUP SELESAI DENGAN AMARAN/RALAT (GDrive=OK, GitHub=FAIL) ===
 [2026-12-13 15:03:19] [INFO] === MULA AUTO-BACKUP DIGISCHOOL (C:\Users\aziza\OneDrive\Desktop\digischool_web) ===
 [2026-12-13 15:03:19] [ERROR] Google Drive GAGAL: Access is denied
+[2026-12-13 15:03:23] [ERROR] GitHub GAGAL: fatal: unable to access 'https://github.com/JunaidiBuang/digischool-web.git/': Could not resolve host: github.com
+[2026-12-13 15:03:23] [WARN] === AUTO-BACKUP SELESAI DENGAN AMARAN/RALAT (GDrive=FAIL, GitHub=FAIL) ===
+[2026-12-13 15:05:38] [INFO] === MULA AUTO-BACKUP DIGISCHOOL (C:\Users\aziza\OneDrive\Desktop\digischool_web) ===
+[2026-12-13 15:05:38] [OK] Sandaran sehala ke 'G:\My Drive\DigiSchool_Backup\digischool_web' berjaya (robocopy exit=0).

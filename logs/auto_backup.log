@@ -3,3 +3,5 @@
 [2026-12-13 14:28:11] [OK] Sandaran sehala ke 'G:\My Drive\DigiSchool_Backup\digischool_web' berjaya (robocopy exit=1).
 [2026-12-13 14:28:12] [ERROR] GitHub GAGAL: Perisian Git (git.exe) belum dipasang pada sistem. Jalankan: winget install --id Git.Git -e
 [2026-12-13 14:28:12] [WARN] === AUTO-BACKUP SELESAI DENGAN AMARAN/RALAT (GDrive=OK, GitHub=FAIL) ===
+[2026-12-13 15:03:19] [INFO] === MULA AUTO-BACKUP DIGISCHOOL (C:\Users\aziza\OneDrive\Desktop\digischool_web) ===
+[2026-12-13 15:03:19] [ERROR] Google Drive GAGAL: Access is denied

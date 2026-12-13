@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 1: Pecahan (1/2, 1/4, 2/4, 3/4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #f0f9ff; background-image: radial-gradient(#7dd3fc 2.2px, transparent 2.2px); background-size: 24px 24px; color: #0f172a; min-height: 100vh; }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 3px solid #bae6fd; }
+    .gold-pill { background: #fef9c3; border: 2px solid #f59e0b; color: #854d0e; font-weight: 800; border-radius: 9999px; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25); }
+    .hero-card { background: #e0f2fe; border: 2px solid #7dd3fc; border-radius: 24px; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08); }
+    .quiz-card { background: #ffffff; border: 2px solid #bae6fd; border-radius: 24px; box-shadow: 0 10px 28px rgba(12, 74, 110, 0.08); }
+    .option-btn { transition: all 0.16s ease; border: 2.5px solid #e2e8f0; background: #ffffff; border-radius: 18px; }
+    .option-btn:hover:not(:disabled) { border-color: #0284c7; background: #f0f9ff; transform: translateY(-2px); }
+    .option-btn.correct { border-color: #059669 !important; background: #d1fae5 !important; color: #064e3b !important; }
+    .option-btn.wrong { border-color: #e11d48 !important; background: #ffe4e6 !important; color: #881337 !important; }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active { background: #0284c7; color: #ffffff; border-color: #0369a1; transform: scale(1.04); box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3); }
+    .cursor-blink { display: inline-block; width: 2.5px; height: 1.1em; background-color: #0284c7; margin-left: 3px; vertical-align: middle; animation: blink 0.85s infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 80% { transform: scale(0.95); } 100% { transform: scale(1); opacity: 1; } }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed { 0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; } 50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; } }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); } }
+    .scratch-stage { position: relative; width: 100%; height: 295px; background: #ffffff; border-radius: 18px; border: 2px dashed #38bdf8; overflow: hidden; }
+    .scratch-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold flex items-center justify-center text-lg border border-sky-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v9h9" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-sky-950 leading-tight">Kuiz Matematik Tahun 1: Pecahan</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-sky-700 leading-snug">KSSR Semakan Tahun 1 • Bab 3: Setengah (1/2), Suku (1/4), 2/4 &amp; 3/4</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-sky-100 p-1 border border-sky-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-sky-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 1 • KSSR SEMAKAN</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-sky-950 mb-1">Jom Kenali Pecahan Bersama!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-sky-900/90 font-medium leading-relaxed mb-4">
+        Kenal pasti pecahan satu perdua (setengah), satu perempat (suku), dua perempat, dan tiga perempat daripada bahagian yang sama besar!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-sky-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-sky-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-sky-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-sky-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">Pecahan Asas</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-sky-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+
+      <h3 id="qPromptText" class="font-kids text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Memuatkan soalan...</h3>
+
+      <div id="visualContainer" class="bg-sky-50/70 border-2 border-sky-100 rounded-2xl p-3 sm:p-4 flex items-center justify-center min-h-[145px]"></div>
+
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="fbIcon" class="text-2xl">🎉</span>
+          <div>
+            <p id="fbTitle" class="font-extrabold text-sm sm:text-base"></p>
+            <p id="fbSub" class="text-xs sm:text-sm font-medium"></p>
+          </div>
+        </div>
+        <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-sm transition ml-auto">Seterusnya →</button>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-sky-950">✏️ Kertas Conteng (Lorek Pecahan)</span>
+            <span id="scratchModeHint" class="scratch-hint-wrap text-[11px] font-bold text-sky-700 bg-white px-2.5 py-0.5 rounded-full border border-sky-200">Templat Pecahan</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="penBlue" onclick="setScratchTool('pen', '#0284c7')" class="w-7 h-7 rounded-full bg-sky-600 border-2 border-slate-900 shadow-sm" title="Biru"></button>
+            <button type="button" id="penRed" onclick="setScratchTool('pen', '#e11d48')" class="w-7 h-7 rounded-full bg-rose-600 border-2 border-white shadow-sm" title="Merah"></button>
+            <button type="button" id="penDark" onclick="setScratchTool('pen', '#0f172a')" class="w-7 h-7 rounded-full bg-slate-900 border-2 border-white shadow-sm" title="Hitam"></button>
+            <button type="button" id="btnEraser" onclick="setScratchTool('eraser')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearDrawCanvas()" class="px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-xs font-bold text-rose-800 hover:bg-rose-200">Padam Contengan</button>
+          </div>
+        </div>
+        <div id="scratchStage" class="scratch-stage">
+          <canvas id="templateCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-6">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyPop" class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-amber-100 border-4 border-amber-400 text-5xl shadow-md mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">⚡ Lencana Bonus Laju (&lt; 15s / soalan)</span>
+      </div>
+      <div>
+        <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-sky-950">Tahniah! Sesi Tamat!</h2>
+        <p id="resSub" class="text-sm sm:text-base text-slate-600 font-semibold mt-1"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+          <p id="lblResScore" class="text-xs font-bold text-sky-700 uppercase">Skor Akhir</p>
+          <p id="resScoreVal" class="font-kids text-3xl font-bold text-sky-950 mt-1">0 / 20</p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+          <p id="lblResTime" class="text-xs font-bold text-amber-700 uppercase">Masa Diambil</p>
+          <p id="resTimeVal" class="font-kids text-3xl font-bold text-amber-900 mt-1">0s</p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+          <p id="lblResBonus" class="text-xs font-bold text-emerald-700 uppercase">Status Lencana</p>
+          <p id="resBonusVal" class="font-kids text-base sm:text-lg font-bold text-emerald-900 mt-2">🌟 Hebat!</p>
+        </div>
+      </div>
+
+      <div id="mistakesReviewBox" class="hidden text-left max-w-2xl mx-auto bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 id="lblMistakesTitle" class="font-kids text-base sm:text-lg font-bold text-rose-900">📋 Semak Kesilapan</h3>
+        <div id="mistakesList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm shadow-md transition">📲 Kongsi ke WhatsApp</button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-md transition">↻ Main Semula</button>
+        <button type="button" id="btnSwitchOtherMode" onclick="switchMode(currentMode === 'practice' ? 'challenge' : 'practice')" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-md transition">🔥 Cuba Mod Cabaran</button>
+        <a href="../dashboard.html" id="btnBackDash" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm border border-slate-300 transition">🏠 Lobi Utama</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl border-4 border-sky-300 shadow-2xl max-w-2xl w-full p-4 sm:p-6 my-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold mb-1">💡 Mari Betulkan Bersama</span>
+          <h3 id="modalTitle" class="font-kids text-lg sm:text-xl font-bold text-sky-950">Panduan 2 Kaedah</h3>
+        </div>
+        <button type="button" onclick="closeCorrectionModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(0)" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white border-sky-700">Kaedah 1: Kira Bahagian</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(1)" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-50 text-sky-900 border-sky-200">Kaedah 2: Istilah Pecahan</button>
+      </div>
+
+      <div id="modalSvgBox" class="bg-sky-50 border-2 border-sky-100 rounded-2xl p-3 flex items-center justify-center min-h-[160px]"></div>
+
+      <div class="grid grid-cols-4 gap-1.5" id="modalStepPills">
+        <button type="button" onclick="jumpToModalStep(0)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 1</button>
+        <button type="button" onclick="jumpToModalStep(1)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 2</button>
+        <button type="button" onclick="jumpToModalStep(2)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 3</button>
+        <button type="button" onclick="jumpToModalStep(3)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 4</button>
+      </div>
+
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 sm:p-4 min-h-[78px]">
+        <p id="modalTypewriterText" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="btnPauseResume" onclick="togglePauseModal()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-xs">⏸ Jeda</button>
+          <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 font-extrabold text-xs">↻ Ulang Langkah</button>
+          <button type="button" id="btnSkipText" onclick="skipCurrentStepText()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-extrabold text-xs">⏭ Langkau Teks</button>
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-900 font-extrabold text-xs">↻ Ulang Animasi</button>
+        </div>
+        <button type="button" id="btnModalNext" onclick="closeAndNext()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-sm ml-auto">Faham &amp; Teruskan →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl border-4 border-amber-300 shadow-2xl max-w-3xl w-full p-4 sm:p-6 my-auto space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="notesTitle" class="font-kids text-lg sm:text-2xl font-bold text-sky-950">📖 Nota Konsep: Pecahan Tahun 1</h3>
+        <button type="button" onclick="closeNotesModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center">✕</button>
+      </div>
+      <div id="notesBody" class="space-y-4 max-h-[72vh] overflow-y-auto pr-1"></div>
+      <div class="text-right">
+        <button type="button" id="btnCloseNotes" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm">Tutup Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let sessionStartTime = Date.now();
+    let questionStartTime = Date.now();
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+
+    let scratchOpen = false;
+    let scratchTool = 'pen';
+    let scratchColor = '#0284c7';
+    let isDrawing = false;
+
+    let activeWrongCard = null;
+    let modalMethodIdx = 0;
+    let modalStepIdx = 0;
+    let modalPaused = false;
+    let typewriterTimer = null;
+    let autoAdvanceTimer = null;
+    let charIndex = 0;
+    let currentStepFullText = '';
+
+    function setText(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+    function safeIndex(i, len) { return len > 0 ? ((i % len) + len) % len : 0; }
+    function fisherYatesShuffle(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
+    }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+    function clearAllModalTimers() {
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+    }
+
+    function svgFractionShape(shape, total, shadedIndices, color = '#0284c7', lang = 'bm', step = -1) {
+      const isBM = lang === 'bm';
+      const showNums = step >= 1;
+      let body = '';
+
+      if (shape === 'circle') {
+        const cx = 220, cy = 74, r = 54;
+        if (total === 2) {
+          const leftFill = shadedIndices.includes(0) ? color : '#ffffff';
+          const rightFill = shadedIndices.includes(1) ? color : '#ffffff';
+          body = `<path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} Z" fill="${leftFill}" stroke="#0f172a" stroke-width="2.5" />
+            <path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} Z" fill="${rightFill}" stroke="#0f172a" stroke-width="2.5" />`;
+          if (showNums) {
+            body += `<text x="${cx - 24}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="${shadedIndices.includes(0) ? '#ffffff' : '#64748b'}">1</text>
+              <text x="${cx + 24}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="${shadedIndices.includes(1) ? '#ffffff' : '#64748b'}">2</text>`;
+          }
+        } else {
+          const paths = [
+            `M ${cx} ${cy} L ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx + r} ${cy} Z`,
+            `M ${cx} ${cy} L ${cx + r} ${cy} A ${r} ${r} 0 0 1 ${cx} ${cy + r} Z`,
+            `M ${cx} ${cy} L ${cx} ${cy + r} A ${r} ${r} 0 0 1 ${cx - r} ${cy} Z`,
+            `M ${cx} ${cy} L ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx} ${cy - r} Z`
+          ];
+          const tx = [cx + 22, cx + 22, cx - 22, cx - 22];
+          const ty = [cy - 18, cy + 25, cy + 25, cy - 18];
+          paths.forEach((d, idx) => {
+            const on = shadedIndices.includes(idx);
+            body += `<path d="${d}" fill="${on ? color : '#ffffff'}" stroke="#0f172a" stroke-width="2.5" />`;
+            if (showNums) body += `<text x="${tx[idx]}" y="${ty[idx]}" text-anchor="middle" font-size="13" font-weight="800" fill="${on ? '#ffffff' : '#64748b'}">${idx + 1}</text>`;
+          });
+        }
+      } else if (shape === 'square') {
+        const x = 166, y = 20, s = 108;
+        if (total === 2) {
+          body = `<rect x="${x}" y="${y}" width="${s / 2}" height="${s}" fill="${shadedIndices.includes(0) ? color : '#ffffff'}" stroke="#0f172a" stroke-width="2.5" />
+            <rect x="${x + s / 2}" y="${y}" width="${s / 2}" height="${s}" fill="${shadedIndices.includes(1) ? color : '#ffffff'}" stroke="#0f172a" stroke-width="2.5" />`;
+          if (showNums) {
+            body += `<text x="${x + 27}" y="${y + 58}" text-anchor="middle" font-size="14" font-weight="800" fill="${shadedIndices.includes(0) ? '#ffffff' : '#64748b'}">1</text>
+              <text x="${x + 81}" y="${y + 58}" text-anchor="middle" font-size="14" font-weight="800" fill="${shadedIndices.includes(1) ? '#ffffff' : '#64748b'}">2</text>`;
+          }
+        } else {
+          const coords = [[x, y], [x + s / 2, y], [x, y + s / 2], [x + s / 2, y + s / 2]];
+          coords.forEach(([rx, ry], idx) => {
+            const on = shadedIndices.includes(idx);
+            body += `<rect x="${rx}" y="${ry}" width="${s / 2}" height="${s / 2}" fill="${on ? color : '#ffffff'}" stroke="#0f172a" stroke-width="2.5" />`;
+            if (showNums) body += `<text x="${rx + 27}" y="${ry + 32}" text-anchor="middle" font-size="13" font-weight="800" fill="${on ? '#ffffff' : '#64748b'}">${idx + 1}</text>`;
+          });
+        }
+      } else {
+        const bx = 90, by = 44, bw = 260, bh = 60, pw = bw / total;
+        for (let i = 0; i < total; i++) {
+          const on = shadedIndices.includes(i);
+          body += `<rect x="${bx + i * pw}" y="${by}" width="${pw}" height="${bh}" fill="${on ? color : '#ffffff'}" stroke="#0f172a" stroke-width="2.5" />`;
+          if (showNums) body += `<text x="${bx + i * pw + pw / 2}" y="${by + 36}" text-anchor="middle" font-size="14" font-weight="800" fill="${on ? '#ffffff' : '#64748b'}">${i + 1}</text>`;
+        }
+      }
+
+      const cap = step >= 3
+        ? `${shadedIndices.length}/${total}`
+        : (isBM ? 'Semua bahagian dibahagikan sama besar' : 'All parts are divided into equal sizes');
+      return `<svg viewBox="0 0 440 158" class="w-full max-w-md h-auto">
+        ${body}
+        <text x="220" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${cap}</text>
+      </svg>`;
+    }
+
+    function svgEqualPartsCheck(equalSlot, lang) {
+      const isBM = lang === 'bm';
+      const labels = ['P', 'Q', 'R', 'S'];
+      let out = '';
+      labels.forEach((lbl, i) => {
+        const cx = 62 + i * 105, cy = 62, r = 34;
+        const isEq = i === equalSlot;
+        out += `<text x="${cx}" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${lbl}</text>`;
+        if (isEq) {
+          out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} Z" fill="#0284c7" stroke="#0f172a" stroke-width="2" />`;
+        } else if (i % 2 === 0) {
+          // Unequal vertical cut off-center
+          out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <line x1="${cx - 14}" y1="${cy - 31}" x2="${cx - 14}" y2="${cy + 31}" stroke="#0f172a" stroke-width="2" />`;
+        } else {
+          // Unequal rectangle cut
+          out += `<rect x="${cx - 34}" y="${cy - 24}" width="68" height="48" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <rect x="${cx - 34}" y="${cy - 24}" width="18" height="48" fill="#38bdf8" stroke="#0f172a" stroke-width="2" />`;
+        }
+      });
+      return `<svg viewBox="0 0 440 132" class="w-full max-w-md h-auto">
+        ${out}
+        <text x="220" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${isBM ? 'Pecahan mesti mempunyai bahagian yang SAMA BESAR' : 'A fraction must have EQUAL-SIZED parts'}</text>
+      </svg>`;
+    }
+
+    function svgFractionBarCompare(num, den, step, lang) {
+      const isBM = lang === 'bm';
+      const w = 280 / den;
+      let cells = '';
+      for (let i = 0; i < den; i++) {
+        const on = i < num;
+        cells += `<rect x="${80 + i * w}" y="34" width="${w}" height="48" fill="${on ? '#0284c7' : '#ffffff'}" stroke="#0f172a" stroke-width="2.5" />`;
+        if (step >= 1) cells += `<text x="${80 + i * w + w / 2}" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="${on ? '#ffffff' : '#64748b'}">${i + 1}</text>`;
+      }
+      const termBM = num === 1 && den === 2 ? 'Setengah (1/2)' : (num === 1 && den === 4 ? 'Suku (1/4)' : (num === 2 && den === 4 ? 'Dua perempat (2/4 = 1/2)' : 'Tiga perempat (3/4)'));
+      const termEN = num === 1 && den === 2 ? 'Half (1/2)' : (num === 1 && den === 4 ? 'Quarter (1/4)' : (num === 2 && den === 4 ? 'Two quarters (2/4 = 1/2)' : 'Three quarters (3/4)'));
+      const cap = step >= 3
+        ? (isBM ? termBM : termEN)
+        : (isBM ? 'Bandingkan bilangan petak berlorek dalam jalur pecahan' : 'Compare shaded boxes in the fraction bar');
+      return `<svg viewBox="0 0 440 150" class="w-full max-w-md h-auto">
+        ${cells}
+        ${step >= 2 ? `<rect x="155" y="96" width="130" height="32" rx="10" fill="#fef9c3" stroke="#f59e0b" stroke-width="2" />
+          <text x="220" y="117" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">${num} / ${den}</text>` : ''}
+        <text x="220" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${cap}</text>
+      </svg>`;
+    }
+
+    function svgEqualQuartersCheck(equalSlot, lang) {
+      const isBM = lang === 'bm';
+      const labels = ['P', 'Q', 'R', 'S'];
+      let out = '';
+      labels.forEach((lbl, i) => {
+        const cx = 62 + i * 105, cy = 62, s = 58;
+        const isEq = i === equalSlot;
+        out += `<text x="${cx}" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${lbl}</text>`;
+        if (isEq) {
+          out += `<rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s / 2}" height="${s / 2}" fill="#0284c7" stroke="#0f172a" stroke-width="2" />
+            <line x1="${cx}" y1="${cy - s / 2}" x2="${cx}" y2="${cy + s / 2}" stroke="#0f172a" stroke-width="2" />
+            <line x1="${cx - s / 2}" y1="${cy}" x2="${cx + s / 2}" y2="${cy}" stroke="#0f172a" stroke-width="2" />`;
+        } else {
+          out += `<rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <rect x="${cx - s / 2}" y="${cy - s / 2}" width="16" height="22" fill="#38bdf8" stroke="#0f172a" stroke-width="1.8" />
+            <line x1="${cx - s / 2 + 16}" y1="${cy - s / 2}" x2="${cx - s / 2 + 16}" y2="${cy + s / 2}" stroke="#0f172a" stroke-width="1.8" />
+            <line x1="${cx - s / 2}" y1="${cy - s / 2 + 22}" x2="${cx + s / 2}" y2="${cy - s / 2 + 22}" stroke="#0f172a" stroke-width="1.8" />`;
+        }
+      });
+      return `<svg viewBox="0 0 440 132" class="w-full max-w-md h-auto">
+        ${out}
+        <text x="220" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${isBM ? 'Suku (1/4) mesti ada 4 bahagian yang SAMA BESAR' : 'A quarter (1/4) must have 4 EQUAL-SIZED parts'}</text>
+      </svg>`;
+    }
+
+    function svgCompareFracBars(step, lang) {
+      const isBM = lang === 'bm';
+      const rows = [
+        { lbl: '1/4', n: 1, d: 4, col: '#38bdf8' },
+        { lbl: '2/4', n: 2, d: 4, col: '#0284c7' },
+        { lbl: '3/4', n: 3, d: 4, col: '#059669' }
+      ];
+      let out = '';
+      rows.forEach((r, ri) => {
+        const y = 18 + ri * 36, bw = 260 / r.d;
+        out += `<text x="48" y="${y + 19}" text-anchor="end" font-size="12" font-weight="800" fill="#0f172a">${step >= 1 ? r.lbl : '?'}</text>`;
+        for (let c = 0; c < r.d; c++) {
+          out += `<rect x="${60 + c * bw}" y="${y}" width="${bw}" height="26" fill="${c < r.n ? r.col : '#ffffff'}" stroke="#0f172a" stroke-width="1.8" />`;
+        }
+      });
+      return `<svg viewBox="0 0 440 144" class="w-full max-w-md h-auto">
+        ${out}
+        <text x="220" y="134" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${step >= 3 ? (isBM ? '3/4 paling panjang (3 daripada 4 bahagian)' : '3/4 is the largest (3 out of 4 parts)') : (isBM ? 'Bandingkan panjang bahagian berlorek' : 'Compare the length of shaded parts')}</text>
+      </svg>`;
+    }
+
+    function buildFracMethods(shape, total, shadedIndices, targetNum, askUnshaded, wordLabelBM, wordLabelEN) {
+      const count = targetNum;
+      const bmWord = wordLabelBM || `${count}/${total}`;
+      const enWord = wordLabelEN || `${count}/${total}`;
+      return [
+        {
+          bmName: 'Kaedah 1: Kira Bahagian',
+          enName: 'Method 1: Count Parts',
+          stepsBM: [
+            `Langkah 1: Pastikan semua bahagian dibahagi sama besar. Jumlah semua bahagian ialah ${total}.`,
+            `Langkah 2: Kira bilangan bahagian yang ${askUnshaded ? 'TIDAK berlorek' : 'berlorek'}: ada ${count} bahagian.`,
+            `Langkah 3: Tulis pengangka (atas) = ${count}, dan penyebut (bawah) = ${total}.`,
+            `Langkah 4: Pecahannya ialah ${count}/${total} (${bmWord}).`
+          ],
+          stepsEN: [
+            `Step 1: Confirm all parts are equal in size. The total number of equal parts is ${total}.`,
+            `Step 2: Count the ${askUnshaded ? 'UNSHADED' : 'SHADED'} parts: there are ${count} part(s).`,
+            `Step 3: Write numerator (top) = ${count}, and denominator (bottom) = ${total}.`,
+            `Step 4: The fraction is ${count}/${total} (${enWord}).`
+          ],
+          renderSVG: (step, lang) => svgFractionShape(shape, total, shadedIndices, '#0284c7', lang, step)
+        },
+        {
+          bmName: 'Kaedah 2: Model Jalur & Istilah',
+          enName: 'Method 2: Bar Model & Terms',
+          stepsBM: [
+            `Langkah 1: Lukis satu jalur dan bahagikan kepada ${total} petak sama besar.`,
+            `Langkah 2: Lorek ${count} daripada ${total} petak tersebut.`,
+            `Langkah 3: Ingat istilah Tahun 1: 1/2 = setengah, 1/4 = suku, 2/4 = dua perempat, 3/4 = tiga perempat.`,
+            `Langkah 4: Jawapan yang tepat ialah ${count}/${total} (${bmWord}).`
+          ],
+          stepsEN: [
+            `Step 1: Draw a bar and divide it into ${total} equal boxes.`,
+            `Step 2: Shade ${count} out of the ${total} boxes.`,
+            `Step 3: Recall Year 1 terms: 1/2 = half, 1/4 = quarter, 2/4 = two over four, 3/4 = three quarters.`,
+            `Step 4: The exact answer is ${count}/${total} (${enWord}).`
+          ],
+          renderSVG: (step, lang) => svgFractionBarCompare(count, total, step, lang)
+        }
+      ];
+    }
+
+    function createCardDeck() {
+      const cards = [];
+
+      // 1-6: Visual shaded fraction identification (1/2, 1/4, 3/4)
+      const visSpecs = [
+        { shape: 'circle', total: 2, shaded: [0], num: 1, bmA: '1/2 (Satu perdua)', enA: '1/2 (One over two)', bmW: 'satu perdua / setengah', enW: 'one half' },
+        { shape: 'square', total: 2, shaded: [1], num: 1, bmA: '1/2 (Setengah)', enA: '1/2 (Half)', bmW: 'satu perdua / setengah', enW: 'one half' },
+        { shape: 'circle', total: 4, shaded: [0], num: 1, bmA: '1/4 (Satu perempat)', enA: '1/4 (One quarter)', bmW: 'satu perempat / suku', enW: 'one quarter' },
+        { shape: 'bar', total: 4, shaded: [2], num: 1, bmA: '1/4 (Suku)', enA: '1/4 (Quarter)', bmW: 'satu perempat / suku', enW: 'one quarter' },
+        { shape: 'circle', total: 4, shaded: [0, 1, 2], num: 3, bmA: '3/4 (Tiga perempat)', enA: '3/4 (Three quarters)', bmW: 'tiga perempat', enW: 'three quarters' },
+        { shape: 'square', total: 4, shaded: [0, 2, 3], num: 3, bmA: '3/4 (Tiga perempat)', enA: '3/4 (Three quarters)', bmW: 'tiga perempat', enW: 'three quarters' }
+      ];
+      const allFracOpts = [
+        { bm: '1/2 (Satu perdua)', en: '1/2 (One over two)' },
+        { bm: '1/4 (Satu perempat)', en: '1/4 (One quarter)' },
+        { bm: '2/4 (Dua perempat)', en: '2/4 (Two quarters)' },
+        { bm: '3/4 (Tiga perempat)', en: '3/4 (Three quarters)' }
+      ];
+      visSpecs.forEach((v, i) => {
+        const poolWrong = allFracOpts.filter(o => !o.bm.startsWith(`${v.num}/${v.total}`));
+        cards.push({
+          id: `vis-${i}`, challengePriority: false, requiresDiagram: true,
+          bm: { catName: 'Kenal Pecahan', prompt: 'Apakah pecahan bagi bahagian yang BERLOREK?' },
+          en: { catName: 'Identify Fraction', prompt: 'What fraction of the shape is SHADED?' },
+          correct: { bm: v.bmA, en: v.enA },
+          distractors: poolWrong,
+          renderQ: (lang) => svgFractionShape(v.shape, v.total, v.shaded, '#0284c7', lang, -1),
+          methods: buildFracMethods(v.shape, v.total, v.shaded, v.num, false, v.bmW, v.enW)
+        });
+      });
+
+      // 7-10: 2/4 and equivalence to 1/2
+      const eqvSpecs = [
+        { shape: 'bar', shaded: [0, 1], bmQ: 'Apakah pecahan bagi bahagian yang berlorek dalam jalur ini?', enQ: 'What fraction of this bar is shaded?', ansBM: '2/4 (Dua perempat)', ansEN: '2/4 (Two over four)' },
+        { shape: 'circle', shaded: [0, 2], bmQ: 'Dua daripada empat bahagian piza telah dimakan. Apakah pecahannya?', enQ: 'Two out of four equal slices of pizza are shaded. What fraction is that?', ansBM: '2/4 (Dua perempat)', ansEN: '2/4 (Two quarters)' },
+        { shape: 'square', shaded: [0, 1], bmQ: 'Rajah menunjukkan 2/4 berlorek. Pecahan manakah SAMA BESAR dengan 2/4?', enQ: 'The diagram shows 2/4 shaded. Which fraction is EQUAL to 2/4?', ansBM: '1/2 (Setengah)', ansEN: '1/2 (Half)', isHalfEq: true },
+        { shape: 'circle', shaded: [0, 1], bmQ: 'Ali makan separuh (1/2) kek. Jika kek dipotong 4 bahagian sama, berapa bahagian yang dimakan?', enQ: 'Ali eats half (1/2) a cake. If cut into 4 equal slices, which fraction equals 1/2?', ansBM: '2/4 (Dua perempat)', ansEN: '2/4 (Two quarters)' }
+      ];
+      eqvSpecs.forEach((e, i) => {
+        const wrong = allFracOpts.filter(o => o.bm.slice(0, 3) !== e.ansBM.slice(0, 3));
+        const customEqMethods = e.isHalfEq ? [
+          {
+            bmName: 'Kaedah 1: Perhatikan Separuh', enName: 'Method 1: See Half Shaded',
+            stepsBM: [
+              'Langkah 1: Segi empat ini dibahagi kepada 4 petak sama besar dan 2 petak dilorek (2/4).',
+              'Langkah 2: Perhatikan keseluruhan segi empat — separuh daripadanya berwarna biru!',
+              'Langkah 3: Bahagian biru (2 petak) sama banyak dengan bahagian putih (2 petak).',
+              'Langkah 4: Oleh itu, 2/4 sama besar dengan 1/2 (Setengah).'
+            ],
+            stepsEN: [
+              'Step 1: The square has 4 equal parts and 2 parts are shaded (2/4).',
+              'Step 2: Look at the whole square — exactly half of it is shaded blue!',
+              'Step 3: Shaded parts (2) equal the unshaded parts (2).',
+              'Step 4: Therefore, 2/4 is equal to 1/2 (Half).'
+            ],
+            renderSVG: (step, lang) => svgFractionShape(e.shape, 4, e.shaded, '#0284c7', lang, step)
+          },
+          {
+            bmName: 'Kaedah 2: Banding Jalur 1/2', enName: 'Method 2: Compare 1/2 Bar',
+            stepsBM: [
+              'Langkah 1: Bandingkan 2/4 dengan jalur separuh (1/2).',
+              'Langkah 2: Panjang 2 daripada 4 petak sama panjang dengan 1 daripada 2 bahagian.',
+              'Langkah 3: Maka pecahan setara bagi 2/4 ialah 1/2.',
+              'Langkah 4: Jawapannya ialah 1/2 (Setengah).'
+            ],
+            stepsEN: [
+              'Step 1: Compare 2/4 with a half (1/2) bar.',
+              'Step 2: 2 out of 4 boxes match the exact length of 1 out of 2 halves.',
+              'Step 3: So the equivalent fraction for 2/4 is 1/2.',
+              'Step 4: The answer is 1/2 (Half).'
+            ],
+            renderSVG: (step, lang) => svgFractionBarCompare(2, 4, step, lang)
+          }
+        ] : buildFracMethods(e.shape, 4, e.shaded, 2, false, e.ansBM, e.ansEN);
+        cards.push({
+          id: `eqv-${i}`, challengePriority: true, requiresDiagram: true,
+          bm: { catName: 'Dua Perempat & Setara', prompt: e.bmQ },
+          en: { catName: 'Two Quarters & Half', prompt: e.enQ },
+          correct: { bm: e.ansBM, en: e.ansEN },
+          distractors: wrong,
+          renderQ: (lang) => svgFractionShape(e.shape, 4, e.shaded, '#0284c7', lang, -1),
+          methods: customEqMethods
+        });
+      });
+
+      // 11-14: Equal parts check (bahagian sama besar)
+      [1, 3, 0, 2].forEach((eqSlot, i) => {
+        const lbls = ['P', 'Q', 'R', 'S'];
+        const ansL = lbls[eqSlot];
+        const wrongL = lbls.filter(l => l !== ansL).map(l => ({ bm: `Rajah ${l}`, en: `Diagram ${l}` }));
+        cards.push({
+          id: `eq-${i}`, challengePriority: i % 2 === 1, requiresDiagram: true,
+          bm: { catName: 'Bahagian Sama Besar', prompt: 'Rajah manakah menunjukkan pecahan 1/2 yang BETUL (sama besar)?' },
+          en: { catName: 'Equal Parts', prompt: 'Which diagram shows the CORRECT fraction 1/2 (equal parts)?' },
+          correct: { bm: `Rajah ${ansL}`, en: `Diagram ${ansL}` },
+          distractors: wrongL,
+          renderQ: (lang) => svgEqualPartsCheck(eqSlot, lang),
+          methods: [
+            {
+              bmName: 'Kaedah 1: Periksa Saiz', enName: 'Method 1: Check Sizes',
+              stepsBM: [
+                'Langkah 1: Pecahan hanya sah jika semua bahagian mempunyai saiz yang SAMA BESAR.',
+                `Langkah 2: Perhatikan Rajah P, Q, R, dan S dengan teliti.`,
+                `Langkah 3: Tiga rajah lain dipotong senget atau sebelah kecil dan sebelah besar.`,
+                `Langkah 4: Hanya Rajah ${ansL} dipotong sama rata kepada dua bahagian! Jawapannya Rajah ${ansL}.`
+              ],
+              stepsEN: [
+                'Step 1: A fraction is only valid when all parts are EQUAL in size.',
+                'Step 2: Inspect Diagrams P, Q, R, and S carefully.',
+                'Step 3: Three of the diagrams have unequal pieces (one big, one small).',
+                `Step 4: Only Diagram ${ansL} is cut equally in half! Answer: Diagram ${ansL}.`
+              ],
+              renderSVG: (step, lang) => svgEqualPartsCheck(eqSlot, lang)
+            },
+            {
+              bmName: 'Kaedah 2: Banding Separuh', enName: 'Method 2: Compare Half',
+              stepsBM: [
+                'Langkah 1: Bayangkan melipat bentuk itu di tengah-tengah.',
+                'Langkah 2: Bahagian kiri dan kanan mesti bertindih tepat.',
+                `Langkah 3: Rajah ${ansL} terbelah tepat pada garis tengah bulatan.`,
+                `Langkah 4: Oleh itu, Rajah ${ansL} menunjukkan 1/2 yang tepat.`
+              ],
+              stepsEN: [
+                'Step 1: Imagine folding the shape right down the middle.',
+                'Step 2: Both sides must match and overlap evenly.',
+                `Step 3: Diagram ${ansL} is split cleanly down the center of the circle.`,
+                `Step 4: Therefore, Diagram ${ansL} correctly shows 1/2.`
+              ],
+              renderSVG: (step, lang) => svgFractionShape('circle', 2, [0], '#0284c7', lang, step)
+            }
+          ]
+        });
+      });
+
+      // 15-18: Unshaded / remaining fraction (Challenge priority!)
+      const unshadedSpecs = [
+        { shape: 'circle', total: 4, shaded: [0], unshaded: 3, bmA: '3/4 (Tiga perempat)', enA: '3/4 (Three quarters)' },
+        { shape: 'square', total: 4, shaded: [0, 1, 2], unshaded: 1, bmA: '1/4 (Satu perempat)', enA: '1/4 (One quarter)' },
+        { shape: 'bar', total: 4, shaded: [0, 3], unshaded: 2, bmA: '2/4 (Dua perempat)', enA: '2/4 (Two quarters)' },
+        { shape: 'circle', total: 2, shaded: [0], unshaded: 1, bmA: '1/2 (Satu perdua)', enA: '1/2 (One half)' }
+      ];
+      unshadedSpecs.forEach((u, i) => {
+        const wrong = allFracOpts.filter(o => o.bm.slice(0, 3) !== u.bmA.slice(0, 3));
+        cards.push({
+          id: `unsh-${i}`, challengePriority: true, requiresDiagram: true,
+          bm: { catName: 'Bahagian Tidak Berlorek', prompt: 'Apakah pecahan bagi bahagian yang TIDAK berlorek (putih)?' },
+          en: { catName: 'Unshaded Fraction', prompt: 'What fraction of the shape is NOT shaded (white)?' },
+          correct: { bm: u.bmA, en: u.enA },
+          distractors: wrong,
+          renderQ: (lang) => svgFractionShape(u.shape, u.total, u.shaded, '#0284c7', lang, -1),
+          methods: buildFracMethods(u.shape, u.total, u.shaded, u.unshaded, true, u.bmA, u.enA)
+        });
+      });
+
+      // 19-22: Fraction vocabulary & terms (Tahun 1 words <-> symbols)
+      const vocabSpecs = [
+        { bmQ: 'Apakah simbol pecahan bagi perkataan "suku"?', enQ: 'What is the fraction symbol for "one quarter"?', ans: '1/4', shape: 'circle', total: 4, shaded: [0] },
+        { bmQ: 'Apakah simbol pecahan bagi perkataan "setengah"?', enQ: 'What is the fraction symbol for "half"?', ans: '1/2', shape: 'circle', total: 2, shaded: [0] },
+        { bmQ: 'Tiga daripada empat bahagian sama besar ditulis dalam pecahan sebagai...', enQ: 'Three out of four equal parts is written as...', ans: '3/4', shape: 'square', total: 4, shaded: [0, 1, 2] },
+        { bmQ: 'Apakah perkataan bagi pecahan 1/4?', enQ: 'What is the word for the fraction 1/4?', ansBM: 'Satu perempat (Suku)', ansEN: 'One over four (Quarter)', shape: 'bar', total: 4, shaded: [0] }
+      ];
+      vocabSpecs.forEach((v, i) => {
+        if (i < 3) {
+          const allSyms = ['1/2', '1/4', '2/4', '3/4'].filter(s => s !== v.ans).map(s => ({ bm: s, en: s }));
+          cards.push({
+            id: `voc-${i}`, challengePriority: false, requiresDiagram: false,
+            bm: { catName: 'Istilah Pecahan', prompt: v.bmQ },
+            en: { catName: 'Fraction Terms', prompt: v.enQ },
+            correct: { bm: v.ans, en: v.ans },
+            distractors: allSyms,
+            renderQ: (lang) => svgFractionShape(v.shape, v.total, v.shaded, '#0284c7', lang, -1),
+            methods: buildFracMethods(v.shape, v.total, v.shaded, Number(v.ans[0]), false, v.ans, v.ans)
+          });
+        } else {
+          cards.push({
+            id: `voc-${i}`, challengePriority: false, requiresDiagram: false,
+            bm: { catName: 'Istilah Pecahan', prompt: v.bmQ },
+            en: { catName: 'Fraction Terms', prompt: v.enQ },
+            correct: { bm: v.ansBM, en: v.ansEN },
+            distractors: [
+              { bm: 'Satu perdua (Setengah)', en: 'One over two (Half)' },
+              { bm: 'Dua perempat', en: 'Two over four' },
+              { bm: 'Tiga perempat', en: 'Three over four' }
+            ],
+            renderQ: (lang) => svgFractionShape(v.shape, v.total, v.shaded, '#0284c7', lang, -1),
+            methods: buildFracMethods(v.shape, v.total, v.shaded, 1, false, v.ansBM, v.ansEN)
+          });
+        }
+      });
+
+      // 23-26: Everyday Year 1 Word Problems
+      const wordSpecs = [
+        { bmQ: 'Ibu memotong sebiji kek kepada 4 bahagian sama besar. Adik makan 1 bahagian. Apakah pecahan kek yang dimakan adik?', enQ: 'Mother cuts a cake into 4 equal slices. Brother eats 1 slice. What fraction of the cake did he eat?', shape: 'circle', total: 4, shaded: [0], ansBM: '1/4 (Suku)', ansEN: '1/4 (One quarter)', num: 1 },
+        { bmQ: 'Sebuah piza dipotong kepada 4 keping sama besar. 3 keping mempunyai keju. Apakah pecahan piza berkeju?', enQ: 'A pizza is cut into 4 equal slices. 3 slices have extra cheese. What fraction has extra cheese?', shape: 'circle', total: 4, shaded: [0, 1, 2], ansBM: '3/4 (Tiga perempat)', ansEN: '3/4 (Three quarters)', num: 3 },
+        { bmQ: 'Farah melipat sehelai kertas kepada 2 bahagian sama besar dan mewarnakan 1 bahagian. Pecahan bahagian berwarna ialah...', enQ: 'Farah folds a paper into 2 equal halves and colours 1 part. What fraction is coloured?', shape: 'square', total: 2, shaded: [0], ansBM: '1/2 (Setengah)', ansEN: '1/2 (Half)', num: 1 },
+        { bmQ: 'Sebatang coklat ada 4 petak sama besar. Amir makan 2 petak. Nyatakan pecahan coklat yang masih tinggal.', enQ: 'A chocolate bar has 4 equal squares. Amir eats 2 squares. What fraction of the chocolate is left?', shape: 'bar', total: 4, shaded: [0, 1], ansBM: '2/4 (Dua perempat)', ansEN: '2/4 (Two quarters)', num: 2 }
+      ];
+      wordSpecs.forEach((w, i) => {
+        const wrong = allFracOpts.filter(o => o.bm.slice(0, 3) !== w.ansBM.slice(0, 3));
+        cards.push({
+          id: `wp-${i}`, challengePriority: true, requiresDiagram: false,
+          bm: { catName: 'Penyelesaian Masalah', prompt: w.bmQ },
+          en: { catName: 'Word Problem', prompt: w.enQ },
+          correct: { bm: w.ansBM, en: w.ansEN },
+          distractors: wrong,
+          renderQ: (lang) => svgFractionShape(w.shape, w.total, w.shaded, '#0284c7', lang, -1),
+          methods: buildFracMethods(w.shape, w.total, w.shaded, w.num, false, w.ansBM, w.ansEN)
+        });
+      });
+
+      // 27-28: Equal quarters check & comparing fractions
+      cards.push({
+        id: 'eq-4', challengePriority: true, requiresDiagram: true,
+        bm: { catName: 'Bahagian Sama Besar (Suku)', prompt: 'Rajah manakah menunjukkan pecahan 1/4 (suku) yang BETUL (4 bahagian sama besar)?' },
+        en: { catName: 'Equal Parts (Quarter)', prompt: 'Which diagram shows the CORRECT fraction 1/4 (4 equal-sized parts)?' },
+        correct: { bm: 'Rajah R', en: 'Diagram R' },
+        distractors: [{ bm: 'Rajah P', en: 'Diagram P' }, { bm: 'Rajah Q', en: 'Diagram Q' }, { bm: 'Rajah S', en: 'Diagram S' }],
+        renderQ: (lang) => svgEqualQuartersCheck(2, lang),
+        methods: [
+          {
+            bmName: 'Kaedah 1: Periksa 4 Bahagian', enName: 'Method 1: Check 4 Parts',
+            stepsBM: ['Langkah 1: Pecahan 1/4 mesti ada 4 bahagian yang SAMA BESAR.', 'Langkah 2: Rajah P, Q, dan S dipotong tidak sama saiz.', 'Langkah 3: Rajah R dibahagi tepat kepada 4 petak sama besar dengan 1 petak berlorek.', 'Langkah 4: Jawapannya ialah Rajah R.'],
+            stepsEN: ['Step 1: 1/4 must have 4 EQUAL-SIZED parts.', 'Step 2: Diagrams P, Q, and S have unequal cuts.', 'Step 3: Diagram R is divided evenly into 4 equal squares with 1 shaded.', 'Step 4: The answer is Diagram R.'],
+            renderSVG: (step, lang) => svgEqualQuartersCheck(2, lang)
+          },
+          {
+            bmName: 'Kaedah 2: Bentuk Suku Tepat', enName: 'Method 2: Exact Quarter Shape',
+            stepsBM: ['Langkah 1: Lipat segi empat dua kali di tengah.', 'Langkah 2: Setiap daripada 4 suku mesti sama saiz.', 'Langkah 3: Lorek 1 suku untuk mendapat 1/4.', 'Langkah 4: Jadi pilih Rajah R.'],
+            stepsEN: ['Step 1: Fold a square twice right through the middle.', 'Step 2: All 4 quarters must have the exact same size.', 'Step 3: Shade 1 quarter to show 1/4.', 'Step 4: So choose Diagram R.'],
+            renderSVG: (step, lang) => svgFractionShape('square', 4, [0], '#0284c7', lang, step)
+          }
+        ]
+      });
+
+      cards.push({
+        id: 'cmp-0', challengePriority: true, requiresDiagram: false,
+        bm: { catName: 'Banding Pecahan', prompt: 'Antara pecahan berikut, manakah yang PALING BESAR?' },
+        en: { catName: 'Compare Fractions', prompt: 'Which of the following fractions is the LARGEST?' },
+        correct: { bm: '3/4 (Tiga perempat)', en: '3/4 (Three quarters)' },
+        distractors: [
+          { bm: '1/4 (Satu perempat)', en: '1/4 (One quarter)' },
+          { bm: '2/4 (Dua perempat)', en: '2/4 (Two quarters)' },
+          { bm: '1/2 (Setengah)', en: '1/2 (Half)' }
+        ],
+        renderQ: (lang) => svgCompareFracBars(0, lang),
+        methods: [
+          {
+            bmName: 'Kaedah 1: Banding Pengangka', enName: 'Method 1: Compare Numerators',
+            stepsBM: ['Langkah 1: Ingat bahawa 1/2 sama besar dengan 2/4.', 'Langkah 2: Sekarang bandingkan 1/4, 2/4, dan 3/4.', 'Langkah 3: Apabila penyebut sama (4), semakin banyak bahagian berlorek semakin besar nilainya.', 'Langkah 4: 3/4 paling besar!'],
+            stepsEN: ['Step 1: Remember that 1/2 is equal to 2/4.', 'Step 2: Now compare 1/4, 2/4, and 3/4.', 'Step 3: With the same denominator (4), more shaded parts means a larger fraction.', 'Step 4: 3/4 is the largest!'],
+            renderSVG: (step, lang) => svgCompareFracBars(step, lang)
+          },
+          {
+            bmName: 'Kaedah 2: Jalur 3/4', enName: 'Method 2: 3/4 Bar Model',
+            stepsBM: ['Langkah 1: 1/4 = 1 petak, 1/2 = 2/4 = 2 petak.', 'Langkah 2: 3/4 = 3 petak daripada 4 petak.', 'Langkah 3: 3 petak lebih banyak daripada 1 atau 2 petak.', 'Langkah 4: Jawapan paling besar ialah 3/4 (Tiga perempat).'],
+            stepsEN: ['Step 1: 1/4 = 1 box, 1/2 = 2/4 = 2 boxes.', 'Step 2: 3/4 = 3 boxes out of 4.', 'Step 3: 3 boxes is more than 1 or 2 boxes.', 'Step 4: The largest answer is 3/4 (Three quarters).'],
+            renderSVG: (step, lang) => svgFractionBarCompare(3, 4, step, lang)
+          }
+        ]
+      });
+
+      return cards;
+    }
+
+    let prevCorrectPositions = [];
+    function buildUniqueOptions(card) {
+      const seen = new Set();
+      seen.add(`${card.correct.bm}|${card.correct.en}`);
+      const uniqueDistractors = [];
+      for (const d of fisherYatesShuffle(card.distractors)) {
+        const k = `${d.bm}|${d.en}`;
+        if (!seen.has(k)) { seen.add(k); uniqueDistractors.push({ bm: d.bm, en: d.en, isCorrect: false }); }
+        if (uniqueDistractors.length === 3) break;
+      }
+      const correctOpt = { bm: card.correct.bm, en: card.correct.en, isCorrect: true };
+      let combined = fisherYatesShuffle([correctOpt, ...uniqueDistractors]);
+      let correctPos = combined.findIndex(o => o.isCorrect);
+      const len = prevCorrectPositions.length;
+      if (len >= 2 && prevCorrectPositions[len - 1] === correctPos && prevCorrectPositions[len - 2] === correctPos) {
+        const alt = (correctPos + 1) % 4;
+        [combined[correctPos], combined[alt]] = [combined[alt], combined[correctPos]];
+        correctPos = alt;
+      }
+      prevCorrectPositions.push(correctPos);
+      return combined;
+    }
+
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers(); closeCorrectionModal(); closeNotesModal();
+      currentIdx = 0; score = 0; answersHistory = []; prevCorrectPositions = []; sessionStartTime = Date.now();
+      const allCards = createCardDeck();
+      let pool = currentMode === 'challenge'
+        ? [...fisherYatesShuffle(allCards.filter(c => c.challengePriority)), ...fisherYatesShuffle(allCards.filter(c => !c.challengePriority))].slice(0, 20)
+        : fisherYatesShuffle(allCards).slice(0, 20);
+      pool = fisherYatesShuffle(pool);
+      sessionDeck = pool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const qs = document.getElementById('quizSection'), rs = document.getElementById('resultSection');
+      if (qs) qs.classList.remove('hidden'); if (rs) rs.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+    function switchMode(mode) { if (currentMode === mode) return; clearChallengeTimer(); clearAllModalTimers(); currentMode = mode; initQuiz(); }
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm'; localStorage.setItem('ds_lang', currentLang); updateStaticUIText();
+      const qs = document.getElementById('quizSection');
+      if (qs && !qs.classList.contains('hidden')) renderQuestion(true); else renderResultScreen();
+      const nm = document.getElementById('notesModal'); if (nm && !nm.classList.contains('hidden')) renderNotesContent();
+      const cm = document.getElementById('correctionModal'); if (cm && !cm.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      const bBM = document.getElementById('btnLangBM'), bEN = document.getElementById('btnLangEN');
+      if (bBM) bBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200';
+      if (bEN) bEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 1: Pecahan' : 'Year 1 Maths Quiz: Fractions');
+      setText('hdrSub', isBM ? 'KSSR Semakan Tahun 1 • Bab 3: Setengah (1/2), Suku (1/4), 2/4 & 3/4' : 'KSSR Revised Year 1 • Chapter 3: Half (1/2), Quarter (1/4), 2/4 & 3/4');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 1 • KSSR SEMAKAN' : 'YEAR 1 MATHEMATICS • KSSR REVISED');
+      setText('heroHeading', isBM ? 'Jom Kenali Pecahan Bersama!' : "Let's Learn Fractions Together!");
+      setText('heroDesc', isBM ? 'Kenal pasti pecahan satu perdua (setengah), satu perempat (suku), dua perempat, dan tiga perempat daripada bahagian yang sama besar!' : 'Identify one half (1/2), one quarter (1/4), two quarters (2/4), and three quarters (3/4) from equal-sized parts!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const bn = document.getElementById('btnNotes'), tb = document.getElementById('challengeTimerBadge'), bp = document.getElementById('btnModePractice'), bc = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (bp) bp.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white';
+        if (bc) bc.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50';
+        if (bn) { bn.disabled = false; bn.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; bn.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (tb) tb.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (bp) bp.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50';
+        if (bc) bc.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (bn) { bn.disabled = true; bn.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; bn.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (tb) tb.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Lorek Pecahan)' : '✏️ Scratchpad (Shade Fractions)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+    }
+
+    function renderProgressStrip() {
+      const s = document.getElementById('progressStrip'); if (!s) return; s.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const d = document.createElement('div'), a = answersHistory.find(x => x.qIndex === i);
+        d.className = 'h-2.5 rounded-full transition-all ' + (a ? (a.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-sky-100'));
+        s.appendChild(d);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)]; if (!card) return;
+      const isBM = currentLang === 'bm', content = isBM ? card.bm : card.en, ex = answersHistory.find(a => a.qIndex === currentIdx);
+      updateStaticUIText(); renderProgressStrip();
+      setText('qCategoryBadge', content.catName); setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+      const vb = document.getElementById('visualContainer');
+      if (vb) {
+        if (currentMode === 'practice' || card.requiresDiagram) vb.innerHTML = card.renderQ(currentLang);
+        else vb.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong untuk melukis bahagian pecahan.' : 'Use the blank grid scratchpad to sketch fraction parts.'}</p></div>`;
+      }
+      const grid = document.getElementById('optionsGrid'); if (!grid) return; grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${isBM ? opt.bm : opt.en}</span>`;
+        if (ex) { btn.disabled = true; if (opt.isCorrect) btn.classList.add('correct'); else if (idx === ex.selectedIdx) btn.classList.add('wrong'); }
+        else btn.onclick = () => handleAnswer(idx);
+        grid.appendChild(btn);
+      });
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!ex) { fb.classList.add('hidden'); questionStartTime = Date.now(); if (currentMode === 'challenge') startChallengeTimer(); }
+        else if (preserveAnsweredState) showFeedbackBanner(ex.isCorrect);
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const b = document.getElementById('challengeTimerBadge'), t = document.getElementById('timerText');
+      if (b) b.classList.remove('timer-danger'); if (t) t.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--; if (t) t.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && b) b.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card || answersHistory.some(a => a.qIndex === currentIdx)) return;
+      const isCorrect = selectedIdx >= 0 && card.options[selectedIdx] && card.options[selectedIdx].isCorrect;
+      const timeSpent = Math.round((Date.now() - questionStartTime) / 1000);
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, isCorrect, timedOut: selectedIdx === -1, timeSpent, card });
+      document.querySelectorAll('#optionsGrid button').forEach((btn, idx) => {
+        btn.disabled = true; if (card.options[idx].isCorrect) btn.classList.add('correct'); else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (!isCorrect && currentMode === 'practice') openCorrectionModal(card);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const fb = document.getElementById('feedbackBanner'); if (!fb) return;
+      const isBM = currentLang === 'bm';
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300');
+        setText('fbIcon', '🎉'); setText('fbTitle', isBM ? 'Syabas! Pecahan Tepat!' : 'Well Done! Exact Fraction!');
+        setText('fbSub', isBM ? 'Kamu hebat mengira bahagian sama besar!' : 'Great job counting equal parts!');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300');
+        setText('fbIcon', '💡'); setText('fbTitle', isBM ? 'Hampir tepat! Semak bahagian sama besar.' : 'Almost there! Check equal parts.');
+        setText('fbSub', currentMode === 'practice' ? (isBM ? 'Lihat panduan 2 kaedah langkah demi langkah.' : 'View the step-by-step 2-method guide.') : (isBM ? 'Teruskan usaha! Semak kesilapan di skrin akhir.' : 'Keep going! Review mistakes on the final screen.'));
+      }
+      setText('btnNextQ', currentIdx >= 19 ? (isBM ? 'Lihat Keputusan →' : 'See Results →') : (isBM ? 'Seterusnya →' : 'Next →'));
+    }
+
+    function nextQuestion() { clearChallengeTimer(); clearAllModalTimers(); if (currentIdx < 19) { currentIdx++; renderQuestion(); } else finishSession(); }
+
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({ topic_slug: 'pecahan-t1', grade_level: 'Tahun 1', mode: currentMode, score: score, total: 20, duration_seconds: totalSeconds, completed_at: new Date().toISOString() });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {}
+      const qs = document.getElementById('quizSection'), rs = document.getElementById('resultSection');
+      if (qs) qs.classList.add('hidden'); if (rs) rs.classList.remove('hidden');
+      const tc = document.getElementById('trophyContainer');
+      if (tc) { tc.classList.remove('spring-pop'); void tc.offsetWidth; tc.classList.add('spring-pop'); }
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(forcedSec) {
+      const isBM = currentLang === 'bm';
+      const totalSec = forcedSec || Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+      const hasSpeedBonus = currentMode === 'challenge' && score >= 16 && (totalSec / 20) < 15;
+      const sb = document.getElementById('speedBadge');
+      if (sb) {
+        if (hasSpeedBonus) { sb.classList.remove('hidden'); sb.textContent = isBM ? '⚡ Lencana Bonus Laju (< 15s / soalan)' : '⚡ Speed Bonus Badge (< 15s / question)'; }
+        else sb.classList.add('hidden');
+      }
+
+      setText('resTitle', score >= 16 ? (isBM ? 'Cemerlang! Juara Pecahan!' : 'Excellent! Fraction Champion!') : (score >= 10 ? (isBM ? 'Bagus! Teruskan Usaha!' : 'Good Job! Keep Going!') : (isBM ? 'Syabas Mencuba! Cuba Lagi!' : 'Nice Try! Practice Again!')));
+      setText('resSub', currentMode === 'challenge' ? (isBM ? 'Mod Cabaran selesai direkodkan!' : 'Challenge Mode session recorded!') : (isBM ? 'Mod Latihan selesai direkodkan!' : 'Practice Mode session recorded!'));
+      setText('lblResScore', isBM ? 'Skor Akhir' : 'Final Score');
+      setText('lblResTime', isBM ? 'Masa Diambil' : 'Time Taken');
+      setText('lblResBonus', isBM ? 'Status Lencana' : 'Badge Status');
+      setText('resScoreVal', `${score} / 20`); setText('resTimeVal', `${totalSec}s`);
+      setText('resBonusVal', hasSpeedBonus ? (isBM ? '⚡ Bonus Pantas!' : '⚡ Speed Bonus!') : (score >= 16 ? (isBM ? '🏅 Bintang Emas' : '🏅 Gold Star') : (isBM ? '🌱 Pelajar Gigih' : '🌱 Steady Learner')));
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share on WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula' : '↻ Play Again');
+      setText('btnSwitchOtherMode', currentMode === 'practice' ? (isBM ? '🔥 Cuba Mod Cabaran' : '🔥 Try Challenge Mode') : (isBM ? '🌱 Cuba Mod Latihan' : '🌱 Try Practice Mode'));
+      setText('btnBackDash', isBM ? '🏠 Lobi Utama' : '🏠 Dashboard');
+
+      const wrongs = answersHistory.filter(a => !a.isCorrect);
+      const mb = document.getElementById('mistakesReviewBox'), ml = document.getElementById('mistakesList');
+      if (mb && ml) {
+        if (wrongs.length > 0) {
+          mb.classList.remove('hidden');
+          setText('lblMistakesTitle', isBM ? `📋 Semak Kesilapan (${wrongs.length})` : `📋 Review Mistakes (${wrongs.length})`);
+          ml.innerHTML = '';
+          wrongs.forEach(w => {
+            const c = w.card, prompt = isBM ? c.bm.prompt : c.en.prompt, ansText = isBM ? c.correct.bm : c.correct.en;
+            const userAns = w.selectedIdx >= 0 ? (isBM ? c.options[w.selectedIdx].bm : c.options[w.selectedIdx].en) : (isBM ? 'Masa Tamat' : 'Time Out');
+            const item = document.createElement('div');
+            item.className = 'bg-white border border-rose-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2';
+            item.innerHTML = `<div class="space-y-0.5"><p class="text-xs sm:text-sm font-extrabold text-slate-800">${w.qIndex + 1}. ${prompt}</p><p class="text-xs font-semibold text-rose-700">${isBM ? 'Jawapan kamu' : 'Your answer'}: ${userAns} • <span class="text-emerald-700 font-extrabold">${isBM ? 'Tepat' : 'Correct'}: ${ansText}</span></p></div><button type="button" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-xs">💡 ${isBM ? 'Lihat 2 Kaedah' : 'View 2 Methods'}</button>`;
+            item.querySelector('button').onclick = () => openCorrectionModal(c);
+            ml.appendChild(item);
+          });
+        } else mb.classList.add('hidden');
+      }
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 1 (Pecahan) di DigiSchool.my dengan skor ${score}/20!`
+        : `Mom/Dad, I just completed Year 1 Maths Quiz (Fractions) on DigiSchool.my with a score of ${score}/20!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openCorrectionModal(card) { activeWrongCard = card; modalMethodIdx = 0; modalStepIdx = 0; modalPaused = false; const cm = document.getElementById('correctionModal'); if (cm) cm.classList.remove('hidden'); renderModalStep(false); }
+    function closeCorrectionModal() { clearAllModalTimers(); const cm = document.getElementById('correctionModal'); if (cm) cm.classList.add('hidden'); }
+    function closeAndNext() { closeCorrectionModal(); const rs = document.getElementById('resultSection'); if (rs && rs.classList.contains('hidden')) nextQuestion(); }
+    function selectModalMethod(idx) { modalMethodIdx = safeIndex(idx, 2); modalStepIdx = 0; modalPaused = false; renderModalStep(false); }
+    function jumpToModalStep(stepIdx) { modalStepIdx = safeIndex(stepIdx, 4); modalPaused = false; renderModalStep(false); }
+    function replayCurrentStep() { modalPaused = false; renderModalStep(false); }
+    function replayAllSteps() { modalStepIdx = 0; modalPaused = false; renderModalStep(false); }
+    function togglePauseModal() {
+      modalPaused = !modalPaused;
+      setText('btnPauseResume', modalPaused ? (currentLang === 'bm' ? '▶ Sambung' : '▶ Resume') : (currentLang === 'bm' ? '⏸ Jeda' : '⏸ Pause'));
+      if (modalPaused) clearAllModalTimers();
+      else {
+        if (charIndex < currentStepFullText.length) startTypewriterInterval();
+        else if (modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1100);
+      }
+    }
+    function skipCurrentStepText() {
+      clearAllModalTimers(); charIndex = currentStepFullText.length;
+      const box = document.getElementById('modalTypewriterText'); if (box) box.textContent = currentStepFullText;
+      if (!modalPaused && modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1100);
+    }
+
+    function renderModalStep(instant) {
+      clearAllModalTimers(); if (!activeWrongCard) return;
+      const isBM = currentLang === 'bm';
+      const method = activeWrongCard.methods[safeIndex(modalMethodIdx, activeWrongCard.methods.length)];
+      const steps = isBM ? method.stepsBM : method.stepsEN;
+      modalStepIdx = safeIndex(modalStepIdx, steps.length);
+
+      setText('modalBadge', isBM ? '💡 Mari Betulkan Bersama' : "💡 Let's Fix It Together");
+      setText('modalTitle', isBM ? 'Panduan 2 Kaedah Langkah Demi Langkah' : 'Step-by-Step 2-Method Guide');
+      setText('tabMethod1', activeWrongCard.methods[0][isBM ? 'bmName' : 'enName']);
+      setText('tabMethod2', activeWrongCard.methods[1][isBM ? 'bmName' : 'enName']);
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1) t1.className = modalMethodIdx === 0 ? 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white border-sky-700' : 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-50 text-sky-900 border-sky-200';
+      if (t2) t2.className = modalMethodIdx === 1 ? 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white border-sky-700' : 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-50 text-sky-900 border-sky-200';
+
+      setText('btnPauseResume', modalPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay All');
+      const rs = document.getElementById('resultSection');
+      setText('btnModalNext', (rs && rs.classList.contains('hidden')) ? (isBM ? 'Faham & Teruskan →' : 'Got It & Next →') : (isBM ? 'Tutup →' : 'Close →'));
+
+      document.querySelectorAll('#modalStepPills button').forEach((p, idx) => { p.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`; p.className = idx === modalStepIdx ? 'step-pill active py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold' : 'step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700'; });
+      const svgBox = document.getElementById('modalSvgBox'); if (svgBox) svgBox.innerHTML = method.renderSVG(modalStepIdx, currentLang);
+
+      currentStepFullText = steps[modalStepIdx] || '';
+      const txtEl = document.getElementById('modalTypewriterText');
+      if (instant) { charIndex = currentStepFullText.length; if (txtEl) txtEl.textContent = currentStepFullText; return; }
+      charIndex = 0; if (txtEl) txtEl.innerHTML = '<span class="cursor-blink"></span>';
+      if (!modalPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        const txtEl = document.getElementById('modalTypewriterText'); if (!txtEl) return;
+        if (charIndex < currentStepFullText.length) {
+          charIndex++; txtEl.innerHTML = `${currentStepFullText.slice(0, charIndex)}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer); typewriterTimer = null; txtEl.textContent = currentStepFullText;
+          if (!modalPaused && modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1800);
+        }
+      }, 24);
+    }
+
+    function openNotesModal() { if (currentMode === 'challenge') return; const nm = document.getElementById('notesModal'); if (nm) nm.classList.remove('hidden'); renderNotesContent(); }
+    function closeNotesModal() { const nm = document.getElementById('notesModal'); if (nm) nm.classList.add('hidden'); }
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesTitle', isBM ? '📖 Nota Konsep: Pecahan Tahun 1' : '📖 Concept Notes: Year 1 Fractions');
+      setText('btnCloseNotes', isBM ? 'Tutup Nota' : 'Close Notes');
+      const body = document.getElementById('notesBody'); if (!body) return;
+
+      body.innerHTML = `
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 space-y-2">
+          <h4 class="font-kids text-base font-bold text-sky-950">${isBM ? '📐 Istilah & Rumus Pecahan Tahun 1' : '📐 Year 1 Fraction Terms & Formula'}</h4>
+          <p class="text-xs sm:text-sm font-bold text-sky-900">• <strong>1/2</strong> = ${isBM ? 'Satu perdua (Setengah / Separuh)' : 'One over two (Half)'}</p>
+          <p class="text-xs sm:text-sm font-bold text-sky-900">• <strong>1/4</strong> = ${isBM ? 'Satu perempat (Suku)' : 'One over four (Quarter)'}</p>
+          <p class="text-xs sm:text-sm font-bold text-sky-900">• <strong>2/4 = 1/2</strong> (${isBM ? 'Dua perempat sama besar dengan setengah' : 'Two quarters equals one half'}) • <strong>3/4</strong> = ${isBM ? 'Tiga perempat' : 'Three quarters'}</p>
+          <div class="bg-amber-100 border-2 border-amber-400 rounded-xl p-3 text-xs sm:text-sm font-extrabold text-amber-950">
+            ⚠️ ${isBM ? 'AMARAN PENTING: Semua bahagian MESTI SAMA BESAR untuk membentuk pecahan! Tulis bilangan bahagian berlorek di ATAS dan jumlah semua bahagian di BAWAH!' : 'IMPORTANT WARNING: All parts MUST BE EQUAL IN SIZE to form a fraction! Write the shaded parts on TOP and total parts at the BOTTOM!'}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white border-2 border-sky-200 rounded-2xl p-4 space-y-2">
+            <h4 class="font-kids text-base font-bold text-sky-950">${isBM ? 'Contoh 1: 1/4 (Suku)' : 'Example 1: 1/4 (Quarter)'}</h4>
+            ${svgFractionShape('circle', 4, [0], '#0284c7', currentLang, 3)}
+            <p class="text-xs font-semibold text-slate-700">${isBM ? '1 bahagian berlorek daripada 4 bahagian sama besar = <strong>1/4</strong>.' : '1 shaded part out of 4 equal parts = <strong>1/4</strong>.'}</p>
+          </div>
+          <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 space-y-2">
+            <h4 class="font-kids text-base font-bold text-emerald-950">${isBM ? 'Contoh 2: 3/4 (Tiga Perempat)' : 'Example 2: 3/4 (Three Quarters)'}</h4>
+            ${svgFractionShape('square', 4, [0, 1, 2], '#059669', currentLang, 3)}
+            <p class="text-xs font-semibold text-slate-700">${isBM ? '3 bahagian berlorek daripada 4 bahagian sama besar = <strong>3/4</strong>.' : '3 shaded parts out of 4 equal parts = <strong>3/4</strong>.'}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const d = document.getElementById('scratchpadDrawer');
+      if (d) {
+        if (scratchOpen) { d.classList.remove('hidden'); requestAnimationFrame(() => setupTwoLayerScratchpad(true)); }
+        else d.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+    function setScratchTool(tool, color) {
+      scratchTool = tool; if (color) scratchColor = color;
+      const bBlue = document.getElementById('penBlue'), bRed = document.getElementById('penRed'), bDark = document.getElementById('penDark'), bEr = document.getElementById('btnEraser');
+      [bBlue, bRed, bDark].forEach(b => { if (b) b.classList.replace('border-slate-900', 'border-white'); });
+      if (bEr) bEr.className = 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100';
+      if (tool === 'eraser' && bEr) bEr.className = 'px-2.5 py-1 rounded-lg bg-amber-200 border-2 border-amber-500 text-xs font-extrabold text-amber-950';
+      else if (color === '#0284c7' && bBlue) bBlue.classList.replace('border-white', 'border-slate-900');
+      else if (color === '#e11d48' && bRed) bRed.classList.replace('border-white', 'border-slate-900');
+      else if (color === '#0f172a' && bDark) bDark.classList.replace('border-white', 'border-slate-900');
+    }
+    function setupTwoLayerScratchpad(resetInk = false) {
+      const st = document.getElementById('scratchStage'), tc = document.getElementById('templateCanvas'), dc = document.getElementById('drawCanvas'), dr = document.getElementById('scratchpadDrawer');
+      if (!st || !tc || !dc || !dr || dr.classList.contains('hidden')) return;
+      const cssW = Math.max(300, Math.floor(st.getBoundingClientRect().width)), cssH = 295;
+      st.style.height = `${cssH}px`;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let snap = null;
+      if (!resetInk && dc.width > 0 && dc.height > 0) { snap = document.createElement('canvas'); snap.width = dc.width; snap.height = dc.height; snap.getContext('2d').drawImage(dc, 0, 0); }
+      tc.width = cssW * dpr; tc.height = cssH * dpr; dc.width = cssW * dpr; dc.height = cssH * dpr;
+      const tCtx = tc.getContext('2d'); tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dCtx = dc.getContext('2d'); dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+      if (snap) dCtx.drawImage(snap, 0, 0, cssW, cssH);
+    }
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tc = document.getElementById('templateCanvas'), st = document.getElementById('scratchStage');
+      if (!tc || !st) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = cssWArg || Math.max(300, Math.floor(st.getBoundingClientRect().width)), h = cssHArg || 295;
+      const ctx = ctxArg || tc.getContext('2d'), isBM = currentLang === 'bm';
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1;
+      for (let x = 24; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 24; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      if (currentMode === 'challenge') { setText('scratchModeHint', isBM ? 'Grid Kosong (Cabaran)' : 'Blank Grid (Challenge)'); return; }
+      setText('scratchModeHint', isBM ? 'Templat Bulatan & Jalur Pecahan' : 'Fraction Circle & Bar Template');
+
+      const cx = Math.max(95, w * 0.28), cy = 125, r = 68;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r); ctx.stroke();
+
+      const bx = Math.max(cx + r + 35, w * 0.55), bw = Math.min(200, w - bx - 25), by = 92, bh = 66;
+      if (bw > 80) {
+        ctx.strokeRect(bx, by, bw, bh);
+        for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(bx + (bw / 4) * i, by); ctx.lineTo(bx + (bw / 4) * i, by + bh); ctx.stroke(); }
+      }
+      ctx.fillStyle = '#0369a1'; ctx.font = 'bold 12px Quicksand, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isBM ? 'Lorek bahagian sama besar di sini untuk kira pecahan' : 'Shade equal parts here to count fractions', w / 2, 245, w - 36);
+    }
+    function clearDrawCanvas() {
+      const dc = document.getElementById('drawCanvas'); if (!dc) return;
+      const ctx = dc.getContext('2d'); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, dc.width, dc.height); ctx.restore();
+    }
+    function getCanvasPoint(e, canvas) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    function bindScratchpadEvents() {
+      const dc = document.getElementById('drawCanvas'); if (!dc) return;
+      dc.addEventListener('pointerdown', (e) => { isDrawing = true; if (dc.setPointerCapture) dc.setPointerCapture(e.pointerId); const ctx = dc.getContext('2d'), pt = getCanvasPoint(e, dc); ctx.beginPath(); ctx.moveTo(pt.x, pt.y); });
+      dc.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const ctx = dc.getContext('2d'), pt = getCanvasPoint(e, dc);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (scratchTool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 20; ctx.strokeStyle = 'rgba(0,0,0,1)'; }
+        else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = scratchColor; ctx.lineWidth = 3.2; }
+        ctx.lineTo(pt.x, pt.y); ctx.stroke();
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        dc.addEventListener(ev, () => { isDrawing = false; const ctx = dc.getContext('2d'); if (ctx) ctx.globalCompositeOperation = 'source-over'; });
+      });
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindScratchpadEvents(); setScratchTool('pen', '#0284c7'); initQuiz();
+    });
+  </script>
+</body>
+</html>

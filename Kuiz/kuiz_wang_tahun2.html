@@ -1,0 +1,3459 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 2: Wang hingga RM100</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ecfdf5;
+      background-image: radial-gradient(#6ee7b7 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .font-kids { font-family: 'Fredoka', sans-serif; }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #a7f3d0;
+    }
+    .gold-pill {
+      background: #fef9c3;
+      border: 2px solid #facc15;
+      color: #854d0e;
+      font-weight: 800;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(250, 204, 21, 0.25);
+    }
+    .hero-card {
+      background: #d1fae5;
+      border: 2px solid #6ee7b7;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.08);
+    }
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 18px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #10b981;
+      background: #ecfdf5;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      background: #ffe4e6 !important;
+      color: #881337 !important;
+    }
+    .step-pill {
+      transition: all 0.2s ease;
+    }
+    .step-pill.active {
+      background: #059669;
+      color: #ffffff;
+      border-color: #047857;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #059669;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes springPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+    }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+
+    /* Two-layer stacked scratchpad wrapper */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #34d399;
+      overflow: hidden;
+    }
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #templateCanvas {
+      z-index: 1;
+      pointer-events: none;
+    }
+    #drawCanvas {
+      z-index: 2;
+      touch-action: none;
+      cursor: crosshair;
+      background: transparent;
+    }
+    .scratch-hint-wrap {
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Back + Title -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah"
+           class="w-10 h-10 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold flex items-center justify-center text-lg border border-emerald-300 transition">
+          ←
+        </a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="3" />
+            <circle cx="12" cy="12" r="2.5" />
+            <path d="M6 12h.01M18 12h.01" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-emerald-950 leading-tight">
+            Kuiz Matematik Tahun 2: Wang hingga RM100
+          </h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-emerald-700 leading-snug">
+            KSSR Semakan Tahun 2 • Nilai Wang, Tambah, Tolak, Darab &amp; Bahagi Wang
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Gold Score Pill + Language Switcher -->
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">
+          ⭐ Skor: 0 / 20 • Soalan Nombor 1
+        </div>
+        <div class="inline-flex rounded-full bg-emerald-100 p-1 border border-emerald-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')"
+                  class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white">
+            BM
+          </button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')"
+                  class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200">
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <!-- Hero Banner Card -->
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-emerald-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">
+          MATEMATIK TAHUN 2 • KSSR SEMAKAN
+        </span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">
+          ⏱️ <span id="timerText">35s</span>
+        </div>
+      </div>
+
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-emerald-950 mb-1">
+        Jom Belajar Wang hingga RM100!
+      </h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-emerald-900/90 font-medium leading-relaxed mb-4">
+        Kira nilai wang kertas dan syiling Malaysia, kemudian guna Kertas Conteng berpetak untuk menyusun lajur RM dan sen dengan tepat!
+      </p>
+
+      <!-- Action Controls Bar -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-emerald-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white">
+            🌱 Mod Latihan
+          </button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50">
+            🔥 Mod Cabaran (35s)
+          </button>
+        </div>
+
+        <!-- Concept Notes Button -->
+        <button type="button" id="btnNotes" onclick="openNotesModal()"
+                class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">
+          📖 Nota Konsep
+        </button>
+
+        <!-- Regenerate Deck Button -->
+        <button type="button" id="btnRegen" onclick="initQuiz()"
+                class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">
+          ↻ Jana 20 Soalan Baharu
+        </button>
+      </div>
+    </section>
+
+    <!-- 20-Segment Progress Strip -->
+    <section class="bg-white/90 border border-emerald-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-emerald-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-emerald-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5"></div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <!-- Category & Question Number Badge -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+          Nilai Wang Malaysia
+        </span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()"
+                class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-900 font-extrabold text-xs transition">
+          ✏️ Buka Kertas Conteng
+        </button>
+      </div>
+
+      <!-- Visual Aid Container -->
+      <div id="visualContainer" class="w-full bg-emerald-50/60 border-2 border-emerald-200/80 rounded-2xl p-3 sm:p-4 flex items-center justify-center overflow-x-auto">
+      </div>
+
+      <!-- Question Prompt -->
+      <div class="space-y-1">
+        <p id="qPromptText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug"></p>
+      </div>
+
+      <!-- 4 Answer Options Grid -->
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <!-- Immediate Feedback Banner -->
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)"
+                  class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+            🔍 Lihat Jalan Kira 2 Kaedah
+          </button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">
+            Soalan Seterusnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-Docked Two-Layer Responsive Scratchpad Drawer -->
+      <div id="scratchpadDrawer" class="hidden bg-emerald-50/95 border-2 border-emerald-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-emerald-950">
+            ✏️ Kertas Conteng (Susun Lajur RM &amp; sen)
+          </span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenRed" onclick="setPenColor('#dc2626', false)"
+                    class="w-8 h-8 rounded-full bg-red-600 border-2 border-white ring-2 ring-red-600 shadow transition" title="Pen Merah / Red Pen"></button>
+            <button type="button" id="btnPenBlue" onclick="setPenColor('#2563eb', false)"
+                    class="w-8 h-8 rounded-full bg-blue-600 border-2 border-white shadow transition" title="Pen Biru / Blue Pen"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)"
+                    class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition" title="Pen Hitam / Black Pen"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)"
+                    class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">
+              Pemadam
+            </button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()"
+                    class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">
+              Padam Contengan
+            </button>
+          </div>
+        </div>
+
+        <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-emerald-900 leading-relaxed"></p>
+
+        <!-- Two-Layer Stacked Canvas Stage -->
+        <div id="scratchStage" class="scratch-stage shadow-inner">
+          <canvas id="templateCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Result & Trophy Screen -->
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">
+          ⚡ Lencana Bonus Laju (&lt; 15s / soalan)
+        </span>
+      </div>
+
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-emerald-950">
+        Tahniah! Latihan Selesai!
+      </h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-emerald-600">
+        18 / 20
+      </p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+
+      <!-- Challenge Mode Review Mistakes List -->
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">
+          📋 Semak Kesilapan (Klik mana-mana soalan untuk belajar 2 Kaedah)
+        </h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()"
+                class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+          📲 Kongsi ke WhatsApp
+        </button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()"
+                class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+          ↻ Main Semula (20 Soalan Baharu)
+        </button>
+        <a href="../dashboard.html" id="btnBackDashEnd"
+           class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">
+          🏫 Kembali ke Lobi Sekolah
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ZERO-TO-MASTERY 2-METHOD CORRECTION MODAL -->
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-emerald-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">
+          ✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold transition">
+            ↻ Ulang Semua
+          </button>
+          <button type="button" onclick="closeCorrectionModal()"
+                  class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 2 Method Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition">
+          🎨 Kaedah 1: Bentuk Lazim Lajur RM | sen
+        </button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition">
+          ⚡ Kaedah 2: Pecahan Wang / Garis Nombor
+        </button>
+      </div>
+
+      <!-- Step Pills Bar -->
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <!-- Animated Step SVG Stage -->
+      <div id="modalSvgStage" class="w-full bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto"></div>
+
+      <!-- Synchronized Typewriter Explanation Box -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-emerald-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
+              ⏸ Jeda
+            </button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">
+              ↻ Ulang Langkah
+            </button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+              ⏭ Langkau Teks
+            </button>
+          </div>
+        </div>
+        <p id="typewriterOutput" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[76px]"></p>
+      </div>
+
+      <!-- Modal Bottom Action -->
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+          Faham, Teruskan →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ILLUSTRATED SVG CONCEPT NOTES MODAL -->
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">
+          📖 Nota Konsep Bergambar: Wang hingga RM100
+        </span>
+        <button type="button" onclick="closeNotesModal()"
+                class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div id="notesCardsBody" class="space-y-4"></div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+          Faham, Mula Latihan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & TIMER MANAGEMENT
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice'; // 'practice' | 'challenge'
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    // Two-Layer Scratchpad State
+    let scratchOpen = false;
+    let isDrawing = false;
+    let penColor = '#dc2626';
+    let isEraser = false;
+
+    function clearAllModalTimers() {
+      if (typewriterTimer) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+      if (autoAdvanceStepTimer) {
+        clearTimeout(autoAdvanceStepTimer);
+        autoAdvanceStepTimer = null;
+      }
+    }
+
+    function clearChallengeTimer() {
+      if (challengeInterval) {
+        clearInterval(challengeInterval);
+        challengeInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 2. MALAYSIAN CURRENCY SVG ARTWORK & STEP VISUAL ENGINE
+    // =========================================================================
+    const NOTE_STYLES = {
+      100: { bg: '#9333ea', border: '#581c87', light: '#f3e8ff', text: '#ffffff', label: 'RM100' },
+      50:  { bg: '#0d9488', border: '#115e59', light: '#ccfbf1', text: '#ffffff', label: 'RM50' },
+      20:  { bg: '#ea580c', border: '#9a3412', light: '#ffedd5', text: '#ffffff', label: 'RM20' },
+      10:  { bg: '#dc2626', border: '#991b1b', light: '#fee2e2', text: '#ffffff', label: 'RM10' },
+      5:   { bg: '#16a34a', border: '#166534', light: '#dcfce7', text: '#ffffff', label: 'RM5' },
+      1:   { bg: '#2563eb', border: '#1e40af', light: '#dbeafe', text: '#ffffff', label: 'RM1' }
+    };
+
+    function svgBanknote(val, x, y, w = 88, h = 44, highlight = false) {
+      const s = NOTE_STYLES[val] || NOTE_STYLES[1];
+      const glow = highlight ? `stroke="#facc15" stroke-width="3.5"` : `stroke="${s.border}" stroke-width="1.8"`;
+      return `
+        <g transform="translate(${x},${y})">
+          <rect x="0" y="0" width="${w}" height="${h}" rx="7" fill="${s.bg}" ${glow} />
+          <rect x="4" y="4" width="${w - 8}" height="${h - 8}" rx="4" fill="none" stroke="${s.light}" stroke-opacity="0.55" stroke-width="1.2" />
+          <circle cx="${w - 16}" cy="${h / 2}" r="9" fill="${s.light}" fill-opacity="0.25" />
+          <text x="10" y="16" font-size="9" font-weight="800" fill="${s.light}">BNM</text>
+          <text x="${w / 2}" y="${h / 2 + 6}" text-anchor="middle" font-size="14" font-weight="800" fill="${s.text}">${s.label}</text>
+        </g>
+      `;
+    }
+
+    function svgCoin(sen, cx, cy, r = 20, highlight = false) {
+      const isGold = sen === 50 || sen === 20;
+      const fill = isGold ? '#f59e0b' : '#cbd5e1';
+      const inner = isGold ? '#fef3c7' : '#f1f9f9';
+      const stroke = highlight ? '#dc2626' : (isGold ? '#b45309' : '#475569');
+      const sw = highlight ? '3.2' : '1.8';
+      return `
+        <g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+          <circle cx="${cx}" cy="${cy}" r="${r - 4}" fill="none" stroke="${inner}" stroke-width="1.2" stroke-dasharray="2,2" />
+          <text x="${cx}" y="${cy - 1}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${sen}</text>
+          <text x="${cx}" y="${cy + 9}" text-anchor="middle" font-size="8" font-weight="700" fill="#1e293b">sen</text>
+        </g>
+      `;
+    }
+
+    function renderMoneyGroupSVG(notes, coins, lang, highlightIdx = -1) {
+      const w = 440;
+      const noteRows = Math.ceil(notes.length / 4);
+      const coinRows = coins.length > 0 ? Math.ceil(coins.length / 5) : 0;
+      const h = 46 + noteRows * 54 + coinRows * 52;
+      const caption = lang === 'bm'
+        ? 'Susun dari nilai terbesar ke terkecil, kemudian jumlahkan RM dan sen'
+        : 'Arrange from largest to smallest value, then add RM and sen';
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      let itemCounter = 0;
+
+      notes.forEach((nVal, i) => {
+        const row = Math.floor(i / 4);
+        const col = i % 4;
+        const rowCount = Math.min(4, notes.length - row * 4);
+        const rowWidth = rowCount * 96 - 8;
+        const startX = (w - rowWidth) / 2;
+        const isHi = highlightIdx === -2 || highlightIdx === itemCounter;
+        svg += svgBanknote(nVal, startX + col * 96, 10 + row * 52, 88, 44, isHi);
+        itemCounter++;
+      });
+
+      const coinStartY = 14 + noteRows * 52 + 22;
+      coins.forEach((cVal, i) => {
+        const row = Math.floor(i / 5);
+        const col = i % 5;
+        const rowCount = Math.min(5, coins.length - row * 5);
+        const rowWidth = rowCount * 52;
+        const startX = (w - rowWidth) / 2 + 26;
+        const isHi = highlightIdx === -2 || highlightIdx === itemCounter;
+        svg += svgCoin(cVal, startX + col * 52, coinStartY + row * 48, 20, isHi);
+        itemCounter++;
+      });
+
+      svg += `
+        <rect x="26" y="${h - 28}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="${h - 13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">${caption}</text>
+      </svg>`;
+      return svg;
+    }
+
+    function renderVerticalMoneySVG(op, topRM, topSen, botRM, botSen, lang, stepState = 0) {
+      const w = 440;
+      const h = 225;
+      const isBM = lang === 'bm';
+      const hasSen = topSen > 0 || botSen > 0;
+
+      const tRM = String(topRM).padStart(2, ' ');
+      const bRM = String(botRM).padStart(2, ' ');
+      const tSen = String(topSen).padStart(2, '0');
+      const bSen = String(botSen).padStart(2, '0');
+
+      const totalTopSen = topRM * 100 + topSen;
+      const totalBotSen = botRM * 100 + botSen;
+      const resTotalSen = (op === 'add') ? (totalTopSen + totalBotSen) : (totalTopSen - totalBotSen);
+      const ansRM = Math.floor(resTotalSen / 100);
+      const ansSen = resTotalSen % 100;
+
+      const carryRM = (op === 'add' && (topSen + botSen >= 100)) ? 1 : 0;
+      const borrowRM = (op !== 'add' && topSen < botSen) ? 1 : 0;
+      const borrowTens = (op !== 'add' && !hasSen && (topRM % 10) < (botRM % 10)) ? 1 : 0;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="40" y="8" width="360" height="208" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+
+      svg += `<text x="185" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">RM</text>`;
+      if (hasSen) {
+        svg += `<text x="275" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">sen</text>`;
+        svg += `<line x1="230" y1="18" x2="230" y2="174" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3" />`;
+      }
+
+      if (stepState === 2 && hasSen) {
+        svg += `<rect x="236" y="38" width="78" height="132" rx="10" fill="#fef9c3" fill-opacity="0.75" />`;
+      } else if (stepState === 3 || (stepState === 2 && !hasSen)) {
+        svg += `<rect x="142" y="38" width="84" height="132" rx="10" fill="#d1fae5" fill-opacity="0.75" />`;
+      } else if (stepState === 4) {
+        svg += `<rect x="135" y="136" width="185" height="38" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />`;
+      }
+
+      if (stepState >= 2 && carryRM === 1) {
+        svg += `<circle cx="185" cy="54" r="14" fill="#dc2626" />`;
+        svg += `<text x="185" y="58" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">+RM1</text>`;
+      }
+      if (stepState >= 2 && borrowRM === 1) {
+        svg += `<line x1="164" y1="88" x2="206" y2="68" stroke="#dc2626" stroke-width="2.5" />`;
+        svg += `<text x="185" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">${topRM - 1}</text>`;
+        svg += `<text x="275" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">${topSen + 100}</text>`;
+      }
+      if (stepState >= 2 && borrowTens === 1) {
+        svg += `<line x1="166" y1="88" x2="204" y2="68" stroke="#dc2626" stroke-width="2.5" />`;
+        svg += `<text x="185" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">${Math.floor(topRM / 10) - 1} | ${(topRM % 10) + 10}</text>`;
+      }
+
+      svg += `<text x="185" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${tRM}</text>`;
+      if (hasSen) {
+        svg += `<text x="230" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">.</text>`;
+        svg += `<text x="275" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${tSen}</text>`;
+      }
+
+      const sym = op === 'add' ? '+' : '−';
+      svg += `<text x="128" y="123" text-anchor="middle" font-size="24" font-weight="800" fill="#059669">${sym}</text>`;
+      svg += `<text x="185" y="123" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${bRM}</text>`;
+      if (hasSen) {
+        svg += `<text x="230" y="123" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">.</text>`;
+        svg += `<text x="275" y="123" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${bSen}</text>`;
+      }
+
+      svg += `<line x1="115" y1="133" x2="315" y2="133" stroke="#0f172a" stroke-width="2.5" />`;
+      svg += `<line x1="115" y1="173" x2="315" y2="173" stroke="#0f172a" stroke-width="2.5" />`;
+
+      if (stepState === 0 || stepState === 1) {
+        svg += `<text x="220" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#94a3b8">?</text>`;
+      } else if (stepState === 2) {
+        if (hasSen) {
+          svg += `<text x="230" y="161" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">.</text>`;
+          svg += `<text x="275" y="161" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">${String(ansSen).padStart(2, '0')}</text>`;
+        } else {
+          svg += `<text x="185" y="161" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${ansRM}</text>`;
+        }
+      } else if (stepState >= 3) {
+        svg += `<text x="185" y="161" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${ansRM}</text>`;
+        if (hasSen) {
+          svg += `<text x="230" y="161" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">.</text>`;
+          svg += `<text x="275" y="161" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${String(ansSen).padStart(2, '0')}</text>`;
+        }
+      }
+
+      const ruleCap = isBM ? 'Ingat: 100 sen = RM1 • Kira dari kanan ke kiri!' : 'Remember: 100 sen = RM1 • Calculate right to left!';
+      svg += `<text x="220" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${ruleCap}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderNumberJumpSVG(startVal, jumpVal, endVal, op, lang) {
+      const w = 440;
+      const h = 140;
+      const isBM = lang === 'bm';
+      const midVal = op === 'add' ? (startVal + jumpVal) : (startVal - jumpVal);
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="20" y="10" width="400" height="120" rx="16" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" />
+          <line x1="65" y1="88" x2="375" y2="88" stroke="#0f172a" stroke-width="2.5" />
+          <path d="M 75 85 Q 145 25 220 85" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,3" />
+          <path d="M 220 85 Q 295 25 365 85" fill="none" stroke="#0284c7" stroke-width="2.5" />
+          <text x="148" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">${op === 'add' ? '+' : '−'}RM${jumpVal}</text>
+          <text x="292" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">${isBM ? 'Baki lompatan' : 'Remaining jump'}</text>
+          <circle cx="75" cy="88" r="6" fill="#0f172a" />
+          <circle cx="220" cy="88" r="6" fill="#059669" />
+          <circle cx="365" cy="88" r="7" fill="#dc2626" />
+          <text x="75" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">RM${startVal}</text>
+          <text x="220" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">RM${midVal}</text>
+          <text x="365" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">RM${endVal}</text>
+        </svg>
+      `;
+    }
+
+    function renderMulDivSVG(type, groups, eachVal, totalVal, lang, revealBoxes = 0) {
+      const w = 440;
+      const cols = groups <= 4 ? groups : Math.ceil(groups / 2);
+      const rows = groups <= 4 ? 1 : 2;
+      const h = rows === 1 ? 145 : 215;
+      const boxW = 86;
+      const boxH = 62;
+      const isBM = lang === 'bm';
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      for (let i = 0; i < groups; i++) {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const itemsInRow = (r === rows - 1 && groups % cols !== 0) ? (groups % cols) : cols;
+        const rowW = itemsInRow * (boxW + 10) - 10;
+        const startX = (w - rowW) / 2;
+        const bx = startX + c * (boxW + 10);
+        const by = 14 + r * (boxH + 14);
+
+        const isRevealed = revealBoxes === -1 || i < revealBoxes;
+        const stroke = isRevealed ? '#059669' : '#94a3b8';
+        const fill = isRevealed ? '#ecfdf5' : '#f8fafc';
+        const label = type === 'mul'
+          ? `RM${eachVal}`
+          : (isRevealed ? `RM${eachVal}` : '?');
+
+        svg += `<rect x="${bx}" y="${by}" width="${boxW}" height="${boxH}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="2" />`;
+        svg += `<text x="${bx + boxW / 2}" y="${by + 18}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">${isBM ? 'Kumpulan' : 'Group'} ${i + 1}</text>`;
+        svg += `<text x="${bx + boxW / 2}" y="${by + 44}" text-anchor="middle" font-size="16" font-weight="800" fill="${isRevealed ? '#047857' : '#64748b'}">${label}</text>`;
+      }
+
+      const cap = type === 'mul'
+        ? (isBM ? `${groups} kumpulan × RM${eachVal} setiap satu` : `${groups} groups × RM${eachVal} each`)
+        : (isBM ? `RM${totalVal} dikongsi sama rata kepada ${groups} kumpulan` : `RM${totalVal} shared equally into ${groups} groups`);
+
+      svg += `
+        <rect x="40" y="${h - 28}" width="360" height="22" rx="11" fill="#fef9c3" stroke="#facc15" stroke-width="1.2" />
+        <text x="220" y="${h - 13}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">${cap}</text>
+      </svg>`;
+      return svg;
+    }
+
+    // =========================================================================
+    // 3. BANK OF 30 UNIQUE SCENARIOS (YEAR 2 KSSR SEMAKAN MONEY UP TO RM100)
+    // =========================================================================
+    const FULL_DECK = [
+      // --- CATEGORY A: COUNTING & CONVERSION (8 Cards) ---
+      {
+        id: 'cnt1', cat: 'count', challengePriority: false,
+        scratchTemplate: { op: 'count', notes: [50, 20, 5, 1], coins: [] },
+        bm: {
+          catName: 'Nilai Wang Kertas',
+          prompt: 'Hitung jumlah nilai wang kertas Malaysia yang ditunjukkan di atas.',
+          correctMsg: 'Tepat! RM50 + RM20 + RM5 + RM1 = RM76.',
+          m1: [
+            'Langkah 1: Kenal pasti setiap sekeping wang kertas dari nilai paling besar: RM50 (hijau kebiruan), RM20 (jingga), RM5 (hijau), dan RM1 (biru).',
+            'Langkah 2: Mula tambah dua wang paling besar dahulu: RM50 + RM20 = RM70.',
+            'Langkah 3: Seterusnya tambah wang kertas RM5: RM70 + RM5 = RM75.',
+            'Langkah 4: Akhir sekali tambah RM1: RM75 + RM1 = RM76. Jadi jumlahnya ialah RM76.'
+          ],
+          m2: [
+            'Langkah 1: Asingkan puluh dan sa. Nilai puluh ialah RM50 + RM20 = RM70.',
+            'Langkah 2: Nilai sa ialah RM5 + RM1 = RM6.',
+            'Langkah 3: Gabungkan puluh dan sa: RM70 + RM6 = RM76.'
+          ]
+        },
+        en: {
+          catName: 'Banknote Value',
+          prompt: 'Calculate the total value of the Malaysian banknotes shown above.',
+          correctMsg: 'Spot on! RM50 + RM20 + RM5 + RM1 = RM76.',
+          m1: [
+            'Step 1: Identify each banknote from largest to smallest: RM50 (teal), RM20 (orange), RM5 (green), and RM1 (blue).',
+            'Step 2: Add the two largest notes first: RM50 + RM20 = RM70.',
+            'Step 3: Next, add the RM5 note: RM70 + RM5 = RM75.',
+            'Step 4: Finally, add RM1: RM75 + RM1 = RM76. The total is RM76.'
+          ],
+          m2: [
+            'Step 1: Split into tens and ones. Tens value: RM50 + RM20 = RM70.',
+            'Step 2: Ones value: RM5 + RM1 = RM6.',
+            'Step 3: Combine tens and ones: RM70 + RM6 = RM76.'
+          ]
+        },
+        ans: 'RM76', distractors: ['RM75', 'RM86', 'RM66'],
+        renderQ: (lang) => renderMoneyGroupSVG([50, 20, 5, 1], [], lang, -1),
+        renderStepM1: (step, lang) => renderMoneyGroupSVG([50, 20, 5, 1], [], lang, step === 4 ? -2 : step - 1),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([50, 20, 5, 1], [], lang, -2)
+      },
+      {
+        id: 'cnt2', cat: 'count', challengePriority: false,
+        scratchTemplate: { op: 'count', notes: [20, 10, 10], coins: [50, 20] },
+        bm: {
+          catName: 'Wang Kertas & Syiling',
+          prompt: 'Berapakah jumlah wang gabungan wang kertas (RM20, RM10, RM10) dan syiling (50 sen, 20 sen)?',
+          correctMsg: 'Betul! RM40 dan 70 sen ditulis sebagai RM40.70.',
+          m1: [
+            'Langkah 1: Asingkan wang kertas (RM) dan syiling (sen). Kita ada RM20, RM10, dan RM10.',
+            'Langkah 2: Jumlahkan semua wang kertas dahulu: RM20 + RM10 + RM10 = RM40.',
+            'Langkah 3: Sekarang jumlahkan syiling: 50 sen + 20 sen = 70 sen.',
+            'Langkah 4: Gabungkan RM dan sen menggunakan titik perpuluhan: RM40.70.'
+          ],
+          m2: [
+            'Langkah 1: Kumpulkan gandaan RM10: RM20 + RM10 + RM10 = RM40.',
+            'Langkah 2: 50 sen + 20 sen = 70 sen (kurang daripada 100 sen, jadi kekal sebagai .70).',
+            'Langkah 3: Jawapan penuh ialah RM40.70.'
+          ]
+        },
+        en: {
+          catName: 'Notes & Coins',
+          prompt: 'What is the total amount of banknotes (RM20, RM10, RM10) and coins (50 sen, 20 sen)?',
+          correctMsg: 'Correct! RM40 and 70 sen is written as RM40.70.',
+          m1: [
+            'Step 1: Separate banknotes (RM) from coins (sen). We have RM20, RM10, and RM10.',
+            'Step 2: Add all banknotes first: RM20 + RM10 + RM10 = RM40.',
+            'Step 3: Next, add the coins: 50 sen + 20 sen = 70 sen.',
+            'Step 4: Combine RM and sen with a decimal point: RM40.70.'
+          ],
+          m2: [
+            'Step 1: Group the RM10 multiples: RM20 + RM10 + RM10 = RM40.',
+            'Step 2: 50 sen + 20 sen = 70 sen (less than 100 sen, so it stays as .70).',
+            'Step 3: The full amount is RM40.70.'
+          ]
+        },
+        ans: 'RM40.70', distractors: ['RM40.07', 'RM30.70', 'RM47.00'],
+        renderQ: (lang) => renderMoneyGroupSVG([20, 10, 10], [50, 20], lang, -1),
+        renderStepM1: (step, lang) => renderMoneyGroupSVG([20, 10, 10], [50, 20], lang, step === 4 ? -2 : step - 1),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([20, 10, 10], [50, 20], lang, -2)
+      },
+      {
+        id: 'cnt3', cat: 'count', challengePriority: true,
+        scratchTemplate: { op: 'count', notes: [50, 10, 5], coins: [50, 20, 10] },
+        bm: {
+          catName: 'Wang Kertas & Syiling',
+          prompt: 'Hitung jumlah wang: sekeping RM50, sekeping RM10, sekeping RM5, serta syiling 50 sen, 20 sen dan 10 sen.',
+          correctMsg: 'Syabas! RM65 dan 80 sen = RM65.80.',
+          m1: [
+            'Langkah 1: Jumlahkan wang kertas dahulu: RM50 + RM10 = RM60.',
+            'Langkah 2: Tambah RM5: RM60 + RM5 = RM65.',
+            'Langkah 3: Sekarang kira semua syiling: 50 sen + 20 sen = 70 sen, tambah 10 sen = 80 sen.',
+            'Langkah 4: Gabungkan RM65 dan 80 sen menjadi RM65.80.'
+          ],
+          m2: [
+            'Langkah 1: RM = 50 + 10 + 5 = RM65.',
+            'Langkah 2: sen = 50 + 20 + 10 = 80 sen.',
+            'Langkah 3: Tulis dalam titik perpuluhan: RM65.80.'
+          ]
+        },
+        en: {
+          catName: 'Notes & Coins',
+          prompt: 'Find the total: one RM50, one RM10, one RM5, plus 50 sen, 20 sen, and 10 sen coins.',
+          correctMsg: 'Well done! RM65 and 80 sen = RM65.80.',
+          m1: [
+            'Step 1: Add the banknotes first: RM50 + RM10 = RM60.',
+            'Step 2: Add RM5: RM60 + RM5 = RM65.',
+            'Step 3: Now count all coins: 50 sen + 20 sen = 70 sen, plus 10 sen = 80 sen.',
+            'Step 4: Combine RM65 and 80 sen to get RM65.80.'
+          ],
+          m2: [
+            'Step 1: RM = 50 + 10 + 5 = RM65.',
+            'Step 2: sen = 50 + 20 + 10 = 80 sen.',
+            'Step 3: Write with a decimal point: RM65.80.'
+          ]
+        },
+        ans: 'RM65.80', distractors: ['RM65.08', 'RM60.80', 'RM75.80'],
+        renderQ: (lang) => renderMoneyGroupSVG([50, 10, 5], [50, 20, 10], lang, -1),
+        renderStepM1: (step, lang) => renderMoneyGroupSVG([50, 10, 5], [50, 20, 10], lang, step === 4 ? -2 : step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([50, 10, 5], [50, 20, 10], lang, -2)
+      },
+      {
+        id: 'cnt4', cat: 'count', challengePriority: false,
+        scratchTemplate: { op: 'count', notes: [20, 20, 5, 1, 1], coins: [50] },
+        bm: {
+          catName: 'Wang Kertas & Syiling',
+          prompt: 'Aina ada dua keping RM20, sekeping RM5, dua keping RM1 dan sekeping 50 sen. Berapakah jumlah wangnya?',
+          correctMsg: 'Tepat! RM47 dan 50 sen = RM47.50.',
+          m1: [
+            'Langkah 1: Kira wang RM20 dan RM5 dahulu: RM20 + RM20 = RM40, tambah RM5 = RM45.',
+            'Langkah 2: Tambah dua keping RM1: RM45 + RM1 + RM1 = RM47.',
+            'Langkah 3: Lihat syiling: ada sekeping 50 sen.',
+            'Langkah 4: Gabungkan semuanya: RM47.50.'
+          ],
+          m2: [
+            'Langkah 1: Puluh: 2 × RM20 = RM40.',
+            'Langkah 2: Sa: RM5 + RM2 = RM7. Jumlah RM = RM47.',
+            'Langkah 3: Tambah 50 sen = RM47.50.'
+          ]
+        },
+        en: {
+          catName: 'Notes & Coins',
+          prompt: 'Aina has two RM20 notes, one RM5 note, two RM1 notes, and one 50 sen coin. What is her total?',
+          correctMsg: 'Spot on! RM47 and 50 sen = RM47.50.',
+          m1: [
+            'Step 1: Count the RM20 and RM5 notes first: RM20 + RM20 = RM40, plus RM5 = RM45.',
+            'Step 2: Add the two RM1 notes: RM45 + RM1 + RM1 = RM47.',
+            'Step 3: Check the coin: one 50 sen coin.',
+            'Step 4: Combine everything: RM47.50.'
+          ],
+          m2: [
+            'Step 1: Tens: 2 × RM20 = RM40.',
+            'Step 2: Ones: RM5 + RM2 = RM7. Total RM = RM47.',
+            'Step 3: Add 50 sen = RM47.50.'
+          ]
+        },
+        ans: 'RM47.50', distractors: ['RM46.50', 'RM47.05', 'RM27.50'],
+        renderQ: (lang) => renderMoneyGroupSVG([20, 20, 5, 1, 1], [50], lang, -1),
+        renderStepM1: (step, lang) => renderMoneyGroupSVG([20, 20, 5, 1, 1], [50], lang, step === 4 ? -2 : step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([20, 20, 5, 1, 1], [50], lang, -2)
+      },
+      {
+        id: 'cnt5', cat: 'count', challengePriority: true,
+        scratchTemplate: { op: 'count', notes: [50, 20, 10, 5], coins: [20, 20, 5] },
+        bm: {
+          catName: 'Wang Kertas & Syiling',
+          prompt: 'Kira jumlah: RM50 + RM20 + RM10 + RM5 + 20 sen + 20 sen + 5 sen.',
+          correctMsg: 'Hebat! RM85 dan 45 sen = RM85.45.',
+          m1: [
+            'Langkah 1: Jumlahkan wang kertas besar: RM50 + RM20 + RM10 = RM80.',
+            'Langkah 2: Tambah RM5: RM80 + RM5 = RM85.',
+            'Langkah 3: Kira syiling: 20 sen + 20 sen = 40 sen, tambah 5 sen = 45 sen.',
+            'Langkah 4: Gabungkan RM85 dan 45 sen menjadi RM85.45.'
+          ],
+          m2: [
+            'Langkah 1: Jumlah Ringgit = 50 + 20 + 10 + 5 = RM85.',
+            'Langkah 2: Jumlah sen = 20 + 20 + 5 = 45 sen.',
+            'Langkah 3: Jawapan penuh ialah RM85.45.'
+          ]
+        },
+        en: {
+          catName: 'Notes & Coins',
+          prompt: 'Calculate the total: RM50 + RM20 + RM10 + RM5 + 20 sen + 20 sen + 5 sen.',
+          correctMsg: 'Awesome! RM85 and 45 sen = RM85.45.',
+          m1: [
+            'Step 1: Add the large banknotes: RM50 + RM20 + RM10 = RM80.',
+            'Step 2: Add RM5: RM80 + RM5 = RM85.',
+            'Step 3: Count the coins: 20 sen + 20 sen = 40 sen, plus 5 sen = 45 sen.',
+            'Step 4: Combine RM85 and 45 sen into RM85.45.'
+          ],
+          m2: [
+            'Step 1: Total Ringgit = 50 + 20 + 10 + 5 = RM85.',
+            'Step 2: Total sen = 20 + 20 + 5 = 45 sen.',
+            'Step 3: Full answer is RM85.45.'
+          ]
+        },
+        ans: 'RM85.45', distractors: ['RM85.25', 'RM75.45', 'RM85.50'],
+        renderQ: (lang) => renderMoneyGroupSVG([50, 20, 10, 5], [20, 20, 5], lang, -1),
+        renderStepM1: (step, lang) => renderMoneyGroupSVG([50, 20, 10, 5], [20, 20, 5], lang, step === 4 ? -2 : step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([50, 20, 10, 5], [20, 20, 5], lang, -2)
+      },
+      {
+        id: 'cnt6', cat: 'count', challengePriority: false,
+        scratchTemplate: { op: 'mul', groups: 5, each: 20 },
+        bm: {
+          catName: 'Tukaran Wang',
+          prompt: 'Berapa keping wang kertas RM20 yang sama nilainya dengan sekeping RM100?',
+          correctMsg: 'Tepat! 5 keping RM20 bersamaan RM100.',
+          m1: [
+            'Langkah 1: Kita mahu cukupkan nilai RM100 menggunakan wang kertas RM20.',
+            'Langkah 2: Bilang membilang dua puluh-dua puluh: 1 keping = RM20, 2 keping = RM40, 3 keping = RM60.',
+            'Langkah 3: Teruskan: 4 keping = RM80, dan 5 keping = RM100.',
+            'Langkah 4: Jadi, kita perlukan 5 keping RM20.'
+          ],
+          m2: [
+            'Langkah 1: Gunakan sifir 20 (atau sifir 2): 2 × ? = 10.',
+            'Langkah 2: 2 × 5 = 10, maka RM20 × 5 = RM100.',
+            'Langkah 3: Jawapannya ialah 5 keping.'
+          ]
+        },
+        en: {
+          catName: 'Money Conversion',
+          prompt: 'How many RM20 banknotes are equal in value to one RM100 banknote?',
+          correctMsg: 'Spot on! 5 pieces of RM20 equal RM100.',
+          m1: [
+            'Step 1: We want to make RM100 using RM20 banknotes.',
+            'Step 2: Count in twenties: 1 note = RM20, 2 notes = RM40, 3 notes = RM60.',
+            'Step 3: Keep counting: 4 notes = RM80, and 5 notes = RM100.',
+            'Step 4: Therefore, we need 5 pieces of RM20.'
+          ],
+          m2: [
+            'Step 1: Use the 2 times table: 2 × ? = 10.',
+            'Step 2: 2 × 5 = 10, so RM20 × 5 = RM100.',
+            'Step 3: The answer is 5 notes.'
+          ]
+        },
+        ansBM: '5 keping', ansEN: '5 notes',
+        distractorsBM: ['4 keping', '10 keping', '2 keping'],
+        distractorsEN: ['4 notes', '10 notes', '2 notes'],
+        renderQ: (lang) => renderMoneyGroupSVG([20, 20, 20, 20, 20], [], lang, -1),
+        renderStepM1: (step, lang) => renderMoneyGroupSVG([20, 20, 20, 20, 20], [], lang, step === 4 ? -2 : step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([100], [], lang, -2)
+      },
+      {
+        id: 'cnt7', cat: 'count', challengePriority: true,
+        scratchTemplate: { op: 'div', groups: 5, total: 50 },
+        bm: {
+          catName: 'Tukaran Wang',
+          prompt: 'Berapa keping wang kertas RM5 yang sama nilainya dengan sekeping RM50?',
+          correctMsg: 'Betul! 10 keping RM5 bersamaan RM50.',
+          m1: [
+            'Langkah 1: Dua keping RM5 bersamaan RM10 (RM5 + RM5 = RM10).',
+            'Langkah 2: Untuk mendapat RM50, kita perlukan 5 kumpulan RM10.',
+            'Langkah 3: Setiap kumpulan RM10 ada 2 keping RM5, jadi 5 × 2 = 10 keping.',
+            'Langkah 4: Maka 10 keping RM5 bernilai RM50.'
+          ],
+          m2: [
+            'Langkah 1: Bahagikan RM50 dengan RM5: 50 ÷ 5.',
+            'Langkah 2: Dalam sifir 5, 10 × 5 = 50.',
+            'Langkah 3: Jawapannya ialah 10 keping.'
+          ]
+        },
+        en: {
+          catName: 'Money Conversion',
+          prompt: 'How many RM5 banknotes equal one RM50 banknote?',
+          correctMsg: 'Correct! 10 pieces of RM5 equal RM50.',
+          m1: [
+            'Step 1: Two RM5 notes equal RM10 (RM5 + RM5 = RM10).',
+            'Step 2: To make RM50, we need 5 groups of RM10.',
+            'Step 3: Each RM10 group has 2 RM5 notes, so 5 × 2 = 10 notes.',
+            'Step 4: Thus, 10 pieces of RM5 equal RM50.'
+          ],
+          m2: [
+            'Step 1: Divide RM50 by RM5: 50 ÷ 5.',
+            'Step 2: In the 5 times table, 10 × 5 = 50.',
+            'Step 3: The answer is 10 notes.'
+          ]
+        },
+        ansBM: '10 keping', ansEN: '10 notes',
+        distractorsBM: ['5 keping', '8 keping', '20 keping'],
+        distractorsEN: ['5 notes', '8 notes', '20 notes'],
+        renderQ: (lang) => renderMoneyGroupSVG([50], [], lang, -1),
+        renderStepM1: (step, lang) => renderMoneyGroupSVG([5, 5, 5, 5, 5], [], lang, -2),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([50], [], lang, -2)
+      },
+      {
+        id: 'cnt8', cat: 'count', challengePriority: false,
+        scratchTemplate: { op: 'count', notes: [], coins: [20, 20, 20, 20, 20] },
+        bm: {
+          catName: 'Tukaran Syiling',
+          prompt: 'Berapa keping syiling 20 sen yang sama nilainya dengan RM1.00?',
+          correctMsg: 'Syabas! 5 keping 20 sen = 100 sen = RM1.00.',
+          m1: [
+            'Langkah 1: Ingat peraturan asas wang: RM1.00 bersamaan dengan 100 sen.',
+            'Langkah 2: Bilang syiling 20 sen satu demi satu: 20 sen, 40 sen, 60 sen...',
+            'Langkah 3: Teruskan: syiling ke-4 = 80 sen, syiling ke-5 = 100 sen.',
+            'Langkah 4: 100 sen = RM1.00. Jadi jawapannya 5 keping.'
+          ],
+          m2: [
+            'Langkah 1: Tukar RM1.00 kepada sen → 100 sen.',
+            'Langkah 2: 100 sen ÷ 20 sen = 5.',
+            'Langkah 3: Jawapannya ialah 5 keping.'
+          ]
+        },
+        en: {
+          catName: 'Coin Conversion',
+          prompt: 'How many 20 sen coins equal RM1.00?',
+          correctMsg: 'Well done! 5 pieces of 20 sen = 100 sen = RM1.00.',
+          m1: [
+            'Step 1: Remember the golden money rule: RM1.00 equals 100 sen.',
+            'Step 2: Count 20 sen coins one by one: 20 sen, 40 sen, 60 sen...',
+            'Step 3: Continue: 4th coin = 80 sen, 5th coin = 100 sen.',
+            'Step 4: 100 sen = RM1.00. So the answer is 5 coins.'
+          ],
+          m2: [
+            'Step 1: Convert RM1.00 to sen → 100 sen.',
+            'Step 2: 100 sen ÷ 20 sen = 5.',
+            'Step 3: The answer is 5 coins.'
+          ]
+        },
+        ansBM: '5 keping', ansEN: '5 coins',
+        distractorsBM: ['2 keping', '4 keping', '10 keping'],
+        distractorsEN: ['2 coins', '4 coins', '10 coins'],
+        renderQ: (lang) => renderMoneyGroupSVG([], [20, 20, 20, 20, 20], lang, -1),
+        renderStepM1: (step, lang) => renderMoneyGroupSVG([], [20, 20, 20, 20, 20], lang, step === 4 ? -2 : step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([1], [], lang, -2)
+      },
+
+      // --- CATEGORY B: ADDITION OF MONEY (8 Cards) ---
+      {
+        id: 'add1', cat: 'add', challengePriority: false,
+        scratchTemplate: { op: 'add', topRM: 34, topSen: 0, botRM: 28, botSen: 0 },
+        bm: {
+          catName: 'Tambah Wang',
+          prompt: 'Hitung: RM34 + RM28 = ?',
+          correctMsg: 'Tepat! RM34 + RM28 = RM62.',
+          m1: [
+            'Langkah 1: Susun nombor dalam bentuk lazim mengikut rumah Puluh dan Sa.',
+            'Langkah 2: Tambah rumah Sa dahulu (kanan): 4 + 8 = 12. Tulis 2 di bawah rumah Sa dan bawa +1 ke atas rumah Puluh.',
+            'Langkah 3: Sekarang tambah rumah Puluh (kiri): 1 + 3 + 2 = 6.',
+            'Langkah 4: Gabungkan digit Puluh dan Sa: jawapan penuh ialah RM62.'
+          ],
+          m2: [
+            'Langkah 1: Cerakinkan nilai puluh: RM30 + RM20 = RM50.',
+            'Langkah 2: Cerakinkan nilai sa: RM4 + RM8 = RM12.',
+            'Langkah 3: Jumlahkan kedua-duanya: RM50 + RM12 = RM62.'
+          ]
+        },
+        en: {
+          catName: 'Addition of Money',
+          prompt: 'Calculate: RM34 + RM28 = ?',
+          correctMsg: 'Spot on! RM34 + RM28 = RM62.',
+          m1: [
+            'Step 1: Align the numbers vertically into Tens and Ones columns.',
+            'Step 2: Add the Ones column first (right): 4 + 8 = 12. Write 2 below Ones and carry +1 to Tens.',
+            'Step 3: Now add the Tens column (left): 1 + 3 + 2 = 6.',
+            'Step 4: Combine Tens and Ones: the final answer is RM62.'
+          ],
+          m2: [
+            'Step 1: Split the tens: RM30 + RM20 = RM50.',
+            'Step 2: Split the ones: RM4 + RM8 = RM12.',
+            'Step 3: Add both together: RM50 + RM12 = RM62.'
+          ]
+        },
+        ans: 'RM62', distractors: ['RM52', 'RM64', 'RM72'],
+        renderQ: (lang) => renderVerticalMoneySVG('add', 34, 0, 28, 0, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('add', 34, 0, 28, 0, lang, step),
+        renderStepM2: (step, lang) => renderNumberJumpSVG(34, 20, 62, 'add', lang)
+      },
+      {
+        id: 'add2', cat: 'add', challengePriority: false,
+        scratchTemplate: { op: 'add', topRM: 40, topSen: 0, botRM: 18, botSen: 0 },
+        bm: {
+          catName: 'Tambah Tiga Nilai Wang',
+          prompt: 'Ali membeli buku RM15, beg pensel RM25, dan botol air RM18. Berapakah jumlah bayarannya?',
+          correctMsg: 'Betul! RM15 + RM25 + RM18 = RM58.',
+          m1: [
+            'Langkah 1: Tambah dua harga pertama dahulu supaya mudah: RM15 + RM25.',
+            'Langkah 2: 5 + 5 = 10 (tulis 0, bawa +1 ke puluh). 1 + 1 + 2 = 4. Jadi RM15 + RM25 = RM40.',
+            'Langkah 3: Sekarang tambah harga ketiga: RM40 + RM18.',
+            'Langkah 4: 0 + 8 = 8, dan 4 + 1 = 5. Jumlah bayaran ialah RM58.'
+          ],
+          m2: [
+            'Langkah 1: Pasangkan nombor yang melengkapkan puluh: RM15 + RM25 = RM40.',
+            'Langkah 2: Tambah baki RM18: RM40 + RM18.',
+            'Langkah 3: Jawapan akhir ialah RM58.'
+          ]
+        },
+        en: {
+          catName: 'Adding Three Money Values',
+          prompt: 'Ali buys a book for RM15, a pencil case for RM25, and a bottle for RM18. What is the total cost?',
+          correctMsg: 'Correct! RM15 + RM25 + RM18 = RM58.',
+          m1: [
+            'Step 1: Add the first two prices together: RM15 + RM25.',
+            'Step 2: 5 + 5 = 10 (write 0, carry +1 to tens). 1 + 1 + 2 = 4. So RM15 + RM25 = RM40.',
+            'Step 3: Now add the third item: RM40 + RM18.',
+            'Step 4: 0 + 8 = 8, and 4 + 1 = 5. The total cost is RM58.'
+          ],
+          m2: [
+            'Step 1: Pair numbers that make a clean ten: RM15 + RM25 = RM40.',
+            'Step 2: Add the remaining RM18: RM40 + RM18.',
+            'Step 3: Final answer is RM58.'
+          ]
+        },
+        ans: 'RM58', distractors: ['RM48', 'RM68', 'RM55'],
+        renderQ: (lang) => renderVerticalMoneySVG('add', 40, 0, 18, 0, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('add', 40, 0, 18, 0, lang, step),
+        renderStepM2: (step, lang) => renderNumberJumpSVG(15, 25, 58, 'add', lang)
+      },
+      {
+        id: 'add3', cat: 'add', challengePriority: false,
+        scratchTemplate: { op: 'add', topRM: 12, topSen: 30, botRM: 24, botSen: 50 },
+        bm: {
+          catName: 'Tambah RM dan sen',
+          prompt: 'Kira: RM12.30 + RM24.50 = ?',
+          correctMsg: 'Syabas! RM12.30 + RM24.50 = RM36.80.',
+          m1: [
+            'Langkah 1: Susun titik perpuluhan selari antara lajur RM dan lajur sen.',
+            'Langkah 2: Tambah lajur sen dahulu (kanan): 30 sen + 50 sen = 80 sen.',
+            'Langkah 3: Tambah lajur RM (kiri): RM12 + RM24 = RM36.',
+            'Langkah 4: Gabungkan lajur RM dan sen: RM36.80.'
+          ],
+          m2: [
+            'Langkah 1: Tambah Ringgit sahaja: RM12 + RM24 = RM36.',
+            'Langkah 2: Tambah sen sahaja: 30 sen + 50 sen = 80 sen.',
+            'Langkah 3: Satukan menjadi RM36.80.'
+          ]
+        },
+        en: {
+          catName: 'Adding RM and sen',
+          prompt: 'Calculate: RM12.30 + RM24.50 = ?',
+          correctMsg: 'Well done! RM12.30 + RM24.50 = RM36.80.',
+          m1: [
+            'Step 1: Align the decimal points vertically between RM and sen columns.',
+            'Step 2: Add the sen column first (right): 30 sen + 50 sen = 80 sen.',
+            'Step 3: Add the RM column (left): RM12 + RM24 = RM36.',
+            'Step 4: Combine RM and sen columns: RM36.80.'
+          ],
+          m2: [
+            'Step 1: Add Ringgit only: RM12 + RM24 = RM36.',
+            'Step 2: Add sen only: 30 sen + 50 sen = 80 sen.',
+            'Step 3: Combine into RM36.80.'
+          ]
+        },
+        ans: 'RM36.80', distractors: ['RM36.08', 'RM34.80', 'RM26.80'],
+        renderQ: (lang) => renderVerticalMoneySVG('add', 12, 30, 24, 50, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('add', 12, 30, 24, 50, lang, step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([20, 10, 5, 1], [50, 20, 10], lang, -2)
+      },
+      {
+        id: 'add4', cat: 'add', challengePriority: true,
+        scratchTemplate: { op: 'add', topRM: 35, topSen: 40, botRM: 18, botSen: 75 },
+        bm: {
+          catName: 'Tambah Wang (Kumpul Semula sen)',
+          prompt: 'Hitung: RM35.40 + RM18.75 = ?',
+          correctMsg: 'Hebat! 40 sen + 75 sen = 115 sen (RM1.15), jadi jumlahnya RM54.15.',
+          m1: [
+            'Langkah 1: Susun lajur RM dan lajur sen dengan titik perpuluhan selari.',
+            'Langkah 2: Kira lajur sen dahulu: 40 sen + 75 sen = 115 sen. Oleh kerana 100 sen = RM1, tulis 15 di lajur sen dan bawa +RM1 ke atas lajur RM!',
+            'Langkah 3: Sekarang tambah lajur RM bersama +RM1 yang dibawa tadi: RM1 + RM35 + RM18 = RM54.',
+            'Langkah 4: Gabungkan lajur RM dan sen: jawapan penuh ialah RM54.15.'
+          ],
+          m2: [
+            'Langkah 1: Tambah RM dahulu: RM35 + RM18 = RM53.',
+            'Langkah 2: Tambah sen: 40 sen + 75 sen = 115 sen = RM1.15.',
+            'Langkah 3: Gabungkan kedua-duanya: RM53 + RM1.15 = RM54.15.'
+          ]
+        },
+        en: {
+          catName: 'Adding Money (Regrouping sen)',
+          prompt: 'Calculate: RM35.40 + RM18.75 = ?',
+          correctMsg: 'Awesome! 40 sen + 75 sen = 115 sen (RM1.15), making RM54.15.',
+          m1: [
+            'Step 1: Align the RM and sen columns with decimal points lined up.',
+            'Step 2: Add the sen column first: 40 sen + 75 sen = 115 sen. Since 100 sen = RM1, write 15 in sen and carry +RM1 to the RM column!',
+            'Step 3: Now add the RM column including the carried +RM1: RM1 + RM35 + RM18 = RM54.',
+            'Step 4: Combine RM and sen: the full answer is RM54.15.'
+          ],
+          m2: [
+            'Step 1: Add RM first: RM35 + RM18 = RM53.',
+            'Step 2: Add sen: 40 sen + 75 sen = 115 sen = RM1.15.',
+            'Step 3: Combine both: RM53 + RM1.15 = RM54.15.'
+          ]
+        },
+        ans: 'RM54.15', distractors: ['RM53.15', 'RM53.11', 'RM55.15'],
+        renderQ: (lang) => renderVerticalMoneySVG('add', 35, 40, 18, 75, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('add', 35, 40, 18, 75, lang, step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([50, 1, 1, 1, 1], [10, 5], lang, -2)
+      },
+      {
+        id: 'add5', cat: 'add', challengePriority: true,
+        scratchTemplate: { op: 'add', topRM: 45, topSen: 80, botRM: 27, botSen: 50 },
+        bm: {
+          catName: 'Tambah Wang (Kumpul Semula sen)',
+          prompt: 'Harga baju RM45.80 dan seluar RM27.50. Berapakah jumlah kedua-dua barang itu?',
+          correctMsg: 'Tepat! RM45.80 + RM27.50 = RM73.30.',
+          m1: [
+            'Langkah 1: Susun lajur RM dan lajur sen dengan kemas.',
+            'Langkah 2: Kira lajur sen dahulu: 80 sen + 50 sen = 130 sen. Tukar 100 sen kepada +RM1 (bawa atas ke RM), tinggal 30 di lajur sen.',
+            'Langkah 3: Kira lajur RM: RM1 + RM45 + RM27 = RM73.',
+            'Langkah 4: Gabungkan lajur RM dan sen: RM73.30.'
+          ],
+          m2: [
+            'Langkah 1: RM45 + RM27 = RM72.',
+            'Langkah 2: 80 sen + 50 sen = 130 sen = RM1.30.',
+            'Langkah 3: RM72 + RM1.30 = RM73.30.'
+          ]
+        },
+        en: {
+          catName: 'Adding Money (Regrouping sen)',
+          prompt: 'A shirt costs RM45.80 and pants cost RM27.50. What is the total price?',
+          correctMsg: 'Spot on! RM45.80 + RM27.50 = RM73.30.',
+          m1: [
+            'Step 1: Line up the RM and sen columns neatly.',
+            'Step 2: Calculate sen first: 80 sen + 50 sen = 130 sen. Convert 100 sen into +RM1 (carry over to RM), leaving 30 in sen.',
+            'Step 3: Calculate RM: RM1 + RM45 + RM27 = RM73.',
+            'Step 4: Combine RM and sen: RM73.30.'
+          ],
+          m2: [
+            'Step 1: RM45 + RM27 = RM72.',
+            'Step 2: 80 sen + 50 sen = 130 sen = RM1.30.',
+            'Step 3: RM72 + RM1.30 = RM73.30.'
+          ]
+        },
+        ans: 'RM73.30', distractors: ['RM72.30', 'RM63.30', 'RM73.13'],
+        renderQ: (lang) => renderVerticalMoneySVG('add', 45, 80, 27, 50, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('add', 45, 80, 27, 50, lang, step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([50, 20, 1, 1, 1], [20, 10], lang, -2)
+      },
+      {
+        id: 'add6', cat: 'add', challengePriority: true,
+        scratchTemplate: { op: 'add', topRM: 29, topSen: 90, botRM: 15, botSen: 50 },
+        bm: {
+          catName: 'Tambah Wang (Kumpul Semula sen)',
+          prompt: 'Kira: RM29.90 + RM15.50 = ?',
+          correctMsg: 'Syabas! RM29.90 + RM15.50 = RM45.40.',
+          m1: [
+            'Langkah 1: Susun RM29.90 dan RM15.50 mengikut titik perpuluhan.',
+            'Langkah 2: Tambah lajur sen: 90 sen + 50 sen = 140 sen. Tulis 40 di lajur sen dan bawa +RM1 ke atas lajur RM.',
+            'Langkah 3: Tambah lajur RM: RM1 + RM29 = RM30, kemudian RM30 + RM15 = RM45.',
+            'Langkah 4: Gabungkan menjadi RM45.40.'
+          ],
+          m2: [
+            'Langkah 1: Genapkan RM29.90 dengan menambah 10 sen → menjadi RM30.00.',
+            'Langkah 2: Baki daripada RM15.50 selepas ambil 10 sen ialah RM15.40.',
+            'Langkah 3: RM30.00 + RM15.40 = RM45.40.'
+          ]
+        },
+        en: {
+          catName: 'Adding Money (Regrouping sen)',
+          prompt: 'Calculate: RM29.90 + RM15.50 = ?',
+          correctMsg: 'Well done! RM29.90 + RM15.50 = RM45.40.',
+          m1: [
+            'Step 1: Align RM29.90 and RM15.50 at the decimal point.',
+            'Step 2: Add the sen column: 90 sen + 50 sen = 140 sen. Write 40 in sen and carry +RM1 to the RM column.',
+            'Step 3: Add the RM column: RM1 + RM29 = RM30, then RM30 + RM15 = RM45.',
+            'Step 4: Combine into RM45.40.'
+          ],
+          m2: [
+            'Step 1: Round up RM29.90 by taking 10 sen → becomes RM30.00.',
+            'Step 2: Remaining from RM15.50 after taking 10 sen is RM15.40.',
+            'Step 3: RM30.00 + RM15.40 = RM45.40.'
+          ]
+        },
+        ans: 'RM45.40', distractors: ['RM44.40', 'RM45.14', 'RM35.40'],
+        renderQ: (lang) => renderVerticalMoneySVG('add', 29, 90, 15, 50, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('add', 29, 90, 15, 50, lang, step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([20, 20, 5], [20, 20], lang, -2)
+      },
+      {
+        id: 'add7', cat: 'add', challengePriority: true,
+        scratchTemplate: { op: 'sub', topRM: 60, topSen: 0, botRM: 25, botSen: 0 },
+        bm: {
+          catName: 'Cari Nilai Anu Wang',
+          prompt: 'RM25 + [ ? ] = RM60. Berapakah nilai wang di dalam petak kosong?',
+          correctMsg: 'Tepat! RM60 − RM25 = RM35.',
+          m1: [
+            'Langkah 1: Untuk mencari nombor yang hilang dalam operasi tambah, kita guna operasi songsangan iaitu tolak: RM60 − RM25.',
+            'Langkah 2: Susun bentuk lazim RM60 di atas dan RM25 di bawah.',
+            'Langkah 3: Rumah Sa: 0 tidak boleh tolak 5, pinjam 1 puluh daripada 6 (jadi 5) → 10 − 5 = 5.',
+            'Langkah 4: Rumah Puluh: 5 − 2 = 3. Jadi jawapannya RM35.'
+          ],
+          m2: [
+            'Langkah 1: Bilang menaik dari RM25 ke RM30 → perlukan RM5.',
+            'Langkah 2: Bilang menaik dari RM30 ke RM60 → perlukan RM30.',
+            'Langkah 3: RM5 + RM30 = RM35.'
+          ]
+        },
+        en: {
+          catName: 'Unknown Money Value',
+          prompt: 'RM25 + [ ? ] = RM60. What is the missing money value?',
+          correctMsg: 'Spot on! RM60 − RM25 = RM35.',
+          m1: [
+            'Step 1: To find a missing addend, use the inverse operation (subtraction): RM60 − RM25.',
+            'Step 2: Set up vertically with RM60 on top and RM25 below.',
+            'Step 3: Ones column: 0 cannot subtract 5, borrow 1 ten from 6 (becomes 5) → 10 − 5 = 5.',
+            'Step 4: Tens column: 5 − 2 = 3. So the answer is RM35.'
+          ],
+          m2: [
+            'Step 1: Count up from RM25 to RM30 → needs RM5.',
+            'Step 2: Count up from RM30 to RM60 → needs RM30.',
+            'Step 3: RM5 + RM30 = RM35.'
+          ]
+        },
+        ans: 'RM35', distractors: ['RM45', 'RM85', 'RM25'],
+        renderQ: (lang) => renderVerticalMoneySVG('sub', 60, 0, 25, 0, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('sub', 60, 0, 25, 0, lang, step),
+        renderStepM2: (step, lang) => renderNumberJumpSVG(25, 5, 60, 'add', lang)
+      },
+      {
+        id: 'add8', cat: 'add', challengePriority: false,
+        scratchTemplate: { op: 'add', topRM: 46, topSen: 65, botRM: 32, botSen: 35 },
+        bm: {
+          catName: 'Tambah Wang (Genapkan RM1)',
+          prompt: 'Kira: RM46.65 + RM32.35 = ?',
+          correctMsg: 'Cemerlang! 65 sen + 35 sen = 100 sen = RM1.00, jadi jumlahnya RM79.00.',
+          m1: [
+            'Langkah 1: Susun lajur RM dan lajur sen dengan titik perpuluhan selari.',
+            'Langkah 2: Kira lajur sen: 65 sen + 35 sen = 100 sen. Tukarkan 100 sen kepada +RM1 dan tulis 00 di lajur sen!',
+            'Langkah 3: Kira lajur RM: RM1 + RM46 + RM32 = RM79.',
+            'Langkah 4: Gabungkan lajur RM dan sen: RM79.00.'
+          ],
+          m2: [
+            'Langkah 1: RM46 + RM32 = RM78.',
+            'Langkah 2: 65 sen + 35 sen = 100 sen = RM1.00.',
+            'Langkah 3: RM78 + RM1.00 = RM79.00.'
+          ]
+        },
+        en: {
+          catName: 'Adding Money (Making RM1)',
+          prompt: 'Calculate: RM46.65 + RM32.35 = ?',
+          correctMsg: 'Excellent! 65 sen + 35 sen = 100 sen = RM1.00, giving RM79.00.',
+          m1: [
+            'Step 1: Align RM and sen columns with decimal points lined up.',
+            'Step 2: Add sen: 65 sen + 35 sen = 100 sen. Convert 100 sen into +RM1 and write 00 in sen!',
+            'Step 3: Add RM: RM1 + RM46 + RM32 = RM79.',
+            'Step 4: Combine RM and sen: RM79.00.'
+          ],
+          m2: [
+            'Step 1: RM46 + RM32 = RM78.',
+            'Step 2: 65 sen + 35 sen = 100 sen = RM1.00.',
+            'Step 3: RM78 + RM1.00 = RM79.00.'
+          ]
+        },
+        ans: 'RM79.00', distractors: ['RM78.00', 'RM78.90', 'RM80.00'],
+        renderQ: (lang) => renderVerticalMoneySVG('add', 46, 65, 32, 35, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('add', 46, 65, 32, 35, lang, step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([50, 20, 5, 1, 1, 1, 1], [], lang, -2)
+      },
+
+      // --- CATEGORY C: SUBTRACTION & CHANGE (6 Cards) ---
+      {
+        id: 'sub1', cat: 'sub', challengePriority: false,
+        scratchTemplate: { op: 'sub', topRM: 72, topSen: 0, botRM: 38, botSen: 0 },
+        bm: {
+          catName: 'Tolak Wang',
+          prompt: 'Hitung: RM72 − RM38 = ?',
+          correctMsg: 'Betul! RM72 − RM38 = RM34.',
+          m1: [
+            'Langkah 1: Susun RM72 di atas dan RM38 di bawah mengikut rumah Puluh dan Sa.',
+            'Langkah 2: Rumah Sa: 2 tidak cukup untuk tolak 8. Pinjam 1 puluh daripada 7 (7 dipotong menjadi 6), lalu 2 menjadi 12. Kira: 12 − 8 = 4.',
+            'Langkah 3: Rumah Puluh: 6 − 3 = 3.',
+            'Langkah 4: Gabungkan Puluh dan Sa: jawapan penuh ialah RM34.'
+          ],
+          m2: [
+            'Langkah 1: Tolak puluh dahulu: RM72 − RM30 = RM42.',
+            'Langkah 2: Tolak baki sa: RM42 − RM8 = RM34.',
+            'Langkah 3: Jawapan akhir ialah RM34.'
+          ]
+        },
+        en: {
+          catName: 'Subtraction of Money',
+          prompt: 'Calculate: RM72 − RM38 = ?',
+          correctMsg: 'Correct! RM72 − RM38 = RM34.',
+          m1: [
+            'Step 1: Place RM72 on top and RM38 below aligned in Tens and Ones.',
+            'Step 2: Ones column: 2 is smaller than 8. Borrow 1 ten from 7 (7 becomes 6), turning 2 into 12. Calculate: 12 − 8 = 4.',
+            'Step 3: Tens column: 6 − 3 = 3.',
+            'Step 4: Combine Tens and Ones: the answer is RM34.'
+          ],
+          m2: [
+            'Step 1: Subtract tens first: RM72 − RM30 = RM42.',
+            'Step 2: Subtract remaining ones: RM42 − RM8 = RM34.',
+            'Step 3: Final answer is RM34.'
+          ]
+        },
+        ans: 'RM34', distractors: ['RM44', 'RM36', 'RM46'],
+        renderQ: (lang) => renderVerticalMoneySVG('sub', 72, 0, 38, 0, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('sub', 72, 0, 38, 0, lang, step),
+        renderStepM2: (step, lang) => renderNumberJumpSVG(72, 30, 34, 'sub', lang)
+      },
+      {
+        id: 'sub2', cat: 'sub', challengePriority: false,
+        scratchTemplate: { op: 'sub', topRM: 50, topSen: 0, botRM: 36, botSen: 0 },
+        bm: {
+          catName: 'Baki Wang (Bayar RM50)',
+          prompt: 'Siti membeli beg sekolah berharga RM36 dan membayar dengan sekeping RM50. Berapakah baki wangnya?',
+          correctMsg: 'Syabas! RM50 − RM36 = RM14.',
+          m1: [
+            'Langkah 1: Mencari baki bermaksud menolak harga barang daripada wang yang dibayar: RM50 − RM36.',
+            'Langkah 2: Rumah Sa: 0 tidak boleh tolak 6. Pinjam 1 puluh daripada 5 (5 menjadi 4), lalu 0 menjadi 10. Kira: 10 − 6 = 4.',
+            'Langkah 3: Rumah Puluh: 4 − 3 = 1.',
+            'Langkah 4: Baki wang Siti ialah RM14.'
+          ],
+          m2: [
+            'Langkah 1: Bilang menaik dari RM36 ke RM40 → tambah RM4.',
+            'Langkah 2: Bilang menaik dari RM40 ke RM50 → tambah RM10.',
+            'Langkah 3: Jumlah baki = RM4 + RM10 = RM14.'
+          ]
+        },
+        en: {
+          catName: 'Making Change (Pay RM50)',
+          prompt: 'Siti buys a school bag for RM36 and pays with an RM50 note. How much change does she receive?',
+          correctMsg: 'Well done! RM50 − RM36 = RM14.',
+          m1: [
+            'Step 1: Finding change means subtracting the price from the amount paid: RM50 − RM36.',
+            'Step 2: Ones column: 0 cannot subtract 6. Borrow 1 ten from 5 (5 becomes 4), turning 0 into 10. Calculate: 10 − 6 = 4.',
+            'Step 3: Tens column: 4 − 3 = 1.',
+            'Step 4: Siti’s change is RM14.'
+          ],
+          m2: [
+            'Step 1: Count up from RM36 to RM40 → add RM4.',
+            'Step 2: Count up from RM40 to RM50 → add RM10.',
+            'Step 3: Total change = RM4 + RM10 = RM14.'
+          ]
+        },
+        ans: 'RM14', distractors: ['RM24', 'RM16', 'RM26'],
+        renderQ: (lang) => renderVerticalMoneySVG('sub', 50, 0, 36, 0, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('sub', 50, 0, 36, 0, lang, step),
+        renderStepM2: (step, lang) => renderNumberJumpSVG(36, 4, 50, 'add', lang)
+      },
+      {
+        id: 'sub3', cat: 'sub', challengePriority: true,
+        scratchTemplate: { op: 'sub', topRM: 100, topSen: 0, botRM: 64, botSen: 0 },
+        bm: {
+          catName: 'Baki Wang (Bayar RM100)',
+          prompt: 'Ayah membeli kasut sukan berharga RM64 dan membayar dengan wang kertas RM100. Berapakah baki wangnya?',
+          correctMsg: 'Tepat! RM100 − RM64 = RM36.',
+          m1: [
+            'Langkah 1: Tolak harga kasut daripada wang yang dibayar: RM100 − RM64.',
+            'Langkah 2: Anggap 100 sebagai 10 puluh. Pinjam 1 puluh untuk rumah Sa (10 puluh menjadi 9 puluh, Sa menjadi 10).',
+            'Langkah 3: Kira rumah Sa: 10 − 4 = 6. Kemudian kira rumah Puluh: 9 − 6 = 3.',
+            'Langkah 4: Baki wang ayah ialah RM36.'
+          ],
+          m2: [
+            'Langkah 1: Bilang menaik dari RM64 ke RM70 → RM6.',
+            'Langkah 2: Bilang menaik dari RM70 ke RM100 → RM30.',
+            'Langkah 3: RM6 + RM30 = RM36.'
+          ]
+        },
+        en: {
+          catName: 'Making Change (Pay RM100)',
+          prompt: 'Dad buys sports shoes for RM64 and pays with an RM100 note. How much change does he get?',
+          correctMsg: 'Spot on! RM100 − RM64 = RM36.',
+          m1: [
+            'Step 1: Subtract the shoe price from the amount paid: RM100 − RM64.',
+            'Step 2: Think of 100 as 10 tens. Borrow 1 ten for Ones (10 tens becomes 9 tens, Ones becomes 10).',
+            'Step 3: Ones column: 10 − 4 = 6. Then Tens column: 9 − 6 = 3.',
+            'Step 4: Dad’s change is RM36.'
+          ],
+          m2: [
+            'Step 1: Count up from RM64 to RM70 → RM6.',
+            'Step 2: Count up from RM70 to RM100 → RM30.',
+            'Step 3: RM6 + RM30 = RM36.'
+          ]
+        },
+        ans: 'RM36', distractors: ['RM46', 'RM34', 'RM44'],
+        renderQ: (lang) => renderVerticalMoneySVG('sub', 100, 0, 64, 0, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('sub', 100, 0, 64, 0, lang, step),
+        renderStepM2: (step, lang) => renderNumberJumpSVG(64, 6, 100, 'add', lang)
+      },
+      {
+        id: 'sub4', cat: 'sub', challengePriority: false,
+        scratchTemplate: { op: 'sub', topRM: 48, topSen: 90, botRM: 15, botSen: 40 },
+        bm: {
+          catName: 'Tolak RM dan sen',
+          prompt: 'Kira: RM48.90 − RM15.40 = ?',
+          correctMsg: 'Betul! RM48.90 − RM15.40 = RM33.50.',
+          m1: [
+            'Langkah 1: Susun RM48.90 di atas dan RM15.40 di bawah dengan titik perpuluhan selari.',
+            'Langkah 2: Tolak lajur sen dahulu (kanan): 90 sen − 40 sen = 50 sen.',
+            'Langkah 3: Tolak lajur RM (kiri): RM48 − RM15 = RM33.',
+            'Langkah 4: Gabungkan lajur RM dan sen: RM33.50.'
+          ],
+          m2: [
+            'Langkah 1: RM48 − RM15 = RM33.',
+            'Langkah 2: 90 sen − 40 sen = 50 sen.',
+            'Langkah 3: Jawapan akhir ialah RM33.50.'
+          ]
+        },
+        en: {
+          catName: 'Subtracting RM and sen',
+          prompt: 'Calculate: RM48.90 − RM15.40 = ?',
+          correctMsg: 'Correct! RM48.90 − RM15.40 = RM33.50.',
+          m1: [
+            'Step 1: Place RM48.90 on top and RM15.40 below with aligned decimal points.',
+            'Step 2: Subtract sen first (right): 90 sen − 40 sen = 50 sen.',
+            'Step 3: Subtract RM (left): RM48 − RM15 = RM33.',
+            'Step 4: Combine RM and sen: RM33.50.'
+          ],
+          m2: [
+            'Step 1: RM48 − RM15 = RM33.',
+            'Step 2: 90 sen − 40 sen = 50 sen.',
+            'Step 3: Final answer is RM33.50.'
+          ]
+        },
+        ans: 'RM33.50', distractors: ['RM33.05', 'RM32.50', 'RM34.50'],
+        renderQ: (lang) => renderVerticalMoneySVG('sub', 48, 90, 15, 40, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('sub', 48, 90, 15, 40, lang, step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([20, 10, 1, 1, 1], [50], lang, -2)
+      },
+      {
+        id: 'sub5', cat: 'sub', challengePriority: true,
+        scratchTemplate: { op: 'sub', topRM: 30, topSen: 0, botRM: 12, botSen: 40 },
+        bm: {
+          catName: 'Tolak Wang (Pinjam RM1 = 100 sen)',
+          prompt: 'Hitung: RM30.00 − RM12.40 = ?',
+          correctMsg: 'Hebat! Pinjam RM1 = 100 sen: 100 − 40 = 60 sen, dan RM29 − RM12 = RM17 → RM17.60.',
+          m1: [
+            'Langkah 1: Susun RM30.00 di atas dan RM12.40 di bawah. Lajur sen di atas ialah 00 sen.',
+            'Langkah 2: 00 sen tidak boleh tolak 40 sen! Potong RM30 menjadi RM29 (pinjam RM1), dan tukar RM1 itu kepada 100 sen di lajur sen. Sekarang kira: 100 sen − 40 sen = 60 sen.',
+            'Langkah 3: Sekarang kira baki lajur RM: RM29 − RM12 = RM17.',
+            'Langkah 4: Gabungkan lajur RM dan sen: RM17.60.'
+          ],
+          m2: [
+            'Langkah 1: Bilang menaik dari RM12.40 ke RM13.00 → tambah 60 sen.',
+            'Langkah 2: Bilang menaik dari RM13.00 ke RM30.00 → tambah RM17.',
+            'Langkah 3: RM17 + 60 sen = RM17.60.'
+          ]
+        },
+        en: {
+          catName: 'Subtracting Money (Borrow RM1 = 100 sen)',
+          prompt: 'Calculate: RM30.00 − RM12.40 = ?',
+          correctMsg: 'Awesome! Borrow RM1 = 100 sen: 100 − 40 = 60 sen, and RM29 − RM12 = RM17 → RM17.60.',
+          m1: [
+            'Step 1: Place RM30.00 on top and RM12.40 below. The top sen column is 00 sen.',
+            'Step 2: 00 sen cannot subtract 40 sen! Slash RM30 to RM29 (borrow RM1), and convert that RM1 into 100 sen. Now subtract: 100 sen − 40 sen = 60 sen.',
+            'Step 3: Now subtract the remaining RM column: RM29 − RM12 = RM17.',
+            'Step 4: Combine RM and sen: RM17.60.'
+          ],
+          m2: [
+            'Step 1: Count up from RM12.40 to RM13.00 → add 60 sen.',
+            'Step 2: Count up from RM13.00 to RM30.00 → add RM17.',
+            'Step 3: RM17 + 60 sen = RM17.60.'
+          ]
+        },
+        ans: 'RM17.60', distractors: ['RM18.60', 'RM18.40', 'RM17.40'],
+        renderQ: (lang) => renderVerticalMoneySVG('sub', 30, 0, 12, 40, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('sub', 30, 0, 12, 40, lang, step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([10, 5, 1, 1], [50, 10], lang, -2)
+      },
+      {
+        id: 'sub6', cat: 'sub', challengePriority: true,
+        scratchTemplate: { op: 'sub', topRM: 25, topSen: 20, botRM: 11, botSen: 70 },
+        bm: {
+          catName: 'Tolak Wang (Pinjam RM1 = 100 sen)',
+          prompt: 'Hitung: RM25.20 − RM11.70 = ?',
+          correctMsg: 'Tepat! 120 sen − 70 sen = 50 sen, dan RM24 − RM11 = RM13 → RM13.50.',
+          m1: [
+            'Langkah 1: Susun RM25.20 di atas dan RM11.70 di bawah.',
+            'Langkah 2: Lajur sen: 20 sen lebih kecil daripada 70 sen. Pinjam RM1 daripada RM25 (menjadi RM24) dan tambah +100 sen kepada 20 sen → menjadi 120 sen. Kira: 120 sen − 70 sen = 50 sen.',
+            'Langkah 3: Kira baki lajur RM: RM24 − RM11 = RM13.',
+            'Langkah 4: Gabungkan lajur RM dan sen: RM13.50.'
+          ],
+          m2: [
+            'Langkah 1: RM25.20 − RM11.00 = RM14.20.',
+            'Langkah 2: Tolak baki 70 sen (tolak 20 sen jadi RM14.00, tolak 50 sen lagi jadi RM13.50).',
+            'Langkah 3: Jawapan akhir ialah RM13.50.'
+          ]
+        },
+        en: {
+          catName: 'Subtracting Money (Borrow RM1 = 100 sen)',
+          prompt: 'Calculate: RM25.20 − RM11.70 = ?',
+          correctMsg: 'Spot on! 120 sen − 70 sen = 50 sen, and RM24 − RM11 = RM13 → RM13.50.',
+          m1: [
+            'Step 1: Align RM25.20 on top and RM11.70 below.',
+            'Step 2: Sen column: 20 sen is smaller than 70 sen. Borrow RM1 from RM25 (becomes RM24) and add +100 sen to 20 sen → becomes 120 sen. Calculate: 120 sen − 70 sen = 50 sen.',
+            'Step 3: Subtract remaining RM: RM24 − RM11 = RM13.',
+            'Step 4: Combine RM and sen: RM13.50.'
+          ],
+          m2: [
+            'Step 1: RM25.20 − RM11.00 = RM14.20.',
+            'Step 2: Subtract 70 sen (minus 20 sen = RM14.00, minus 50 sen more = RM13.50).',
+            'Step 3: Final answer is RM13.50.'
+          ]
+        },
+        ans: 'RM13.50', distractors: ['RM14.50', 'RM13.90', 'RM12.50'],
+        renderQ: (lang) => renderVerticalMoneySVG('sub', 25, 20, 11, 70, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalMoneySVG('sub', 25, 20, 11, 70, lang, step),
+        renderStepM2: (step, lang) => renderMoneyGroupSVG([10, 1, 1, 1], [50], lang, -2)
+      },
+
+      // --- CATEGORY D: MULTIPLICATION OF MONEY (5 Cards) ---
+      {
+        id: 'mul1', cat: 'mul', challengePriority: false,
+        scratchTemplate: { op: 'mul', groups: 4, each: 6 },
+        bm: {
+          catName: 'Darab Wang',
+          prompt: 'Sebuah buku cerita berharga RM6. Berapakah harga bagi 4 buah buku cerita yang sama?',
+          correctMsg: 'Betul! 4 × RM6 = RM24.',
+          m1: [
+            'Langkah 1: Terdapat 4 buah buku, dan setiap satu berharga RM6 (4 kumpulan × RM6).',
+            'Langkah 2: Tambah berulang kali: Buku 1 + Buku 2 = RM6 + RM6 = RM12.',
+            'Langkah 3: Tambah Buku 3: RM12 + RM6 = RM18.',
+            'Langkah 4: Tambah Buku 4: RM18 + RM6 = RM24. Jadi jumlahnya RM24.'
+          ],
+          m2: [
+            'Langkah 1: Rujuk Jadual Sifir 6 (4 × 6).',
+            'Langkah 2: 1×6=6, 2×6=12, 3×6=18, dan [4 × 6 = 24].',
+            'Langkah 3: Letakkan simbol RM → RM24.'
+          ]
+        },
+        en: {
+          catName: 'Multiplication of Money',
+          prompt: 'One storybook costs RM6. What is the total price of 4 identical storybooks?',
+          correctMsg: 'Correct! 4 × RM6 = RM24.',
+          m1: [
+            'Step 1: There are 4 books, each costing RM6 (4 groups × RM6).',
+            'Step 2: Repeated addition: Book 1 + Book 2 = RM6 + RM6 = RM12.',
+            'Step 3: Add Book 3: RM12 + RM6 = RM18.',
+            'Step 4: Add Book 4: RM18 + RM6 = RM24. Total price is RM24.'
+          ],
+          m2: [
+            'Step 1: Check the 6 Times Table (4 × 6).',
+            'Step 2: 1×6=6, 2×6=12, 3×6=18, and [4 × 6 = 24].',
+            'Step 3: Attach RM symbol → RM24.'
+          ]
+        },
+        ans: 'RM24', distractors: ['RM18', 'RM30', 'RM10'],
+        renderQ: (lang) => renderMulDivSVG('mul', 4, 6, 24, lang, -1),
+        renderStepM1: (step, lang) => renderMulDivSVG('mul', 4, 6, 24, lang, step),
+        renderStepM2: (step, lang) => renderMulDivSVG('mul', 4, 6, 24, lang, -1)
+      },
+      {
+        id: 'mul2', cat: 'mul', challengePriority: false,
+        scratchTemplate: { op: 'mul', groups: 3, each: 12 },
+        bm: {
+          catName: 'Darab Wang',
+          prompt: 'Harga sehelai baju-T ialah RM12. Kira jumlah harga bagi 3 helai baju-T.',
+          correctMsg: 'Syabas! 3 × RM12 = RM36.',
+          m1: [
+            'Langkah 1: Kita ada 3 helai baju-T berharga RM12 setiap satu (3 × RM12).',
+            'Langkah 2: Kira 2 helai dahulu: RM12 + RM12 = RM24.',
+            'Langkah 3: Tambah helai ke-3: RM24 + RM12 = RM36.',
+            'Langkah 4: Jumlah harga ialah RM36.'
+          ],
+          m2: [
+            'Langkah 1: Cerakinkan RM12 kepada RM10 dan RM2.',
+            'Langkah 2: Darabkan setiap bahagian dengan 3: (3 × RM10 = RM30) dan (3 × RM2 = RM6).',
+            'Langkah 3: RM30 + RM6 = RM36.'
+          ]
+        },
+        en: {
+          catName: 'Multiplication of Money',
+          prompt: 'One T-shirt costs RM12. Calculate the total cost of 3 T-shirts.',
+          correctMsg: 'Well done! 3 × RM12 = RM36.',
+          m1: [
+            'Step 1: We have 3 T-shirts at RM12 each (3 × RM12).',
+            'Step 2: Calculate 2 T-shirts first: RM12 + RM12 = RM24.',
+            'Step 3: Add the 3rd T-shirt: RM24 + RM12 = RM36.',
+            'Step 4: Total cost is RM36.'
+          ],
+          m2: [
+            'Step 1: Split RM12 into RM10 and RM2.',
+            'Step 2: Multiply each part by 3: (3 × RM10 = RM30) and (3 × RM2 = RM6).',
+            'Step 3: RM30 + RM6 = RM36.'
+          ]
+        },
+        ans: 'RM36', distractors: ['RM24', 'RM48', 'RM15'],
+        renderQ: (lang) => renderMulDivSVG('mul', 3, 12, 36, lang, -1),
+        renderStepM1: (step, lang) => renderMulDivSVG('mul', 3, 12, 36, lang, step),
+        renderStepM2: (step, lang) => renderMulDivSVG('mul', 3, 12, 36, lang, -1)
+      },
+      {
+        id: 'mul3', cat: 'mul', challengePriority: false,
+        scratchTemplate: { op: 'mul', groups: 5, each: 8 },
+        bm: {
+          catName: 'Darab Wang',
+          prompt: 'Hitung: 5 × RM8 = ?',
+          correctMsg: 'Tepat! 5 × RM8 = RM40.',
+          m1: [
+            'Langkah 1: 5 × RM8 bermaksud 5 kumpulan RM8.',
+            'Langkah 2: Tambah dua kumpulan dahulu: RM8 + RM8 = RM16.',
+            'Langkah 3: Tambah dua kumpulan lagi: RM16 + RM16 = RM32.',
+            'Langkah 4: Tambah kumpulan ke-5: RM32 + RM8 = RM40.'
+          ],
+          m2: [
+            'Langkah 1: Guna sifir 5 (5 × 8 sama dengan 8 × 5).',
+            'Langkah 2: Bilang lima-lima sebanyak 8 kali: 5, 10, 15, 20, 25, 30, 35, 40.',
+            'Langkah 3: Jawapannya ialah RM40.'
+          ]
+        },
+        en: {
+          catName: 'Multiplication of Money',
+          prompt: 'Calculate: 5 × RM8 = ?',
+          correctMsg: 'Spot on! 5 × RM8 = RM40.',
+          m1: [
+            'Step 1: 5 × RM8 means 5 groups of RM8.',
+            'Step 2: Add two groups first: RM8 + RM8 = RM16.',
+            'Step 3: Add two more groups: RM16 + RM16 = RM32.',
+            'Step 4: Add the 5th group: RM32 + RM8 = RM40.'
+          ],
+          m2: [
+            'Step 1: Use the 5 times table (5 × 8 is the same as 8 × 5).',
+            'Step 2: Skip-count by 5 eight times: 5, 10, 15, 20, 25, 30, 35, 40.',
+            'Step 3: The answer is RM40.'
+          ]
+        },
+        ans: 'RM40', distractors: ['RM35', 'RM45', 'RM48'],
+        renderQ: (lang) => renderMulDivSVG('mul', 5, 8, 40, lang, -1),
+        renderStepM1: (step, lang) => renderMulDivSVG('mul', 5, 8, 40, lang, step + 1),
+        renderStepM2: (step, lang) => renderMulDivSVG('mul', 5, 8, 40, lang, -1)
+      },
+      {
+        id: 'mul4', cat: 'mul', challengePriority: true,
+        scratchTemplate: { op: 'mul', groups: 6, each: 9 },
+        bm: {
+          catName: 'Darab Wang (Sifir Tinggi)',
+          prompt: 'Sekeping tiket taman tema berharga RM9. Berapakah harga bagi 6 keping tiket?',
+          correctMsg: 'Hebat! 6 × RM9 = RM54.',
+          m1: [
+            'Langkah 1: Terdapat 6 keping tiket, dan setiap tiket berharga RM9 (6 × RM9).',
+            'Langkah 2: Kira 3 tiket dahulu: RM9 + RM9 + RM9 = RM27.',
+            'Langkah 3: Gandakan untuk 3 tiket lagi: RM27 + RM27 = RM54.',
+            'Langkah 4: Jumlah harga tiket ialah RM54.'
+          ],
+          m2: [
+            'Langkah 1: Rujuk Jadual Sifir 9 untuk baris ke-6.',
+            'Langkah 2: 5 × 9 = 45, tambah 9 lagi → [6 × 9 = 54].',
+            'Langkah 3: Jawapan penuh ialah RM54.'
+          ]
+        },
+        en: {
+          catName: 'Multiplication of Money',
+          prompt: 'One theme park ticket costs RM9. What is the total price for 6 tickets?',
+          correctMsg: 'Awesome! 6 × RM9 = RM54.',
+          m1: [
+            'Step 1: There are 6 tickets, each costing RM9 (6 × RM9).',
+            'Step 2: Calculate 3 tickets first: RM9 + RM9 + RM9 = RM27.',
+            'Step 3: Double it for 3 more tickets: RM27 + RM27 = RM54.',
+            'Step 4: Total ticket price is RM54.'
+          ],
+          m2: [
+            'Step 1: Check the 9 Times Table for row 6.',
+            'Step 2: 5 × 9 = 45, add 9 more → [6 × 9 = 54].',
+            'Step 3: The full answer is RM54.'
+          ]
+        },
+        ans: 'RM54', distractors: ['RM45', 'RM63', 'RM56'],
+        renderQ: (lang) => renderMulDivSVG('mul', 6, 9, 54, lang, -1),
+        renderStepM1: (step, lang) => renderMulDivSVG('mul', 6, 9, 54, lang, step + 2),
+        renderStepM2: (step, lang) => renderMulDivSVG('mul', 6, 9, 54, lang, -1)
+      },
+      {
+        id: 'mul5', cat: 'mul', challengePriority: true,
+        scratchTemplate: { op: 'mul', groups: 8, each: 7 },
+        bm: {
+          catName: 'Darab Wang (Sifir Tinggi)',
+          prompt: 'Hitung: 8 × RM7 = ?',
+          correctMsg: 'Cemerlang! 8 × RM7 = RM56.',
+          m1: [
+            'Langkah 1: 8 × RM7 bermaksud 8 kumpulan RM7.',
+            'Langkah 2: Kira 4 kumpulan dahulu: RM7 + RM7 + RM7 + RM7 = RM28.',
+            'Langkah 3: Tambah 4 kumpulan lagi: RM28 + RM28 = RM56.',
+            'Langkah 4: Jawapannya ialah RM56.'
+          ],
+          m2: [
+            'Langkah 1: Rujuk Jadual Sifir 7 untuk baris ke-8.',
+            'Langkah 2: 7 × 7 = 49, tambah 7 lagi → [8 × 7 = 56].',
+            'Langkah 3: Letakkan simbol RM → RM56.'
+          ]
+        },
+        en: {
+          catName: 'Multiplication of Money',
+          prompt: 'Calculate: 8 × RM7 = ?',
+          correctMsg: 'Excellent! 8 × RM7 = RM56.',
+          m1: [
+            'Step 1: 8 × RM7 means 8 groups of RM7.',
+            'Step 2: Calculate 4 groups first: RM7 + RM7 + RM7 + RM7 = RM28.',
+            'Step 3: Add 4 more groups: RM28 + RM28 = RM56.',
+            'Step 4: The answer is RM56.'
+          ],
+          m2: [
+            'Step 1: Check the 7 Times Table for row 8.',
+            'Step 2: 7 × 7 = 49, add 7 more → [8 × 7 = 56].',
+            'Step 3: Attach RM symbol → RM56.'
+          ]
+        },
+        ans: 'RM56', distractors: ['RM49', 'RM63', 'RM54'],
+        renderQ: (lang) => renderMulDivSVG('mul', 8, 7, 56, lang, -1),
+        renderStepM1: (step, lang) => renderMulDivSVG('mul', 8, 7, 56, lang, step * 2),
+        renderStepM2: (step, lang) => renderMulDivSVG('mul', 8, 7, 56, lang, -1)
+      },
+
+      // --- CATEGORY E: DIVISION & WORD PROBLEMS (5 Cards) ---
+      {
+        id: 'div1', cat: 'div', challengePriority: false,
+        scratchTemplate: { op: 'div', groups: 4, total: 36 },
+        bm: {
+          catName: 'Bahagi Wang',
+          prompt: 'RM36 dibahagikan sama rata kepada 4 orang murid. Berapakah wang yang diterima setiap seorang?',
+          correctMsg: 'Tepat! RM36 ÷ 4 = RM9 setiap seorang.',
+          m1: [
+            'Langkah 1: Lukis 4 kotak mewakili 4 orang murid untuk berkongsi RM36 sama rata.',
+            'Langkah 2: Agihkan RM5 ke dalam setiap kotak dahulu (4 × RM5 = RM20). Masih berbaki RM16.',
+            'Langkah 3: Agihkan lagi RM4 ke dalam setiap kotak (4 × RM4 = RM16). Semua RM36 habis diagih!',
+            'Langkah 4: Kira jumlah dalam 1 kotak: RM5 + RM4 = RM9 setiap seorang.'
+          ],
+          m2: [
+            'Langkah 1: Gunakan songsangan sifir 4: ? × RM4 = RM36.',
+            'Langkah 2: Semak sifir 4: 7×4=28, 8×4=32, [9 × 4 = 36].',
+            'Langkah 3: Jawapannya ialah RM9.'
+          ]
+        },
+        en: {
+          catName: 'Division of Money',
+          prompt: 'RM36 is shared equally among 4 pupils. How much does each pupil receive?',
+          correctMsg: 'Spot on! RM36 ÷ 4 = RM9 each.',
+          m1: [
+            'Step 1: Draw 4 boxes representing the 4 pupils sharing RM36 equally.',
+            'Step 2: Put RM5 into each box first (4 × RM5 = RM20). RM16 remains.',
+            'Step 3: Put RM4 more into each box (4 × RM4 = RM16). All RM36 is shared out!',
+            'Step 4: Count inside 1 box: RM5 + RM4 = RM9 each.'
+          ],
+          m2: [
+            'Step 1: Use the inverse 4 times table: ? × RM4 = RM36.',
+            'Step 2: Check 4 times table: 7×4=28, 8×4=32, [9 × 4 = 36].',
+            'Step 3: The answer is RM9.'
+          ]
+        },
+        ans: 'RM9', distractors: ['RM8', 'RM7', 'RM6'],
+        renderQ: (lang) => renderMulDivSVG('div', 4, 9, 36, lang, 0),
+        renderStepM1: (step, lang) => renderMulDivSVG('div', 4, 9, 36, lang, step),
+        renderStepM2: (step, lang) => renderMulDivSVG('div', 4, 9, 36, lang, -1)
+      },
+      {
+        id: 'div2', cat: 'div', challengePriority: true,
+        scratchTemplate: { op: 'div', groups: 6, total: 48 },
+        bm: {
+          catName: 'Bahagi Wang (Sifir Tinggi)',
+          prompt: 'Jumlah harga 6 buah buku latihan ialah RM48. Berapakah harga bagi sebuah buku latihan?',
+          correctMsg: 'Betul! RM48 ÷ 6 = RM8.',
+          m1: [
+            'Langkah 1: Kita ada 6 buah buku dengan jumlah harga RM48 (RM48 ÷ 6).',
+            'Langkah 2: Agihkan RM5 ke dalam setiap 6 kotak dahulu (6 × RM5 = RM30). Baki ialah RM18.',
+            'Langkah 3: Agihkan RM3 lagi ke dalam setiap 6 kotak (6 × RM3 = RM18). Habis diagih!',
+            'Langkah 4: Setiap kotak mengandungi RM5 + RM3 = RM8.'
+          ],
+          m2: [
+            'Langkah 1: Cari nombor yang apabila didarab dengan 6 menghasilkan 48 (? × 6 = 48).',
+            'Langkah 2: Dalam sifir 6: 6×6=36, 7×6=42, [8 × 6 = 48].',
+            'Langkah 3: Harga sebuah buku ialah RM8.'
+          ]
+        },
+        en: {
+          catName: 'Division of Money',
+          prompt: 'The total price of 6 exercise books is RM48. What is the price of 1 exercise book?',
+          correctMsg: 'Correct! RM48 ÷ 6 = RM8.',
+          m1: [
+            'Step 1: We have 6 books costing RM48 in total (RM48 ÷ 6).',
+            'Step 2: Distribute RM5 into each of the 6 boxes first (6 × RM5 = RM30). RM18 remains.',
+            'Step 3: Distribute RM3 more into each of the 6 boxes (6 × RM3 = RM18). All shared out!',
+            'Step 4: Each box holds RM5 + RM3 = RM8.'
+          ],
+          m2: [
+            'Step 1: Find the number that multiplies by 6 to give 48 (? × 6 = 48).',
+            'Step 2: In the 6 times table: 6×6=36, 7×6=42, [8 × 6 = 48].',
+            'Step 3: One book costs RM8.'
+          ]
+        },
+        ans: 'RM8', distractors: ['RM6', 'RM7', 'RM9'],
+        renderQ: (lang) => renderMulDivSVG('div', 6, 8, 48, lang, 0),
+        renderStepM1: (step, lang) => renderMulDivSVG('div', 6, 8, 48, lang, step + 2),
+        renderStepM2: (step, lang) => renderMulDivSVG('div', 6, 8, 48, lang, -1)
+      },
+      {
+        id: 'div3', cat: 'div', challengePriority: true,
+        scratchTemplate: { op: 'div', groups: 8, total: 72 },
+        bm: {
+          catName: 'Bahagi Wang (Sifir Tinggi)',
+          prompt: 'Hitung: RM72 ÷ 8 = ?',
+          correctMsg: 'Syabas! RM72 ÷ 8 = RM9.',
+          m1: [
+            'Langkah 1: RM72 ÷ 8 bermaksud membahagikan RM72 kepada 8 kumpulan yang sama banyak.',
+            'Langkah 2: Agihkan RM5 ke setiap 8 kotak (8 × RM5 = RM40). Baki RM32.',
+            'Langkah 3: Agihkan RM4 lagi ke setiap 8 kotak (8 × RM4 = RM32). Sifar baki!',
+            'Langkah 4: Jumlah dalam setiap kumpulan ialah RM5 + RM4 = RM9.'
+          ],
+          m2: [
+            'Langkah 1: Cari pasangan dalam Sifir 8: ? × 8 = 72.',
+            'Langkah 2: 8 × 8 = 64, [9 × 8 = 72].',
+            'Langkah 3: Jawapan akhir ialah RM9.'
+          ]
+        },
+        en: {
+          catName: 'Division of Money',
+          prompt: 'Calculate: RM72 ÷ 8 = ?',
+          correctMsg: 'Well done! RM72 ÷ 8 = RM9.',
+          m1: [
+            'Step 1: RM72 ÷ 8 means dividing RM72 into 8 equal groups.',
+            'Step 2: Put RM5 into each of the 8 boxes (8 × RM5 = RM40). RM32 left.',
+            'Step 3: Put RM4 more into each of the 8 boxes (8 × RM4 = RM32). Zero left!',
+            'Step 4: Total inside each group is RM5 + RM4 = RM9.'
+          ],
+          m2: [
+            'Step 1: Find the match in the 8 Times Table: ? × 8 = 72.',
+            'Step 2: 8 × 8 = 64, [9 × 8 = 72].',
+            'Step 3: Final answer is RM9.'
+          ]
+        },
+        ans: 'RM9', distractors: ['RM8', 'RM7', 'RM6'],
+        renderQ: (lang) => renderMulDivSVG('div', 8, 9, 72, lang, 0),
+        renderStepM1: (step, lang) => renderMulDivSVG('div', 8, 9, 72, lang, step * 2),
+        renderStepM2: (step, lang) => renderMulDivSVG('div', 8, 9, 72, lang, -1)
+      },
+      {
+        id: 'div4', cat: 'div', challengePriority: true,
+        scratchTemplate: { op: 'div', groups: 9, total: 63 },
+        bm: {
+          catName: 'Bahagi Wang (Sifir Tinggi)',
+          prompt: 'Jumlah harga 9 keping tiket wayang ialah RM63. Berapakah harga sekeping tiket?',
+          correctMsg: 'Cemerlang! RM63 ÷ 9 = RM7.',
+          m1: [
+            'Langkah 1: Bahagikan RM63 kepada 9 keping tiket sama rata (RM63 ÷ 9).',
+            'Langkah 2: Agihkan RM5 ke dalam setiap 9 kotak (9 × RM5 = RM45). Baki RM18.',
+            'Langkah 3: Agihkan RM2 lagi ke dalam setiap 9 kotak (9 × RM2 = RM18). Habis diagih!',
+            'Langkah 4: Harga sekeping tiket ialah RM5 + RM2 = RM7.'
+          ],
+          m2: [
+            'Langkah 1: Cari nombor dalam Sifir 9: ? × 9 = 63.',
+            'Langkah 2: 6 × 9 = 54, [7 × 9 = 63].',
+            'Langkah 3: Jawapan penuh ialah RM7.'
+          ]
+        },
+        en: {
+          catName: 'Division of Money',
+          prompt: 'The total price for 9 movie tickets is RM63. What is the price of 1 ticket?',
+          correctMsg: 'Excellent! RM63 ÷ 9 = RM7.',
+          m1: [
+            'Step 1: Divide RM63 equally into 9 tickets (RM63 ÷ 9).',
+            'Step 2: Distribute RM5 into each of the 9 boxes (9 × RM5 = RM45). RM18 remains.',
+            'Step 3: Distribute RM2 more into each of the 9 boxes (9 × RM2 = RM18). All shared out!',
+            'Step 4: One ticket costs RM5 + RM2 = RM7.'
+          ],
+          m2: [
+            'Step 1: Find the number in the 9 Times Table: ? × 9 = 63.',
+            'Step 2: 6 × 9 = 54, [7 × 9 = 63].',
+            'Step 3: Full answer is RM7.'
+          ]
+        },
+        ans: 'RM7', distractors: ['RM6', 'RM8', 'RM9'],
+        renderQ: (lang) => renderMulDivSVG('div', 9, 7, 63, lang, 0),
+        renderStepM1: (step, lang) => renderMulDivSVG('div', 9, 7, 63, lang, step * 2 + 1),
+        renderStepM2: (step, lang) => renderMulDivSVG('div', 9, 7, 63, lang, -1)
+      },
+      {
+        id: 'div5', cat: 'div', challengePriority: false,
+        scratchTemplate: { op: 'div', groups: 10, total: 90 },
+        bm: {
+          catName: 'Bahagi Wang (Sifir 10)',
+          prompt: 'Hitung: RM90 ÷ 10 = ?',
+          correctMsg: 'Tepat! RM90 ÷ 10 = RM9.',
+          m1: [
+            'Langkah 1: RM90 ÷ 10 bermaksud membahagikan RM90 kepada 10 kumpulan sama banyak.',
+            'Langkah 2: Setiap kumpulan mendapat RM9 kerana 10 × RM9 = RM90.',
+            'Langkah 3: Tiada baki wang yang tinggal.',
+            'Langkah 4: Jawapan akhir ialah RM9.'
+          ],
+          m2: [
+            'Langkah 1: Gunakan petua Sifir 10 (90 ÷ 10).',
+            'Langkah 2: Mansuhkan sifar yang sama pada 90 dan 10 → tinggal 9.',
+            'Langkah 3: Jawapannya ialah RM9.'
+          ]
+        },
+        en: {
+          catName: 'Division of Money (10 Times Table)',
+          prompt: 'Calculate: RM90 ÷ 10 = ?',
+          correctMsg: 'Spot on! RM90 ÷ 10 = RM9.',
+          m1: [
+            'Step 1: RM90 ÷ 10 means dividing RM90 into 10 equal groups.',
+            'Step 2: Each group gets RM9 because 10 × RM9 = RM90.',
+            'Step 3: Zero remainder is left.',
+            'Step 4: The final answer is RM9.'
+          ],
+          m2: [
+            'Step 1: Use the 10 Times Table shortcut (90 ÷ 10).',
+            'Step 2: Cancel the matching zero in 90 and 10 → leaves 9.',
+            'Step 3: The answer is RM9.'
+          ]
+        },
+        ans: 'RM9', distractors: ['RM10', 'RM8', 'RM90'],
+        renderQ: (lang) => renderMulDivSVG('div', 5, 18, 90, lang, 0),
+        renderStepM1: (step, lang) => renderMulDivSVG('div', 5, 18, 90, lang, step + 1),
+        renderStepM2: (step, lang) => renderMulDivSVG('div', 5, 18, 90, lang, -1)
+      }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES SHUFFLE & A/B/C/D POSITION BALANCER
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildBalancedOptions(card) {
+      const correctBM = card.ansBM || card.ans;
+      const correctEN = card.ansEN || card.ans;
+      const distBM = card.distractorsBM || card.distractors;
+      const distEN = card.distractorsEN || card.distractors;
+
+      const seenBM = new Set([correctBM]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+
+      for (let i = 0; i < distBM.length; i++) {
+        if (!seenBM.has(distBM[i]) && pool.length < 4) {
+          seenBM.add(distBM[i]);
+          pool.push({ bm: distBM[i], en: distEN[i] || distBM[i], isCorrect: false });
+        }
+      }
+
+      let shuffled = fisherYatesShuffle(pool);
+
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currIdx = shuffled.findIndex(o => o.isCorrect);
+        if (currIdx === forbiddenIdx) {
+          const swapIdx = (currIdx + 1) % 4;
+          [shuffled[currIdx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currIdx]];
+        }
+      }
+
+      const finalCorrectIdx = shuffled.findIndex(o => o.isCorrect);
+      prevCorrectPositions.push(finalCorrectIdx);
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ INITIALIZATION & RENDERING
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+
+      score = 0;
+      currentIdx = 0;
+      answersHistory = [];
+      prevCorrectPositions = [];
+      sessionStartTime = Date.now();
+
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority));
+        orderedPool = [...hardCards, ...normCards].slice(0, 20);
+        orderedPool = fisherYatesShuffle(orderedPool);
+      } else {
+        orderedPool = fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      }
+
+      sessionDeck = orderedPool.map(card => ({
+        ...card,
+        options: buildBalancedOptions(card)
+      }));
+
+      document.getElementById('quizSection').classList.remove('hidden');
+      document.getElementById('resultSection').classList.add('hidden');
+
+      updateStaticUIText();
+      renderProgressStrip();
+      renderQuestion();
+    }
+
+    function switchMode(mode) {
+      if (currentMode === mode) return;
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('ds_lang', lang);
+      updateStaticUIText();
+
+      if (!document.getElementById('quizSection').classList.contains('hidden')) {
+        renderQuestion(true);
+      } else {
+        renderResultScreen();
+      }
+      if (!document.getElementById('notesModal').classList.contains('hidden')) {
+        renderNotesContent();
+      }
+      if (!document.getElementById('correctionModal').classList.contains('hidden')) {
+        renderModalStep(true);
+      }
+      if (scratchOpen) {
+        drawScratchTemplateLayer();
+      }
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      document.getElementById('btnLangBM').className = isBM
+        ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white'
+        : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+      document.getElementById('btnLangEN').className = !isBM
+        ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white'
+        : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+
+      document.getElementById('hdrTitle').textContent = isBM
+        ? 'Kuiz Matematik Tahun 2: Wang hingga RM100'
+        : 'Year 2 Maths Quiz: Money up to RM100';
+      document.getElementById('hdrSub').textContent = isBM
+        ? 'KSSR Semakan Tahun 2 • Nilai Wang, Tambah, Tolak, Darab & Bahagi Wang'
+        : 'KSSR Revised Year 2 • Money Value, Addition, Subtraction, Multiplication & Division';
+
+      document.getElementById('heroTag').textContent = isBM
+        ? 'MATEMATIK TAHUN 2 • KSSR SEMAKAN'
+        : 'YEAR 2 MATHEMATICS • KSSR REVISED';
+      document.getElementById('heroHeading').textContent = isBM
+        ? 'Jom Belajar Wang hingga RM100!'
+        : "Let's Learn Money up to RM100!";
+      document.getElementById('heroDesc').textContent = isBM
+        ? 'Kira nilai wang kertas dan syiling Malaysia, kemudian guna Kertas Conteng berpetak untuk menyusun lajur RM dan sen dengan tepat!'
+        : 'Count Malaysian banknotes and coins, then use the boxed Scratchpad to align RM and sen columns accurately!';
+
+      document.getElementById('btnModePractice').textContent = isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode';
+      document.getElementById('btnModeChallenge').textContent = isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)';
+      document.getElementById('btnRegen').textContent = isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions';
+      document.getElementById('progLabel').textContent = isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)';
+
+      const btnNotes = document.getElementById('btnNotes');
+      const timerBadge = document.getElementById('challengeTimerBadge');
+      if (currentMode === 'practice') {
+        document.getElementById('btnModePractice').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white';
+        document.getElementById('btnModeChallenge').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        btnNotes.disabled = false;
+        btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm';
+        btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes';
+        timerBadge.classList.add('hidden');
+        document.getElementById('modeBadgeInfo').textContent = isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time';
+      } else {
+        document.getElementById('btnModePractice').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        document.getElementById('btnModeChallenge').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        btnNotes.disabled = true;
+        btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed';
+        btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked';
+        timerBadge.classList.remove('hidden');
+        document.getElementById('modeBadgeInfo').textContent = isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question';
+      }
+
+      document.getElementById('scorePill').textContent = isBM
+        ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}`
+        : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`;
+
+      document.getElementById('scratchTitle').textContent = isBM
+        ? '✏️ Kertas Conteng (Susun Lajur RM & sen)'
+        : '✏️ Scratchpad (Align RM & sen Columns)';
+      document.getElementById('btnEraser').textContent = isBM ? 'Pemadam' : 'Eraser';
+      document.getElementById('btnClearScratch').textContent = isBM ? 'Padam Contengan' : 'Clear Scribbles';
+      document.getElementById('btnToggleScratch').textContent = scratchOpen
+        ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad')
+        : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad');
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        let cls = 'h-2.5 rounded-full transition-all ';
+        if (ansObj) {
+          cls += ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500';
+        } else if (i === currentIdx) {
+          cls += 'bg-amber-400 ring-2 ring-amber-500';
+        } else {
+          cls += 'bg-emerald-100';
+        }
+        dot.className = cls;
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      const card = sessionDeck[currentIdx];
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText();
+      renderProgressStrip();
+
+      document.getElementById('qCategoryBadge').textContent = content.catName;
+      document.getElementById('qPromptText').textContent = `${currentIdx + 1}. ${content.prompt}`;
+
+      const visBox = document.getElementById('visualContainer');
+      if (currentMode === 'practice') {
+        visBox.innerHTML = card.renderQ(currentLang);
+      } else {
+        visBox.innerHTML = `
+          <div class="py-4 px-5 text-center space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+              🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}
+            </span>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600">
+              ${isBM ? 'Gunakan kertas conteng petak kosong jika perlu.' : 'Use the blank grid scratchpad if needed.'}
+            </p>
+          </div>
+        `;
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">
+            ${letters[idx]}
+          </span>
+          <span>${isBM ? opt.bm : opt.en}</span>
+        `;
+
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (!existingAns) {
+        fb.classList.add('hidden');
+        questionStartTime = Date.now();
+        if (currentMode === 'challenge') startChallengeTimer();
+      } else if (preserveAnsweredState) {
+        showFeedbackBanner(existingAns.isCorrect);
+      }
+
+      if (scratchOpen) {
+        setupTwoLayerScratchpad(true);
+      }
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer();
+      challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge');
+      const txt = document.getElementById('timerText');
+      badge.classList.remove('timer-danger');
+      txt.textContent = `${challengeSecondsLeft}s`;
+
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10) {
+          badge.classList.add('timer-danger');
+        }
+        if (challengeSecondsLeft <= 0) {
+          clearChallengeTimer();
+          handleAnswer(-1);
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      clearChallengeTimer();
+
+      const card = sessionDeck[currentIdx];
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timeTaken });
+
+      const btns = document.querySelectorAll('#optionsGrid .option-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+
+      updateStaticUIText();
+      renderProgressStrip();
+
+      if (currentMode === 'practice') {
+        showFeedbackBanner(isCorrect);
+        if (!isCorrect) {
+          openCorrectionModal(currentIdx);
+        }
+      } else {
+        showFeedbackBanner(isCorrect);
+      }
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[currentIdx];
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner');
+      const fbText = document.getElementById('feedbackText');
+      const btnSteps = document.getElementById('btnOpenSteps');
+      const btnNext = document.getElementById('btnNextQ');
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbText.textContent = `✅ ${content.correctMsg}`;
+        btnSteps.classList.add('hidden');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? (card.ansBM || card.ans) : (card.ansEN || card.ans);
+        fbText.textContent = isBM
+          ? `❌ Jawapan tepat ialah ${ansStr}.`
+          : `❌ The correct answer is ${ansStr}.`;
+
+        if (currentMode === 'practice') {
+          btnSteps.classList.remove('hidden');
+          btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution';
+        } else {
+          btnSteps.classList.add('hidden');
+        }
+      }
+
+      btnNext.textContent = currentIdx === 19
+        ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆')
+        : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() {
+      if (currentIdx < 19) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishSession();
+      }
+    }
+
+    // =========================================================================
+    // 6. FINAL SUMMARY & LOCALSTORAGE TELEMETRY (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: 'wang-tahun-2',
+          grade_level: 'Tahun 2',
+          mode: currentMode,
+          score: score,
+          total: 20,
+          duration_seconds: totalSeconds,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {
+        console.warn('Could not save ds_attempts:', e);
+      }
+
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('resultSection').classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(totalSeconds = 120) {
+      const isBM = currentLang === 'bm';
+      const avgSec = totalSeconds / 20;
+      const isHigh = score >= 16;
+
+      document.getElementById('trophyEmoji').textContent = currentMode === 'challenge'
+        ? (isHigh ? '🏆' : '🎖️')
+        : (isHigh ? '🌟' : '👏');
+
+      const speedBadge = document.getElementById('speedBadge');
+      if (currentMode === 'challenge' && isHigh && avgSec < 15) {
+        speedBadge.classList.remove('hidden');
+        speedBadge.textContent = isBM
+          ? '⚡ Lencana Bonus Laju (< 15s / soalan)'
+          : '⚡ Speed Bonus Badge (< 15s / question)';
+      } else {
+        speedBadge.classList.add('hidden');
+      }
+
+      document.getElementById('resTitle').textContent = isBM
+        ? (isHigh ? 'Cemerlang! Anda Pakar Wang Tahun 2!' : 'Tahniah! Sesi Latihan Selesai!')
+        : (isHigh ? 'Excellent! Year 2 Money Master!' : 'Well Done! Practice Session Complete!');
+
+      document.getElementById('resScoreBig').textContent = `${score} / 20`;
+      document.getElementById('resSummaryMsg').textContent = isBM
+        ? `Anda menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.`
+        : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`;
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect);
+      const revBox = document.getElementById('reviewMistakesBox');
+      const revList = document.getElementById('reviewMistakesList');
+
+      if (currentMode === 'challenge' && mistakes.length > 0) {
+        revBox.classList.remove('hidden');
+        document.getElementById('reviewMistakesTitle').textContent = isBM
+          ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)`
+          : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`;
+        revList.innerHTML = '';
+        mistakes.forEach(m => {
+          const c = sessionDeck[m.qIndex];
+          const txt = isBM ? c.bm.prompt : c.en.prompt;
+          const ans = isBM ? (c.ansBM || c.ans) : (c.ansEN || c.ans);
+          const itemBtn = document.createElement('button');
+          itemBtn.type = 'button';
+          itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+          itemBtn.innerHTML = `
+            <span class="truncate">Soalan ${m.qIndex + 1}: ${txt}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold shrink-0">${ans} →</span>
+          `;
+          itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+          revList.appendChild(itemBtn);
+        });
+      } else {
+        revBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnShareWA').textContent = isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share to WhatsApp';
+      document.getElementById('btnPlayAgain').textContent = isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)';
+      document.getElementById('btnBackDashEnd').textContent = isBM ? '🏫 Kembali ke Lobi Sekolah' : '🏫 Back to School Lobby';
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 2 (Wang hingga RM100) di DigiSchool.my dengan skor ${score}/20!`
+        : `Mom/Dad, I just completed Year 2 Maths Quiz (Money up to RM100) on DigiSchool.my with a score of ${score}/20!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. ZERO-TO-MASTERY 2-METHOD CORRECTION MODAL ENGINE
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalCardObj = sessionDeck[qIdx];
+      modalMethod = 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+
+      document.getElementById('correctionModal').classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      document.getElementById('correctionModal').classList.add('hidden');
+    }
+
+    function selectModalMethod(m) {
+      clearAllModalTimers();
+      modalMethod = m;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayAllSteps() {
+      clearAllModalTimers();
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayCurrentStep() {
+      clearAllModalTimers();
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      document.getElementById('btnPauseResume').textContent = isTypewriterPaused
+        ? (isBM ? '▶ Sambung' : '▶ Resume')
+        : (isBM ? '⏸ Jeda' : '⏸ Pause');
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      const out = document.getElementById('typewriterOutput');
+      out.textContent = currentFullStepText;
+      scheduleAutoNextStep();
+    }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      const isBM = currentLang === 'bm';
+      const content = isBM ? modalCardObj.bm : modalCardObj.en;
+      const stepsArr = modalMethod === 1 ? content.m1 : content.m2;
+
+      if (modalStepIdx >= stepsArr.length) modalStepIdx = stepsArr.length - 1;
+
+      document.getElementById('modalErrBadge').textContent = isBM
+        ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah'
+        : '✗ Not Quite — Learn Step-by-Step from Scratch';
+      document.getElementById('btnReplayAll').textContent = isBM ? '↻ Ulang Semua' : '↻ Replay All';
+      document.getElementById('btnReplayStep').textContent = isBM ? '↻ Ulang Langkah' : '↻ Replay Step';
+      document.getElementById('btnSkipText').textContent = isBM ? '⏭ Langkau Teks' : '⏭ Skip Text';
+      document.getElementById('btnPauseResume').textContent = isTypewriterPaused
+        ? (isBM ? '▶ Sambung' : '▶ Resume')
+        : (isBM ? '⏸ Jeda' : '⏸ Pause');
+      document.getElementById('btnCloseModalBottom').textContent = isBM ? 'Faham, Teruskan →' : 'Got It, Continue →';
+
+      const t1 = document.getElementById('tabMethod1');
+      const t2 = document.getElementById('tabMethod2');
+      t1.textContent = isBM ? '🎨 Kaedah 1: Bentuk Lazim Lajur RM | sen' : '🎨 Method 1: Vertical RM | sen Columns';
+      t2.textContent = isBM ? '⚡ Kaedah 2: Pecahan Wang / Garis Nombor' : '⚡ Method 2: Value Split / Number Line';
+
+      if (modalMethod === 1) {
+        t1.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition';
+        t2.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+      } else {
+        t1.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+        t2.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition';
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      pillsRow.innerHTML = '';
+      stepsArr.forEach((_, idx) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${
+          idx === modalStepIdx
+            ? 'active'
+            : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
+        }`;
+        pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+        pill.onclick = () => {
+          clearAllModalTimers();
+          modalStepIdx = idx;
+          isTypewriterPaused = false;
+          renderModalStep(false);
+        };
+        pillsRow.appendChild(pill);
+      });
+
+      const stage = document.getElementById('modalSvgStage');
+      if (modalMethod === 1) {
+        stage.innerHTML = modalCardObj.renderStepM1(modalStepIdx + 1, currentLang);
+      } else {
+        stage.innerHTML = renderMethod2Visual(modalCardObj, modalStepIdx + 1, currentLang);
+      }
+
+      document.getElementById('activeStepTitle').textContent = isBM
+        ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}`
+        : `Step ${modalStepIdx + 1} of ${stepsArr.length}`;
+
+      currentFullStepText = stepsArr[modalStepIdx];
+      const out = document.getElementById('typewriterOutput');
+
+      if (instantText) {
+        out.textContent = currentFullStepText;
+        return;
+      }
+
+      currentTypedCharIdx = 0;
+      out.innerHTML = `<span class="cursor-blink"></span>`;
+
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          const slice = currentFullStepText.slice(0, currentTypedCharIdx);
+          out.innerHTML = `${slice}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.textContent = currentFullStepText;
+          scheduleAutoNextStep();
+        }
+      }, 22);
+    }
+
+    function scheduleAutoNextStep() {
+      const isBM = currentLang === 'bm';
+      const content = isBM ? modalCardObj.bm : modalCardObj.en;
+      const stepsArr = modalMethod === 1 ? content.m1 : content.m2;
+      if (modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2400);
+      }
+    }
+
+    function renderMethod2Visual(card, stepNum, lang) {
+      if (card.cat === 'mul' || card.cat === 'div') {
+        const factor = card.scratchTemplate.groups;
+        const targetMult = card.cat === 'mul' ? card.scratchTemplate.each : (card.scratchTemplate.total / factor);
+        let rowsHtml = '';
+        for (let r = 1; r <= 12; r++) {
+          const isHit = (r === factor || r === targetMult) && (r * (r === factor ? targetMult : factor) === factor * targetMult);
+          const bg = isHit ? 'bg-emerald-600 text-white font-extrabold ring-2 ring-amber-400' : 'bg-white text-slate-700 font-semibold';
+          const mult = r === factor ? targetMult : factor;
+          rowsHtml += `<div class="px-2 py-1 rounded-lg border border-emerald-200 text-[11px] text-center ${bg}">${r} × ${mult} = ${r * mult}</div>`;
+        }
+        return `
+          <div class="w-full space-y-2">
+            <p class="text-xs font-extrabold text-emerald-900 text-center">
+              ${lang === 'bm' ? 'Jadual Sifir Lengkap (1× hingga 12×)' : 'Complete Times Table (1× to 12×)'}
+            </p>
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5">${rowsHtml}</div>
+          </div>
+        `;
+      }
+      return card.renderStepM2(stepNum, lang);
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER RESPONSIVE SCRATCHPAD ENGINE (TEMPLATE + DRAWING CANVAS)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const drawer = document.getElementById('scratchpadDrawer');
+      if (scratchOpen) {
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => setupTwoLayerScratchpad(true));
+      } else {
+        drawer.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+
+    function setPenColor(color, eraser = false) {
+      penColor = color;
+      isEraser = eraser;
+
+      // Update active ring indicator on pen/eraser controls
+      const btnRed = document.getElementById('btnPenRed');
+      const btnBlue = document.getElementById('btnPenBlue');
+      const btnBlack = document.getElementById('btnPenBlack');
+      const btnEr = document.getElementById('btnEraser');
+
+      [btnRed, btnBlue, btnBlack].forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-red-600', 'ring-blue-600', 'ring-slate-900', 'scale-110'));
+      btnEr.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+
+      if (eraser) {
+        btnEr.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      } else if (color === '#dc2626') {
+        btnRed.classList.add('ring-2', 'ring-offset-1', 'ring-red-600', 'scale-110');
+      } else if (color === '#2563eb') {
+        btnBlue.classList.add('ring-2', 'ring-offset-1', 'ring-blue-600', 'scale-110');
+      } else {
+        btnBlack.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+      }
+    }
+
+    // Clear Scribbles ONLY wipes the upper drawing canvas, keeping template boxes intact!
+    function clearScratchpad() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.save();
+      dCtx.setTransform(1, 0, 0, 1, 0, 0);
+      dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      dCtx.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const stage = document.getElementById('scratchStage');
+      const tplCanvas = document.getElementById('templateCanvas');
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!stage || !tplCanvas || !drawCanvas) return;
+
+      const card = sessionDeck[currentIdx];
+      const tpl = card ? card.scratchTemplate : null;
+      const isPractice = currentMode === 'practice' && tpl;
+
+      // Dynamic spacious stage height depending on template type
+      let stageHeight = 300;
+      if (isPractice && (tpl.op === 'add' || tpl.op === 'sub')) stageHeight = 320;
+      else if (isPractice && tpl.op === 'count') stageHeight = 290;
+      else if (isPractice && (tpl.op === 'mul' || tpl.op === 'div')) stageHeight = 285;
+      stage.style.height = `${stageHeight}px`;
+
+      const rect = stage.getBoundingClientRect();
+      const cssW = Math.max(320, Math.floor(rect.width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Preserve user ink if resizing without clearing
+      let savedInk = null;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr;
+      tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr;
+      drawCanvas.height = cssH * dpr;
+
+      const tCtx = tplCanvas.getContext('2d');
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (savedInk) {
+        dCtx.drawImage(savedInk, 0, 0, cssW, cssH);
+      }
+
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const {
+        fill = '#ffffff',
+        stroke = '#64748b',
+        lineWidth = 1.8,
+        dashed = false,
+        text = '',
+        textColor = '#0f172a',
+        font = '800 22px "Plus Jakarta Sans", sans-serif'
+      } = options;
+
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, w, h, 8);
+      } else {
+        ctx.rect(x, y, w, h);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      if (text !== '') {
+        ctx.setLineDash([]);
+        ctx.fillStyle = textColor;
+        ctx.font = font;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(text), x + w / 2, y + h / 2 + 1);
+      }
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas');
+      const stage = document.getElementById('scratchStage');
+      if (!tplCanvas || !stage) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(320, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '300', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Subtle graph background across entire template layer
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, cssH);
+        ctx.stroke();
+      }
+      for (let y = 24; y < cssH; y += 24) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(cssW, y);
+        ctx.stroke();
+      }
+
+      const card = sessionDeck[currentIdx];
+      const isBM = currentLang === 'bm';
+      const hintEl = document.getElementById('scratchHint');
+
+      // CHALLENGE MODE: Blank grid paper only
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate) {
+        hintEl.textContent = isBM
+          ? 'Mod Cabaran: Petak grid kosong sahaja — susun lajur RM dan sen atau kira sendiri dengan kemas.'
+          : 'Challenge Mode: Blank grid paper only — align your own RM and sen columns or calculate neatly.';
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+
+      // -----------------------------------------------------------------------
+      // TEMPLATE 1: VERTICAL ADDITION & SUBTRACTION (PER-DIGIT SPACIOUS BOXES)
+      // -----------------------------------------------------------------------
+      if (tpl.op === 'add' || tpl.op === 'sub') {
+        const hasSen = tpl.topSen > 0 || tpl.botSen > 0;
+        const isHundreds = tpl.topRM >= 100 || tpl.botRM >= 100;
+
+        hintEl.textContent = isBM
+          ? 'Templat Bentuk Lazim Berpetak: Tulis nombor kumpul semula / pinjam di petak atas, dan kira dari kanan ke kiri.'
+          : 'Boxed Vertical Template: Write regrouped / borrowed digits in the top boxes, and calculate from right to left.';
+
+        // Build column layout dynamically so mobile never overflows
+        // Columns: [Op] | (optional Ratus) | [Puluh RM] | [Sa RM] | (optional [.] [Puluh sen] [Sa sen])
+        const numDigitCols = hasSen ? 4 : (isHundreds ? 3 : 2);
+        const maxAvailW = cssW - 24;
+        const opW = Math.min(44, Math.floor(maxAvailW * 0.11));
+        const dotW = hasSen ? 18 : 0;
+        const gap = hasSen ? 8 : 12;
+        const rawColW = Math.floor((maxAvailW - opW - dotW - gap * (numDigitCols + 1)) / numDigitCols);
+        const colW = Math.max(46, Math.min(58, rawColW));
+        const boxW = colW - 4;
+
+        const totalLayoutW = opW + gap + numDigitCols * colW + (numDigitCols - 1) * gap + (hasSen ? dotW + gap : 0);
+        const startX = Math.max(12, Math.floor((cssW - totalLayoutW) / 2));
+
+        // Compute X positions for each digit column
+        const cols = [];
+        let curX = startX + opW + gap;
+
+        if (hasSen) {
+          // Puluh RM, Sa RM, [dot], Puluh sen, Sa sen
+          cols.push({
+            key: 'rm_tens',
+            x: curX,
+            header: isBM ? 'Puluh RM' : 'Tens RM',
+            headerColor: '#047857',
+            topDigit: Math.floor(tpl.topRM / 10) > 0 ? String(Math.floor(tpl.topRM / 10)) : '',
+            botDigit: Math.floor(tpl.botRM / 10) > 0 ? String(Math.floor(tpl.botRM / 10)) : ''
+          });
+          curX += colW + gap;
+
+          cols.push({
+            key: 'rm_ones',
+            x: curX,
+            header: isBM ? 'Sa RM' : 'Ones RM',
+            headerColor: '#047857',
+            topDigit: String(tpl.topRM % 10),
+            botDigit: String(tpl.botRM % 10)
+          });
+          curX += colW + gap;
+
+          var dotCenterX = curX + dotW / 2;
+          curX += dotW + gap;
+
+          const tSenStr = String(tpl.topSen).padStart(2, '0');
+          const bSenStr = String(tpl.botSen).padStart(2, '0');
+          cols.push({
+            key: 'sen_tens',
+            x: curX,
+            header: isBM ? 'Puluh sen' : 'Tens sen',
+            headerColor: '#0369a1',
+            topDigit: tSenStr[0],
+            botDigit: bSenStr[0]
+          });
+          curX += colW + gap;
+
+          cols.push({
+            key: 'sen_ones',
+            x: curX,
+            header: isBM ? 'Sa sen' : 'Ones sen',
+            headerColor: '#0369a1',
+            topDigit: tSenStr[1],
+            botDigit: bSenStr[1]
+          });
+        } else if (isHundreds) {
+          const tStr = String(tpl.topRM).padStart(3, ' ');
+          const bStr = String(tpl.botRM).padStart(3, ' ');
+          const headers = isBM ? ['Ratus RM', 'Puluh RM', 'Sa RM'] : ['Hundreds', 'Tens RM', 'Ones RM'];
+          for (let i = 0; i < 3; i++) {
+            cols.push({
+              key: `rm_${i}`,
+              x: curX,
+              header: headers[i],
+              headerColor: '#047857',
+              topDigit: tStr[i].trim(),
+              botDigit: bStr[i].trim()
+            });
+            curX += colW + gap;
+          }
+        } else {
+          const tTens = Math.floor(tpl.topRM / 10);
+          const bTens = Math.floor(tpl.botRM / 10);
+          cols.push({
+            key: 'rm_tens',
+            x: curX,
+            header: isBM ? 'Puluh RM' : 'Tens RM',
+            headerColor: '#047857',
+            topDigit: tTens > 0 ? String(tTens) : '',
+            botDigit: bTens > 0 ? String(bTens) : ''
+          });
+          curX += colW + gap;
+
+          cols.push({
+            key: 'rm_ones',
+            x: curX,
+            header: isBM ? 'Sa RM' : 'Ones RM',
+            headerColor: '#047857',
+            topDigit: String(tpl.topRM % 10),
+            botDigit: String(tpl.botRM % 10)
+          });
+        }
+
+        // Row Y coordinates with generous spacing
+        const headerY = 20;
+        const row1Y = 34;   // Regrouping / Borrowing boxes (h = 38)
+        const row2Y = 82;   // Top number boxes (h = 48)
+        const row3Y = 140;  // Bottom number boxes (h = 48, 10px gap below Row 2)
+        const line1Y = 198; // Thick equals line
+        const row4Y = 206;  // Answer boxes (h = 50)
+        const line2Y = 264; // Double bottom line
+
+        // Draw Column Headers & Light Vertical Guides
+        cols.forEach(c => {
+          ctx.save();
+          ctx.fillStyle = c.headerColor;
+          ctx.font = '800 10.5px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(c.header, c.x + colW / 2, headerY);
+          ctx.restore();
+
+          // Row 1: Regrouping / Borrowing Empty Box (48x38)
+          drawBoxCell(ctx, c.x + 2, row1Y, boxW, 38, {
+            fill: '#fffbeb',
+            stroke: '#f59e0b',
+            lineWidth: 1.5,
+            dashed: true
+          });
+
+          // Row 2: Top Number Box (50x48)
+          drawBoxCell(ctx, c.x + 2, row2Y, boxW, 48, {
+            fill: '#ffffff',
+            stroke: '#475569',
+            lineWidth: 1.8,
+            text: c.topDigit,
+            textColor: '#0f172a',
+            font: '800 23px "Plus Jakarta Sans", sans-serif'
+          });
+
+          // Row 3: Bottom Number Box (50x48)
+          drawBoxCell(ctx, c.x + 2, row3Y, boxW, 48, {
+            fill: '#ffffff',
+            stroke: '#475569',
+            lineWidth: 1.8,
+            text: c.botDigit,
+            textColor: '#0f172a',
+            font: '800 23px "Plus Jakarta Sans", sans-serif'
+          });
+
+          // Row 4: Answer Box (50x50)
+          drawBoxCell(ctx, c.x + 2, row4Y, boxW, 50, {
+            fill: '#ecfdf5',
+            stroke: '#059669',
+            lineWidth: 2
+          });
+        });
+
+        // Operator symbol on left of Row 3
+        ctx.save();
+        ctx.fillStyle = tpl.op === 'add' ? '#059669' : '#dc2626';
+        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tpl.op === 'add' ? '+' : '−', startX + opW / 2, row3Y + 24);
+        ctx.restore();
+
+        // Decimal dots if RM & sen
+        if (hasSen) {
+          ctx.save();
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('.', dotCenterX, row2Y + 36);
+          ctx.fillText('.', dotCenterX, row3Y + 36);
+          ctx.fillStyle = '#059669';
+          ctx.fillText('.', dotCenterX, row4Y + 36);
+          ctx.restore();
+        }
+
+        // Thick equals line above Row 4 and double line below Row 4
+        const rightEdge = cols[cols.length - 1].x + colW + 4;
+        ctx.save();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(startX, line1Y);
+        ctx.lineTo(rightEdge, line1Y);
+        ctx.stroke();
+
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(startX, line2Y);
+        ctx.lineTo(rightEdge, line2Y);
+        ctx.moveTo(startX, line2Y + 5);
+        ctx.lineTo(rightEdge, line2Y + 5);
+        ctx.stroke();
+        ctx.restore();
+
+        // Footer tip inside template canvas
+        ctx.save();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          isBM ? 'Petak kuning atas: tulis +1 (kumpul semula) atau potong & pinjam' : 'Top amber boxes: write +1 (carry) or slash & borrow',
+          cssW / 2,
+          cssH - 12
+        );
+        ctx.restore();
+        return;
+      }
+
+      // -----------------------------------------------------------------------
+      // TEMPLATE 2: MULTIPLICATION & DIVISION SPACIOUS GROUP BOXES
+      // -----------------------------------------------------------------------
+      if (tpl.op === 'mul' || tpl.op === 'div') {
+        const g = tpl.groups;
+        hintEl.textContent = isBM
+          ? (tpl.op === 'mul'
+              ? `Templat Darab: Terdapat ${g} kumpulan besar. Tulis hasil tambah berulang atau kira jumlah di kotak bawah.`
+              : `Templat Bahagi: Agihkan RM${tpl.total} sama rata ke dalam ${g} kumpulan besar di bawah.`)
+          : (tpl.op === 'mul'
+              ? `Multiplication Template: ${g} large group boxes. Write repeated addition or fill the total answer box below.`
+              : `Division Template: Share RM${tpl.total} equally into the ${g} large group boxes below.`);
+
+        const colsPerRow = g <= 5 ? g : Math.ceil(g / 2);
+        const numRows = g <= 5 ? 1 : 2;
+        const gapX = 12;
+        const gapY = 10;
+        const availW = cssW - 28;
+        const boxW = Math.max(64, Math.min(115, Math.floor((availW - (colsPerRow - 1) * gapX) / colsPerRow)));
+        const boxH = numRows === 1 ? 128 : 74;
+
+        for (let i = 0; i < g; i++) {
+          const r = Math.floor(i / colsPerRow);
+          const c = i % colsPerRow;
+          const rowItems = (r === numRows - 1 && g % colsPerRow !== 0) ? (g % colsPerRow) : colsPerRow;
+          const rowTotalW = rowItems * boxW + (rowItems - 1) * gapX;
+          const startX = Math.floor((cssW - rowTotalW) / 2);
+          const bx = startX + c * (boxW + gapX);
+          const by = 14 + r * (boxH + gapY);
+
+          // Main large open white group box
+          drawBoxCell(ctx, bx, by, boxW, boxH, {
+            fill: '#ffffff',
+            stroke: '#059669',
+            lineWidth: 2
+          });
+
+          // Top header strip inside box
+          ctx.save();
+          ctx.fillStyle = '#d1fae5';
+          ctx.beginPath();
+          ctx.roundRect(bx + 1, by + 1, boxW - 2, 22, [7, 7, 0, 0]);
+          ctx.fill();
+
+          ctx.fillStyle = '#065f46';
+          ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${isBM ? 'Kump.' : 'Group'} ${i + 1}`, bx + boxW / 2, by + 15);
+
+          // Small muted corner cue badge for multiplication
+          if (tpl.op === 'mul') {
+            ctx.fillStyle = '#f1f5f9';
+            ctx.fillRect(bx + boxW - 44, by + 25, 40, 18);
+            ctx.fillStyle = '#64748b';
+            ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(`RM${tpl.each}`, bx + boxW - 24, by + 37);
+          }
+          ctx.restore();
+        }
+
+        // Bottom Large Boxed Total / Answer Row
+        const ansY = cssH - 64;
+        const labelTxt = tpl.op === 'mul'
+          ? (isBM ? 'Jumlah Semua =' : 'Grand Total =')
+          : (isBM ? 'Setiap Kumpulan =' : 'Each Group =');
+
+        ctx.save();
+        ctx.fillStyle = '#064e3b';
+        ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(labelTxt, cssW / 2 - 24, ansY + 28);
+
+        ctx.fillStyle = '#047857';
+        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('RM', cssW / 2 - 14, ansY + 29);
+        ctx.restore();
+
+        drawBoxCell(ctx, cssW / 2 + 18, ansY + 2, 48, 46, {
+          fill: '#ecfdf5',
+          stroke: '#059669',
+          lineWidth: 2
+        });
+        drawBoxCell(ctx, cssW / 2 + 72, ansY + 2, 48, 46, {
+          fill: '#ecfdf5',
+          stroke: '#059669',
+          lineWidth: 2
+        });
+        return;
+      }
+
+      // -----------------------------------------------------------------------
+      // TEMPLATE 3: COUNTING MONEY (NOTES & COINS SUBTOTAL + FINAL BOXED ROW)
+      // -----------------------------------------------------------------------
+      if (tpl.op === 'count') {
+        const hasCoins = tpl.coins && tpl.coins.length > 0;
+        hintEl.textContent = isBM
+          ? 'Templat Kira Wang: Tulis jumlah wang kertas (RM) dan syiling (sen) di dalam petak jumlah di bawah.'
+          : 'Counting Money Template: Write the banknotes subtotal (RM) and coins subtotal (sen) into the boxed total row below.';
+
+        const notesList = tpl.notes && tpl.notes.length > 0
+          ? tpl.notes.map(n => `RM${n}`).join(' + ')
+          : (isBM ? 'Tiada wang kertas (RM0)' : 'No banknotes (RM0)');
+        const coinsList = hasCoins
+          ? tpl.coins.map(c => `${c} sen`).join(' + ')
+          : (isBM ? 'Tiada syiling (00 sen)' : 'No coins (00 sen)');
+
+        // Row 1: Banknotes Subtotal Row
+        drawBoxCell(ctx, 16, 18, cssW - 148, 56, {
+          fill: '#f0fdf4',
+          stroke: '#6ee7b7',
+          lineWidth: 1.6
+        });
+        ctx.save();
+        ctx.fillStyle = '#065f46';
+        ctx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isBM ? '1. Wang Kertas (RM):' : '1. Banknotes (RM):', 26, 36);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 12.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(notesList, 26, 56);
+        ctx.restore();
+
+        drawBoxCell(ctx, cssW - 122, 18, 50, 56, { fill: '#ffffff', stroke: '#059669', lineWidth: 1.8 });
+        drawBoxCell(ctx, cssW - 66, 18, 50, 56, { fill: '#ffffff', stroke: '#059669', lineWidth: 1.8 });
+
+        // Row 2: Coins Subtotal Row
+        drawBoxCell(ctx, 16, 88, cssW - 148, 56, {
+          fill: '#fffbeb',
+          stroke: '#fcd34d',
+          lineWidth: 1.6
+        });
+        ctx.save();
+        ctx.fillStyle = '#92400e';
+        ctx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isBM ? '2. Syiling (sen):' : '2. Coins (sen):', 26, 106);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 12.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(coinsList, 26, 126);
+        ctx.restore();
+
+        drawBoxCell(ctx, cssW - 122, 88, 50, 56, { fill: '#ffffff', stroke: '#d97706', lineWidth: 1.8 });
+        drawBoxCell(ctx, cssW - 66, 88, 50, 56, { fill: '#ffffff', stroke: '#d97706', lineWidth: 1.8 });
+
+        // Row 3: Final Boxed RM [  ][  ] . [  ][  ] Answer Row
+        const ansY = 178;
+        ctx.save();
+        ctx.fillStyle = '#064e3b';
+        ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isBM ? 'Jumlah Wang =' : 'Total Money =', 16, ansY + 28);
+        ctx.restore();
+
+        const boxStart = Math.max(132, cssW - 266);
+        ctx.save();
+        ctx.fillStyle = '#047857';
+        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('RM', boxStart - 6, ansY + 29);
+        ctx.restore();
+
+        drawBoxCell(ctx, boxStart, ansY, 46, 50, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+        drawBoxCell(ctx, boxStart + 52, ansY, 46, 50, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+
+        ctx.save();
+        ctx.fillStyle = '#059669';
+        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('.', boxStart + 107, ansY + 38);
+        ctx.restore();
+
+        drawBoxCell(ctx, boxStart + 116, ansY, 46, 50, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+        drawBoxCell(ctx, boxStart + 168, ansY, 46, 50, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+      }
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+
+      function getCoords(e) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startPos(e) {
+        isDrawing = true;
+        const pos = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function movePos(e) {
+        if (!isDrawing) return;
+        const pos = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (isEraser) {
+          // True transparent pixel erasing on upper canvas so lower template canvas stays 100% visible!
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = penColor;
+        }
+
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function endPos() {
+        isDrawing = false;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      drawCanvas.addEventListener('mousedown', startPos);
+      drawCanvas.addEventListener('mousemove', movePos);
+      window.addEventListener('mouseup', endPos);
+
+      drawCanvas.addEventListener('touchstart', startPos, { passive: false });
+      drawCanvas.addEventListener('touchmove', movePos, { passive: false });
+      drawCanvas.addEventListener('touchend', endPos);
+
+      window.addEventListener('resize', () => {
+        if (scratchOpen) {
+          setupTwoLayerScratchpad(false);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL (3 VISUAL CARDS)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentMode === 'challenge') return;
+      renderNotesContent();
+      document.getElementById('notesModal').classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      document.getElementById('notesModal').classList.add('hidden');
+    }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      document.getElementById('notesHeaderBadge').textContent = isBM
+        ? '📖 Nota Konsep Bergambar: Wang hingga RM100'
+        : '📖 Illustrated Concept Notes: Money up to RM100';
+      document.getElementById('btnCloseNotesBottom').textContent = isBM
+        ? 'Faham, Mula Latihan'
+        : 'Got It, Start Practice';
+
+      const body = document.getElementById('notesCardsBody');
+      body.innerHTML = `
+        <!-- CARD 1: MALAYSIAN BANKNOTES & COINS -->
+        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-emerald-950">
+            ${isBM ? '1. Wang Kertas & Syiling Malaysia (100 sen = RM1.00)' : '1. Malaysian Banknotes & Coins (100 sen = RM1.00)'}
+          </h3>
+          <svg viewBox="0 0 440 135" class="w-full max-w-lg mx-auto">
+            ${svgBanknote(100, 14, 8, 64, 34)}
+            ${svgBanknote(50, 84, 8, 64, 34)}
+            ${svgBanknote(20, 154, 8, 64, 34)}
+            ${svgBanknote(10, 224, 8, 64, 34)}
+            ${svgBanknote(5, 294, 8, 64, 34)}
+            ${svgBanknote(1, 364, 8, 64, 34)}
+            ${svgCoin(50, 115, 74, 18)}
+            ${svgCoin(20, 185, 74, 18)}
+            ${svgCoin(10, 255, 74, 18)}
+            ${svgCoin(5, 325, 74, 18)}
+            <rect x="40" y="102" width="360" height="24" rx="12" fill="#fef9c3" stroke="#facc15" stroke-width="1.5" />
+            <text x="220" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">
+              ${isBM ? 'Peraturan Emas: 100 sen = RM1.00 (Titik memisahkan RM dan sen)' : 'Golden Rule: 100 sen = RM1.00 (Dot separates RM and sen)'}
+            </text>
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            ${isBM
+              ? '• Kira wang kertas dari nilai paling besar dahulu (RM100 → RM50 → RM20 → RM10 → RM5 → RM1), diikuti syiling.<br>• Apabila syiling cukup <strong>100 sen</strong>, tukarkannya menjadi <strong>RM1.00</strong>.'
+              : '• Count banknotes from largest value first (RM100 → RM50 → RM20 → RM10 → RM5 → RM1), followed by coins.<br>• Whenever coins reach <strong>100 sen</strong>, convert them into <strong>RM1.00</strong>.'}
+          </p>
+        </div>
+
+        <!-- CARD 2: VERTICAL ADDITION & SUBTRACTION (RM | sen) -->
+        <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-sky-950">
+            ${isBM ? '2. Bentuk Lazim Tambah & Tolak Wang (Lajur RM | sen)' : '2. Vertical Addition & Subtraction of Money (RM | sen Columns)'}
+          </h3>
+          <svg viewBox="0 0 440 130" class="w-full max-w-lg mx-auto">
+            <rect x="15" y="6" width="195" height="118" rx="14" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5" />
+            <text x="112" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">
+              ${isBM ? 'Kumpul Semula sen' : 'Regrouping sen'}
+            </text>
+            <circle cx="85" cy="40" r="10" fill="#dc2626" />
+            <text x="85" y="43" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">+RM1</text>
+            <text x="112" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">RM35 . 40</text>
+            <text x="112" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">+ RM18 . 75</text>
+            <line x1="55" y1="86" x2="170" y2="86" stroke="#0f172a" stroke-width="1.8" />
+            <text x="112" y="106" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">RM54 . 15</text>
+
+            <rect x="230" y="6" width="195" height="118" rx="14" fill="#ffffff" stroke="#fda4af" stroke-width="1.5" />
+            <text x="327" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">
+              ${isBM ? 'Pinjam RM1 = 100 sen' : 'Borrow RM1 = 100 sen'}
+            </text>
+            <text x="327" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">RM29  |  100 sen</text>
+            <text x="327" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">RM30 . 00</text>
+            <text x="327" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">− RM12 . 40</text>
+            <line x1="270" y1="88" x2="385" y2="88" stroke="#0f172a" stroke-width="1.8" />
+            <text x="327" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">RM17 . 60</text>
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            ${isBM
+              ? '• Sentiasa mula mengira lajur <strong>sen dari kanan</strong> dahulu, diikuti lajur <strong>RM di kiri</strong>.<br>• Jika sen ≥ 100, bawa <strong>+RM1</strong> ke atas lajur RM. Jika sen tidak cukup ditolak, pinjam <strong>RM1 = 100 sen</strong>.'
+              : '• Always calculate the <strong>sen column on the right</strong> first, then the <strong>RM column on the left</strong>.<br>• If sen ≥ 100, carry <strong>+RM1</strong> to RM. If sen is too small to subtract, borrow <strong>RM1 = 100 sen</strong>.'}
+          </p>
+        </div>
+
+        <!-- CARD 3: MULTIPLICATION & DIVISION OF MONEY -->
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-amber-950">
+            ${isBM ? '3. Darab & Bahagi Wang (Kumpulan Sama Banyak)' : '3. Multiplication & Division of Money (Equal Groups)'}
+          </h3>
+          <svg viewBox="0 0 440 115" class="w-full max-w-lg mx-auto">
+            <rect x="18" y="8" width="195" height="98" rx="14" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="115" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">
+              ${isBM ? 'Darab: 3 × RM12 = RM36' : 'Multiply: 3 × RM12 = RM36'}
+            </text>
+            <rect x="30" y="38" width="50" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" />
+            <text x="55" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">RM12</text>
+            <rect x="90" y="38" width="50" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" />
+            <text x="115" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">RM12</text>
+            <rect x="150" y="38" width="50" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" />
+            <text x="175" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">RM12</text>
+            <text x="115" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">RM12 + RM12 + RM12 = RM36</text>
+
+            <rect x="227" y="8" width="195" height="98" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="1.5" />
+            <text x="324" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">
+              ${isBM ? 'Bahagi: RM36 ÷ 4 = RM9' : 'Divide: RM36 ÷ 4 = RM9'}
+            </text>
+            <rect x="237" y="38" width="38" height="40" rx="8" fill="#d1fae5" stroke="#10b981" />
+            <text x="256" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#064e3b">RM9</text>
+            <rect x="282" y="38" width="38" height="40" rx="8" fill="#d1fae5" stroke="#10b981" />
+            <text x="301" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#064e3b">RM9</text>
+            <rect x="327" y="38" width="38" height="40" rx="8" fill="#d1fae5" stroke="#10b981" />
+            <text x="346" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#064e3b">RM9</text>
+            <rect x="372" y="38" width="38" height="40" rx="8" fill="#d1fae5" stroke="#10b981" />
+            <text x="391" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#064e3b">RM9</text>
+            <text x="324" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">4 × RM9 = RM36</text>
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            ${isBM
+              ? '• <strong>Darab</strong> ialah tambah berulang kumpulan yang sama (contoh: 4 buah buku × RM6 = RM24).<br>• <strong>Bahagi</strong> ialah pengongsian sama rata (contoh: RM36 ÷ 4 orang = RM9 setiap seorang).'
+              : '• <strong>Multiplication</strong> is repeated addition of equal groups (e.g., 4 books × RM6 = RM24).<br>• <strong>Division</strong> is equal sharing (e.g., RM36 ÷ 4 people = RM9 each).'}
+          </p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      bindCanvasEvents();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

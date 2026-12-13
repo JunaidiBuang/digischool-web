@@ -1,0 +1,3 @@
+﻿Kemaskini Terakhir: 2026-12-13 14:28:12
+Google Drive: [OK] Sandaran sehala ke 'G:\My Drive\DigiSchool_Backup\digischool_web' berjaya (robocopy exit=1).
+GitHub      : [FAIL] Perisian Git (git.exe) belum dipasang pada sistem. Jalankan: winget install --id Git.Git -e

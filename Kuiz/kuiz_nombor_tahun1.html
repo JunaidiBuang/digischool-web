@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 1: Nombor Bulat hingga 100</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #f0f9ff; background-image: radial-gradient(#7dd3fc 2.2px, transparent 2.2px); background-size: 24px 24px; color: #0f172a; min-height: 100vh; }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 3px solid #bae6fd; }
+    .gold-pill { background: #fef9c3; border: 2px solid #f59e0b; color: #854d0e; font-weight: 800; border-radius: 9999px; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25); }
+    .hero-card { background: #e0f2fe; border: 2px solid #7dd3fc; border-radius: 24px; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08); }
+    .quiz-card { background: #ffffff; border: 2px solid #bae6fd; border-radius: 24px; box-shadow: 0 10px 28px rgba(12, 74, 110, 0.08); }
+    .option-btn { transition: all 0.16s ease; border: 2.5px solid #e2e8f0; background: #ffffff; border-radius: 18px; }
+    .option-btn:hover:not(:disabled) { border-color: #0284c7; background: #f0f9ff; transform: translateY(-2px); }
+    .option-btn.correct { border-color: #059669 !important; background: #d1fae5 !important; color: #064e3b !important; }
+    .option-btn.wrong { border-color: #e11d48 !important; background: #ffe4e6 !important; color: #881337 !important; }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active { background: #0284c7; color: #ffffff; border-color: #0369a1; transform: scale(1.04); box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3); }
+    .cursor-blink { display: inline-block; width: 2.5px; height: 1.1em; background-color: #0284c7; margin-left: 3px; vertical-align: middle; animation: blink 0.85s infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 80% { transform: scale(0.95); } 100% { transform: scale(1); opacity: 1; } }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed { 0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; } 50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; } }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); } }
+    .scratch-stage { position: relative; width: 100%; height: 295px; background: #ffffff; border-radius: 18px; border: 2px dashed #38bdf8; overflow: hidden; }
+    .scratch-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold flex items-center justify-center text-lg border border-sky-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="6" height="16" rx="1.5" />
+            <rect x="14" y="14" width="6" height="6" rx="1.5" />
+            <rect x="14" y="4" width="6" height="6" rx="1.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-sky-950 leading-tight">Kuiz Matematik Tahun 1: Nombor Bulat hingga 100</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-sky-700 leading-snug">KSSR Semakan Tahun 1 • Bab 1: Bilang Objek, Nilai Tempat, Cerakinan &amp; Pola</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-sky-100 p-1 border border-sky-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-sky-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 1 • KSSR SEMAKAN</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-sky-950 mb-1">Jom Belajar Nombor Bulat hingga 100!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-sky-900/90 font-medium leading-relaxed mb-4">
+        Bilang blok puluh dan sa, kenal pasti nilai tempat dan nilai digit, bandingkan nombor, serta lengkapkan pola nombor hingga 100!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-sky-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-sky-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-sky-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-sky-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">Nombor hingga 100</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-sky-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+      <div id="visualContainer" class="w-full bg-sky-50/60 border-2 border-sky-200/80 rounded-2xl p-3 sm:p-4 flex items-center justify-center overflow-x-auto"></div>
+      <div class="space-y-1"><p id="qPromptText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug"></p></div>
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">🔍 Lihat Jalan Kira 2 Kaedah</button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">Soalan Seterusnya →</button>
+        </div>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-sky-50/95 border-2 border-sky-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-sky-950">✏️ Kertas Conteng (Puluh | Sa &amp; Pola)</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenRed" onclick="setPenColor('#dc2626', false)" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white ring-2 ring-red-600 shadow transition"></button>
+            <button type="button" id="btnPenBlue" onclick="setPenColor('#0284c7', false)" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow transition"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()" class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">Padam Contengan</button>
+          </div>
+        </div>
+        <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-sky-900 leading-relaxed"></p>
+        <div id="scratchStage" class="scratch-stage shadow-inner"><canvas id="templateCanvas"></canvas><canvas id="drawCanvas"></canvas></div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">⚡ Lencana Bonus Laju (&lt; 15s / soalan)</span>
+      </div>
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-sky-950">Tahniah! Latihan Selesai!</h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-sky-600">18 / 20</p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">📋 Semak Kesilapan</h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">📲 Kongsi ke WhatsApp</button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow transition">↻ Main Semula (20 Soalan Baharu)</button>
+        <a href="../dashboard.html" id="btnBackDashEnd" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">🏫 Kembali ke Lobi Sekolah</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-sky-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-extrabold transition">↻ Ulang Animasi</button>
+          <button type="button" onclick="closeCorrectionModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)" class="px-3.5 py-2.5 rounded-2xl border-2 border-sky-600 bg-sky-600 text-white font-extrabold text-xs sm:text-sm text-left transition">🎨 Kaedah 1: Jadual Puluh | Sa</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)" class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-sky-50 transition">⚡ Kaedah 2: Bilang Melangkau</button>
+      </div>
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+      <div id="modalSvgStage" class="w-full bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto"></div>
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-sky-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">⏸ Jeda</button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">↻ Ulang Langkah</button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">⏭ Langkau Teks</button>
+          </div>
+        </div>
+        <p id="typewriterOutput" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[76px]"></p>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()" class="px-5 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Teruskan →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">📖 Nota Konsep Bergambar: Nombor hingga 100</span>
+        <button type="button" onclick="closeNotesModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+      </div>
+      <div id="notesCardsBody" class="space-y-4"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Mula Latihan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+    let challengeInterval = null, challengeSecondsLeft = 35, typewriterTimer = null, autoAdvanceStepTimer = null;
+    let modalCardObj = null, modalMethod = 1, modalStepIdx = 0, isTypewriterPaused = false, currentFullStepText = '', currentTypedCharIdx = 0;
+    let scratchOpen = false, isDrawing = false, penColor = '#dc2626', isEraser = false;
+
+    function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+    function safeIndex(idx, len) { return (!len || len <= 0) ? 0 : ((idx % len) + len) % len; }
+    function clearAllModalTimers() { if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; } if (autoAdvanceStepTimer) { clearTimeout(autoAdvanceStepTimer); autoAdvanceStepTimer = null; } }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+
+    // SVG VISUAL ENGINE (YEAR 1: 0–100 TENS & ONES)
+    function renderTensOnesBlocksSVG(tens, ones, lang, stepState = 0) {
+      const w = 440, h = 165, isBM = lang === 'bm';
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />`;
+      const hiT = stepState === 1, hiO = stepState === 2;
+      svg += `<rect x="28" y="16" width="210" height="102" rx="12" fill="${hiT ? '#fef9c3' : '#f0f9ff'}" stroke="${hiT ? '#f59e0b' : '#7dd3fc'}" stroke-width="1.6" />`;
+      svg += `<text x="133" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">${isBM ? 'Puluh (10)' : 'Tens (10)'}</text>`;
+      for (let i = 0; i < tens; i++) {
+        const rx = 44 + i * 19;
+        svg += `<rect x="${rx}" y="42" width="12" height="62" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2" />`;
+      }
+      svg += `<rect x="252" y="16" width="160" height="102" rx="12" fill="${hiO ? '#fef9c3' : '#fffbeb'}" stroke="${hiO ? '#f59e0b' : '#fcd34d'}" stroke-width="1.6" />`;
+      svg += `<text x="332" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">${isBM ? 'Sa (1)' : 'Ones (1)'}</text>`;
+      for (let i = 0; i < ones; i++) {
+        const col = i % 3, row = Math.floor(i / 3);
+        svg += `<rect x="${284 + col * 32}" y="${44 + row * 22}" width="18" height="18" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />`;
+      }
+      const cap = stepState >= 3 ? `${tens * 10} + ${ones} = ${tens * 10 + ones}` : (isBM ? 'Bilang batang Puluh (10) dan kiub Sa (1)' : 'Count the Tens rods (10) and Ones cubes (1)');
+      svg += `<rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.2" /><text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${cap}</text></svg>`;
+      return svg;
+    }
+
+    function renderPlaceTwoColsSVG(num, hiIdx, lang, stepState = 0) {
+      const w = 440, h = 150, isBM = lang === 'bm';
+      const digits = String(num).padStart(2, '0').split('');
+      const cols = isBM ? ['Puluh', 'Sa'] : ['Tens', 'Ones'];
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto"><rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />`;
+      digits.forEach((d, idx) => {
+        const bx = 110 + idx * 120, isHi = idx === hiIdx;
+        svg += `<rect x="${bx}" y="20" width="100" height="26" rx="8" fill="${isHi && stepState >= 1 ? '#f59e0b' : '#e0f2fe'}" /><text x="${bx + 50}" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isHi && stepState >= 1 ? '#fff' : '#0369a1'}">${cols[idx]}</text>`;
+        svg += `<rect x="${bx}" y="52" width="100" height="50" rx="10" fill="${isHi ? '#fef9c3' : '#f8fafc'}" stroke="${isHi ? '#dc2626' : '#94a3b8'}" stroke-width="${isHi ? 2.5 : 1.5}" /><text x="${bx + 50}" y="86" text-anchor="middle" font-size="26" font-weight="800" fill="${isHi ? '#dc2626' : '#0f172a'}">${d}</text>`;
+      });
+      svg += `<rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.2" /><text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? 'Perhatikan digit yang disorot merah' : 'Observe the red-highlighted digit'}</text></svg>`;
+      return svg;
+    }
+
+    function renderWordBannerSVG(txt, lang) {
+      const isBM = lang === 'bm';
+      return `<svg viewBox="0 0 440 125" class="w-full max-w-md mx-auto"><rect x="14" y="6" width="412" height="112" rx="16" fill="#ffffff" stroke="#bae6fd" stroke-width="2" /><rect x="34" y="22" width="372" height="52" rx="12" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.6" /><text x="220" y="53" text-anchor="middle" font-size="16" font-weight="800" fill="#0c4a6e">${txt}</text><text x="220" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${isBM ? 'Perhatikan puluh dan sa dengan teliti' : 'Check tens and ones carefully'}</text></svg>`;
+    }
+
+    function renderSeqLineSVG(nums, jumpTxt, lang, stepState = 0) {
+      const w = 440, h = 140, isBM = lang === 'bm', span = 320 / Math.max(1, nums.length - 1);
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto"><rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#bae6fd" stroke-width="2" /><line x1="45" y1="74" x2="395" y2="74" stroke="#0f172a" stroke-width="2.2" />`;
+      nums.forEach((v, i) => {
+        const cx = 60 + i * span;
+        if (i < nums.length - 1 && stepState >= 2) {
+          const nx = 60 + (i + 1) * span;
+          svg += `<path d="M ${cx} 70 Q ${(cx + nx) / 2} 28 ${nx} 70" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3" /><text x="${(cx + nx) / 2}" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0284c7">${jumpTxt}</text>`;
+        }
+        const isQ = v === '?';
+        svg += `<circle cx="${cx}" cy="74" r="${isQ ? 8 : 6}" fill="${isQ ? '#dc2626' : '#0284c7'}" /><text x="${cx}" y="100" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isQ ? '#dc2626' : '#0f172a'}">${v}</text>`;
+      });
+      svg += `<text x="220" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">${isBM ? 'Cari pola bilang menaik atau menurun' : 'Find the counting forward or backward pattern'}</text></svg>`;
+      return svg;
+    }
+
+    function renderM2BoxSVG(linesBM, linesEN, titleBM, titleEN, lang) {
+      const isBM = lang === 'bm', lines = isBM ? linesBM : linesEN;
+      return `<svg viewBox="0 0 440 145" class="w-full max-w-md mx-auto"><rect x="16" y="8" width="408" height="128" rx="14" fill="#ffffff" stroke="#7dd3fc" stroke-width="2" /><text x="220" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">${isBM ? titleBM : titleEN}</text>${lines.map((ln, i) => `<rect x="34" y="${44 + i * 24}" width="372" height="20" rx="6" fill="${i % 2 === 0 ? '#f0f9ff' : '#f8fafc'}" /><text x="220" y="${58 + i * 24}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${ln}</text>`).join('')}</svg>`;
+    }
+
+    // BANK OF 26 UNIQUE SCENARIOS (YEAR 1: 0–100)
+    function makeBlockCard(id, t, o, distractors, priority) {
+      const ans = String(t * 10 + o);
+      return {
+        id, cat: 'blocks', requiresDiagram: true, challengePriority: priority, scratchTemplate: { type: 'place' },
+        bm: {
+          catName: 'Blok Puluh & Sa', prompt: 'Berapakah bilangan blok puluh dan sa yang ditunjukkan di atas?',
+          correctMsg: `Tepat! ${t} puluh (${t * 10}) + ${o} sa = ${ans}.`,
+          m1: [`Langkah 1: Kira batang biru Puluh (10): ada ${t} batang = ${t * 10}.`, `Langkah 2: Kira kiub kuning Sa (1): ada ${o} biji = ${o}.`, `Langkah 3: Gabungkan Puluh dan Sa: ${t * 10} + ${o}.`, `Langkah 4: Jawapan penuh ialah ${ans}.`],
+          m2: [`Langkah 1: Bilang sepuluh-sepuluh sebanyak ${t} kali = ${t * 10}.`, `Langkah 2: Bilang satu-satu sebanyak ${o} kali.`, `Langkah 3: ${t * 10} + ${o} = ${ans}.`, `Langkah 4: Jawapannya ialah ${ans}.`]
+        },
+        en: {
+          catName: 'Tens & Ones Blocks', prompt: 'What number is shown by the tens and ones blocks above?',
+          correctMsg: `Spot on! ${t} tens (${t * 10}) + ${o} ones = ${ans}.`,
+          m1: [`Step 1: Count the blue Tens rods (10): ${t} rods = ${t * 10}.`, `Step 2: Count the amber Ones cubes (1): ${o} cubes = ${o}.`, `Step 3: Combine Tens and Ones: ${t * 10} + ${o}.`, `Step 4: The full answer is ${ans}.`],
+          m2: [`Step 1: Skip-count by tens ${t} times = ${t * 10}.`, `Step 2: Count on by ones ${o} times.`, `Step 3: ${t * 10} + ${o} = ${ans}.`, `Step 4: The answer is ${ans}.`]
+        },
+        ans, distractors: distractors.map(String),
+        renderQ: (lang) => renderTensOnesBlocksSVG(t, o, lang, 0),
+        renderStepM1: (step, lang) => renderTensOnesBlocksSVG(t, o, lang, step),
+        renderStepM2: (step, lang) => renderPlaceTwoColsSVG(Number(ans), step - 1, lang, step)
+      };
+    }
+
+    const FULL_DECK = [
+      makeBlockCard('b1', 2, 5, [52, 24, 35], false),
+      makeBlockCard('b2', 3, 4, [43, 33, 24], false),
+      makeBlockCard('b3', 4, 7, [74, 46, 57], true),
+      makeBlockCard('b4', 6, 0, [6, 16, 61], true),
+      makeBlockCard('b5', 5, 8, [85, 57, 48], true),
+      makeBlockCard('b6', 7, 3, [37, 72, 63], true),
+      makeBlockCard('b7', 8, 9, [98, 79, 88], true),
+      makeBlockCard('b8', 9, 2, [29, 82, 91], true),
+
+      // Reading & Writing 0–100
+      {
+        id: 'w1', cat: 'read', requiresDiagram: true, challengePriority: false, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Membaca Nombor', prompt: 'Apakah angka bagi "tujuh belas"?', correctMsg: 'Betul! Tujuh belas ialah 17.', m1: ['Langkah 1: "Belas" bermaksud 1 puluh.', 'Langkah 2: "Tujuh" bermaksud 7 sa.', 'Langkah 3: 1 puluh + 7 sa = 17.', 'Langkah 4: Elakkan 71 (tujuh puluh satu).'], m2: ['Langkah 1: 10 + 7 = 17.', 'Langkah 2: 71 ialah tujuh puluh satu.', 'Langkah 3: 7 ialah tujuh sahaja.', 'Langkah 4: Jawapannya ialah 17.'] },
+        en: { catName: 'Reading Numbers', prompt: 'What is "seventeen" in numerals?', correctMsg: 'Correct! Seventeen is 17.', m1: ['Step 1: "-teen" means 1 ten.', 'Step 2: "Seven" means 7 ones.', 'Step 3: 1 ten + 7 ones = 17.', 'Step 4: Avoid 71 (seventy-one).'], m2: ['Step 1: 10 + 7 = 17.', 'Step 2: 71 is seventy-one.', 'Step 3: 7 is just seven.', 'Step 4: The answer is 17.'] },
+        ans: '17', distractors: ['71', '70', '7'],
+        renderQ: (lang) => renderWordBannerSVG(lang === 'bm' ? 'tujuh belas' : 'seventeen', lang),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(17, step - 1, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['1 puluh = 10', '7 sa = 7', '10 + 7 = 17'], ['1 ten = 10', '7 ones = 7', '10 + 7 = 17'], 'Cerakinan 17', 'Partitioning 17', lang)
+      },
+      {
+        id: 'w2', cat: 'read', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Menulis Nombor', prompt: 'Bagaimanakah 49 ditulis dalam perkataan?', correctMsg: 'Tepat! 49 ialah empat puluh sembilan.', m1: ['Langkah 1: 4 di rumah Puluh = empat puluh.', 'Langkah 2: 9 di rumah Sa = sembilan.', 'Langkah 3: Gabungkan menjadi empat puluh sembilan.', 'Langkah 4: Jangan terbalik dengan 94!'], m2: ['Langkah 1: 40 + 9 = 49.', 'Langkah 2: 40 = empat puluh, 9 = sembilan.', 'Langkah 3: Jawapan penuh ialah empat puluh sembilan.', 'Langkah 4: Semak huruf p-u-l-u-h.'] },
+        en: { catName: 'Writing Numbers', prompt: 'How is 49 written in words?', correctMsg: 'Spot on! 49 is forty-nine.', m1: ['Step 1: 4 in Tens = forty.', 'Step 2: 9 in Ones = nine.', 'Step 3: Combine into forty-nine.', 'Step 4: Do not swap with 94!'], m2: ['Step 1: 40 + 9 = 49.', 'Step 2: 40 = forty, 9 = nine.', 'Step 3: Full answer is forty-nine.', 'Step 4: Double-check the spelling.'] },
+        ansBM: 'empat puluh sembilan', ansEN: 'forty-nine',
+        distractorsBM: ['sembilan puluh empat', 'empat belas', 'lima puluh sembilan'],
+        distractorsEN: ['ninety-four', 'fourteen', 'fifty-nine'],
+        renderQ: (lang) => renderWordBannerSVG('49', lang),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(49, step - 1, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['40 = empat puluh', '9 = sembilan', '49 = empat puluh sembilan'], ['40 = forty', '9 = nine', '49 = forty-nine'], 'Baca 49', 'Reading 49', lang)
+      },
+      {
+        id: 'w3', cat: 'read', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Membaca Nombor', prompt: 'Pilih angka bagi "lapan puluh enam".', correctMsg: 'Syabas! Lapan puluh (80) + enam (6) = 86.', m1: ['Langkah 1: "Lapan puluh" = 8 di Puluh.', 'Langkah 2: "Enam" = 6 di Sa.', 'Langkah 3: Susun dari kiri: 8, 6.', 'Langkah 4: Angka penuh ialah 86.'], m2: ['Langkah 1: 80 + 6 = 86.', 'Langkah 2: 68 ialah enam puluh lapan (terbalik).', 'Langkah 3: 18 ialah lapan belas.', 'Langkah 4: Jawapannya ialah 86.'] },
+        en: { catName: 'Reading Numbers', prompt: 'Choose the numeral for "eighty-six".', correctMsg: 'Well done! Eighty (80) + six (6) = 86.', m1: ['Step 1: "Eighty" = 8 in Tens.', 'Step 2: "Six" = 6 in Ones.', 'Step 3: Arrange left to right: 8, 6.', 'Step 4: The full numeral is 86.'], m2: ['Step 1: 80 + 6 = 86.', 'Step 2: 68 is sixty-eight (swapped).', 'Step 3: 18 is eighteen.', 'Step 4: The answer is 86.'] },
+        ans: '86', distractors: ['68', '80', '18'],
+        renderQ: (lang) => renderWordBannerSVG(lang === 'bm' ? 'lapan puluh enam' : 'eighty-six', lang),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(86, step - 1, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['80 + 6 = 86', 'Puluh = 8, Sa = 6', 'Jawapan = 86'], ['80 + 6 = 86', 'Tens = 8, Ones = 6', 'Answer = 86'], 'Angka 86', 'Numeral 86', lang)
+      },
+      {
+        id: 'w4', cat: 'read', requiresDiagram: false, challengePriority: false, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Nombor 100', prompt: 'Berapakah bilangan puluh dalam nombor 100?', correctMsg: 'Tepat! 10 batang puluh (10 × 10) bersamaan 100.', m1: ['Langkah 1: Bilang sepuluh-sepuluh hingga 100: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.', 'Langkah 2: Kira berapa kali kita membilang = 10 kali.', 'Langkah 3: Jadi ada 10 puluh dalam 100.', 'Langkah 4: Jawapannya ialah 10 puluh.'], m2: ['Langkah 1: 10 × 10 = 100.', 'Langkah 2: 1 puluh = 10.', 'Langkah 3: 10 puluh = 100.', 'Langkah 4: Pilih 10.'] },
+        en: { catName: 'Number 100', prompt: 'How many tens make 100?', correctMsg: 'Spot on! 10 tens (10 × 10) equal 100.', m1: ['Step 1: Count in tens to 100: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.', 'Step 2: Count how many tens we counted = 10.', 'Step 3: So 10 tens make 100.', 'Step 4: The answer is 10.'], m2: ['Step 1: 10 × 10 = 100.', 'Step 2: 1 ten = 10.', 'Step 3: 10 tens = 100.', 'Step 4: Choose 10.'] },
+        ans: '10', distractors: ['1', '100', '5'],
+        renderQ: (lang) => renderTensOnesBlocksSVG(10, 0, lang, 0),
+        renderStepM1: (step, lang) => renderTensOnesBlocksSVG(10, 0, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['10, 20, 30, 40, 50...', '60, 70, 80, 90, 100', 'Jumlah = 10 puluh'], ['10, 20, 30, 40, 50...', '60, 70, 80, 90, 100', 'Total = 10 tens'], 'Bilang Sepuluh-Sepuluh', 'Count in Tens', lang)
+      },
+
+      // Place Value & Digit Value
+      {
+        id: 'pv1', cat: 'place', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Nilai Tempat', prompt: 'Apakah NILAI TEMPAT bagi digit 6 dalam nombor 63?', correctMsg: 'Betul! Digit 6 berada di rumah Puluh.', m1: ['Langkah 1: Lihat jadual Puluh | Sa di atas.', 'Langkah 2: Digit 3 di kanan ialah Sa; digit 6 di kiri ialah Puluh.', 'Langkah 3: Nilai Tempat ditulis dalam perkataan.', 'Langkah 4: Jawapannya ialah Puluh.'], m2: ['Langkah 1: 63 = 60 + 3.', 'Langkah 2: 60 ialah Nilai Digit; Puluh ialah Nilai Tempat.', 'Langkah 3: Jangan pilih 60.', 'Langkah 4: Pilih Puluh.'] },
+        en: { catName: 'Place Value', prompt: 'What is the PLACE VALUE of digit 6 in 63?', correctMsg: 'Correct! Digit 6 is in the Tens place.', m1: ['Step 1: Look at the Tens | Ones chart above.', 'Step 2: 3 on the right is Ones; 6 on the left is Tens.', 'Step 3: Place Value is written as a word.', 'Step 4: The answer is Tens.'], m2: ['Step 1: 63 = 60 + 3.', 'Step 2: 60 is Digit Value; Tens is Place Value.', 'Step 3: Do not pick 60.', 'Step 4: Choose Tens.'] },
+        ansBM: 'Puluh', ansEN: 'Tens', distractorsBM: ['60', 'Sa', '6'], distractorsEN: ['60', 'Ones', '6'],
+        renderQ: (lang) => renderPlaceTwoColsSVG(63, 0, lang, 0),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(63, 0, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['Nilai Tempat = Perkataan (Puluh)', 'Nilai Digit = Angka (60)', 'Jawapan = Puluh'], ['Place Value = Word (Tens)', 'Digit Value = Number (60)', 'Answer = Tens'], 'Beza Nilai Tempat & Digit', 'Place vs Digit Value', lang)
+      },
+      {
+        id: 'pv2', cat: 'place', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Nilai Digit', prompt: 'Apakah NILAI DIGIT bagi digit 7 dalam nombor 75?', correctMsg: 'Syabas! Digit 7 di rumah Puluh bernilai 70.', m1: ['Langkah 1: Digit 7 yang disorot merah terletak di rumah Puluh.', 'Langkah 2: 7 puluh bersamaan 70.', 'Langkah 3: Nilai Digit ditulis dalam bentuk angka.', 'Langkah 4: Jawapannya ialah 70.'], m2: ['Langkah 1: Cerakinkan 75 = 70 + 5.', 'Langkah 2: Nilai bagi 7 ialah 70.', 'Langkah 3: "Puluh" ialah nilai tempat, bukan nilai digit.', 'Langkah 4: Pilih 70.'] },
+        en: { catName: 'Digit Value', prompt: 'What is the DIGIT VALUE of digit 7 in 75?', correctMsg: 'Well done! Digit 7 in the Tens place equals 70.', m1: ['Step 1: The red-highlighted digit 7 is in the Tens place.', 'Step 2: 7 tens equals 70.', 'Step 3: Digit Value is written as a number.', 'Step 4: The answer is 70.'], m2: ['Step 1: Partition 75 = 70 + 5.', 'Step 2: The value for 7 is 70.', 'Step 3: "Tens" is the place value, not digit value.', 'Step 4: Choose 70.'] },
+        ans: '70', distractors: ['7', '5', 'Puluh'],
+        renderQ: (lang) => renderPlaceTwoColsSVG(75, 0, lang, 0),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(75, 0, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['75 = 70 + 5', 'Nilai Digit 7 = 70', 'Jawapan = 70'], ['75 = 70 + 5', 'Digit Value of 7 = 70', 'Answer = 70'], 'Cerakinan Nilai Digit', 'Digit Value Expansion', lang)
+      },
+      {
+        id: 'pv3', cat: 'place', requiresDiagram: true, challengePriority: false, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Nilai Tempat', prompt: 'Apakah NILAI TEMPAT bagi digit 9 dalam nombor 29?', correctMsg: 'Tepat! Digit 9 berada di rumah Sa.', m1: ['Langkah 1: Digit 9 terletak di sebelah kanan sekali.', 'Langkah 2: Lajur kanan sekali ialah rumah Sa.', 'Langkah 3: Jadi nilai tempat bagi 9 ialah Sa.', 'Langkah 4: Jawapannya ialah Sa.'], m2: ['Langkah 1: 29 = 20 + 9.', 'Langkah 2: 2 = Puluh, 9 = Sa.', 'Langkah 3: Nilai tempatnya ialah Sa.', 'Langkah 4: Pilih Sa.'] },
+        en: { catName: 'Place Value', prompt: 'What is the PLACE VALUE of digit 9 in 29?', correctMsg: 'Spot on! Digit 9 is in the Ones place.', m1: ['Step 1: Digit 9 is on the far right.', 'Step 2: The far-right column is the Ones place.', 'Step 3: So the place value of 9 is Ones.', 'Step 4: The answer is Ones.'], m2: ['Step 1: 29 = 20 + 9.', 'Step 2: 2 = Tens, 9 = Ones.', 'Step 3: Its place value is Ones.', 'Step 4: Choose Ones.'] },
+        ansBM: 'Sa', ansEN: 'Ones', distractorsBM: ['Puluh', '9', '20'], distractorsEN: ['Tens', '9', '20'],
+        renderQ: (lang) => renderPlaceTwoColsSVG(29, 1, lang, 0),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(29, 1, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['Kiri = Puluh (2)', 'Kanan = Sa (9)', 'Jawapan = Sa'], ['Left = Tens (2)', 'Right = Ones (9)', 'Answer = Ones'], 'Rumah Puluh & Sa', 'Tens & Ones', lang)
+      },
+      {
+        id: 'pv4', cat: 'place', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Nilai Digit', prompt: 'Apakah NILAI DIGIT bagi digit 0 dalam nombor 40?', correctMsg: 'Hebat! Nilai digit bagi 0 sentiasa 0.', m1: ['Langkah 1: Digit 0 berada di rumah Sa.', 'Langkah 2: 0 sa bermaksud tiada sebarang unit.', 'Langkah 3: Maka nilai digitnya ialah 0.', 'Langkah 4: Jangan terkeliru dengan 10 atau 40!'], m2: ['Langkah 1: 40 = 40 + 0.', 'Langkah 2: Nilai bagi digit 0 ialah 0.', 'Langkah 3: Jawapannya ialah 0.', 'Langkah 4: Pilih 0.'] },
+        en: { catName: 'Digit Value', prompt: 'What is the DIGIT VALUE of digit 0 in 40?', correctMsg: 'Awesome! The digit value of 0 is always 0.', m1: ['Step 1: Digit 0 is in the Ones place.', 'Step 2: 0 ones means zero units.', 'Step 3: So its digit value is 0.', 'Step 4: Do not confuse with 10 or 40!'], m2: ['Step 1: 40 = 40 + 0.', 'Step 2: The value for digit 0 is 0.', 'Step 3: The answer is 0.', 'Step 4: Choose 0.'] },
+        ans: '0', distractors: ['10', '40', '4'],
+        renderQ: (lang) => renderPlaceTwoColsSVG(40, 1, lang, 0),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(40, 1, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['40 = 40 + 0', 'Sifar sentiasa bernilai 0', 'Jawapan = 0'], ['40 = 40 + 0', 'Zero always equals 0', 'Answer = 0'], 'Hukum Digit 0', 'Zero Digit Rule', lang)
+      },
+
+      // Partition, Compare & Patterns (0–100)
+      {
+        id: 'p1', cat: 'partition', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Cerakinan Nombor', prompt: '50 + [ ? ] = 58. Apakah nombor di dalam petak kosong?', correctMsg: 'Betul! 50 + 8 = 58.', m1: ['Langkah 1: 58 terdiri daripada 5 puluh (50) dan 8 sa (8).', 'Langkah 2: 50 sudah ditulis di depan.', 'Langkah 3: Jadi bahagian yang hilang ialah rumah Sa = 8.', 'Langkah 4: 50 + 8 = 58.'], m2: ['Langkah 1: Bilang menaik dari 50 ke 58.', 'Langkah 2: 51, 52, 53, 54, 55, 56, 57, 58 (8 langkah).', 'Langkah 3: Jawapan = 8.', 'Langkah 4: Semak: 50 + 8 = 58 ✓.'] },
+        en: { catName: 'Number Partitioning', prompt: '50 + [ ? ] = 58. What number goes in the box?', correctMsg: 'Correct! 50 + 8 = 58.', m1: ['Step 1: 58 consists of 5 tens (50) and 8 ones (8).', 'Step 2: 50 is already written first.', 'Step 3: So the missing part is Ones = 8.', 'Step 4: 50 + 8 = 58.'], m2: ['Step 1: Count on from 50 to 58.', 'Step 2: 51, 52, 53, 54, 55, 56, 57, 58 (8 steps).', 'Step 3: Answer = 8.', 'Step 4: Check: 50 + 8 = 58 ✓.'] },
+        ans: '8', distractors: ['80', '5', '18'],
+        renderQ: (lang) => renderWordBannerSVG('50 + [ ? ] = 58', lang),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(58, 1, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['58 = 50 + 8', 'Puluh = 50', 'Sa = 8'], ['58 = 50 + 8', 'Tens = 50', 'Ones = 8'], 'Cerakinan 58', 'Partitioning 58', lang)
+      },
+      {
+        id: 'p2', cat: 'partition', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Cerakinan Nombor', prompt: 'Apakah nombor bagi "7 sa + 3 puluh"?', correctMsg: 'Syabas! 3 puluh (30) + 7 sa (7) = 37.', m1: ['Langkah 1: Awas! Sa ditulis dahulu sebelum Puluh.', 'Langkah 2: Masukkan ke lajur betul: Puluh = 3, Sa = 7.', 'Langkah 3: Baca dari Puluh ke Sa: 37.', 'Langkah 4: Elakkan 73!'], m2: ['Langkah 1: 3 puluh = 30, 7 sa = 7.', 'Langkah 2: 30 + 7 = 37.', 'Langkah 3: Susunan: 37.', 'Langkah 4: Pilih 37.'] },
+        en: { catName: 'Number Partitioning', prompt: 'What number equals "7 ones + 3 tens"?', correctMsg: 'Well done! 3 tens (30) + 7 ones (7) = 37.', m1: ['Step 1: Watch out! Ones is written before Tens.', 'Step 2: Put in the true columns: Tens = 3, Ones = 7.', 'Step 3: Read from Tens to Ones: 37.', 'Step 4: Avoid 73!'], m2: ['Step 1: 3 tens = 30, 7 ones = 7.', 'Step 2: 30 + 7 = 37.', 'Step 3: Combine: 37.', 'Step 4: Choose 37.'] },
+        ans: '37', distractors: ['73', '10', '30'],
+        renderQ: (lang) => renderWordBannerSVG(lang === 'bm' ? '7 sa + 3 puluh = ?' : '7 ones + 3 tens = ?', lang),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(37, 0, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['3 puluh = 30', '7 sa = 7', '30 + 7 = 37'], ['3 tens = 30', '7 ones = 7', '30 + 7 = 37'], 'Susun Semula Puluh & Sa', 'Reorder Tens & Ones', lang)
+      },
+      {
+        id: 'c1', cat: 'compare', requiresDiagram: false, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Banding Nombor', prompt: 'Nombor manakah yang PALING BESAR: 48, 84, 39, 75?', correctMsg: 'Tepat! 84 ada 8 puluh, paling besar antara semua.', m1: ['Langkah 1: Bandingkan digit Puluh bagi setiap nombor.', 'Langkah 2: 48 (4 puluh), 84 (8 puluh), 39 (3 puluh), 75 (7 puluh).', 'Langkah 3: 8 puluh paling besar.', 'Langkah 4: Maka nombor paling besar ialah 84.'], m2: ['Langkah 1: Susun daripada kecil ke besar.', 'Langkah 2: 39 < 48 < 75 < 84.', 'Langkah 3: Nombor paling kanan ialah 84.', 'Langkah 4: Pilih 84.'] },
+        en: { catName: 'Comparing Numbers', prompt: 'Which number is the LARGEST: 48, 84, 39, 75?', correctMsg: 'Spot on! 84 has 8 tens, the largest of all.', m1: ['Step 1: Compare the Tens digit of each number.', 'Step 2: 48 (4 tens), 84 (8 tens), 39 (3 tens), 75 (7 tens).', 'Step 3: 8 tens is the biggest.', 'Step 4: So the largest number is 84.'], m2: ['Step 1: Order from smallest to largest.', 'Step 2: 39 < 48 < 75 < 84.', 'Step 3: The rightmost number is 84.', 'Step 4: Choose 84.'] },
+        ans: '84', distractors: ['75', '48', '39'],
+        renderQ: (lang) => renderWordBannerSVG('48  •  84  •  39  •  75', lang),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(84, 0, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['39 < 48 < 75 < 84', '8 puluh > 7 puluh', 'Paling besar = 84'], ['39 < 48 < 75 < 84', '8 tens > 7 tens', 'Largest = 84'], 'Banding Digit Puluh', 'Compare Tens Digits', lang)
+      },
+      {
+        id: 'c2', cat: 'compare', requiresDiagram: false, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Susun Nombor', prompt: 'Susun 62, 26, 51, 15 dalam tertib MENAIK (kecil ke besar).', correctMsg: 'Hebat! Tertib menaik ialah 15, 26, 51, 62.', m1: ['Langkah 1: Tertib MENAIK bermula dari paling kecil.', 'Langkah 2: Bandingkan Puluh: 15 (1 puluh) paling kecil.', 'Langkah 3: Diikuti 26 (2 puluh), 51 (5 puluh), dan 62 (6 puluh).', 'Langkah 4: Susunan penuh = 15, 26, 51, 62.'], m2: ['Langkah 1: 15 < 26 < 51 < 62.', 'Langkah 2: Pastikan bermula dengan 15 dan berakhir dengan 62.', 'Langkah 3: Jawapannya ialah 15, 26, 51, 62.', 'Langkah 4: Semak semula.'] },
+        en: { catName: 'Ordering Numbers', prompt: 'Arrange 62, 26, 51, 15 in ASCENDING order (smallest to largest).', correctMsg: 'Awesome! Ascending order is 15, 26, 51, 62.', m1: ['Step 1: ASCENDING order starts from the smallest.', 'Step 2: Compare Tens: 15 (1 ten) is smallest.', 'Step 3: Followed by 26 (2 tens), 51 (5 tens), and 62 (6 tens).', 'Step 4: Full order = 15, 26, 51, 62.'], m2: ['Step 1: 15 < 26 < 51 < 62.', 'Step 2: Make sure it starts with 15 and ends with 62.', 'Step 3: The answer is 15, 26, 51, 62.', 'Step 4: Double-check.'] },
+        ans: '15, 26, 51, 62', distractors: ['62, 51, 26, 15', '15, 51, 26, 62', '26, 15, 51, 62'],
+        renderQ: (lang) => renderWordBannerSVG('62  •  26  •  51  •  15', lang),
+        renderStepM1: (step, lang) => renderPlaceTwoColsSVG(15, 0, lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['Kecil → Besar (Menaik)', '15 < 26 < 51 < 62', '15, 26, 51, 62'], ['Smallest → Largest (Ascending)', '15 < 26 < 51 < 62', '15, 26, 51, 62'], 'Tertib Menaik', 'Ascending Order', lang)
+      },
+      {
+        id: 's1', cat: 'sequence', requiresDiagram: true, challengePriority: false, scratchTemplate: { type: 'pattern' },
+        bm: { catName: 'Pola Nombor (+2)', prompt: 'Lengkapkan pola: 12, 14, [ ? ], 18.', correctMsg: 'Betul! Bilang dua-dua (+2): 14 + 2 = 16.', m1: ['Langkah 1: 12 ke 14 bertambah 2 (+2).', 'Langkah 2: Tambah 2 kepada 14: 14 + 2 = 16.', 'Langkah 3: Semak: 16 + 2 = 18 ✓.', 'Langkah 4: Jawapannya ialah 16.'], m2: ['Langkah 1: Bilang dua-dua: 12, 14, 16, 18.', 'Langkah 2: Digit sa: 2, 4, 6, 8.', 'Langkah 3: Nombor yang hilang ialah 16.', 'Langkah 4: Pilih 16.'] },
+        en: { catName: 'Number Pattern (+2)', prompt: 'Complete the pattern: 12, 14, [ ? ], 18.', correctMsg: 'Correct! Count in 2s (+2): 14 + 2 = 16.', m1: ['Step 1: 12 to 14 adds 2 (+2).', 'Step 2: Add 2 to 14: 14 + 2 = 16.', 'Step 3: Check: 16 + 2 = 18 ✓.', 'Step 4: The answer is 16.'], m2: ['Step 1: Skip-count by 2s: 12, 14, 16, 18.', 'Step 2: Ones digits: 2, 4, 6, 8.', 'Step 3: Missing number is 16.', 'Step 4: Choose 16.'] },
+        ans: '16', distractors: ['15', '17', '20'],
+        renderQ: (lang) => renderSeqLineSVG([12, 14, '?', 18], '+2', lang, 0),
+        renderStepM1: (step, lang) => renderSeqLineSVG([12, 14, step >= 3 ? 16 : '?', 18], '+2', lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['12 → 14 (+2)', '14 + 2 = 16', '16 + 2 = 18 ✓'], ['12 → 14 (+2)', '14 + 2 = 16', '16 + 2 = 18 ✓'], 'Pola Tambah 2', 'Add-2 Pattern', lang)
+      },
+      {
+        id: 's2', cat: 'sequence', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'pattern' },
+        bm: { catName: 'Pola Nombor (+5)', prompt: 'Apakah nombor di dalam petak kosong: 25, 30, [ ? ], 40?', correctMsg: 'Syabas! Bilang lima-lima (+5): 30 + 5 = 35.', m1: ['Langkah 1: 25 ke 30 bertambah 5 (+5).', 'Langkah 2: Tambah 5 kepada 30: 30 + 5 = 35.', 'Langkah 3: Semak: 35 + 5 = 40 ✓.', 'Langkah 4: Jawapannya ialah 35.'], m2: ['Langkah 1: Bilang lima-lima: 25, 30, 35, 40.', 'Langkah 2: Hujung digit bertukar 5, 0, 5, 0.', 'Langkah 3: Jawapan = 35.', 'Langkah 4: Pilih 35.'] },
+        en: { catName: 'Number Pattern (+5)', prompt: 'What goes in the box: 25, 30, [ ? ], 40?', correctMsg: 'Well done! Count in 5s (+5): 30 + 5 = 35.', m1: ['Step 1: 25 to 30 adds 5 (+5).', 'Step 2: Add 5 to 30: 30 + 5 = 35.', 'Step 3: Check: 35 + 5 = 40 ✓.', 'Step 4: The answer is 35.'], m2: ['Step 1: Skip-count by 5s: 25, 30, 35, 40.', 'Step 2: Ending digits alternate 5, 0, 5, 0.', 'Step 3: Answer = 35.', 'Step 4: Choose 35.'] },
+        ans: '35', distractors: ['31', '32', '45'],
+        renderQ: (lang) => renderSeqLineSVG([25, 30, '?', 40], '+5', lang, 0),
+        renderStepM1: (step, lang) => renderSeqLineSVG([25, 30, step >= 3 ? 35 : '?', 40], '+5', lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['25 → 30 (+5)', '30 + 5 = 35', '35 + 5 = 40 ✓'], ['25 → 30 (+5)', '30 + 5 = 35', '35 + 5 = 40 ✓'], 'Pola Tambah 5', 'Add-5 Pattern', lang)
+      },
+      {
+        id: 's3', cat: 'sequence', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'pattern' },
+        bm: { catName: 'Pola Menurun (−10)', prompt: 'Lengkapkan pola menurun: 80, 70, 60, [ ? ].', correctMsg: 'Tepat! Pola berkurang sepuluh-sepuluh (−10): 60 − 10 = 50.', m1: ['Langkah 1: Nombor menurun dari 80 → 70 → 60.', 'Langkah 2: Beza setiap langkah ialah −10.', 'Langkah 3: Tolak 10 daripada 60: 60 − 10 = 50.', 'Langkah 4: Jawapannya ialah 50.'], m2: ['Langkah 1: Bilang menurun sepuluh-sepuluh: 80, 70, 60, 50.', 'Langkah 2: Digit Puluh turun 8, 7, 6, 5.', 'Langkah 3: Sa kekal 0.', 'Langkah 4: Pilih 50.'] },
+        en: { catName: 'Decreasing Pattern (−10)', prompt: 'Complete the decreasing pattern: 80, 70, 60, [ ? ].', correctMsg: 'Spot on! Counting back by tens (−10): 60 − 10 = 50.', m1: ['Step 1: Numbers decrease from 80 → 70 → 60.', 'Step 2: Each step is −10.', 'Step 3: Subtract 10 from 60: 60 − 10 = 50.', 'Step 4: The answer is 50.'], m2: ['Step 1: Count back in tens: 80, 70, 60, 50.', 'Step 2: Tens digit goes down 8, 7, 6, 5.', 'Step 3: Ones stays 0.', 'Step 4: Choose 50.'] },
+        ans: '50', distractors: ['70', '40', '55'],
+        renderQ: (lang) => renderSeqLineSVG([80, 70, 60, '?'], '−10', lang, 0),
+        renderStepM1: (step, lang) => renderSeqLineSVG([80, 70, 60, step >= 3 ? 50 : '?'], '−10', lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['80 → 70 → 60 (−10)', '60 − 10 = 50', 'Jawapan = 50'], ['80 → 70 → 60 (−10)', '60 − 10 = 50', 'Answer = 50'], 'Bilang Menurun 10', 'Count Back 10', lang)
+      },
+      {
+        id: 's4', cat: 'sequence', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'pattern' },
+        bm: { catName: 'Pola Nombor (+4)', prompt: 'Apakah nombor seterusnya: 4, 8, 12, [ ? ]?', correctMsg: 'Hebat! Pola bertambah empat-empat (+4): 12 + 4 = 16.', m1: ['Langkah 1: Cari beza 8 − 4 = +4.', 'Langkah 2: Semak 8 + 4 = 12 ✓.', 'Langkah 3: Tambah 4 kepada 12: 12 + 4 = 16.', 'Langkah 4: Jawapannya ialah 16.'], m2: ['Langkah 1: Bilang empat-empat: 4, 8, 12, 16.', 'Langkah 2: Guna jari tambah 4 dari 12: 13, 14, 15, 16.', 'Langkah 3: Jawapan = 16.', 'Langkah 4: Pilih 16.'] },
+        en: { catName: 'Number Pattern (+4)', prompt: 'What is the next number: 4, 8, 12, [ ? ]?', correctMsg: 'Awesome! The pattern adds 4 each step: 12 + 4 = 16.', m1: ['Step 1: Find the jump: 8 − 4 = +4.', 'Step 2: Check 8 + 4 = 12 ✓.', 'Step 3: Add 4 to 12: 12 + 4 = 16.', 'Step 4: The answer is 16.'], m2: ['Step 1: Count in fours: 4, 8, 12, 16.', 'Step 2: Count on 4 from 12: 13, 14, 15, 16.', 'Step 3: Answer = 16.', 'Step 4: Choose 16.'] },
+        ans: '16', distractors: ['14', '15', '20'],
+        renderQ: (lang) => renderSeqLineSVG([4, 8, 12, '?'], '+4', lang, 0),
+        renderStepM1: (step, lang) => renderSeqLineSVG([4, 8, 12, step >= 3 ? 16 : '?'], '+4', lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['4 → 8 → 12 (+4)', '12 + 4 = 16', 'Jawapan = 16'], ['4 → 8 → 12 (+4)', '12 + 4 = 16', 'Answer = 16'], 'Pola Tambah 4', 'Add-4 Pattern', lang)
+      },
+      {
+        id: 's5', cat: 'sequence', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'pattern' },
+        bm: { catName: 'Pola Nombor (+10)', prompt: 'Lengkapkan pola: 23, 33, [ ? ], 53.', correctMsg: 'Tepat! Bertambah sepuluh-sepuluh (+10): 33 + 10 = 43.', m1: ['Langkah 1: Bandingkan 23 dan 33 — digit Puluh naik 1 (+10), digit Sa kekal 3.', 'Langkah 2: Tambah 10 kepada 33: 33 + 10 = 43.', 'Langkah 3: Semak: 43 + 10 = 53 ✓.', 'Langkah 4: Jawapannya ialah 43.'], m2: ['Langkah 1: Puluh: 2, 3, [4], 5.', 'Langkah 2: Sa kekal 3.', 'Langkah 3: Gabungkan menjadi 43.', 'Langkah 4: Pilih 43.'] },
+        en: { catName: 'Number Pattern (+10)', prompt: 'Complete the pattern: 23, 33, [ ? ], 53.', correctMsg: 'Spot on! Adding tens (+10): 33 + 10 = 43.', m1: ['Step 1: Compare 23 and 33 — Tens rises by 1 (+10), Ones stays 3.', 'Step 2: Add 10 to 33: 33 + 10 = 43.', 'Step 3: Check: 43 + 10 = 53 ✓.', 'Step 4: The answer is 43.'], m2: ['Step 1: Tens: 2, 3, [4], 5.', 'Step 2: Ones stays 3.', 'Step 3: Combine into 43.', 'Step 4: Choose 43.'] },
+        ans: '43', distractors: ['34', '40', '44'],
+        renderQ: (lang) => renderSeqLineSVG([23, 33, '?', 53], '+10', lang, 0),
+        renderStepM1: (step, lang) => renderSeqLineSVG([23, 33, step >= 3 ? 43 : '?', 53], '+10', lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['23 → 33 (+10)', '33 + 10 = 43', '43 + 10 = 53 ✓'], ['23 → 33 (+10)', '33 + 10 = 43', '43 + 10 = 53 ✓'], 'Tambah 10 pada Puluh', 'Add 10 to Tens', lang)
+      },
+      {
+        id: 's6', cat: 'sequence', requiresDiagram: true, challengePriority: false, scratchTemplate: { type: 'pattern' },
+        bm: { catName: 'Pola Nombor (−1)', prompt: 'Apakah nombor sebelum 60: 62, 61, 60, [ ? ]?', correctMsg: 'Betul! Bilang menurun satu-satu (−1): 60 − 1 = 59.', m1: ['Langkah 1: Pola ini berkurang satu-satu (−1).', 'Langkah 2: 62 → 61 → 60.', 'Langkah 3: Tolak 1 daripada 60: 60 − 1 = 59.', 'Langkah 4: Jawapannya ialah 59.'], m2: ['Langkah 1: Nombor tepat sebelum 60 ialah 59.', 'Langkah 2: Semak: 59 + 1 = 60 ✓.', 'Langkah 3: Elakkan 69!', 'Langkah 4: Pilih 59.'] },
+        en: { catName: 'Decreasing Pattern (−1)', prompt: 'What comes next counting back: 62, 61, 60, [ ? ]?', correctMsg: 'Correct! Counting back by ones (−1): 60 − 1 = 59.', m1: ['Step 1: This pattern decreases by ones (−1).', 'Step 2: 62 → 61 → 60.', 'Step 3: Subtract 1 from 60: 60 − 1 = 59.', 'Step 4: The answer is 59.'], m2: ['Step 1: The number right before 60 is 59.', 'Step 2: Check: 59 + 1 = 60 ✓.', 'Step 3: Avoid 69!', 'Step 4: Choose 59.'] },
+        ans: '59', distractors: ['69', '50', '61'],
+        renderQ: (lang) => renderSeqLineSVG([62, 61, 60, '?'], '−1', lang, 0),
+        renderStepM1: (step, lang) => renderSeqLineSVG([62, 61, 60, step >= 3 ? 59 : '?'], '−1', lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['62 → 61 → 60 (−1)', '60 − 1 = 59', 'Jawapan = 59'], ['62 → 61 → 60 (−1)', '60 − 1 = 59', 'Answer = 59'], 'Bilang Menurun 1', 'Count Back 1', lang)
+      },
+      {
+        id: 's7', cat: 'sequence', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'pattern' },
+        bm: { catName: 'Pola Nombor (+10)', prompt: 'Bilang menaik sepuluh-sepuluh dari 18: 18, 28, 38, [ ? ].', correctMsg: 'Syabas! 38 + 10 = 48.', m1: ['Langkah 1: Setiap langkah bertambah 10 (+10).', 'Langkah 2: Digit Sa kekal 8.', 'Langkah 3: Digit Puluh naik: 1 → 2 → 3 → 4.', 'Langkah 4: Jawapannya ialah 48.'], m2: ['Langkah 1: 38 + 10 = 48.', 'Langkah 2: Semak urutan: 18, 28, 38, 48.', 'Langkah 3: Jangan tambah pada Sa (+1 → 39 salah).', 'Langkah 4: Pilih 48.'] },
+        en: { catName: 'Number Pattern (+10)', prompt: 'Count on in tens from 18: 18, 28, 38, [ ? ].', correctMsg: 'Well done! 38 + 10 = 48.', m1: ['Step 1: Each step adds 10 (+10).', 'Step 2: The Ones digit stays 8.', 'Step 3: The Tens digit goes up: 1 → 2 → 3 → 4.', 'Step 4: The answer is 48.'], m2: ['Step 1: 38 + 10 = 48.', 'Step 2: Check sequence: 18, 28, 38, 48.', 'Step 3: Do not add to Ones (+1 → 39 is wrong).', 'Step 4: Choose 48.'] },
+        ans: '48', distractors: ['39', '40', '58'],
+        renderQ: (lang) => renderSeqLineSVG([18, 28, 38, '?'], '+10', lang, 0),
+        renderStepM1: (step, lang) => renderSeqLineSVG([18, 28, 38, step >= 3 ? 48 : '?'], '+10', lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['18 → 28 → 38 (+10)', '38 + 10 = 48', 'Jawapan = 48'], ['18 → 28 → 38 (+10)', '38 + 10 = 48', 'Answer = 48'], 'Pola Tambah 10', 'Add-10 Pattern', lang)
+      },
+      {
+        id: 'c3', cat: 'compare', requiresDiagram: false, challengePriority: true, scratchTemplate: { type: 'place' },
+        bm: { catName: 'Banding Nombor', prompt: 'Nombor manakah lebih kecil daripada 52 tetapi lebih besar daripada 46?', correctMsg: 'Tepat! 49 berada di antara 46 dan 52.', m1: ['Langkah 1: Cari nombor di antara 46 dan 52 (iaitu 47, 48, 49, 50, 51).', 'Langkah 2: Uji pilihan: 45 (< 46), 53 (> 52), 58 (> 52).', 'Langkah 3: Hanya 49 terletak di antara 46 dan 52.', 'Langkah 4: Jawapannya ialah 49.'], m2: ['Langkah 1: 46 < [ ? ] < 52.', 'Langkah 2: 46 < 49 < 52 ✓.', 'Langkah 3: Singkirkan nombor < 46 atau > 52.', 'Langkah 4: Pilih 49.'] },
+        en: { catName: 'Comparing Numbers', prompt: 'Which number is smaller than 52 but greater than 46?', correctMsg: 'Spot on! 49 lies between 46 and 52.', m1: ['Step 1: Look for numbers between 46 and 52 (47, 48, 49, 50, 51).', 'Step 2: Test choices: 45 (< 46), 53 (> 52), 58 (> 52).', 'Step 3: Only 49 lies between 46 and 52.', 'Step 4: The answer is 49.'], m2: ['Step 1: 46 < [ ? ] < 52.', 'Step 2: 46 < 49 < 52 ✓.', 'Step 3: Eliminate numbers < 46 or > 52.', 'Step 4: Choose 49.'] },
+        ans: '49', distractors: ['45', '53', '58'],
+        renderQ: (lang) => renderWordBannerSVG('46  <  [ ? ]  <  52', lang),
+        renderStepM1: (step, lang) => renderSeqLineSVG([46, 48, 49, 52], '', lang, step),
+        renderStepM2: (step, lang) => renderM2BoxSVG(['Julat: 47, 48, 49, 50, 51', '46 < 49 < 52 ✓', 'Jawapan = 49'], ['Range: 47, 48, 49, 50, 51', '46 < 49 < 52 ✓', 'Answer = 49'], 'Nombor Antara 46 & 52', 'Between 46 & 52', lang)
+      }
+    ];
+
+    function fisherYatesShuffle(arr) { const c = [...arr]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+    function buildUniqueOptions(card) {
+      const cBM = card.ansBM || card.ans, cEN = card.ansEN || card.ans, dBM = card.distractorsBM || card.distractors || [], dEN = card.distractorsEN || card.distractors || [];
+      const sBM = new Set([cBM]), sEN = new Set([cEN]), pool = [{ bm: cBM, en: cEN, isCorrect: true }];
+      for (let i = 0; i < dBM.length; i++) {
+        const b = dBM[i], e = dEN[i] || b;
+        if (!sBM.has(b) && !sEN.has(e) && pool.length < 4) { sBM.add(b); sEN.add(e); pool.push({ bm: b, en: e, isCorrect: false }); }
+      }
+      let sh = fisherYatesShuffle(pool), n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const f = prevCorrectPositions[n - 1], ci = sh.findIndex(o => o.isCorrect);
+        if (ci === f && sh.length > 1) { const sw = safeIndex(ci + 1, sh.length); [sh[ci], sh[sw]] = [sh[sw], sh[ci]]; }
+      }
+      prevCorrectPositions.push(sh.findIndex(o => o.isCorrect));
+      return sh;
+    }
+
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers(); closeCorrectionModal(); closeNotesModal();
+      score = 0; currentIdx = 0; answersHistory = []; prevCorrectPositions = []; sessionStartTime = Date.now();
+      let pool = currentMode === 'challenge'
+        ? fisherYatesShuffle([...fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority)), ...fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority))].slice(0, 20))
+        : fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      sessionDeck = pool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const qs = document.getElementById('quizSection'), rs = document.getElementById('resultSection');
+      if (qs) qs.classList.remove('hidden'); if (rs) rs.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+    function switchMode(mode) { if (currentMode === mode) return; clearChallengeTimer(); clearAllModalTimers(); currentMode = mode; initQuiz(); }
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm'; localStorage.setItem('ds_lang', currentLang); updateStaticUIText();
+      const qs = document.getElementById('quizSection');
+      if (qs && !qs.classList.contains('hidden')) renderQuestion(true); else renderResultScreen();
+      const nm = document.getElementById('notesModal'); if (nm && !nm.classList.contains('hidden')) renderNotesContent();
+      const cm = document.getElementById('correctionModal'); if (cm && !cm.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      const bBM = document.getElementById('btnLangBM'), bEN = document.getElementById('btnLangEN');
+      if (bBM) bBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200';
+      if (bEN) bEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 1: Nombor Bulat hingga 100' : 'Year 1 Maths Quiz: Whole Numbers up to 100');
+      setText('hdrSub', isBM ? 'KSSR Semakan Tahun 1 • Bab 1: Bilang Objek, Nilai Tempat, Cerakinan & Pola' : 'KSSR Revised Year 1 • Chapter 1: Counting, Place Value, Partition & Patterns');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 1 • KSSR SEMAKAN' : 'YEAR 1 MATHEMATICS • KSSR REVISED');
+      setText('heroHeading', isBM ? 'Jom Belajar Nombor Bulat hingga 100!' : "Let's Learn Whole Numbers up to 100!");
+      setText('heroDesc', isBM ? 'Bilang blok puluh dan sa, kenal pasti nilai tempat dan nilai digit, bandingkan nombor, serta lengkapkan pola nombor hingga 100!' : 'Count tens and ones blocks, identify place and digit value, compare numbers, and complete number patterns up to 100!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const bn = document.getElementById('btnNotes'), tb = document.getElementById('challengeTimerBadge'), bp = document.getElementById('btnModePractice'), bc = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (bp) bp.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white';
+        if (bc) bc.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50';
+        if (bn) { bn.disabled = false; bn.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; bn.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (tb) tb.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (bp) bp.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50';
+        if (bc) bc.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (bn) { bn.disabled = true; bn.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; bn.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (tb) tb.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Puluh | Sa & Pola)' : '✏️ Scratchpad (Tens | Ones & Patterns)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+    }
+
+    function renderProgressStrip() {
+      const s = document.getElementById('progressStrip'); if (!s) return; s.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const d = document.createElement('div'), a = answersHistory.find(x => x.qIndex === i);
+        d.className = 'h-2.5 rounded-full transition-all ' + (a ? (a.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-sky-100'));
+        s.appendChild(d);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)]; if (!card) return;
+      const isBM = currentLang === 'bm', content = isBM ? card.bm : card.en, ex = answersHistory.find(a => a.qIndex === currentIdx);
+      updateStaticUIText(); renderProgressStrip();
+      setText('qCategoryBadge', content.catName); setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+      const vb = document.getElementById('visualContainer');
+      if (vb) {
+        if (currentMode === 'practice' || card.requiresDiagram) vb.innerHTML = card.renderQ(currentLang);
+        else vb.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong jika perlu.' : 'Use the blank grid scratchpad if needed.'}</p></div>`;
+      }
+      const grid = document.getElementById('optionsGrid'); if (!grid) return; grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${isBM ? opt.bm : opt.en}</span>`;
+        if (ex) { btn.disabled = true; if (opt.isCorrect) btn.classList.add('correct'); else if (idx === ex.selectedIdx) btn.classList.add('wrong'); }
+        else btn.onclick = () => handleAnswer(idx);
+        grid.appendChild(btn);
+      });
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!ex) { fb.classList.add('hidden'); questionStartTime = Date.now(); if (currentMode === 'challenge') startChallengeTimer(); }
+        else if (preserveAnsweredState) showFeedbackBanner(ex.isCorrect);
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const b = document.getElementById('challengeTimerBadge'), t = document.getElementById('timerText');
+      if (b) b.classList.remove('timer-danger'); if (t) t.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--; if (t) t.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && b) b.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      clearChallengeTimer();
+      const card = sessionDeck[currentIdx]; if (!card) return;
+      const correctIdx = card.options.findIndex(o => o.isCorrect), isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timeTaken });
+      document.querySelectorAll('#optionsGrid .option-btn').forEach((btn, idx) => {
+        btn.disabled = true; if (idx === correctIdx) btn.classList.add('correct'); else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (currentMode === 'practice' && !isCorrect) openCorrectionModal(currentIdx);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[currentIdx]; if (!card) return;
+      const isBM = currentLang === 'bm', content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner'), ft = document.getElementById('feedbackText'), bs = document.getElementById('btnOpenSteps'), bn = document.getElementById('btnNextQ');
+      if (!fb || !ft || !bs || !bn) return;
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+      if (isCorrect) { fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950'); ft.textContent = `✅ ${content.correctMsg}`; bs.classList.add('hidden'); }
+      else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? (card.ansBM || card.ans) : (card.ansEN || card.ans);
+        ft.textContent = isBM ? `❌ Jawapan tepat ialah ${ansStr}.` : `❌ The correct answer is ${ansStr}.`;
+        if (currentMode === 'practice') { bs.classList.remove('hidden'); bs.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution'; }
+        else bs.classList.add('hidden');
+      }
+      bn.textContent = currentIdx === 19 ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆') : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() { clearChallengeTimer(); clearAllModalTimers(); if (currentIdx < 19) { currentIdx++; renderQuestion(); } else finishSession(); }
+
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      try {
+        const ex = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        ex.push({ topic_slug: 'nombor-bulat-t1', grade_level: 'Tahun 1', mode: currentMode, score, total: 20, duration_seconds: totalSeconds, completed_at: new Date().toISOString() });
+        localStorage.setItem('ds_attempts', JSON.stringify(ex));
+      } catch (e) { console.warn('Could not save ds_attempts:', e); }
+      const qs = document.getElementById('quizSection'), rs = document.getElementById('resultSection');
+      if (qs) qs.classList.add('hidden'); if (rs) rs.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(totalSeconds = 120) {
+      const isBM = currentLang === 'bm', avgSec = totalSeconds / 20, isHigh = score >= 16;
+      const tb = document.getElementById('trophyContainer'); if (tb) { tb.classList.remove('spring-pop'); void tb.offsetWidth; tb.classList.add('spring-pop'); }
+      setText('trophyEmoji', currentMode === 'challenge' ? (isHigh ? '🏆' : '🎖️') : (isHigh ? '🌟' : '👏'));
+      const sb = document.getElementById('speedBadge');
+      if (sb) {
+        if (currentMode === 'challenge' && isHigh && avgSec < 15) { sb.classList.remove('hidden'); sb.textContent = isBM ? '⚡ Lencana Bonus Laju (< 15s / soalan)' : '⚡ Speed Bonus Badge (< 15s / question)'; }
+        else sb.classList.add('hidden');
+      }
+      setText('resTitle', isBM ? (isHigh ? 'Cemerlang! Anda Pakar Nombor Tahun 1!' : 'Tahniah! Sesi Latihan Selesai!') : (isHigh ? 'Excellent! Year 1 Number Master!' : 'Well Done! Practice Session Complete!'));
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM ? `Anda menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.` : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+      const mks = answersHistory.filter(a => !a.isCorrect), rb = document.getElementById('reviewMistakesBox'), rl = document.getElementById('reviewMistakesList');
+      if (rb && rl) {
+        if (currentMode === 'challenge' && mks.length > 0) {
+          rb.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM ? `📋 Semak Kesilapan (${mks.length} soalan — klik untuk belajar 2 Kaedah)` : `📋 Review Mistakes (${mks.length} questions — click to learn 2 Methods)`);
+          rl.innerHTML = '';
+          mks.forEach(m => {
+            const c = sessionDeck[m.qIndex]; if (!c) return;
+            const txt = isBM ? c.bm.prompt : c.en.prompt, ans = isBM ? (c.ansBM || c.ans) : (c.ansEN || c.ans);
+            const btn = document.createElement('button'); btn.type = 'button';
+            btn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            btn.innerHTML = `<span class="truncate">${isBM ? 'Soalan' : 'Question'} ${m.qIndex + 1}: ${txt}</span><span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs font-extrabold shrink-0">${ans} →</span>`;
+            btn.onclick = () => openCorrectionModal(m.qIndex); rl.appendChild(btn);
+          });
+        } else rb.classList.add('hidden');
+      }
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share to WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnBackDashEnd', isBM ? '🏫 Kembali ke Lobi Sekolah' : '🏫 Back to School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const msg = isBM ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 1 (Nombor hingga 100) di DigiSchool.my dengan skor ${score}/20!` : `Mom/Dad, I just completed Year 1 Maths Quiz (Numbers up to 100) on DigiSchool.my with a score of ${score}/20!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openCorrectionModal(qIdx) { clearAllModalTimers(); modalCardObj = sessionDeck[safeIndex(qIdx, sessionDeck.length)]; if (!modalCardObj) return; modalMethod = 1; modalStepIdx = 0; isTypewriterPaused = false; const m = document.getElementById('correctionModal'); if (m) m.classList.remove('hidden'); renderModalStep(false); }
+    function closeCorrectionModal() { clearAllModalTimers(); const m = document.getElementById('correctionModal'); if (m) m.classList.add('hidden'); }
+    function selectModalMethod(m) { clearAllModalTimers(); modalMethod = m; modalStepIdx = 0; isTypewriterPaused = false; renderModalStep(false); }
+    function replayAllSteps() { clearAllModalTimers(); modalStepIdx = 0; isTypewriterPaused = false; renderModalStep(false); }
+    function replayCurrentStep() { clearAllModalTimers(); isTypewriterPaused = false; renderModalStep(false); }
+    function togglePauseTypewriter() { isTypewriterPaused = !isTypewriterPaused; const isBM = currentLang === 'bm'; setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause')); if (!isTypewriterPaused && !typewriterTimer && !autoAdvanceStepTimer) scheduleAutoNextStep(); }
+    function skipTypewriter() { clearAllModalTimers(); const o = document.getElementById('typewriterOutput'); if (o) o.textContent = currentFullStepText; scheduleAutoNextStep(); }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers(); if (!modalCardObj) return;
+      const isBM = currentLang === 'bm', stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (!stepsArr || stepsArr.length === 0) return;
+      if (modalStepIdx >= stepsArr.length) modalStepIdx = stepsArr.length - 1; if (modalStepIdx < 0) modalStepIdx = 0;
+      setText('modalErrBadge', isBM ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah' : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Teruskan →' : 'Got It, Continue →');
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        t1.textContent = isBM ? '🎨 Kaedah 1: Jadual Puluh | Sa' : '🎨 Method 1: Tens | Ones Chart';
+        t2.textContent = isBM ? '⚡ Kaedah 2: Bilang Melangkau' : '⚡ Method 2: Skip Counting';
+        t1.className = modalMethod === 1 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-sky-600 bg-sky-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-sky-50 transition';
+        t2.className = modalMethod === 2 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-sky-600 bg-sky-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-sky-50 transition';
+      }
+      const pr = document.getElementById('stepPillsRow');
+      if (pr) {
+        pr.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const p = document.createElement('button'); p.type = 'button';
+          p.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${idx === modalStepIdx ? 'active' : 'bg-sky-50 text-sky-900 border-sky-200 hover:bg-sky-100'}`;
+          p.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          p.onclick = () => { clearAllModalTimers(); modalStepIdx = idx; isTypewriterPaused = false; renderModalStep(false); };
+          pr.appendChild(p);
+        });
+      }
+      const st = document.getElementById('modalSvgStage');
+      if (st) st.innerHTML = modalMethod === 1 ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang) : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      setText('activeStepTitle', isBM ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}` : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+      currentFullStepText = stepsArr[modalStepIdx];
+      const out = document.getElementById('typewriterOutput'); if (!out) return;
+      if (instantText) { out.textContent = currentFullStepText; return; }
+      currentTypedCharIdx = 0; out.innerHTML = `<span class="cursor-blink"></span>`;
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        if (currentTypedCharIdx < currentFullStepText.length) { currentTypedCharIdx++; out.innerHTML = `${currentFullStepText.slice(0, currentTypedCharIdx)}<span class="cursor-blink"></span>`; }
+        else { clearInterval(typewriterTimer); typewriterTimer = null; out.textContent = currentFullStepText; scheduleAutoNextStep(); }
+      }, 24);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers(); if (!modalCardObj) return;
+      const isBM = currentLang === 'bm', stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (stepsArr && modalStepIdx < stepsArr.length - 1) autoAdvanceStepTimer = setTimeout(() => { if (!isTypewriterPaused) { modalStepIdx++; renderModalStep(false); } }, 2500);
+    }
+
+    function toggleScratchpad() { scratchOpen = !scratchOpen; const d = document.getElementById('scratchpadDrawer'); if (!d) return; if (scratchOpen) { d.classList.remove('hidden'); requestAnimationFrame(() => setupTwoLayerScratchpad(true)); } else d.classList.add('hidden'); updateStaticUIText(); }
+    function setPenColor(color, eraser = false) {
+      penColor = color; isEraser = eraser;
+      const r = document.getElementById('btnPenRed'), b = document.getElementById('btnPenBlue'), k = document.getElementById('btnPenBlack'), er = document.getElementById('btnEraser');
+      [r, b, k].forEach(el => { if (el) el.classList.remove('ring-2', 'ring-offset-1', 'ring-red-600', 'ring-blue-600', 'ring-slate-900', 'scale-110'); });
+      if (er) er.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      if (eraser && er) er.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      else if (color === '#dc2626' && r) r.classList.add('ring-2', 'ring-offset-1', 'ring-red-600', 'scale-110');
+      else if (color === '#0284c7' && b) b.classList.add('ring-2', 'ring-offset-1', 'ring-blue-600', 'scale-110');
+      else if (k) k.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+    }
+    function clearScratchpad() { const d = document.getElementById('drawCanvas'); if (!d) return; const c = d.getContext('2d'); c.save(); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,d.width,d.height); c.restore(); }
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const stage = document.getElementById('scratchStage'), tpl = document.getElementById('templateCanvas'), drw = document.getElementById('drawCanvas'), dwr = document.getElementById('scratchpadDrawer');
+      if (!stage || !tpl || !drw || !dwr || dwr.classList.contains('hidden')) return;
+      const cssH = 295; stage.style.height = `${cssH}px`;
+      const cssW = Math.max(300, Math.floor(stage.getBoundingClientRect().width)), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let saved = null;
+      if (!clearUserInk && drw.width > 0 && drw.height > 0) { saved = document.createElement('canvas'); saved.width = drw.width; saved.height = drw.height; saved.getContext('2d').drawImage(drw, 0, 0); }
+      tpl.width = cssW * dpr; tpl.height = cssH * dpr; drw.width = cssW * dpr; drw.height = cssH * dpr;
+      const tCtx = tpl.getContext('2d'); tCtx.setTransform(dpr,0,0,dpr,0,0);
+      const dCtx = drw.getContext('2d'); dCtx.setTransform(dpr,0,0,dpr,0,0);
+      if (saved) dCtx.drawImage(saved, 0, 0, cssW, cssH);
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const { fill = '#ffffff', stroke = '#64748b', lineWidth = 1.8, dashed = false } = options;
+      ctx.save(); if (dashed) ctx.setLineDash([4, 3]); ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 8); else ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tpl = document.getElementById('templateCanvas'), stage = document.getElementById('scratchStage'); if (!tpl || !stage) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), cssW = cssWArg || Math.max(300, Math.floor(stage.getBoundingClientRect().width)), cssH = cssHArg || parseInt(stage.style.height || '295', 10);
+      const ctx = ctxArg || tpl.getContext('2d'); if (!ctxArg) ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0, 0, cssW, cssH);
+      ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,cssH); ctx.stroke(); }
+      for (let y = 24; y < cssH; y += 24) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(cssW,y); ctx.stroke(); }
+      const card = sessionDeck[currentIdx], isBM = currentLang === 'bm', hintEl = document.getElementById('scratchHint');
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate) {
+        if (hintEl) hintEl.textContent = isBM ? 'Mod Cabaran: Petak grid kosong sahaja — tulis kiraan Puluh dan Sa anda sendiri.' : 'Challenge Mode: Blank grid paper only — write your own Tens and Ones working.';
+        return;
+      }
+      if (hintEl) hintEl.textContent = isBM ? 'Templat Tahun 1: Tulis digit di kotak Puluh dan Sa di bawah atau lakar garis lompatan nombor.' : 'Year 1 Template: Write digits in the Tens and Ones boxes below or sketch number jumps.';
+      const boxW = Math.min(110, Math.floor((cssW - 80) / 2)), startX = Math.floor((cssW - (boxW * 2 + 24)) / 2);
+      [isBM ? 'Puluh (10)' : 'Tens (10)', isBM ? 'Sa (1)' : 'Ones (1)'].forEach((lbl, i) => {
+        const bx = startX + i * (boxW + 24);
+        ctx.save(); ctx.fillStyle = '#0369a1'; ctx.font = '800 12px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, bx + boxW / 2, 26, boxW); ctx.restore();
+        drawBoxCell(ctx, bx, 36, boxW, 56, { fill: '#f0f9ff', stroke: '#0284c7', lineWidth: 2 });
+      });
+      drawBoxCell(ctx, 20, 112, cssW - 40, 160, { fill: '#ffffff', stroke: '#94a3b8', dashed: true });
+      ctx.save(); ctx.fillStyle = '#64748b'; ctx.font = '700 11px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isBM ? 'Ruang Contengan & Garis Lompatan' : 'Scribble & Number Jump Space', cssW / 2, 132, cssW - 48); ctx.restore();
+    }
+    function bindCanvasEvents() {
+      const dc = document.getElementById('drawCanvas'); if (!dc) return; const ctx = dc.getContext('2d');
+      function gc(e) { const r = dc.getBoundingClientRect(), t = e.touches && e.touches[0] ? e.touches[0] : null; return { x: (t ? t.clientX : e.clientX) - r.left, y: (t ? t.clientY : e.clientY) - r.top }; }
+      function sp(e) { isDrawing = true; const p = gc(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); if (e.cancelable) e.preventDefault(); }
+      function mp(e) { if (!isDrawing) return; const p = gc(e); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (isEraser) { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(0,0,0,1)'; } else { ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 3.2; ctx.strokeStyle = penColor; } ctx.lineTo(p.x, p.y); ctx.stroke(); if (e.cancelable) e.preventDefault(); }
+      function ep() { isDrawing = false; ctx.globalCompositeOperation = 'source-over'; }
+      dc.addEventListener('mousedown', sp); dc.addEventListener('mousemove', mp); window.addEventListener('mouseup', ep);
+      dc.addEventListener('touchstart', sp, { passive: false }); dc.addEventListener('touchmove', mp, { passive: false }); dc.addEventListener('touchend', ep);
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    function openNotesModal() { if (currentMode === 'challenge') return; renderNotesContent(); const m = document.getElementById('notesModal'); if (m) m.classList.remove('hidden'); }
+    function closeNotesModal() { const m = document.getElementById('notesModal'); if (m) m.classList.add('hidden'); }
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesHeaderBadge', isBM ? '📖 Nota Konsep Bergambar: Nombor hingga 100' : '📖 Illustrated Concept Notes: Numbers up to 100');
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+      const body = document.getElementById('notesCardsBody'); if (!body) return;
+      body.innerHTML = `
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">${isBM ? '📌 Perkaitan Nilai Tempat Tahun 1 (0 hingga 100)' : '📌 Year 1 Place Value Rules (0 to 100)'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-center">
+            <div class="bg-white border border-sky-200 rounded-xl px-3 py-2.5"><p class="text-[11px] font-bold text-sky-700">${isBM ? 'Sa → Puluh' : 'Ones → Tens'}</p><p class="text-sm font-extrabold text-sky-950">${isBM ? '10 sa = 1 puluh (10)' : '10 ones = 1 ten (10)'}</p></div>
+            <div class="bg-white border border-amber-200 rounded-xl px-3 py-2.5"><p class="text-[11px] font-bold text-amber-700">${isBM ? 'Puluh → Seratus' : 'Tens → One Hundred'}</p><p class="text-sm font-extrabold text-amber-950">${isBM ? '10 puluh = 100' : '10 tens = 100'}</p></div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            ⚠️ <strong>${isBM ? 'AMARAN PENTING:' : 'IMPORTANT WARNING:'}</strong>
+            <strong>${isBM ? 'Nilai Tempat ialah PERKATAAN (Puluh / Sa) manakala Nilai Digit ialah ANGKA (contoh: 60, 3). Digit 0 sentiasa bernilai 0!' : 'Place Value is a WORD (Tens / Ones) while Digit Value is a NUMBER (e.g. 60, 3). Digit 0 always equals 0!'}</strong>
+          </div>
+        </div>
+        <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-sky-950">${isBM ? '1. Blok Puluh & Sa serta Cerakinan (Contoh: 34)' : '1. Tens & Ones Blocks and Partitioning (Example: 34)'}</h3>
+          ${renderTensOnesBlocksSVG(3, 4, currentLang, 3)}
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${isBM ? '<strong>Contoh:</strong> 3 batang Puluh (<strong>30</strong>) + 4 kiub Sa (<strong>4</strong>) = <strong>34</strong>. Untuk <strong>pola nombor</strong>, sentiasa cari beza antara dua nombor bersebelahan (+2, +5, +10, atau −10).' : '<strong>Example:</strong> 3 Tens rods (<strong>30</strong>) + 4 Ones cubes (<strong>4</strong>) = <strong>34</strong>. For <strong>number patterns</strong>, always find the jump between adjacent numbers (+2, +5, +10, or −10).'}</p>
+        </div>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindCanvasEvents(); initQuiz();
+    });
+  </script>
+</body>
+</html>

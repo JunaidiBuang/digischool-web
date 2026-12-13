@@ -1,0 +1,3361 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 2: Pengurusan Data (Piktograf &amp; Carta Palang)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #ecfdf5;
+      background-image: radial-gradient(#6ee7b7 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #a7f3d0;
+    }
+    .gold-pill {
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      color: #854d0e;
+      font-weight: 800;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+    }
+    .hero-card {
+      background: #d1fae5;
+      border: 2px solid #6ee7b7;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.08);
+    }
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 18px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #10b981;
+      background: #ecfdf5;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      background: #ffe4e6 !important;
+      color: #881337 !important;
+    }
+    .step-pill {
+      transition: all 0.2s ease;
+    }
+    .step-pill.active {
+      background: #059669;
+      color: #ffffff;
+      border-color: #047857;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #059669;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes springPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+    }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+
+    /* Responsive 20-segment progress strip */
+    .progress-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .progress-grid-20 {
+        grid-template-columns: repeat(20, minmax(0, 1fr));
+      }
+    }
+
+    /* Two-layer stacked scratchpad wrapper */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #34d399;
+      overflow: hidden;
+    }
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #templateCanvas {
+      z-index: 1;
+      pointer-events: none;
+    }
+    #drawCanvas {
+      z-index: 2;
+      touch-action: none;
+      cursor: crosshair;
+      background: transparent;
+    }
+    .scratch-hint-wrap {
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Back + Title -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah"
+           class="w-10 h-10 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold flex items-center justify-center text-lg border border-emerald-300 transition">
+          ←
+        </a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 20h18" />
+            <rect x="5" y="11" width="3.5" height="9" rx="1" />
+            <rect x="10.25" y="6" width="3.5" height="14" rx="1" />
+            <rect x="15.5" y="9" width="3.5" height="11" rx="1" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-emerald-950 leading-tight">
+            Kuiz Matematik Tahun 2: Pengurusan Data
+          </h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-emerald-700 leading-snug">
+            KSSR Semakan Tahun 2 • Bab 10: Jadual Gundalan, Piktograf &amp; Carta Palang
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Gold Score Pill + Language Switcher -->
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">
+          ⭐ Skor: 0 / 20 • Soalan 1
+        </div>
+        <div class="inline-flex rounded-full bg-emerald-100 p-1 border border-emerald-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')"
+                  class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white">
+            BM
+          </button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')"
+                  class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200">
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <!-- Hero Banner Card -->
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-emerald-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">
+          MATEMATIK TAHUN 2 • KSSR SEMAKAN
+        </span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">
+          ⏱️ <span id="timerText">35s</span>
+        </div>
+      </div>
+
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-emerald-950 mb-1">
+        Jom Belajar Pengurusan Data: Piktograf &amp; Carta Palang!
+      </h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-emerald-900/90 font-medium leading-relaxed mb-4">
+        Tafsir piktograf mengikut petunjuk simbol, baca carta palang menegak dan mengufuk, serta tukar data jadual gundalan dengan tepat!
+      </p>
+
+      <!-- Action Controls Bar -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-emerald-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white">
+            🌱 Mod Latihan
+          </button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50">
+            🔥 Mod Cabaran (35s)
+          </button>
+        </div>
+
+        <!-- Concept Notes Button -->
+        <button type="button" id="btnNotes" onclick="openNotesModal()"
+                class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">
+          📖 Nota Konsep
+        </button>
+
+        <!-- Regenerate Deck Button -->
+        <button type="button" id="btnRegen" onclick="initQuiz()"
+                class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">
+          ↻ Jana 20 Soalan Baharu
+        </button>
+      </div>
+    </section>
+
+    <!-- 20-Segment Progress Strip -->
+    <section class="bg-white/90 border border-emerald-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-emerald-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-emerald-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <!-- Category & Scratchpad Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+          Piktograf
+        </span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()"
+                class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-900 font-extrabold text-xs transition">
+          ✏️ Buka Kertas Conteng
+        </button>
+      </div>
+
+      <!-- Visual Aid Container -->
+      <div id="visualContainer" class="w-full bg-emerald-50/60 border-2 border-emerald-200/80 rounded-2xl p-3 sm:p-4 flex items-center justify-center overflow-x-auto">
+      </div>
+
+      <!-- Question Prompt -->
+      <div class="space-y-1">
+        <p id="qPromptText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug"></p>
+      </div>
+
+      <!-- 4 Answer Options Grid -->
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <!-- Immediate Feedback Banner -->
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)"
+                  class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+            🔍 Lihat Jalan Kira 2 Kaedah
+          </button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">
+            Soalan Seterusnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-Docked Two-Layer Responsive Scratchpad Drawer -->
+      <div id="scratchpadDrawer" class="hidden bg-emerald-50/95 border-2 border-emerald-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-emerald-950">
+            ✏️ Kertas Conteng (Kiraan Data &amp; Carta)
+          </span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenRed" onclick="setPenColor('#dc2626', false)"
+                    class="w-8 h-8 rounded-full bg-red-600 border-2 border-white ring-2 ring-red-600 shadow transition" title="Pen Merah / Red Pen"></button>
+            <button type="button" id="btnPenBlue" onclick="setPenColor('#2563eb', false)"
+                    class="w-8 h-8 rounded-full bg-blue-600 border-2 border-white shadow transition" title="Pen Biru / Blue Pen"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)"
+                    class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition" title="Pen Hitam / Black Pen"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)"
+                    class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">
+              Pemadam
+            </button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()"
+                    class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">
+              Padam Contengan
+            </button>
+          </div>
+        </div>
+
+        <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-emerald-900 leading-relaxed"></p>
+
+        <!-- Two-Layer Stacked Canvas Stage -->
+        <div id="scratchStage" class="scratch-stage shadow-inner">
+          <canvas id="templateCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Result & Trophy Screen -->
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">
+          ⚡ Lencana Bonus Laju (&lt; 15s / soalan)
+        </span>
+      </div>
+
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-emerald-950">
+        Tahniah! Latihan Selesai!
+      </h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-emerald-600">
+        18 / 20
+      </p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+
+      <!-- Challenge Mode Review Mistakes List -->
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">
+          📋 Semak Kesilapan (Klik mana-mana soalan untuk belajar 2 Kaedah)
+        </h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()"
+                class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+          📲 Kongsi ke WhatsApp
+        </button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()"
+                class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+          ↻ Main Semula (20 Soalan Baharu)
+        </button>
+        <a href="../dashboard.html" id="btnBackDashEnd"
+           class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">
+          🏫 Kembali ke Lobi Sekolah
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ZERO-TO-MASTERY 2-METHOD CORRECTION MODAL -->
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-emerald-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">
+          ✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold transition">
+            ↻ Ulang Animasi
+          </button>
+          <button type="button" onclick="closeCorrectionModal()"
+                  class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 2 Method Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition">
+          🎨 Kaedah 1: Bacaan Rajah &amp; Sorotan Data
+        </button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition">
+          ⚡ Kaedah 2: Bilang Melangkau / Bentuk Lazim
+        </button>
+      </div>
+
+      <!-- Step Pills Bar -->
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <!-- Animated Step SVG Stage -->
+      <div id="modalSvgStage" class="w-full bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto"></div>
+
+      <!-- Synchronized Typewriter Explanation Box -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-emerald-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
+              ⏸ Jeda
+            </button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">
+              ↻ Ulang Langkah
+            </button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+              ⏭ Langkau Teks
+            </button>
+          </div>
+        </div>
+        <p id="typewriterOutput" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[76px]"></p>
+      </div>
+
+      <!-- Modal Bottom Action -->
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+          Faham, Teruskan →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ILLUSTRATED SVG CONCEPT NOTES MODAL -->
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">
+          📖 Nota Konsep Bergambar: Pengurusan Data
+        </span>
+        <button type="button" onclick="closeNotesModal()"
+                class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div id="notesCardsBody" class="space-y-4"></div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+          Faham, Mula Latihan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE, DOM HELPERS & TIMER MANAGEMENT
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice'; // 'practice' | 'challenge'
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    // Two-Layer Scratchpad State
+    let scratchOpen = false;
+    let isDrawing = false;
+    let penColor = '#dc2626';
+    let isEraser = false;
+
+    function setText(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    function safeIndex(idx, len) {
+      if (!len || len <= 0) return 0;
+      return ((idx % len) + len) % len;
+    }
+
+    function clearAllModalTimers() {
+      if (typewriterTimer) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+      if (autoAdvanceStepTimer) {
+        clearTimeout(autoAdvanceStepTimer);
+        autoAdvanceStepTimer = null;
+      }
+    }
+
+    function clearChallengeTimer() {
+      if (challengeInterval) {
+        clearInterval(challengeInterval);
+        challengeInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 2. SVG DATA VISUALIZATION ENGINE (PICTOGRAPH, BAR CHARTS, TALLY & STEPS)
+    // =========================================================================
+    function svgIconSymbol(kind, cx, cy) {
+      if (kind === 'apple') {
+        return `<circle cx="${cx}" cy="${cy + 1}" r="9" fill="#ef4444" stroke="#991b1b" stroke-width="1.3" /><path d="M ${cx} ${cy - 8} L ${cx + 2} ${cy - 12}" stroke="#78350f" stroke-width="2" />`;
+      }
+      if (kind === 'cake') {
+        return `<rect x="${cx - 9}" y="${cy - 1}" width="18" height="10" rx="2" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" /><path d="M ${cx - 9} ${cy - 1} Q ${cx} ${cy - 12} ${cx + 9} ${cy - 1} Z" fill="#fda4af" stroke="#be123c" stroke-width="1.2" />`;
+      }
+      if (kind === 'star') {
+        return `<polygon points="${cx},${cy - 10} ${cx + 3},${cy - 3} ${cx + 10},${cy - 3} ${cx + 4},${cy + 2} ${cx + 6},${cy + 9} ${cx},${cy + 5} ${cx - 6},${cy + 9} ${cx - 4},${cy + 2} ${cx - 10},${cy - 3} ${cx - 3},${cy - 3}" fill="#facc15" stroke="#b45309" stroke-width="1.2" />`;
+      }
+      if (kind === 'book') {
+        return `<rect x="${cx - 8}" y="${cy - 9}" width="16" height="18" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3" /><line x1="${cx - 4}" y1="${cy - 9}" x2="${cx - 4}" y2="${cy + 9}" stroke="#e0f2fe" stroke-width="1.5" />`;
+      }
+      if (kind === 'leaf') {
+        return `<circle cx="${cx}" cy="${cy}" r="9" fill="#22c55e" stroke="#15803d" stroke-width="1.3" /><path d="M ${cx - 4} ${cy} L ${cx + 4} ${cy} M ${cx} ${cy - 4} L ${cx} ${cy + 4}" stroke="#ffffff" stroke-width="1.8" />`;
+      }
+      if (kind === 'cone') {
+        return `<polygon points="${cx - 6},${cy - 1} ${cx + 6},${cy - 1} ${cx},${cy + 10}" fill="#fbbf24" stroke="#b45309" stroke-width="1.2" /><circle cx="${cx}" cy="${cy - 4}" r="6" fill="#fbcfe8" stroke="#be185d" stroke-width="1.2" />`;
+      }
+      if (kind === 'smile') {
+        return `<circle cx="${cx}" cy="${cy}" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="1.3" /><circle cx="${cx - 3}" cy="${cy - 2}" r="1.2" fill="#0f172a" /><circle cx="${cx + 3}" cy="${cy - 2}" r="1.2" fill="#0f172a" /><path d="M ${cx - 3.5} ${cy + 2.5} Q ${cx} ${cy + 5.5} ${cx + 3.5} ${cy + 2.5}" fill="none" stroke="#0f172a" stroke-width="1.3" />`;
+      }
+      if (kind === 'pencil') {
+        return `<rect x="${cx - 8}" y="${cy - 3}" width="13" height="6" fill="#facc15" stroke="#a16207" stroke-width="1.2" /><polygon points="${cx + 5},${cy - 3} ${cx + 10},${cy} ${cx + 5},${cy + 3}" fill="#fde68a" stroke="#a16207" stroke-width="1.2" />`;
+      }
+      // paw / circle badge
+      return `<circle cx="${cx}" cy="${cy}" r="8.5" fill="#a78bfa" stroke="#5b21b6" stroke-width="1.3" /><circle cx="${cx}" cy="${cy}" r="3.5" fill="#ede9fe" />`;
+    }
+
+    // stepState: 0 = question (NO value leaks), 1 = highlight key, 2 = highlight target row(s), 3/4 = show skip-count numbers
+    function renderPictographSVG(opts, lang, stepState = 0) {
+      const w = 440;
+      const rows = opts.rows;
+      const rowH = 30;
+      const topPad = 42;
+      const tableH = rows.length * rowH;
+      const h = topPad + tableH + 62;
+      const isBM = lang === 'bm';
+      const title = isBM ? opts.titleBM : opts.titleEN;
+      const unitWord = isBM ? opts.unitBM : opts.unitEN;
+      const hiRows = opts.hiRows || [];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+      svg += `<text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">${title}</text>`;
+
+      // Table frame
+      svg += `<rect x="24" y="${topPad}" width="392" height="${tableH}" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />`;
+      svg += `<line x1="132" y1="${topPad}" x2="132" y2="${topPad + tableH}" stroke="#94a3b8" stroke-width="1.5" />`;
+
+      rows.forEach((r, idx) => {
+        const y = topPad + idx * rowH;
+        const isTarget = stepState >= 2 && (hiRows.length === 0 || hiRows.includes(idx));
+        if (idx > 0) {
+          svg += `<line x1="24" y1="${y}" x2="416" y2="${y}" stroke="#cbd5e1" stroke-width="1.2" />`;
+        }
+        if (isTarget) {
+          svg += `<rect x="25" y="${y + 1}" width="390" height="${rowH - 2}" fill="#fef9c3" fill-opacity="0.7" />`;
+        }
+        svg += `<text x="78" y="${y + 19}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${isBM ? r.labelBM : r.labelEN}</text>`;
+
+        for (let s = 0; s < r.count; s++) {
+          const sx = 154 + s * 34;
+          svg += svgIconSymbol(opts.icon, sx, y + 15);
+          if (stepState >= 3 && isTarget) {
+            svg += `<text x="${sx}" y="${y + 28}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#dc2626">${(s + 1) * opts.keyVal}</text>`;
+          }
+        }
+        if (stepState >= 4 && isTarget) {
+          svg += `<text x="404" y="${y + 19}" text-anchor="end" font-size="11" font-weight="800" fill="#059669">= ${r.count * opts.keyVal}</text>`;
+        }
+      });
+
+      // Key / Legend box
+      const keyY = topPad + tableH + 10;
+      const keyFill = stepState === 1 ? '#fef08a' : '#ecfdf5';
+      const keyStroke = stepState === 1 ? '#f59e0b' : '#6ee7b7';
+      svg += `<rect x="26" y="${keyY}" width="388" height="36" rx="12" fill="${keyFill}" stroke="${keyStroke}" stroke-width="1.6" />`;
+      svg += svgIconSymbol(opts.icon, 130, keyY + 18);
+      svg += `<text x="150" y="${keyY + 22}" font-size="11" font-weight="800" fill="#065f46">${isBM ? 'Petunjuk:' : 'Key:'} 1 ${isBM ? 'simbol' : 'symbol'} = ${opts.keyVal} ${unitWord}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderBarChartSVG(opts, lang, stepState = 0) {
+      const w = 440;
+      const h = 215;
+      const isBM = lang === 'bm';
+      const title = isBM ? opts.titleBM : opts.titleEN;
+      const yAxisLabel = isBM ? opts.axisBM : opts.axisEN;
+      const hiBars = opts.hiBars || [];
+      const bars = opts.bars;
+      const maxVal = opts.maxVal;
+      const stepVal = opts.stepVal;
+      const colors = ['#059669', '#0ea5e9', '#f59e0b', '#ec4899'];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+      svg += `<text x="220" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">${title}</text>`;
+
+      if (opts.orientation === 'horizontal') {
+        const leftX = 96;
+        const rightX = 398;
+        const topY = 38;
+        const botY = 152;
+        const chartW = rightX - leftX;
+        const rowH = (botY - topY) / bars.length;
+
+        // Vertical grid lines
+        for (let v = 0; v <= maxVal; v += stepVal) {
+          const gx = leftX + (v / maxVal) * chartW;
+          svg += `<line x1="${gx}" y1="${topY}" x2="${gx}" y2="${botY}" stroke="${v === 0 ? '#0f172a' : '#e2e8f0'}" stroke-width="${v === 0 ? 1.8 : 1.2}" />`;
+          svg += `<text x="${gx}" y="${botY + 14}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">${v}</text>`;
+        }
+        svg += `<line x1="${leftX}" y1="${botY}" x2="${rightX}" y2="${botY}" stroke="#0f172a" stroke-width="1.8" />`;
+
+        bars.forEach((b, i) => {
+          const by = topY + i * rowH + 5;
+          const bh = rowH - 10;
+          const bw = (b.val / maxVal) * chartW;
+          const isTarget = stepState >= 2 && (hiBars.length === 0 || hiBars.includes(i));
+          svg += `<text x="${leftX - 8}" y="${by + bh / 2 + 4}" text-anchor="end" font-size="10.5" font-weight="800" fill="#0f172a">${isBM ? b.labelBM : b.labelEN}</text>`;
+          svg += `<rect x="${leftX}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="${colors[i % colors.length]}" stroke="${isTarget ? '#dc2626' : 'none'}" stroke-width="${isTarget ? 2.4 : 0}" />`;
+          if (stepState >= 3 && isTarget) {
+            svg += `<line x1="${leftX + bw}" y1="${by + bh}" x2="${leftX + bw}" y2="${botY}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" />`;
+            svg += `<text x="${leftX + bw + 6}" y="${by + bh / 2 + 4}" font-size="10.5" font-weight="800" fill="#dc2626">${b.val}</text>`;
+          }
+        });
+
+        svg += `<text x="${(leftX + rightX) / 2}" y="${botY + 28}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">${yAxisLabel}</text>`;
+      } else {
+        // Vertical bar chart
+        const leftX = 68;
+        const rightX = 398;
+        const topY = 40;
+        const botY = 148;
+        const chartH = botY - topY;
+        const colW = (rightX - leftX) / bars.length;
+
+        for (let v = 0; v <= maxVal; v += stepVal) {
+          const gy = botY - (v / maxVal) * chartH;
+          svg += `<line x1="${leftX}" y1="${gy}" x2="${rightX}" y2="${gy}" stroke="${v === 0 ? '#0f172a' : '#e2e8f0'}" stroke-width="${v === 0 ? 1.8 : 1.2}" />`;
+          svg += `<text x="${leftX - 8}" y="${gy + 3.5}" text-anchor="end" font-size="9.5" font-weight="800" fill="#475569">${v}</text>`;
+        }
+        svg += `<line x1="${leftX}" y1="${topY}" x2="${leftX}" y2="${botY}" stroke="#0f172a" stroke-width="1.8" />`;
+        svg += `<text x="24" y="${(topY + botY) / 2}" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1" transform="rotate(-90 24 ${(topY + botY) / 2})">${yAxisLabel}</text>`;
+
+        bars.forEach((b, i) => {
+          const bw = Math.min(44, colW - 22);
+          const bx = leftX + i * colW + (colW - bw) / 2;
+          const bh = (b.val / maxVal) * chartH;
+          const by = botY - bh;
+          const isTarget = stepState >= 2 && (hiBars.length === 0 || hiBars.includes(i));
+          svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="${colors[i % colors.length]}" stroke="${isTarget ? '#dc2626' : 'none'}" stroke-width="${isTarget ? 2.4 : 0}" />`;
+          svg += `<text x="${bx + bw / 2}" y="${botY + 15}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${isBM ? b.labelBM : b.labelEN}</text>`;
+          if (stepState >= 3 && isTarget) {
+            svg += `<line x1="${leftX}" y1="${by}" x2="${bx}" y2="${by}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" />`;
+            svg += `<text x="${bx + bw / 2}" y="${by - 5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">${b.val}</text>`;
+          }
+        });
+      }
+
+      svg += `
+        <rect x="26" y="${h - 28}" width="388" height="20" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="${h - 14}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">
+          ${isBM ? 'Semak skala nombor pada paksi sebelum membaca nilai palang' : 'Check the axis number scale before reading each bar value'}
+        </text>
+      </svg>`;
+      return svg;
+    }
+
+    function svgTallyGroup(count, x, y) {
+      let g = '';
+      const fives = Math.floor(count / 5);
+      const rem = count % 5;
+      let curX = x;
+      for (let f = 0; f < fives; f++) {
+        for (let i = 0; i < 4; i++) {
+          g += `<line x1="${curX + i * 6}" y1="${y - 10}" x2="${curX + i * 6}" y2="${y + 6}" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />`;
+        }
+        g += `<line x1="${curX - 3}" y1="${y + 4}" x2="${curX + 21}" y2="${y - 8}" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" />`;
+        curX += 30;
+      }
+      for (let r = 0; r < rem; r++) {
+        g += `<line x1="${curX + r * 6}" y1="${y - 10}" x2="${curX + r * 6}" y2="${y + 6}" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />`;
+      }
+      return g;
+    }
+
+    function renderTallyTableSVG(opts, lang, stepState = 0) {
+      const w = 440;
+      const rows = opts.rows;
+      const rowH = 30;
+      const topPad = 40;
+      const h = topPad + rows.length * rowH + 46;
+      const isBM = lang === 'bm';
+      const hiRows = opts.hiRows || [];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+      svg += `<text x="220" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">${isBM ? opts.titleBM : opts.titleEN}</text>`;
+
+      svg += `<rect x="28" y="${topPad}" width="384" height="${rows.length * rowH}" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />`;
+      svg += `<line x1="168" y1="${topPad}" x2="168" y2="${topPad + rows.length * rowH}" stroke="#94a3b8" stroke-width="1.5" />`;
+
+      rows.forEach((r, idx) => {
+        const y = topPad + idx * rowH;
+        const isTarget = stepState >= 2 && (hiRows.length === 0 || hiRows.includes(idx));
+        if (idx > 0) svg += `<line x1="28" y1="${y}" x2="412" y2="${y}" stroke="#cbd5e1" stroke-width="1.2" />`;
+        if (isTarget) svg += `<rect x="29" y="${y + 1}" width="382" height="${rowH - 2}" fill="#fef9c3" fill-opacity="0.7" />`;
+
+        svg += `<text x="98" y="${y + 19}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${isBM ? r.labelBM : r.labelEN}</text>`;
+        svg += svgTallyGroup(r.count, 188, y + 17);
+        if (stepState >= 3 && isTarget) {
+          svg += `<text x="398" y="${y + 19}" text-anchor="end" font-size="11.5" font-weight="800" fill="#dc2626">= ${r.count}</text>`;
+        }
+      });
+
+      svg += `
+        <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+          ${isBM ? 'Ingat: 1 ikatan gundalan berpalang = 5' : 'Remember: 1 slashed tally bundle = 5'}
+        </text>
+      </svg>`;
+      return svg;
+    }
+
+    function renderDataTableSVG(opts, lang, stepState = 0) {
+      const w = 440;
+      const rows = opts.rows;
+      const rowH = 30;
+      const topPad = 40;
+      const h = topPad + rows.length * rowH + 46;
+      const isBM = lang === 'bm';
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+      svg += `<text x="220" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">${isBM ? opts.titleBM : opts.titleEN}</text>`;
+      svg += `<rect x="44" y="${topPad}" width="352" height="${rows.length * rowH}" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />`;
+      svg += `<line x1="250" y1="${topPad}" x2="250" y2="${topPad + rows.length * rowH}" stroke="#94a3b8" stroke-width="1.5" />`;
+
+      rows.forEach((r, idx) => {
+        const y = topPad + idx * rowH;
+        if (idx > 0) svg += `<line x1="44" y1="${y}" x2="396" y2="${y}" stroke="#cbd5e1" stroke-width="1.2" />`;
+        svg += `<text x="147" y="${y + 19}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${isBM ? r.labelBM : r.labelEN}</text>`;
+        const disp = r.val === '?' && stepState >= 4 ? opts.ansReveal : r.val;
+        svg += `<text x="323" y="${y + 19}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${r.val === '?' ? '#dc2626' : '#059669'}">${disp}</text>`;
+      });
+
+      svg += `
+        <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+          ${isBM ? opts.capBM : opts.capEN}
+        </text>
+      </svg>`;
+      return svg;
+    }
+
+    function renderTableVsBarMismatchSVG(lang, stepState = 0) {
+      const w = 440;
+      const h = 195;
+      const isBM = lang === 'bm';
+      const cats = [
+        { k: 'A', tbl: 8, bar: 8 },
+        { k: 'B', tbl: 4, bar: 4 },
+        { k: 'C', tbl: 10, bar: 6 },
+        { k: 'D', tbl: 6, bar: 6 }
+      ];
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          <text x="95" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">${isBM ? 'Jadual Data' : 'Data Table'}</text>
+          <rect x="24" y="34" width="142" height="112" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          ${cats.map((c, i) => {
+            const y = 34 + i * 28;
+            return `
+              ${i > 0 ? `<line x1="24" y1="${y}" x2="166" y2="${y}" stroke="#cbd5e1" stroke-width="1" />` : ''}
+              <text x="64" y="${y + 18}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${c.k}</text>
+              <text x="128" y="${y + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">${c.tbl}</text>
+            `;
+          }).join('')}
+          <line x1="95" y1="34" x2="95" y2="146" stroke="#94a3b8" stroke-width="1.2" />
+
+          <text x="305" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${isBM ? 'Carta Palang' : 'Bar Chart'}</text>
+          ${[0,2,4,6,8,10].map(v => {
+            const gy = 140 - (v / 10) * 100;
+            return `<line x1="210" y1="${gy}" x2="405" y2="${gy}" stroke="${v === 0 ? '#0f172a' : '#e2e8f0'}" stroke-width="1.2" />
+                    <text x="204" y="${gy + 3.5}" text-anchor="end" font-size="8.5" font-weight="800" fill="#475569">${v}</text>`;
+          }).join('')}
+          ${cats.map((c, i) => {
+            const bx = 224 + i * 46;
+            const bh = (c.bar / 10) * 100;
+            const isErr = c.k === 'C' && stepState >= 2;
+            return `<rect x="${bx}" y="${140 - bh}" width="26" height="${bh}" rx="3" fill="${isErr ? '#e11d48' : '#0ea5e9'}" />
+                    <text x="${bx + 13}" y="153" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${c.k}</text>`;
+          }).join('')}
+          <rect x="26" y="${h - 28}" width="388" height="20" rx="10" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.2" />
+          <text x="220" y="${h - 14}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e">
+            ${isBM ? 'Bandingkan setiap nilai jadual dengan ketinggian palang A, B, C dan D' : 'Compare each table value against the bar height for A, B, C, and D'}
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderMethod2CalcSVG(linesBM, linesEN, titleBM, titleEN, lang) {
+      const w = 440;
+      const h = 150;
+      const isBM = lang === 'bm';
+      const lines = isBM ? linesBM : linesEN;
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="16" y="8" width="408" height="134" rx="14" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" />
+          <text x="220" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${isBM ? titleBM : titleEN}</text>
+          ${lines.map((ln, i) => {
+            const y = 44 + i * 24;
+            return `
+              <rect x="34" y="${y}" width="372" height="20" rx="6" fill="${i % 2 === 0 ? '#ecfdf5' : '#f8fafc'}" />
+              <text x="220" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${ln}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. BANK OF 30 UNIQUE SCENARIOS (YEAR 2 BAB 10: PENGURUSAN DATA)
+    // =========================================================================
+    const FULL_DECK = [
+      // --- A. PIKTOGRAF / PICTOGRAPHS (11 Cards) ---
+      {
+        id: 'pic1', cat: 'pictograph', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Membaca Piktograf',
+          prompt: 'Berapakah bilangan murid yang menggemari buah Epal berdasarkan piktograf di atas?',
+          correctMsg: 'Tepat! Ada 6 simbol epal dan setiap 1 simbol = 1 murid, jadi 6 orang.',
+          m1: [
+            'Langkah 1: Semak petunjuk di bawah dahulu: 1 simbol = 1 murid.',
+            'Langkah 2: Cari baris bertanda Epal.',
+            'Langkah 3: Bilang simbol epal satu demi satu: 1, 2, 3, 4, 5, 6.',
+            'Langkah 4: 6 × 1 = 6 orang murid.'
+          ],
+          m2: [
+            'Langkah 1: Guna rumus piktograf: Nilai = Bilangan Simbol × Nilai 1 Simbol.',
+            'Langkah 2: Bilangan simbol Epal = 6.',
+            'Langkah 3: Nilai 1 simbol = 1.',
+            'Langkah 4: 6 × 1 = 6.'
+          ]
+        },
+        en: {
+          catName: 'Reading Pictographs',
+          prompt: 'How many pupils like Apples based on the pictograph above?',
+          correctMsg: 'Spot on! There are 6 apple symbols and each symbol = 1 pupil, so 6 pupils.',
+          m1: [
+            'Step 1: Check the key at the bottom first: 1 symbol = 1 pupil.',
+            'Step 2: Locate the row labelled Apple.',
+            'Step 3: Count the apple symbols one by one: 1, 2, 3, 4, 5, 6.',
+            'Step 4: 6 × 1 = 6 pupils.'
+          ],
+          m2: [
+            'Step 1: Use the pictograph formula: Value = Number of Symbols × Key Value.',
+            'Step 2: Apple symbols = 6.',
+            'Step 3: Key value = 1.',
+            'Step 4: 6 × 1 = 6.'
+          ]
+        },
+        ans: '6', distractors: ['5', '4', '3'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Buah Kegemaran Murid', titleEN: 'Favourite Fruits', icon: 'apple', keyVal: 1, unitBM: 'murid', unitEN: 'pupil', rows: [{ labelBM: 'Mangga', labelEN: 'Mango', count: 4 }, { labelBM: 'Epal', labelEN: 'Apple', count: 6 }, { labelBM: 'Pisang', labelEN: 'Banana', count: 3 }, { labelBM: 'Betik', labelEN: 'Papaya', count: 5 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Buah Kegemaran Murid', titleEN: 'Favourite Fruits', icon: 'apple', keyVal: 1, unitBM: 'murid', unitEN: 'pupil', hiRows: [1], rows: [{ labelBM: 'Mangga', labelEN: 'Mango', count: 4 }, { labelBM: 'Epal', labelEN: 'Apple', count: 6 }, { labelBM: 'Pisang', labelEN: 'Banana', count: 3 }, { labelBM: 'Betik', labelEN: 'Papaya', count: 5 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Baris Epal: 6 simbol', 'Petunjuk: 1 simbol = 1 murid', '6 × 1 = 6 murid'], ['Apple row: 6 symbols', 'Key: 1 symbol = 1 pupil', '6 × 1 = 6 pupils'], 'Kiraan Piktograf', 'Pictograph Calculation', lang)
+      },
+      {
+        id: 'pic2', cat: 'pictograph', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Piktograf (Skala 2)',
+          prompt: 'Berdasarkan petunjuk (1 simbol = 2 biji), berapakah biji kek Vanila yang dijual?',
+          correctMsg: 'Syabas! 5 simbol × 2 biji = 10 biji kek Vanila.',
+          m1: [
+            'Langkah 1: Awas! Lihat petunjuk di bawah: 1 simbol = 2 biji kek (bukan 1!).',
+            'Langkah 2: Cari baris Vanila — terdapat 5 simbol kek.',
+            'Langkah 3: Bilang dua-dua bagi setiap simbol: 2, 4, 6, 8, 10.',
+            'Langkah 4: Jadi sebanyak 10 biji kek Vanila dijual.'
+          ],
+          m2: [
+            'Langkah 1: Gunakan sifir 2: Bilangan Simbol × 2.',
+            'Langkah 2: Kira bilangan simbol Vanila = 5.',
+            'Langkah 3: 5 × 2 = 10.',
+            'Langkah 4: Jawapannya ialah 10.'
+          ]
+        },
+        en: {
+          catName: 'Pictograph (Scale of 2)',
+          prompt: 'Based on the key (1 symbol = 2 cakes), how many Vanilla cakes were sold?',
+          correctMsg: 'Well done! 5 symbols × 2 cakes = 10 Vanilla cakes.',
+          m1: [
+            'Step 1: Watch out! Check the key at the bottom: 1 symbol = 2 cakes (not 1!).',
+            'Step 2: Find the Vanilla row — there are 5 cake symbols.',
+            'Step 3: Skip-count by 2s for each symbol: 2, 4, 6, 8, 10.',
+            'Step 4: So 10 Vanilla cakes were sold.'
+          ],
+          m2: [
+            'Step 1: Use the 2 times table: Symbols × 2.',
+            'Step 2: Number of Vanilla symbols = 5.',
+            'Step 3: 5 × 2 = 10.',
+            'Step 4: The answer is 10.'
+          ]
+        },
+        ans: '10', distractors: ['5', '8', '12'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Jualan Kek Hari Kantin', titleEN: 'Canteen Cake Sales', icon: 'cake', keyVal: 2, unitBM: 'biji kek', unitEN: 'cakes', rows: [{ labelBM: 'Coklat', labelEN: 'Chocolate', count: 4 }, { labelBM: 'Strawberi', labelEN: 'Strawberry', count: 3 }, { labelBM: 'Vanila', labelEN: 'Vanilla', count: 5 }, { labelBM: 'Pandan', labelEN: 'Pandan', count: 2 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Jualan Kek Hari Kantin', titleEN: 'Canteen Cake Sales', icon: 'cake', keyVal: 2, unitBM: 'biji kek', unitEN: 'cakes', hiRows: [2], rows: [{ labelBM: 'Coklat', labelEN: 'Chocolate', count: 4 }, { labelBM: 'Strawberi', labelEN: 'Strawberry', count: 3 }, { labelBM: 'Vanila', labelEN: 'Vanilla', count: 5 }, { labelBM: 'Pandan', labelEN: 'Pandan', count: 2 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Vanila: 5 simbol', 'Petunjuk: 1 simbol = 2 biji', 'Bilang dua-dua: 2, 4, 6, 8, 10 (5 × 2 = 10)'], ['Vanilla: 5 symbols', 'Key: 1 symbol = 2 cakes', 'Skip-count by 2s: 2, 4, 6, 8, 10 (5 × 2 = 10)'], 'Sifir 2 Piktograf', 'Pictograph 2× Table', lang)
+      },
+      {
+        id: 'pic3', cat: 'pictograph', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Piktograf (Skala 5)',
+          prompt: 'Berapakah jumlah mata yang diperoleh oleh Mei dalam piktograf di atas?',
+          correctMsg: 'Hebat! 5 bintang × 5 mata = 25 mata.',
+          m1: [
+            'Langkah 1: Semak petunjuk di bawah: 1 simbol bintang = 5 mata.',
+            'Langkah 2: Cari baris Mei — terdapat 5 simbol bintang.',
+            'Langkah 3: Bilang lima-lima bagi setiap bintang: 5, 10, 15, 20, 25.',
+            'Langkah 4: Mei memperoleh 25 mata.'
+          ],
+          m2: [
+            'Langkah 1: Guna sifir 5: Bilangan Bintang × 5.',
+            'Langkah 2: Bilangan bintang Mei = 5.',
+            'Langkah 3: 5 × 5 = 25.',
+            'Langkah 4: Jawapannya ialah 25.'
+          ]
+        },
+        en: {
+          catName: 'Pictograph (Scale of 5)',
+          prompt: 'How many points did Mei score in the pictograph above?',
+          correctMsg: 'Awesome! 5 stars × 5 points = 25 points.',
+          m1: [
+            'Step 1: Check the key at the bottom: 1 star symbol = 5 points.',
+            'Step 2: Find Mei’s row — there are 5 star symbols.',
+            'Step 3: Skip-count by 5s: 5, 10, 15, 20, 25.',
+            'Step 4: Mei scored 25 points.'
+          ],
+          m2: [
+            'Step 1: Use the 5 times table: Stars × 5.',
+            'Step 2: Mei’s stars = 5.',
+            'Step 3: 5 × 5 = 25.',
+            'Step 4: The answer is 25.'
+          ]
+        },
+        ans: '25', distractors: ['5', '20', '15'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Mata Permainan Kuiz', titleEN: 'Quiz Game Points', icon: 'star', keyVal: 5, unitBM: 'mata', unitEN: 'points', rows: [{ labelBM: 'Ali', labelEN: 'Ali', count: 3 }, { labelBM: 'Siti', labelEN: 'Siti', count: 4 }, { labelBM: 'Bala', labelEN: 'Bala', count: 2 }, { labelBM: 'Mei', labelEN: 'Mei', count: 5 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Mata Permainan Kuiz', titleEN: 'Quiz Game Points', icon: 'star', keyVal: 5, unitBM: 'mata', unitEN: 'points', hiRows: [3], rows: [{ labelBM: 'Ali', labelEN: 'Ali', count: 3 }, { labelBM: 'Siti', labelEN: 'Siti', count: 4 }, { labelBM: 'Bala', labelEN: 'Bala', count: 2 }, { labelBM: 'Mei', labelEN: 'Mei', count: 5 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Mei: 5 simbol bintang', 'Petunjuk: 1 simbol = 5 mata', '5 × 5 = 25 mata'], ['Mei: 5 star symbols', 'Key: 1 symbol = 5 points', '5 × 5 = 25 points'], 'Sifir 5 Piktograf', 'Pictograph 5× Table', lang)
+      },
+      {
+        id: 'pic4', cat: 'pictograph', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Piktograf (Skala 10)',
+          prompt: 'Berapakah buah buku yang dipinjam pada hari Selasa?',
+          correctMsg: 'Tepat! 4 simbol buku × 10 buah = 40 buah buku.',
+          m1: [
+            'Langkah 1: Perhatikan petunjuk: 1 simbol buku mewakili 10 buah buku.',
+            'Langkah 2: Cari baris Selasa — ada 4 simbol buku.',
+            'Langkah 3: Bilang sepuluh-sepuluh: 10, 20, 30, 40.',
+            'Langkah 4: Sebanyak 40 buah buku dipinjam pada hari Selasa.'
+          ],
+          m2: [
+            'Langkah 1: Guna sifir 10: 4 × 10.',
+            'Langkah 2: Letakkan sifar di belakang angka 4 → 40.',
+            'Langkah 3: Elakkan memilih 4 kerana 1 simbol bukan 1 buku.',
+            'Langkah 4: Jawapannya ialah 40.'
+          ]
+        },
+        en: {
+          catName: 'Pictograph (Scale of 10)',
+          prompt: 'How many books were borrowed on Tuesday?',
+          correctMsg: 'Spot on! 4 book symbols × 10 books = 40 books.',
+          m1: [
+            'Step 1: Check the key: 1 book symbol represents 10 books.',
+            'Step 2: Locate Tuesday’s row — there are 4 book symbols.',
+            'Step 3: Count in tens: 10, 20, 30, 40.',
+            'Step 4: 40 books were borrowed on Tuesday.'
+          ],
+          m2: [
+            'Step 1: Use the 10 times table: 4 × 10.',
+            'Step 2: Place a zero after 4 → 40.',
+            'Step 3: Do not pick 4 because each symbol stands for 10 books.',
+            'Step 4: The answer is 40.'
+          ]
+        },
+        ans: '40', distractors: ['4', '30', '20'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Buku Dipinjam di Perpustakaan', titleEN: 'Library Books Borrowed', icon: 'book', keyVal: 10, unitBM: 'buah buku', unitEN: 'books', rows: [{ labelBM: 'Isnin', labelEN: 'Monday', count: 2 }, { labelBM: 'Selasa', labelEN: 'Tuesday', count: 4 }, { labelBM: 'Rabu', labelEN: 'Wednesday', count: 3 }, { labelBM: 'Khamis', labelEN: 'Thursday', count: 1 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Buku Dipinjam di Perpustakaan', titleEN: 'Library Books Borrowed', icon: 'book', keyVal: 10, unitBM: 'buah buku', unitEN: 'books', hiRows: [1], rows: [{ labelBM: 'Isnin', labelEN: 'Monday', count: 2 }, { labelBM: 'Selasa', labelEN: 'Tuesday', count: 4 }, { labelBM: 'Rabu', labelEN: 'Wednesday', count: 3 }, { labelBM: 'Khamis', labelEN: 'Thursday', count: 1 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Selasa: 4 simbol', 'Petunjuk: 1 simbol = 10 buku', '4 × 10 = 40 buku'], ['Tuesday: 4 symbols', 'Key: 1 symbol = 10 books', '4 × 10 = 40 books'], 'Sifir 10 Piktograf', 'Pictograph 10× Table', lang)
+      },
+      {
+        id: 'pic5', cat: 'pictograph', requiresDiagram: false, challengePriority: false,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Mentafsir Piktograf',
+          prompt: 'Haiwan peliharaan manakah yang PALING BANYAK dipelihara oleh murid?',
+          correctMsg: 'Betul! Kucing mempunyai simbol paling banyak (6 simbol = 12 ekor).',
+          m1: [
+            'Langkah 1: Bandingkan panjang barisan simbol bagi setiap haiwan.',
+            'Langkah 2: Kucing = 6 simbol (12), Ikan = 4 simbol (8), Arnab = 2 simbol (4), Burung = 3 simbol (6).',
+            'Langkah 3: Barisan Kucing paling panjang dengan 6 simbol.',
+            'Langkah 4: Haiwan paling banyak dipelihara ialah Kucing.'
+          ],
+          m2: [
+            'Langkah 1: Cari nombor simbol paling besar: 6 > 4 > 3 > 2.',
+            'Langkah 2: Nilai Kucing = 6 × 2 = 12.',
+            'Langkah 3: 12 ialah nilai tertinggi.',
+            'Langkah 4: Jawapannya ialah Kucing.'
+          ]
+        },
+        en: {
+          catName: 'Interpreting Pictographs',
+          prompt: 'Which pet is kept by the MOST pupils?',
+          correctMsg: 'Correct! Cat has the most symbols (6 symbols = 12 pupils).',
+          m1: [
+            'Step 1: Compare the row of symbols for each pet.',
+            'Step 2: Cat = 6 (12), Fish = 4 (8), Rabbit = 2 (4), Bird = 3 (6).',
+            'Step 3: Cat has the longest row with 6 symbols.',
+            'Step 4: The most popular pet is Cat.'
+          ],
+          m2: [
+            'Step 1: Find the largest symbol count: 6 > 4 > 3 > 2.',
+            'Step 2: Cat value = 6 × 2 = 12.',
+            'Step 3: 12 is the highest number.',
+            'Step 4: The answer is Cat.'
+          ]
+        },
+        ansBM: 'Kucing', ansEN: 'Cat',
+        distractorsBM: ['Ikan', 'Arnab', 'Burung'],
+        distractorsEN: ['Fish', 'Rabbit', 'Bird'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Haiwan Peliharaan Murid', titleEN: 'Pupils’ Pets', icon: 'paw', keyVal: 2, unitBM: 'murid', unitEN: 'pupils', rows: [{ labelBM: 'Kucing', labelEN: 'Cat', count: 6 }, { labelBM: 'Ikan', labelEN: 'Fish', count: 4 }, { labelBM: 'Arnab', labelEN: 'Rabbit', count: 2 }, { labelBM: 'Burung', labelEN: 'Bird', count: 3 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Haiwan Peliharaan Murid', titleEN: 'Pupils’ Pets', icon: 'paw', keyVal: 2, unitBM: 'murid', unitEN: 'pupils', hiRows: [0], rows: [{ labelBM: 'Kucing', labelEN: 'Cat', count: 6 }, { labelBM: 'Ikan', labelEN: 'Fish', count: 4 }, { labelBM: 'Arnab', labelEN: 'Rabbit', count: 2 }, { labelBM: 'Burung', labelEN: 'Bird', count: 3 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Kucing: 6 × 2 = 12 (Tertinggi)', 'Ikan: 4 × 2 = 8', 'Burung: 6  |  Arnab: 4'], ['Cat: 6 × 2 = 12 (Highest)', 'Fish: 4 × 2 = 8', 'Bird: 6  |  Rabbit: 4'], 'Bandingkan Semua Nilai', 'Compare All Values', lang)
+      },
+      {
+        id: 'pic6', cat: 'pictograph', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Beza dalam Piktograf',
+          prompt: 'Berapakah lebih banyak pelekat yang dikumpul oleh Zaki berbanding Lina?',
+          correctMsg: 'Syabas! Zaki (25) − Lina (10) = 15 keping pelekat.',
+          m1: [
+            'Langkah 1: Semak petunjuk: 1 bintang = 5 pelekat.',
+            'Langkah 2: Kira pelekat Zaki: 5 bintang × 5 = 25 pelekat.',
+            'Langkah 3: Kira pelekat Lina: 2 bintang × 5 = 10 pelekat.',
+            'Langkah 4: Cari beza: 25 − 10 = 15 pelekat.'
+          ],
+          m2: [
+            'Langkah 1: Cari beza bilangan simbol dahulu: 5 bintang − 2 bintang = 3 bintang.',
+            'Langkah 2: Darabkan beza simbol dengan nilai petunjuk (5).',
+            'Langkah 3: 3 × 5 = 15.',
+            'Langkah 4: Jawapannya ialah 15.'
+          ]
+        },
+        en: {
+          catName: 'Difference in Pictographs',
+          prompt: 'How many more stickers did Zaki collect than Lina?',
+          correctMsg: 'Well done! Zaki (25) − Lina (10) = 15 stickers.',
+          m1: [
+            'Step 1: Check the key: 1 star = 5 stickers.',
+            'Step 2: Count Zaki’s stickers: 5 stars × 5 = 25 stickers.',
+            'Step 3: Count Lina’s stickers: 2 stars × 5 = 10 stickers.',
+            'Step 4: Find the difference: 25 − 10 = 15 stickers.'
+          ],
+          m2: [
+            'Step 1: Find the difference in symbols first: 5 stars − 2 stars = 3 stars.',
+            'Step 2: Multiply the symbol difference by the key value (5).',
+            'Step 3: 3 × 5 = 15.',
+            'Step 4: The answer is 15.'
+          ]
+        },
+        ans: '15', distractors: ['3', '25', '10'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Koleksi Pelekat Murid', titleEN: 'Sticker Collection', icon: 'star', keyVal: 5, unitBM: 'pelekat', unitEN: 'stickers', rows: [{ labelBM: 'Amir', labelEN: 'Amir', count: 4 }, { labelBM: 'Lina', labelEN: 'Lina', count: 2 }, { labelBM: 'Zaki', labelEN: 'Zaki', count: 5 }, { labelBM: 'Hana', labelEN: 'Hana', count: 3 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Koleksi Pelekat Murid', titleEN: 'Sticker Collection', icon: 'star', keyVal: 5, unitBM: 'pelekat', unitEN: 'stickers', hiRows: [1, 2], rows: [{ labelBM: 'Amir', labelEN: 'Amir', count: 4 }, { labelBM: 'Lina', labelEN: 'Lina', count: 2 }, { labelBM: 'Zaki', labelEN: 'Zaki', count: 5 }, { labelBM: 'Hana', labelEN: 'Hana', count: 3 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Beza simbol: 5 − 2 = 3 simbol', 'Nilai 1 simbol = 5 pelekat', '3 × 5 = 15 pelekat'], ['Symbol gap: 5 − 2 = 3 symbols', '1 symbol = 5 stickers', '3 × 5 = 15 stickers'], 'Kaedah Beza Simbol', 'Symbol Difference Method', lang)
+      },
+      {
+        id: 'pic7', cat: 'pictograph', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Jumlah dalam Piktograf',
+          prompt: 'Berapakah jumlah aiskrim perisa Jagung dan Coklat yang dijual kesemuanya?',
+          correctMsg: 'Tepat! Jagung (6) + Coklat (10) = 16 kon aiskrim.',
+          m1: [
+            'Langkah 1: Semak petunjuk: 1 simbol = 2 kon aiskrim.',
+            'Langkah 2: Kira aiskrim Jagung: 3 simbol × 2 = 6 kon.',
+            'Langkah 3: Kira aiskrim Coklat: 5 simbol × 2 = 10 kon.',
+            'Langkah 4: Jumlah kedua-duanya = 6 + 10 = 16 kon.'
+          ],
+          m2: [
+            'Langkah 1: Tambah simbol Jagung dan Coklat: 3 + 5 = 8 simbol.',
+            'Langkah 2: Darabkan jumlah simbol dengan nilai petunjuk (2).',
+            'Langkah 3: 8 × 2 = 16.',
+            'Langkah 4: Jawapannya ialah 16.'
+          ]
+        },
+        en: {
+          catName: 'Total in Pictographs',
+          prompt: 'What is the total number of Corn and Chocolate ice creams sold?',
+          correctMsg: 'Spot on! Corn (6) + Chocolate (10) = 16 ice cream cones.',
+          m1: [
+            'Step 1: Check the key: 1 symbol = 2 cones.',
+            'Step 2: Count Corn: 3 symbols × 2 = 6 cones.',
+            'Step 3: Count Chocolate: 5 symbols × 2 = 10 cones.',
+            'Step 4: Total of both = 6 + 10 = 16 cones.'
+          ],
+          m2: [
+            'Step 1: Add the symbols for Corn and Chocolate: 3 + 5 = 8 symbols.',
+            'Step 2: Multiply total symbols by the key value (2).',
+            'Step 3: 8 × 2 = 16.',
+            'Step 4: The answer is 16.'
+          ]
+        },
+        ans: '16', distractors: ['8', '14', '18'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Jualan Aiskrim', titleEN: 'Ice Cream Sales', icon: 'cone', keyVal: 2, unitBM: 'kon', unitEN: 'cones', rows: [{ labelBM: 'Jagung', labelEN: 'Corn', count: 3 }, { labelBM: 'Coklat', labelEN: 'Chocolate', count: 5 }, { labelBM: 'Keladi', labelEN: 'Yam', count: 2 }, { labelBM: 'Mangga', labelEN: 'Mango', count: 4 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Jualan Aiskrim', titleEN: 'Ice Cream Sales', icon: 'cone', keyVal: 2, unitBM: 'kon', unitEN: 'cones', hiRows: [0, 1], rows: [{ labelBM: 'Jagung', labelEN: 'Corn', count: 3 }, { labelBM: 'Coklat', labelEN: 'Chocolate', count: 5 }, { labelBM: 'Keladi', labelEN: 'Yam', count: 2 }, { labelBM: 'Mangga', labelEN: 'Mango', count: 4 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Jumlah simbol: 3 + 5 = 8 simbol', 'Petunjuk: 1 simbol = 2 kon', '8 × 2 = 16 kon'], ['Total symbols: 3 + 5 = 8 symbols', 'Key: 1 symbol = 2 cones', '8 × 2 = 16 cones'], 'Tambah Simbol Dahulu', 'Add Symbols First', lang)
+      },
+      {
+        id: 'pic8', cat: 'pictograph', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Jumlah Keseluruhan Piktograf',
+          prompt: 'Berapakah jumlah jisim kertas kitar semula bagi ketiga-tiga kelas itu?',
+          correctMsg: 'Hebat! 15 kg + 20 kg + 10 kg = 45 kg.',
+          m1: [
+            'Langkah 1: Semak petunjuk: 1 simbol = 5 kg.',
+            'Langkah 2: Kelas 2A = 3 × 5 = 15 kg; Kelas 2B = 4 × 5 = 20 kg; Kelas 2C = 2 × 5 = 10 kg.',
+            'Langkah 3: Tambah kesemuanya: 15 kg + 20 kg = 35 kg.',
+            'Langkah 4: 35 kg + 10 kg = 45 kg.'
+          ],
+          m2: [
+            'Langkah 1: Kira jumlah semua simbol: 3 + 4 + 2 = 9 simbol.',
+            'Langkah 2: Darabkan dengan nilai 1 simbol (5 kg).',
+            'Langkah 3: 9 × 5 = 45.',
+            'Langkah 4: Jawapannya ialah 45 kg.'
+          ]
+        },
+        en: {
+          catName: 'Grand Total in Pictographs',
+          prompt: 'What is the total mass of recycled paper for all three classes?',
+          correctMsg: 'Awesome! 15 kg + 20 kg + 10 kg = 45 kg.',
+          m1: [
+            'Step 1: Check the key: 1 symbol = 5 kg.',
+            'Step 2: Class 2A = 3 × 5 = 15 kg; Class 2B = 4 × 5 = 20 kg; Class 2C = 2 × 5 = 10 kg.',
+            'Step 3: Add them together: 15 kg + 20 kg = 35 kg.',
+            'Step 4: 35 kg + 10 kg = 45 kg.'
+          ],
+          m2: [
+            'Step 1: Count all symbols: 3 + 4 + 2 = 9 symbols.',
+            'Step 2: Multiply by the key value (5 kg).',
+            'Step 3: 9 × 5 = 45.',
+            'Step 4: The answer is 45 kg.'
+          ]
+        },
+        ans: '45 kg', distractors: ['9 kg', '40 kg', '35 kg'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Kertas Kitar Semula', titleEN: 'Recycled Paper', icon: 'leaf', keyVal: 5, unitBM: 'kg', unitEN: 'kg', rows: [{ labelBM: 'Kelas 2A', labelEN: 'Class 2A', count: 3 }, { labelBM: 'Kelas 2B', labelEN: 'Class 2B', count: 4 }, { labelBM: 'Kelas 2C', labelEN: 'Class 2C', count: 2 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Kertas Kitar Semula', titleEN: 'Recycled Paper', icon: 'leaf', keyVal: 5, unitBM: 'kg', unitEN: 'kg', hiRows: [0, 1, 2], rows: [{ labelBM: 'Kelas 2A', labelEN: 'Class 2A', count: 3 }, { labelBM: 'Kelas 2B', labelEN: 'Class 2B', count: 4 }, { labelBM: 'Kelas 2C', labelEN: 'Class 2C', count: 2 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Jumlah simbol: 3 + 4 + 2 = 9', '1 simbol = 5 kg', '9 × 5 = 45 kg'], ['Total symbols: 3 + 4 + 2 = 9', '1 symbol = 5 kg', '9 × 5 = 45 kg'], 'Jumlah Simbol × 5 kg', 'Total Symbols × 5 kg', lang)
+      },
+      {
+        id: 'pic9', cat: 'pictograph', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Banding Data Piktograf',
+          prompt: 'Kelab manakah yang mempunyai bilangan ahli yang SAMA banyak?',
+          correctMsg: 'Betul! Sains dan Catur masing-masing ada 3 simbol (30 ahli).',
+          m1: [
+            'Langkah 1: Kira simbol setiap kelab: Sains (3), Seni (2), Robotik (4), Catur (3).',
+            'Langkah 2: Dengan petunjuk 1 simbol = 10 murid: Sains = 30, Seni = 20, Robotik = 40, Catur = 30.',
+            'Langkah 3: Dua kelab yang mempunyai nilai sama ialah 30 dan 30.',
+            'Langkah 4: Kelab tersebut ialah Sains dan Catur.'
+          ],
+          m2: [
+            'Langkah 1: Cari dua baris yang panjang simbolnya sama.',
+            'Langkah 2: Baris Sains (3 simbol) sama panjang dengan baris Catur (3 simbol).',
+            'Langkah 3: Nilai kedua-duanya sama iaitu 30 ahli.',
+            'Langkah 4: Jawapannya ialah Sains dan Catur.'
+          ]
+        },
+        en: {
+          catName: 'Comparing Pictograph Data',
+          prompt: 'Which two clubs have the SAME number of members?',
+          correctMsg: 'Correct! Science and Chess both have 3 symbols (30 members).',
+          m1: [
+            'Step 1: Count symbols for each club: Science (3), Art (2), Robotics (4), Chess (3).',
+            'Step 2: With 1 symbol = 10 pupils: Science = 30, Art = 20, Robotics = 40, Chess = 30.',
+            'Step 3: The two matching counts are 30 and 30.',
+            'Step 4: Those clubs are Science and Chess.'
+          ],
+          m2: [
+            'Step 1: Look for two rows of equal symbol length.',
+            'Step 2: Science (3 symbols) matches Chess (3 symbols).',
+            'Step 3: Both represent 30 members.',
+            'Step 4: The answer is Science and Chess.'
+          ]
+        },
+        ansBM: 'Sains dan Catur', ansEN: 'Science and Chess',
+        distractorsBM: ['Sains dan Robotik', 'Seni dan Catur', 'Robotik dan Seni'],
+        distractorsEN: ['Science and Robotics', 'Art and Chess', 'Robotics and Art'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Keahlian Kelab Tahun 2', titleEN: 'Year 2 Club Members', icon: 'smile', keyVal: 10, unitBM: 'ahli', unitEN: 'members', rows: [{ labelBM: 'Sains', labelEN: 'Science', count: 3 }, { labelBM: 'Seni', labelEN: 'Art', count: 2 }, { labelBM: 'Robotik', labelEN: 'Robotics', count: 4 }, { labelBM: 'Catur', labelEN: 'Chess', count: 3 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Keahlian Kelab Tahun 2', titleEN: 'Year 2 Club Members', icon: 'smile', keyVal: 10, unitBM: 'ahli', unitEN: 'members', hiRows: [0, 3], rows: [{ labelBM: 'Sains', labelEN: 'Science', count: 3 }, { labelBM: 'Seni', labelEN: 'Art', count: 2 }, { labelBM: 'Robotik', labelEN: 'Robotics', count: 4 }, { labelBM: 'Catur', labelEN: 'Chess', count: 3 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Sains = 30  |  Seni = 20', 'Robotik = 40  |  Catur = 30', 'Sama banyak: Sains & Catur (30)'], ['Science = 30  |  Art = 20', 'Robotics = 40  |  Chess = 30', 'Equal: Science & Chess (30)'], 'Semakan Nilai Sama', 'Matching Values Check', lang)
+      },
+      {
+        id: 'pic10', cat: 'pictograph', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Penyelesaian Masalah Piktograf',
+          prompt: 'Sasaran bulan Mac ialah 25 bintang. Berapa simbol lagi yang perlu ditambah pada bulan Mac?',
+          correctMsg: 'Syabas! Mac ada 15 (kurang 10 lagi), dan 10 ÷ 5 = 2 simbol.',
+          m1: [
+            'Langkah 1: Semak petunjuk: 1 simbol = 5 mata/bintang.',
+            'Langkah 2: Kira nilai bulan Mac sekarang: 3 simbol × 5 = 15.',
+            'Langkah 3: Cari baki untuk cukup 25: 25 − 15 = 10 lagi.',
+            'Langkah 4: Bahagikan 10 dengan 5 (nilai 1 simbol): 10 ÷ 5 = 2 simbol lagi.'
+          ],
+          m2: [
+            'Langkah 1: Tukar sasaran 25 kepada bilangan simbol: 25 ÷ 5 = 5 simbol kesemuanya.',
+            'Langkah 2: Pada bulan Mac sudah ada 3 simbol.',
+            'Langkah 3: Tolak simbol sedia ada: 5 − 3 = 2 simbol.',
+            'Langkah 4: Jawapannya ialah 2 simbol.'
+          ]
+        },
+        en: {
+          catName: 'Pictograph Problem Solving',
+          prompt: 'March’s target is 25 stars. How many more symbols must be added to March?',
+          correctMsg: 'Well done! March has 15 (needs 10 more), and 10 ÷ 5 = 2 symbols.',
+          m1: [
+            'Step 1: Check the key: 1 symbol = 5 stars.',
+            'Step 2: Find March’s current value: 3 symbols × 5 = 15.',
+            'Step 3: Find how many more are needed for 25: 25 − 15 = 10 more.',
+            'Step 4: Divide 10 by 5 (value of 1 symbol): 10 ÷ 5 = 2 more symbols.'
+          ],
+          m2: [
+            'Step 1: Convert target 25 into symbols: 25 ÷ 5 = 5 symbols total.',
+            'Step 2: March currently shows 3 symbols.',
+            'Step 3: Subtract existing symbols: 5 − 3 = 2 symbols.',
+            'Step 4: The answer is 2 symbols.'
+          ]
+        },
+        ansBM: '2 simbol', ansEN: '2 symbols',
+        distractorsBM: ['10 simbol', '5 simbol', '3 simbol'],
+        distractorsEN: ['10 symbols', '5 symbols', '3 symbols'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Kutipan Bintang Kitar Semula', titleEN: 'Recycling Star Collection', icon: 'star', keyVal: 5, unitBM: 'bintang', unitEN: 'stars', rows: [{ labelBM: 'Januari', labelEN: 'January', count: 2 }, { labelBM: 'Februari', labelEN: 'February', count: 4 }, { labelBM: 'Mac', labelEN: 'March', count: 3 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Kutipan Bintang Kitar Semula', titleEN: 'Recycling Star Collection', icon: 'star', keyVal: 5, unitBM: 'bintang', unitEN: 'stars', hiRows: [2], rows: [{ labelBM: 'Januari', labelEN: 'January', count: 2 }, { labelBM: 'Februari', labelEN: 'February', count: 4 }, { labelBM: 'Mac', labelEN: 'March', count: 3 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Sasaran 25 ÷ 5 = 5 simbol', 'Sudah ada di Mac = 3 simbol', '5 − 3 = 2 simbol lagi'], ['Target 25 ÷ 5 = 5 symbols', 'Already in March = 3 symbols', '5 − 3 = 2 more symbols'], 'Kira Baki Simbol', 'Find Remaining Symbols', lang)
+      },
+      {
+        id: 'pic11', cat: 'pictograph', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Beza dalam Piktograf',
+          prompt: 'Berapakah kurangnya pensel Kuning berbanding pensel Hijau?',
+          correctMsg: 'Tepat! Hijau (8) − Kuning (4) = 4 batang pensel.',
+          m1: [
+            'Langkah 1: Semak petunjuk: 1 simbol = 2 batang pensel.',
+            'Langkah 2: Kira pensel Hijau: 4 × 2 = 8 batang.',
+            'Langkah 3: Kira pensel Kuning: 2 × 2 = 4 batang.',
+            'Langkah 4: Beza = 8 − 4 = 4 batang pensel.'
+          ],
+          m2: [
+            'Langkah 1: Tolak simbol Hijau dan Kuning: 4 − 2 = 2 simbol.',
+            'Langkah 2: Darabkan dengan nilai 1 simbol (2).',
+            'Langkah 3: 2 × 2 = 4.',
+            'Langkah 4: Jawapannya ialah 4.'
+          ]
+        },
+        en: {
+          catName: 'Difference in Pictographs',
+          prompt: 'How many fewer Yellow pencils are there than Green pencils?',
+          correctMsg: 'Spot on! Green (8) − Yellow (4) = 4 pencils.',
+          m1: [
+            'Step 1: Check the key: 1 symbol = 2 pencils.',
+            'Step 2: Count Green pencils: 4 × 2 = 8 pencils.',
+            'Step 3: Count Yellow pencils: 2 × 2 = 4 pencils.',
+            'Step 4: Difference = 8 − 4 = 4 pencils.'
+          ],
+          m2: [
+            'Step 1: Subtract Green and Yellow symbols: 4 − 2 = 2 symbols.',
+            'Step 2: Multiply by the key value (2).',
+            'Step 3: 2 × 2 = 4.',
+            'Step 4: The answer is 4.'
+          ]
+        },
+        ans: '4', distractors: ['2', '6', '12'],
+        renderQ: (lang) => renderPictographSVG({ titleBM: 'Pensel Warna di Kotak', titleEN: 'Colour Pencils in Box', icon: 'pencil', keyVal: 2, unitBM: 'pensel', unitEN: 'pencils', rows: [{ labelBM: 'Merah', labelEN: 'Red', count: 5 }, { labelBM: 'Biru', labelEN: 'Blue', count: 3 }, { labelBM: 'Hijau', labelEN: 'Green', count: 4 }, { labelBM: 'Kuning', labelEN: 'Yellow', count: 2 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderPictographSVG({ titleBM: 'Pensel Warna di Kotak', titleEN: 'Colour Pencils in Box', icon: 'pencil', keyVal: 2, unitBM: 'pensel', unitEN: 'pencils', hiRows: [2, 3], rows: [{ labelBM: 'Merah', labelEN: 'Red', count: 5 }, { labelBM: 'Biru', labelEN: 'Blue', count: 3 }, { labelBM: 'Hijau', labelEN: 'Green', count: 4 }, { labelBM: 'Kuning', labelEN: 'Yellow', count: 2 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Beza simbol: 4 − 2 = 2 simbol', '1 simbol = 2 pensel', '2 × 2 = 4 pensel'], ['Symbol gap: 4 − 2 = 2 symbols', '1 symbol = 2 pencils', '2 × 2 = 4 pencils'], 'Kira Beza Pensel', 'Find Pencil Difference', lang)
+      },
+
+      // --- B. CARTA PALANG MENEGAK & MENGUFUK (13 Cards) ---
+      {
+        id: 'bar1', cat: 'bar', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Carta Palang Menegak',
+          prompt: 'Berdasarkan carta palang di atas, berapa orang muridkah yang gemar Berenang?',
+          correctMsg: 'Betul! Puncak palang Berenang selari dengan garis nombor 6.',
+          m1: [
+            'Langkah 1: Cari label "Berenang" pada paksi mendatar di bawah.',
+            'Langkah 2: Ikut palang Berenang ke atas hingga ke puncaknya.',
+            'Langkah 3: Gerakkan mata ke kiri mengikut garis grid mendatar — ia berhenti tepat pada angka 6.',
+            'Langkah 4: Jadi seramai 6 orang murid gemar Berenang.'
+          ],
+          m2: [
+            'Langkah 1: Semak skala paksi menegak: 0, 2, 4, 6, 8, 10.',
+            'Langkah 2: Baca nilai semua palang: Membaca = 8, Melukis = 4, Berenang = 6, Berbasikal = 10.',
+            'Langkah 3: Nilai untuk Berenang ialah 6.',
+            'Langkah 4: Jawapannya ialah 6.'
+          ]
+        },
+        en: {
+          catName: 'Vertical Bar Chart',
+          prompt: 'Based on the bar chart above, how many pupils like Swimming?',
+          correctMsg: 'Correct! The top of the Swimming bar aligns with 6.',
+          m1: [
+            'Step 1: Find the "Swimming" label along the horizontal axis at the bottom.',
+            'Step 2: Follow the Swimming bar straight up to its top edge.',
+            'Step 3: Trace left along the horizontal grid line — it lands right on 6.',
+            'Step 4: So 6 pupils like Swimming.'
+          ],
+          m2: [
+            'Step 1: Check the vertical axis scale: 0, 2, 4, 6, 8, 10.',
+            'Step 2: Read all bars: Reading = 8, Drawing = 4, Swimming = 6, Cycling = 10.',
+            'Step 3: The value for Swimming is 6.',
+            'Step 4: The answer is 6.'
+          ]
+        },
+        ans: '6', distractors: ['4', '8', '10'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Hobi Murid Tahun 2', titleEN: 'Year 2 Hobbies', axisBM: 'Bilangan Murid', axisEN: 'Number of Pupils', maxVal: 10, stepVal: 2, bars: [{ labelBM: 'Membaca', labelEN: 'Reading', val: 8 }, { labelBM: 'Melukis', labelEN: 'Drawing', val: 4 }, { labelBM: 'Berenang', labelEN: 'Swimming', val: 6 }, { labelBM: 'Berbasikal', labelEN: 'Cycling', val: 10 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Hobi Murid Tahun 2', titleEN: 'Year 2 Hobbies', axisBM: 'Bilangan Murid', axisEN: 'Number of Pupils', maxVal: 10, stepVal: 2, hiBars: [2], bars: [{ labelBM: 'Membaca', labelEN: 'Reading', val: 8 }, { labelBM: 'Melukis', labelEN: 'Drawing', val: 4 }, { labelBM: 'Berenang', labelEN: 'Swimming', val: 6 }, { labelBM: 'Berbasikal', labelEN: 'Cycling', val: 10 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Membaca = 8  |  Melukis = 4', 'Berenang = 6  |  Berbasikal = 10', 'Jawapan untuk Berenang = 6'], ['Reading = 8  |  Drawing = 4', 'Swimming = 6  |  Cycling = 10', 'Answer for Swimming = 6'], 'Bacaan Carta Palang', 'Bar Chart Readings', lang)
+      },
+      {
+        id: 'bar2', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Carta Palang (Nilai Tengah)',
+          prompt: 'Berapakah bilangan hari yang mengalami cuaca Hujan berdasarkan carta palang di atas?',
+          correctMsg: 'Syabas! Palang Hujan berada di tengah antara 6 dan 8, iaitu 7 hari.',
+          m1: [
+            'Langkah 1: Cari palang "Hujan" pada paksi mendatar.',
+            'Langkah 2: Perhatikan puncak palang Hujan — ia melepasi garis 6 tetapi di bawah garis 8.',
+            'Langkah 3: Nombor bulat di tengah-tengah antara 6 dan 8 ialah 7.',
+            'Langkah 4: Terdapat 7 hari cuaca Hujan.'
+          ],
+          m2: [
+            'Langkah 1: Apit puncak palang Hujan dengan dua nombor skala: 6 dan 8.',
+            'Langkah 2: Bilang menaik: 6, [7], 8.',
+            'Langkah 3: Puncak palang tepat di separuh jarak antara 6 dan 8.',
+            'Langkah 4: Jawapannya ialah 7.'
+          ]
+        },
+        en: {
+          catName: 'Bar Chart (Midpoint Value)',
+          prompt: 'How many Rainy days were recorded based on the bar chart above?',
+          correctMsg: 'Well done! The Rainy bar sits halfway between 6 and 8, which is 7 days.',
+          m1: [
+            'Step 1: Locate the "Rainy" bar along the bottom axis.',
+            'Step 2: Look at its top edge — it goes past 6 and stops halfway before 8.',
+            'Step 3: The whole number halfway between 6 and 8 is 7.',
+            'Step 4: There were 7 Rainy days.'
+          ],
+          m2: [
+            'Step 1: Bracket the bar top between 6 and 8.',
+            'Step 2: Count by ones: 6, [7], 8.',
+            'Step 3: The bar stops right halfway between 6 and 8.',
+            'Step 4: The answer is 7.'
+          ]
+        },
+        ans: '7', distractors: ['6', '8', '5'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Rekod Cuaca Bulan Mei', titleEN: 'May Weather Record', axisBM: 'Bilangan Hari', axisEN: 'Number of Days', maxVal: 12, stepVal: 2, bars: [{ labelBM: 'Cerah', labelEN: 'Sunny', val: 9 }, { labelBM: 'Mendung', labelEN: 'Cloudy', val: 5 }, { labelBM: 'Hujan', labelEN: 'Rainy', val: 7 }, { labelBM: 'Berangin', labelEN: 'Windy', val: 3 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Rekod Cuaca Bulan Mei', titleEN: 'May Weather Record', axisBM: 'Bilangan Hari', axisEN: 'Number of Days', maxVal: 12, stepVal: 2, hiBars: [2], bars: [{ labelBM: 'Cerah', labelEN: 'Sunny', val: 9 }, { labelBM: 'Mendung', labelEN: 'Cloudy', val: 5 }, { labelBM: 'Hujan', labelEN: 'Rainy', val: 7 }, { labelBM: 'Berangin', labelEN: 'Windy', val: 3 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Antara garis 6 dan 8', 'Separuh daripada beza 2 ialah 1', '6 + 1 = 7 hari'], ['Between lines 6 and 8', 'Half of a gap of 2 is 1', '6 + 1 = 7 days'], 'Nilai Tengah Skala 2', 'Scale of 2 Midpoint', lang)
+      },
+      {
+        id: 'bar3', cat: 'bar', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Carta Palang Mengufuk',
+          prompt: 'Minuman manakah yang PALING SEDIKIT digemari oleh murid?',
+          correctMsg: 'Tepat! Palang Teh paling pendek, iaitu hanya 5 orang.',
+          m1: [
+            'Langkah 1: Carta palang mengufuk melukis palang secara melintang dari kiri ke kanan.',
+            'Langkah 2: Bandingkan panjang keempat-empat palang.',
+            'Langkah 3: Palang Teh paling pendek dan hanya sampai ke tanda 5.',
+            'Langkah 4: Jadi minuman paling sedikit digemari ialah Teh.'
+          ],
+          m2: [
+            'Langkah 1: Baca nilai setiap minuman: Milo = 15, Susu = 20, Jus = 10, Teh = 5.',
+            'Langkah 2: Bandingkan nombor: 5 paling kecil.',
+            'Langkah 3: Nilai 5 ialah milik Teh.',
+            'Langkah 4: Jawapannya ialah Teh.'
+          ]
+        },
+        en: {
+          catName: 'Horizontal Bar Chart',
+          prompt: 'Which drink is the LEAST favourite among pupils?',
+          correctMsg: 'Spot on! The Tea bar is the shortest, at only 5 pupils.',
+          m1: [
+            'Step 1: A horizontal bar chart draws bars sideways from left to right.',
+            'Step 2: Compare the lengths of all four bars.',
+            'Step 3: The Tea bar is shortest, stopping at 5.',
+            'Step 4: So the least favourite drink is Tea.'
+          ],
+          m2: [
+            'Step 1: Read all values: Milo = 15, Milk = 20, Juice = 10, Tea = 5.',
+            'Step 2: Compare numbers: 5 is the smallest.',
+            'Step 3: 5 belongs to Tea.',
+            'Step 4: The answer is Tea.'
+          ]
+        },
+        ansBM: 'Teh', ansEN: 'Tea',
+        distractorsBM: ['Milo', 'Susu', 'Jus'],
+        distractorsEN: ['Milo', 'Milk', 'Juice'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Minuman Kegemaran Murid', titleEN: 'Favourite Drinks', axisBM: 'Bilangan Murid', axisEN: 'Number of Pupils', maxVal: 20, stepVal: 5, bars: [{ labelBM: 'Milo', labelEN: 'Milo', val: 15 }, { labelBM: 'Susu', labelEN: 'Milk', val: 20 }, { labelBM: 'Jus', labelEN: 'Juice', val: 10 }, { labelBM: 'Teh', labelEN: 'Tea', val: 5 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Minuman Kegemaran Murid', titleEN: 'Favourite Drinks', axisBM: 'Bilangan Murid', axisEN: 'Number of Pupils', maxVal: 20, stepVal: 5, hiBars: [3], bars: [{ labelBM: 'Milo', labelEN: 'Milo', val: 15 }, { labelBM: 'Susu', labelEN: 'Milk', val: 20 }, { labelBM: 'Jus', labelEN: 'Juice', val: 10 }, { labelBM: 'Teh', labelEN: 'Tea', val: 5 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Susu = 20  |  Milo = 15', 'Jus = 10  |  Teh = 5', 'Paling sedikit = Teh (5)'], ['Milk = 20  |  Milo = 15', 'Juice = 10  |  Tea = 5', 'Least = Tea (5)'], 'Bandingkan Panjang Palang', 'Compare Bar Lengths', lang)
+      },
+      {
+        id: 'bar4', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Carta Palang Mengufuk',
+          prompt: 'Berapakah markah kuiz yang diperoleh oleh Nadia?',
+          correctMsg: 'Hebat! Hujung palang Nadia berada di tengah antara 20 dan 30, iaitu 25.',
+          m1: [
+            'Langkah 1: Cari nama Nadia pada paksi menegak di sebelah kiri.',
+            'Langkah 2: Ikut palang Nadia ke kanan — hujungnya berhenti di antara garis 20 dan 30.',
+            'Langkah 3: Separuh antara 20 dan 30 (beza 10 ÷ 2 = 5) ialah 25.',
+            'Langkah 4: Markah kuiz Nadia ialah 25.'
+          ],
+          m2: [
+            'Langkah 1: Semak skala mendatar: 0, 10, 20, 30, 40.',
+            'Langkah 2: Bilang 5-5 antara 20 dan 30: 20, [25], 30.',
+            'Langkah 3: Hujung palang tepat pada 25.',
+            'Langkah 4: Jawapannya ialah 25.'
+          ]
+        },
+        en: {
+          catName: 'Horizontal Bar Chart',
+          prompt: 'What quiz score did Nadia get?',
+          correctMsg: 'Awesome! Nadia’s bar stops halfway between 20 and 30, which is 25.',
+          m1: [
+            'Step 1: Find Nadia on the vertical axis on the left.',
+            'Step 2: Follow Nadia’s bar to the right — it stops halfway between 20 and 30.',
+            'Step 3: Halfway between 20 and 30 (gap 10 ÷ 2 = 5) is 25.',
+            'Step 4: Nadia’s quiz score is 25.'
+          ],
+          m2: [
+            'Step 1: Check the horizontal scale: 0, 10, 20, 30, 40.',
+            'Step 2: Count in fives between 20 and 30: 20, [25], 30.',
+            'Step 3: The bar ends right at 25.',
+            'Step 4: The answer is 25.'
+          ]
+        },
+        ans: '25', distractors: ['20', '30', '15'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Markah Kuiz Matematik', titleEN: 'Maths Quiz Scores', axisBM: 'Markah', axisEN: 'Score', maxVal: 40, stepVal: 10, bars: [{ labelBM: 'Nadia', labelEN: 'Nadia', val: 25 }, { labelBM: 'Faris', labelEN: 'Faris', val: 30 }, { labelBM: 'Aisyah', labelEN: 'Aisyah', val: 15 }, { labelBM: 'Danial', labelEN: 'Danial', val: 20 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Markah Kuiz Matematik', titleEN: 'Maths Quiz Scores', axisBM: 'Markah', axisEN: 'Score', maxVal: 40, stepVal: 10, hiBars: [0], bars: [{ labelBM: 'Nadia', labelEN: 'Nadia', val: 25 }, { labelBM: 'Faris', labelEN: 'Faris', val: 30 }, { labelBM: 'Aisyah', labelEN: 'Aisyah', val: 15 }, { labelBM: 'Danial', labelEN: 'Danial', val: 20 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Palang Nadia di tengah 20 dan 30', 'Separuh daripada 10 ialah 5', '20 + 5 = 25 markah'], ['Nadia bar halfway between 20 & 30', 'Half of 10 is 5', '20 + 5 = 25 marks'], 'Nilai Tengah Skala 10', 'Scale of 10 Midpoint', lang)
+      },
+      {
+        id: 'bar5', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Beza dalam Carta Palang',
+          prompt: 'Berapakah beza antara jualan roti Coklat dengan roti Keju?',
+          correctMsg: 'Tepat! Roti Coklat (45) − Roti Keju (20) = 25 biji.',
+          m1: [
+            'Langkah 1: Baca jualan roti Coklat: berada di tengah antara 40 dan 50 → 45 biji.',
+            'Langkah 2: Baca jualan roti Keju: tepat pada garis 20 → 20 biji.',
+            'Langkah 3: Untuk mencari "beza", tolak nilai kecil daripada nilai besar: 45 − 20.',
+            'Langkah 4: 45 − 20 = 25 biji roti.'
+          ],
+          m2: [
+            'Langkah 1: Bilang menaik dari 20 ke 45.',
+            'Langkah 2: Dari 20 ke 40 = +20.',
+            'Langkah 3: Dari 40 ke 45 = +5.',
+            'Langkah 4: 20 + 5 = 25.'
+          ]
+        },
+        en: {
+          catName: 'Difference in Bar Charts',
+          prompt: 'What is the difference between Chocolate bread sales and Cheese bread sales?',
+          correctMsg: 'Spot on! Chocolate (45) − Cheese (20) = 25 buns.',
+          m1: [
+            'Step 1: Read Chocolate sales: halfway between 40 and 50 → 45 buns.',
+            'Step 2: Read Cheese sales: right on the 20 line → 20 buns.',
+            'Step 3: To find the "difference", subtract the smaller from the larger: 45 − 20.',
+            'Step 4: 45 − 20 = 25 buns.'
+          ],
+          m2: [
+            'Step 1: Count up from 20 to 45.',
+            'Step 2: From 20 to 40 = +20.',
+            'Step 3: From 40 to 45 = +5.',
+            'Step 4: 20 + 5 = 25.'
+          ]
+        },
+        ans: '25', distractors: ['20', '65', '15'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Jualan Roti Kedai Sekolah', titleEN: 'School Shop Bread Sales', axisBM: 'Bilangan Roti', axisEN: 'Number of Buns', maxVal: 50, stepVal: 10, bars: [{ labelBM: 'Kaya', labelEN: 'Kaya', val: 30 }, { labelBM: 'Coklat', labelEN: 'Choc', val: 45 }, { labelBM: 'Keju', labelEN: 'Cheese', val: 20 }, { labelBM: 'Sardin', labelEN: 'Sardine', val: 35 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Jualan Roti Kedai Sekolah', titleEN: 'School Shop Bread Sales', axisBM: 'Bilangan Roti', axisEN: 'Number of Buns', maxVal: 50, stepVal: 10, hiBars: [1, 2], bars: [{ labelBM: 'Kaya', labelEN: 'Kaya', val: 30 }, { labelBM: 'Coklat', labelEN: 'Choc', val: 45 }, { labelBM: 'Keju', labelEN: 'Cheese', val: 20 }, { labelBM: 'Sardin', labelEN: 'Sardine', val: 35 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Roti Coklat = 45', 'Roti Keju = 20', 'Beza: 45 − 20 = 25'], ['Chocolate = 45', 'Cheese = 20', 'Difference: 45 − 20 = 25'], 'Kira Beza Jualan', 'Find Sales Difference', lang)
+      },
+      {
+        id: 'bar6', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Jumlah dalam Carta Palang',
+          prompt: 'Berapakah jumlah setem Malaysia dan Thailand kesemuanya?',
+          correctMsg: 'Betul! Malaysia (16) + Thailand (8) = 24 keping setem.',
+          m1: [
+            'Langkah 1: Baca nilai setem Malaysia pada carta mengufuk: 16 keping.',
+            'Langkah 2: Baca nilai setem Thailand: 8 keping.',
+            'Langkah 3: Untuk mencari "jumlah kesemuanya", tambah kedua-dua nilai: 16 + 8.',
+            'Langkah 4: 16 + 8 = 24 keping setem.'
+          ],
+          m2: [
+            'Langkah 1: Genapkan 16 kepada 20 dengan mengambil 4 daripada 8.',
+            'Langkah 2: 16 + 4 = 20, baki daripada 8 tinggal 4.',
+            'Langkah 3: 20 + 4 = 24.',
+            'Langkah 4: Jawapannya ialah 24.'
+          ]
+        },
+        en: {
+          catName: 'Total in Bar Charts',
+          prompt: 'What is the total number of Malaysia and Thailand stamps altogether?',
+          correctMsg: 'Correct! Malaysia (16) + Thailand (8) = 24 stamps.',
+          m1: [
+            'Step 1: Read Malaysia stamps on the horizontal chart: 16 stamps.',
+            'Step 2: Read Thailand stamps: 8 stamps.',
+            'Step 3: To find "altogether", add both values: 16 + 8.',
+            'Step 4: 16 + 8 = 24 stamps.'
+          ],
+          m2: [
+            'Step 1: Make 20 from 16 by taking 4 from 8.',
+            'Step 2: 16 + 4 = 20, and 8 leaves 4 remaining.',
+            'Step 3: 20 + 4 = 24.',
+            'Step 4: The answer is 24.'
+          ]
+        },
+        ans: '24', distractors: ['8', '28', '16'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Koleksi Setem Negara', titleEN: 'Country Stamp Collection', axisBM: 'Bilangan Setem', axisEN: 'Number of Stamps', maxVal: 24, stepVal: 4, bars: [{ labelBM: 'Malaysia', labelEN: 'Malaysia', val: 16 }, { labelBM: 'Jepun', labelEN: 'Japan', val: 12 }, { labelBM: 'Singapura', labelEN: 'Singapore', val: 20 }, { labelBM: 'Thailand', labelEN: 'Thailand', val: 8 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Koleksi Setem Negara', titleEN: 'Country Stamp Collection', axisBM: 'Bilangan Setem', axisEN: 'Number of Stamps', maxVal: 24, stepVal: 4, hiBars: [0, 3], bars: [{ labelBM: 'Malaysia', labelEN: 'Malaysia', val: 16 }, { labelBM: 'Jepun', labelEN: 'Japan', val: 12 }, { labelBM: 'Singapura', labelEN: 'Singapore', val: 20 }, { labelBM: 'Thailand', labelEN: 'Thailand', val: 8 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Malaysia = 16', 'Thailand = 8', 'Jumlah: 16 + 8 = 24'], ['Malaysia = 16', 'Thailand = 8', 'Total: 16 + 8 = 24'], 'Tambah Dua Palang', 'Add Two Bars', lang)
+      },
+      {
+        id: 'bar7', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Jumlah Keseluruhan Carta',
+          prompt: 'Berapakah jumlah keseluruhan murid dalam carta palang pengangkutan ke sekolah di atas?',
+          correctMsg: 'Syabas! 12 + 8 + 4 + 6 = 30 orang murid.',
+          m1: [
+            'Langkah 1: Baca setiap palang: Bas = 12, Kereta = 8, Basikal = 4, Jalan Kaki = 6.',
+            'Langkah 2: Tambah dua palang pertama: 12 + 8 = 20.',
+            'Langkah 3: Tambah dua palang seterusnya: 4 + 6 = 10.',
+            'Langkah 4: Gabungkan: 20 + 10 = 30 orang murid.'
+          ],
+          m2: [
+            'Langkah 1: Pasangkan nombor yang melengkapkan puluh (10 atau 20)!',
+            'Langkah 2: 12 + 8 = 20.',
+            'Langkah 3: 4 + 6 = 10.',
+            'Langkah 4: 20 + 10 = 30.'
+          ]
+        },
+        en: {
+          catName: 'Grand Total in Bar Chart',
+          prompt: 'What is the total number of pupils in the transport bar chart above?',
+          correctMsg: 'Well done! 12 + 8 + 4 + 6 = 30 pupils.',
+          m1: [
+            'Step 1: Read all four bars: Bus = 12, Car = 8, Bicycle = 4, Walk = 6.',
+            'Step 2: Add the first two: 12 + 8 = 20.',
+            'Step 3: Add the next two: 4 + 6 = 10.',
+            'Step 4: Combine: 20 + 10 = 30 pupils.'
+          ],
+          m2: [
+            'Step 1: Pair numbers that make clean tens!',
+            'Step 2: 12 + 8 = 20.',
+            'Step 3: 4 + 6 = 10.',
+            'Step 4: 20 + 10 = 30.'
+          ]
+        },
+        ans: '30', distractors: ['26', '28', '32'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Cara ke Sekolah', titleEN: 'Transport to School', axisBM: 'Bilangan Murid', axisEN: 'Number of Pupils', maxVal: 16, stepVal: 2, bars: [{ labelBM: 'Bas', labelEN: 'Bus', val: 12 }, { labelBM: 'Kereta', labelEN: 'Car', val: 8 }, { labelBM: 'Basikal', labelEN: 'Bicycle', val: 4 }, { labelBM: 'Jalan', labelEN: 'Walk', val: 6 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Cara ke Sekolah', titleEN: 'Transport to School', axisBM: 'Bilangan Murid', axisEN: 'Number of Pupils', maxVal: 16, stepVal: 2, hiBars: [0, 1, 2, 3], bars: [{ labelBM: 'Bas', labelEN: 'Bus', val: 12 }, { labelBM: 'Kereta', labelEN: 'Car', val: 8 }, { labelBM: 'Basikal', labelEN: 'Bicycle', val: 4 }, { labelBM: 'Jalan', labelEN: 'Walk', val: 6 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Pasangan 1: 12 + 8 = 20', 'Pasangan 2: 4 + 6 = 10', 'Jumlah: 20 + 10 = 30 murid'], ['Pair 1: 12 + 8 = 20', 'Pair 2: 4 + 6 = 10', 'Total: 20 + 10 = 30 pupils'], 'Pasangkan Nombor Bulat', 'Make Clean Tens', lang)
+      },
+      {
+        id: 'bar8', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Beza dalam Carta Palang',
+          prompt: 'Berapakah lebih banyak buku yang dibaca oleh Chong berbanding Devi?',
+          correctMsg: 'Hebat! Chong (11) − Devi (4) = 7 buah buku.',
+          m1: [
+            'Langkah 1: Baca palang Chong: di tengah antara 10 dan 12 → 11 buah buku.',
+            'Langkah 2: Baca palang Devi: tepat pada tanda 4 → 4 buah buku.',
+            'Langkah 3: Tolak nilai Devi daripada Chong: 11 − 4.',
+            'Langkah 4: 11 − 4 = 7 buah buku.'
+          ],
+          m2: [
+            'Langkah 1: Mula dari 4 dan bilang menaik ke 11.',
+            'Langkah 2: 4 ke 10 = +6.',
+            'Langkah 3: 10 ke 11 = +1.',
+            'Langkah 4: 6 + 1 = 7.'
+          ]
+        },
+        en: {
+          catName: 'Difference in Bar Charts',
+          prompt: 'How many more books did Chong read than Devi?',
+          correctMsg: 'Awesome! Chong (11) − Devi (4) = 7 books.',
+          m1: [
+            'Step 1: Read Chong’s bar: halfway between 10 and 12 → 11 books.',
+            'Step 2: Read Devi’s bar: right on 4 → 4 books.',
+            'Step 3: Subtract Devi from Chong: 11 − 4.',
+            'Step 4: 11 − 4 = 7 books.'
+          ],
+          m2: [
+            'Step 1: Start at 4 and count up to 11.',
+            'Step 2: 4 to 10 = +6.',
+            'Step 3: 10 to 11 = +1.',
+            'Step 4: 6 + 1 = 7.'
+          ]
+        },
+        ans: '7', distractors: ['6', '15', '8'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Buku Dibaca Sebulan', titleEN: 'Books Read in a Month', axisBM: 'Bilangan Buku', axisEN: 'Number of Books', maxVal: 12, stepVal: 2, bars: [{ labelBM: 'Amin', labelEN: 'Amin', val: 10 }, { labelBM: 'Bela', labelEN: 'Bela', val: 6 }, { labelBM: 'Chong', labelEN: 'Chong', val: 11 }, { labelBM: 'Devi', labelEN: 'Devi', val: 4 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Buku Dibaca Sebulan', titleEN: 'Books Read in a Month', axisBM: 'Bilangan Buku', axisEN: 'Number of Books', maxVal: 12, stepVal: 2, hiBars: [2, 3], bars: [{ labelBM: 'Amin', labelEN: 'Amin', val: 10 }, { labelBM: 'Bela', labelEN: 'Bela', val: 6 }, { labelBM: 'Chong', labelEN: 'Chong', val: 11 }, { labelBM: 'Devi', labelEN: 'Devi', val: 4 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Chong = 11 (antara 10 & 12)', 'Devi = 4', '11 − 4 = 7 buah buku'], ['Chong = 11 (between 10 & 12)', 'Devi = 4', '11 − 4 = 7 books'], 'Kira Beza Buku', 'Find Book Difference', lang)
+      },
+      {
+        id: 'bar9', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Tafsir Carta Palang',
+          prompt: 'Bilangan murid yang suka warna Biru adalah berapa kali ganda bilangan yang suka warna Hijau?',
+          correctMsg: 'Tepat! Biru (20) adalah 2 kali ganda daripada Hijau (10).',
+          m1: [
+            'Langkah 1: Baca palang warna Biru = 20 orang.',
+            'Langkah 2: Baca palang warna Hijau = 10 orang.',
+            'Langkah 3: Bandingkan 20 dengan 10: 10 + 10 = 20 (atau 2 × 10 = 20).',
+            'Langkah 4: Maka warna Biru adalah 2 kali ganda warna Hijau.'
+          ],
+          m2: [
+            'Langkah 1: Bahagikan nilai Biru dengan nilai Hijau: 20 ÷ 10.',
+            'Langkah 2: 20 ÷ 10 = 2.',
+            'Langkah 3: Tinggi palang Biru tepat dua kali tinggi palang Hijau.',
+            'Langkah 4: Jawapannya ialah 2 kali ganda.'
+          ]
+        },
+        en: {
+          catName: 'Interpreting Bar Charts',
+          prompt: 'The number of pupils who like Blue is how many times the number who like Green?',
+          correctMsg: 'Spot on! Blue (20) is 2 times as many as Green (10).',
+          m1: [
+            'Step 1: Read the Blue bar = 20 pupils.',
+            'Step 2: Read the Green bar = 10 pupils.',
+            'Step 3: Compare 20 and 10: 10 + 10 = 20 (or 2 × 10 = 20).',
+            'Step 4: So Blue is 2 times as many as Green.'
+          ],
+          m2: [
+            'Step 1: Divide Blue by Green: 20 ÷ 10.',
+            'Step 2: 20 ÷ 10 = 2.',
+            'Step 3: The Blue bar is exactly twice as tall as the Green bar.',
+            'Step 4: The answer is 2 times as many.'
+          ]
+        },
+        ansBM: '2 kali ganda', ansEN: '2 times as many',
+        distractorsBM: ['3 kali ganda', '10 kali ganda', '4 kali ganda'],
+        distractorsEN: ['3 times as many', '10 times as many', '4 times as many'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Warna Kesukaan Murid', titleEN: 'Favourite Colours', axisBM: 'Bilangan Murid', axisEN: 'Number of Pupils', maxVal: 25, stepVal: 5, bars: [{ labelBM: 'Biru', labelEN: 'Blue', val: 20 }, { labelBM: 'Merah', labelEN: 'Red', val: 15 }, { labelBM: 'Hijau', labelEN: 'Green', val: 10 }, { labelBM: 'Kuning', labelEN: 'Yellow', val: 5 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Warna Kesukaan Murid', titleEN: 'Favourite Colours', axisBM: 'Bilangan Murid', axisEN: 'Number of Pupils', maxVal: 25, stepVal: 5, hiBars: [0, 2], bars: [{ labelBM: 'Biru', labelEN: 'Blue', val: 20 }, { labelBM: 'Merah', labelEN: 'Red', val: 15 }, { labelBM: 'Hijau', labelEN: 'Green', val: 10 }, { labelBM: 'Kuning', labelEN: 'Yellow', val: 5 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Biru = 20  |  Hijau = 10', '2 × 10 = 20', '20 ÷ 10 = 2 kali ganda'], ['Blue = 20  |  Green = 10', '2 × 10 = 20', '20 ÷ 10 = 2 times as many'], 'Bandingkan Gandaan', 'Compare Multiples', lang)
+      },
+      {
+        id: 'bar10', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Penyelesaian Masalah Carta',
+          prompt: 'Jika semua guli Hijau dan Kuning digabungkan, berapakah jumlahnya berbanding guli Biru?',
+          correctMsg: 'Betul! Hijau (10) + Kuning (20) = 30, iaitu 5 biji lebih banyak daripada Biru (25).',
+          m1: [
+            'Langkah 1: Baca nilai guli Hijau = 10 dan Kuning = 20.',
+            'Langkah 2: Gabungkan kedua-duanya: 10 + 20 = 30 biji guli.',
+            'Langkah 3: Baca nilai guli Biru = 25 biji guli.',
+            'Langkah 4: Bandingkan 30 dengan 25: 30 − 25 = 5 biji lebih banyak.'
+          ],
+          m2: [
+            'Langkah 1: Langkah 1 (Tambah): 10 + 20 = 30.',
+            'Langkah 2: Langkah 2 (Banding): 30 > 25.',
+            'Langkah 3: Langkah 3 (Tolak): 30 − 25 = 5.',
+            'Langkah 4: Jawapan: 5 biji lebih banyak.'
+          ]
+        },
+        en: {
+          catName: 'Chart Problem Solving',
+          prompt: 'If all Green and Yellow marbles are combined, how does the total compare to Blue marbles?',
+          correctMsg: 'Correct! Green (10) + Yellow (20) = 30, which is 5 more than Blue (25).',
+          m1: [
+            'Step 1: Read Green = 10 and Yellow = 20.',
+            'Step 2: Combine both: 10 + 20 = 30 marbles.',
+            'Step 3: Read Blue = 25 marbles.',
+            'Step 4: Compare 30 with 25: 30 − 25 = 5 more marbles.'
+          ],
+          m2: [
+            'Step 1: Step 1 (Add): 10 + 20 = 30.',
+            'Step 2: Step 2 (Compare): 30 > 25.',
+            'Step 3: Step 3 (Subtract): 30 − 25 = 5.',
+            'Step 4: Answer: 5 more marbles.'
+          ]
+        },
+        ansBM: '5 biji lebih banyak', ansEN: '5 more marbles',
+        distractorsBM: ['5 biji lebih sedikit', 'Sama banyak', '10 biji lebih banyak'],
+        distractorsEN: ['5 fewer marbles', 'The same amount', '10 more marbles'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Bilangan Guli dalam Balang', titleEN: 'Marbles in a Jar', axisBM: 'Bilangan Guli', axisEN: 'Number of Marbles', maxVal: 30, stepVal: 5, bars: [{ labelBM: 'Merah', labelEN: 'Red', val: 15 }, { labelBM: 'Biru', labelEN: 'Blue', val: 25 }, { labelBM: 'Hijau', labelEN: 'Green', val: 10 }, { labelBM: 'Kuning', labelEN: 'Yellow', val: 20 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Bilangan Guli dalam Balang', titleEN: 'Marbles in a Jar', axisBM: 'Bilangan Guli', axisEN: 'Number of Marbles', maxVal: 30, stepVal: 5, hiBars: [1, 2, 3], bars: [{ labelBM: 'Merah', labelEN: 'Red', val: 15 }, { labelBM: 'Biru', labelEN: 'Blue', val: 25 }, { labelBM: 'Hijau', labelEN: 'Green', val: 10 }, { labelBM: 'Kuning', labelEN: 'Yellow', val: 20 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Hijau + Kuning = 10 + 20 = 30', 'Guli Biru = 25', '30 − 25 = 5 biji lebih banyak'], ['Green + Yellow = 10 + 20 = 30', 'Blue marbles = 25', '30 − 25 = 5 more marbles'], 'Penyelesaian 2 Langkah', '2-Step Solution', lang)
+      },
+      {
+        id: 'bar11', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Tafsir Carta Palang',
+          prompt: 'Buah apakah yang jualannya tepat SEPARUH daripada jualan Tembikai?',
+          correctMsg: 'Syabas! Separuh daripada 30 ialah 15, iaitu jualan buah Jambu.',
+          m1: [
+            'Langkah 1: Baca nilai jualan Tembikai pada carta = 30 biji.',
+            'Langkah 2: Cari separuh daripada 30: 30 ÷ 2 = 15.',
+            'Langkah 3: Semak palang yang berhenti di tengah antara 10 dan 20 (iaitu 15).',
+            'Langkah 4: Palang bernilai 15 ialah buah Jambu.'
+          ],
+          m2: [
+            'Langkah 1: Tembikai = 30.',
+            'Langkah 2: Uji setiap buah: Oren = 20, Anggur = 35, Jambu = 15.',
+            'Langkah 3: 15 + 15 = 30 (separuh!).',
+            'Langkah 4: Jawapannya ialah Jambu.'
+          ]
+        },
+        en: {
+          catName: 'Interpreting Bar Charts',
+          prompt: 'Which fruit has sales that are exactly HALF of Watermelon sales?',
+          correctMsg: 'Well done! Half of 30 is 15, which is Guava.',
+          m1: [
+            'Step 1: Read Watermelon sales on the chart = 30.',
+            'Step 2: Find half of 30: 30 ÷ 2 = 15.',
+            'Step 3: Look for the bar stopping halfway between 10 and 20 (at 15).',
+            'Step 4: The bar at 15 is Guava.'
+          ],
+          m2: [
+            'Step 1: Watermelon = 30.',
+            'Step 2: Test each fruit: Orange = 20, Grape = 35, Guava = 15.',
+            'Step 3: 15 + 15 = 30 (exact half!).',
+            'Step 4: The answer is Guava.'
+          ]
+        },
+        ansBM: 'Jambu', ansEN: 'Guava',
+        distractorsBM: ['Oren', 'Anggur', 'Tembikai'],
+        distractorsEN: ['Orange', 'Grape', 'Watermelon'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Jualan Buah di Kantin', titleEN: 'Canteen Fruit Sales', axisBM: 'Bilangan Buah', axisEN: 'Number of Fruits', maxVal: 40, stepVal: 10, bars: [{ labelBM: 'Tembikai', labelEN: 'Melon', val: 30 }, { labelBM: 'Oren', labelEN: 'Orange', val: 20 }, { labelBM: 'Anggur', labelEN: 'Grape', val: 35 }, { labelBM: 'Jambu', labelEN: 'Guava', val: 15 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Jualan Buah di Kantin', titleEN: 'Canteen Fruit Sales', axisBM: 'Bilangan Buah', axisEN: 'Number of Fruits', maxVal: 40, stepVal: 10, hiBars: [0, 3], bars: [{ labelBM: 'Tembikai', labelEN: 'Melon', val: 30 }, { labelBM: 'Oren', labelEN: 'Orange', val: 20 }, { labelBM: 'Anggur', labelEN: 'Grape', val: 35 }, { labelBM: 'Jambu', labelEN: 'Guava', val: 15 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Tembikai = 30', 'Separuh = 30 ÷ 2 = 15', 'Jambu = 15 (Separuh Tembikai)'], ['Watermelon = 30', 'Half = 30 ÷ 2 = 15', 'Guava = 15 (Half of Melon)'], 'Cari Nilai Separuh', 'Find Half Value', lang)
+      },
+      {
+        id: 'bar12', cat: 'bar', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Membaca Carta Palang',
+          prompt: 'Pada hari apakah bilangan pelawat perpustakaan seramai 25 orang?',
+          correctMsg: 'Tepat! Palang Selasa berada di tengah antara 20 dan 30, iaitu 25 orang.',
+          m1: [
+            'Langkah 1: Cari kedudukan angka 25 pada paksi menegak — ia di tengah antara 20 dan 30.',
+            'Langkah 2: Gerakkan mata ke kanan pada paras 25.',
+            'Langkah 3: Palang yang berhenti tepat pada paras 25 ialah palang kedua.',
+            'Langkah 4: Hari tersebut ialah Selasa.'
+          ],
+          m2: [
+            'Langkah 1: Baca nilai setiap hari: Isnin = 40, Selasa = 25, Rabu = 35, Khamis = 30.',
+            'Langkah 2: Cari hari yang nilainya 25.',
+            'Langkah 3: Nilai 25 sepadan dengan Selasa.',
+            'Langkah 4: Jawapannya ialah Selasa.'
+          ]
+        },
+        en: {
+          catName: 'Reading Bar Charts',
+          prompt: 'On which day were there 25 library visitors?',
+          correctMsg: 'Spot on! Tuesday’s bar sits halfway between 20 and 30, which is 25.',
+          m1: [
+            'Step 1: Locate 25 on the vertical axis — halfway between 20 and 30.',
+            'Step 2: Scan straight across to the right at level 25.',
+            'Step 3: The second bar stops right at 25.',
+            'Step 4: That day is Tuesday.'
+          ],
+          m2: [
+            'Step 1: Read all days: Monday = 40, Tuesday = 25, Wednesday = 35, Thursday = 30.',
+            'Step 2: Find the day equal to 25.',
+            'Step 3: 25 matches Tuesday.',
+            'Step 4: The answer is Tuesday.'
+          ]
+        },
+        ansBM: 'Selasa', ansEN: 'Tuesday',
+        distractorsBM: ['Isnin', 'Rabu', 'Khamis'],
+        distractorsEN: ['Monday', 'Wednesday', 'Thursday'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Pelawat Perpustakaan', titleEN: 'Library Visitors', axisBM: 'Bilangan Pelawat', axisEN: 'Visitors', maxVal: 50, stepVal: 10, bars: [{ labelBM: 'Isnin', labelEN: 'Mon', val: 40 }, { labelBM: 'Selasa', labelEN: 'Tue', val: 25 }, { labelBM: 'Rabu', labelEN: 'Wed', val: 35 }, { labelBM: 'Khamis', labelEN: 'Thu', val: 30 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'vertical', titleBM: 'Pelawat Perpustakaan', titleEN: 'Library Visitors', axisBM: 'Bilangan Pelawat', axisEN: 'Visitors', maxVal: 50, stepVal: 10, hiBars: [1], bars: [{ labelBM: 'Isnin', labelEN: 'Mon', val: 40 }, { labelBM: 'Selasa', labelEN: 'Tue', val: 25 }, { labelBM: 'Rabu', labelEN: 'Wed', val: 35 }, { labelBM: 'Khamis', labelEN: 'Thu', val: 30 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Isnin = 40  |  Selasa = 25', 'Rabu = 35  |  Khamis = 30', 'Jawapan 25 = Selasa'], ['Mon = 40  |  Tue = 25', 'Wed = 35  |  Thu = 30', 'Answer for 25 = Tuesday'], 'Padankan Nilai 25', 'Match Value 25', lang)
+      },
+      {
+        id: 'bar13', cat: 'bar', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Beza dalam Carta Palang',
+          prompt: 'Berapakah beza masa latihan antara alat muzik paling lama dengan paling sekejap?',
+          correctMsg: 'Hebat! Dram (50 minit) − Biola (20 minit) = 30 minit.',
+          m1: [
+            'Langkah 1: Cari palang paling panjang (paling lama): Dram = 50 minit.',
+            'Langkah 2: Cari palang paling pendek (paling sekejap): Biola = 20 minit.',
+            'Langkah 3: Tolak masa paling sekejap daripada paling lama: 50 − 20.',
+            'Langkah 4: 50 − 20 = 30 minit.'
+          ],
+          m2: [
+            'Langkah 1: Senaraikan nilai: Piano = 45, Gitar = 30, Biola = 20, Dram = 50.',
+            'Langkah 2: Maksimum = 50, Minimum = 20.',
+            'Langkah 3: Kira beza: 50 − 20 = 30.',
+            'Langkah 4: Jawapannya ialah 30 minit.'
+          ]
+        },
+        en: {
+          catName: 'Difference in Bar Charts',
+          prompt: 'What is the difference in practice time between the longest and shortest instruments?',
+          correctMsg: 'Awesome! Drums (50 minutes) − Violin (20 minutes) = 30 minutes.',
+          m1: [
+            'Step 1: Find the longest bar: Drums = 50 minutes.',
+            'Step 2: Find the shortest bar: Violin = 20 minutes.',
+            'Step 3: Subtract shortest from longest: 50 − 20.',
+            'Step 4: 50 − 20 = 30 minutes.'
+          ],
+          m2: [
+            'Step 1: List all values: Piano = 45, Guitar = 30, Violin = 20, Drums = 50.',
+            'Step 2: Maximum = 50, Minimum = 20.',
+            'Step 3: Find difference: 50 − 20 = 30.',
+            'Step 4: The answer is 30 minutes.'
+          ]
+        },
+        ansBM: '30 minit', ansEN: '30 minutes',
+        distractorsBM: ['25 minit', '20 minit', '70 minit'],
+        distractorsEN: ['25 minutes', '20 minutes', '70 minutes'],
+        renderQ: (lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Masa Latihan Muzik (Minit)', titleEN: 'Music Practice Time (Min)', axisBM: 'Masa (Minit)', axisEN: 'Time (Minutes)', maxVal: 60, stepVal: 10, bars: [{ labelBM: 'Piano', labelEN: 'Piano', val: 45 }, { labelBM: 'Gitar', labelEN: 'Guitar', val: 30 }, { labelBM: 'Biola', labelEN: 'Violin', val: 20 }, { labelBM: 'Dram', labelEN: 'Drums', val: 50 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderBarChartSVG({ orientation: 'horizontal', titleBM: 'Masa Latihan Muzik (Minit)', titleEN: 'Music Practice Time (Min)', axisBM: 'Masa (Minit)', axisEN: 'Time (Minutes)', maxVal: 60, stepVal: 10, hiBars: [2, 3], bars: [{ labelBM: 'Piano', labelEN: 'Piano', val: 45 }, { labelBM: 'Gitar', labelEN: 'Guitar', val: 30 }, { labelBM: 'Biola', labelEN: 'Violin', val: 20 }, { labelBM: 'Dram', labelEN: 'Drums', val: 50 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Paling lama (Dram) = 50 minit', 'Paling sekejap (Biola) = 20 minit', 'Beza: 50 − 20 = 30 minit'], ['Longest (Drums) = 50 min', 'Shortest (Violin) = 20 min', 'Difference: 50 − 20 = 30 min'], 'Kira Beza Masa', 'Find Time Difference', lang)
+      },
+
+      // --- C. JADUAL GUNDALAN & PENUKARAN DATA (6 Cards) ---
+      {
+        id: 'tbl1', cat: 'table', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'tally' },
+        bm: {
+          catName: 'Jadual Gundalan',
+          prompt: 'Lihat gundalan bagi permainan Catur dalam jadual di atas. Berapakah bilangannya?',
+          correctMsg: 'Betul! 1 ikatan berpalang (5) + 3 garis tunggal (3) = 8.',
+          m1: [
+            'Langkah 1: Cari baris permainan Catur.',
+            'Langkah 2: Kira ikatan gundalan berpalang dahulu — satu ikatan bernilai 5.',
+            'Langkah 3: Kira garis tunggal di sebelahnya: 1, 2, 3.',
+            'Langkah 4: Jumlah = 5 + 3 = 8.'
+          ],
+          m2: [
+            'Langkah 1: Ingat peraturan gundalan: 4 tegak + 1 palang = 5.',
+            'Langkah 2: Bilang terus daripada 5: 6, 7, 8.',
+            'Langkah 3: Tiada ikatan 5 kedua.',
+            'Langkah 4: Jawapannya ialah 8.'
+          ]
+        },
+        en: {
+          catName: 'Tally Table',
+          prompt: 'Look at the tally marks for Chess in the table above. What is the count?',
+          correctMsg: 'Correct! 1 slashed bundle (5) + 3 single marks (3) = 8.',
+          m1: [
+            'Step 1: Find the Chess row.',
+            'Step 2: Count the slashed bundle first — one bundle equals 5.',
+            'Step 3: Count the single tally lines next to it: 1, 2, 3.',
+            'Step 4: Total = 5 + 3 = 8.'
+          ],
+          m2: [
+            'Step 1: Remember the tally rule: 4 vertical + 1 diagonal = 5.',
+            'Step 2: Count on from 5: 6, 7, 8.',
+            'Step 3: There is no second bundle of 5.',
+            'Step 4: The answer is 8.'
+          ]
+        },
+        ans: '8', distractors: ['7', '9', '5'],
+        renderQ: (lang) => renderTallyTableSVG({ titleBM: 'Permainan Kegemaran', titleEN: 'Favourite Games', rows: [{ labelBM: 'Congkak', labelEN: 'Congkak', count: 6 }, { labelBM: 'Catur', labelEN: 'Chess', count: 8 }, { labelBM: 'Dam', labelEN: 'Checkers', count: 4 }, { labelBM: 'Batu Seremban', labelEN: 'Five Stones', count: 5 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderTallyTableSVG({ titleBM: 'Permainan Kegemaran', titleEN: 'Favourite Games', hiRows: [1], rows: [{ labelBM: 'Congkak', labelEN: 'Congkak', count: 6 }, { labelBM: 'Catur', labelEN: 'Chess', count: 8 }, { labelBM: 'Dam', labelEN: 'Checkers', count: 4 }, { labelBM: 'Batu Seremban', labelEN: 'Five Stones', count: 5 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['1 ikatan berpalang = 5', 'Garis tunggal = 3', '5 + 3 = 8'], ['1 slashed bundle = 5', 'Single marks = 3', '5 + 3 = 8'], 'Cara Baca Gundalan', 'Reading Tally Marks', lang)
+      },
+      {
+        id: 'tbl2', cat: 'table', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'tally' },
+        bm: {
+          catName: 'Jadual Gundalan',
+          prompt: 'Berapakah jumlah bunga Ros dan bunga Matahari mengikut jadual gundalan di atas?',
+          correctMsg: 'Syabas! Ros (10) + Matahari (7) = 17 kuntum bunga.',
+          m1: [
+            'Langkah 1: Kira gundalan bunga Ros: ada 2 ikatan berpalang → 5 + 5 = 10.',
+            'Langkah 2: Kira gundalan bunga Matahari: 1 ikatan (5) + 2 garis = 7.',
+            'Langkah 3: Tambah kedua-dua bilangan: 10 + 7.',
+            'Langkah 4: 10 + 7 = 17.'
+          ],
+          m2: [
+            'Langkah 1: Gabungkan ikatan 5 dahulu: 2 ikatan (Ros) + 1 ikatan (Matahari) = 3 ikatan (15).',
+            'Langkah 2: Tambah baki 2 garis tunggal.',
+            'Langkah 3: 15 + 2 = 17.',
+            'Langkah 4: Jawapannya ialah 17.'
+          ]
+        },
+        en: {
+          catName: 'Tally Table',
+          prompt: 'What is the total number of Roses and Sunflowers in the tally table above?',
+          correctMsg: 'Well done! Roses (10) + Sunflowers (7) = 17 flowers.',
+          m1: [
+            'Step 1: Count Roses: 2 slashed bundles → 5 + 5 = 10.',
+            'Step 2: Count Sunflowers: 1 bundle (5) + 2 single marks = 7.',
+            'Step 3: Add both counts: 10 + 7.',
+            'Step 4: 10 + 7 = 17.'
+          ],
+          m2: [
+            'Step 1: Group the 5-bundles first: 2 bundles (Rose) + 1 bundle (Sunflower) = 3 bundles (15).',
+            'Step 2: Add the 2 single marks.',
+            'Step 3: 15 + 2 = 17.',
+            'Step 4: The answer is 17.'
+          ]
+        },
+        ans: '17', distractors: ['15', '18', '12'],
+        renderQ: (lang) => renderTallyTableSVG({ titleBM: 'Bunga di Taman Sains', titleEN: 'Science Garden Flowers', rows: [{ labelBM: 'Ros', labelEN: 'Rose', count: 10 }, { labelBM: 'Melur', labelEN: 'Jasmine', count: 12 }, { labelBM: 'Matahari', labelEN: 'Sunflower', count: 7 }, { labelBM: 'Orkid', labelEN: 'Orchid', count: 5 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderTallyTableSVG({ titleBM: 'Bunga di Taman Sains', titleEN: 'Science Garden Flowers', hiRows: [0, 2], rows: [{ labelBM: 'Ros', labelEN: 'Rose', count: 10 }, { labelBM: 'Melur', labelEN: 'Jasmine', count: 12 }, { labelBM: 'Matahari', labelEN: 'Sunflower', count: 7 }, { labelBM: 'Orkid', labelEN: 'Orchid', count: 5 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Ros = 5 + 5 = 10', 'Matahari = 5 + 2 = 7', '10 + 7 = 17 kuntum'], ['Rose = 5 + 5 = 10', 'Sunflower = 5 + 2 = 7', '10 + 7 = 17 flowers'], 'Tambah Dua Gundalan', 'Add Two Tally Rows', lang)
+      },
+      {
+        id: 'tbl3', cat: 'table', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Tukar Jadual ke Piktograf',
+          prompt: 'Sebuah piktograf menggunakan petunjuk 1 simbol = 4 biji kuih. Berapa simbol perlu dilukis untuk Kuih Seri Muka?',
+          correctMsg: 'Tepat! 16 ÷ 4 = 4 simbol.',
+          m1: [
+            'Langkah 1: Baca bilangan Kuih Seri Muka dalam jadual = 16 biji.',
+            'Langkah 2: Petunjuk piktograf menetapkan 1 simbol = 4 biji.',
+            'Langkah 3: Bilang empat-empat sehingga cukup 16: 4 (1), 8 (2), 12 (3), 16 (4).',
+            'Langkah 4: Perlu dilukis sebanyak 4 simbol.'
+          ],
+          m2: [
+            'Langkah 1: Bahagikan jumlah kuih dengan nilai 1 simbol: 16 ÷ 4.',
+            'Langkah 2: Dalam sifir 4, 4 × 4 = 16.',
+            'Langkah 3: Maka 16 ÷ 4 = 4.',
+            'Langkah 4: Jawapannya ialah 4 simbol.'
+          ]
+        },
+        en: {
+          catName: 'Table to Pictograph',
+          prompt: 'A pictograph uses the key 1 symbol = 4 kuih. How many symbols are needed for Seri Muka?',
+          correctMsg: 'Spot on! 16 ÷ 4 = 4 symbols.',
+          m1: [
+            'Step 1: Read Seri Muka from the table = 16 pieces.',
+            'Step 2: The pictograph key states 1 symbol = 4 pieces.',
+            'Step 3: Count in fours until 16: 4 (1), 8 (2), 12 (3), 16 (4).',
+            'Step 4: We need to draw 4 symbols.'
+          ],
+          m2: [
+            'Step 1: Divide total kuih by the key value: 16 ÷ 4.',
+            'Step 2: In the 4 times table, 4 × 4 = 16.',
+            'Step 3: So 16 ÷ 4 = 4.',
+            'Step 4: The answer is 4 symbols.'
+          ]
+        },
+        ansBM: '4 simbol', ansEN: '4 symbols',
+        distractorsBM: ['16 simbol', '3 simbol', '8 simbol'],
+        distractorsEN: ['16 symbols', '3 symbols', '8 symbols'],
+        renderQ: (lang) => renderDataTableSVG({ titleBM: 'Jualan Kuih Tradisional', titleEN: 'Traditional Kuih Sales', capBM: 'Petunjuk piktograf baharu: 1 simbol = 4 biji', capEN: 'New pictograph key: 1 symbol = 4 pieces', rows: [{ labelBM: 'Karipap', labelEN: 'Curry Puff', val: 12 }, { labelBM: 'Donat', labelEN: 'Donut', val: 8 }, { labelBM: 'Seri Muka', labelEN: 'Seri Muka', val: 16 }] }, lang, 0),
+        renderStepM1: (step, lang) => renderDataTableSVG({ titleBM: 'Jualan Kuih Tradisional', titleEN: 'Traditional Kuih Sales', capBM: '16 ÷ 4 = 4 simbol', capEN: '16 ÷ 4 = 4 symbols', rows: [{ labelBM: 'Karipap', labelEN: 'Curry Puff', val: 12 }, { labelBM: 'Donat', labelEN: 'Donut', val: 8 }, { labelBM: 'Seri Muka', labelEN: 'Seri Muka', val: 16 }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Seri Muka = 16 biji', '1 simbol = 4 biji', '16 ÷ 4 = 4 simbol'], ['Seri Muka = 16 pieces', '1 symbol = 4 pieces', '16 ÷ 4 = 4 symbols'], 'Penukaran Data ke Simbol', 'Convert Data to Symbols', lang)
+      },
+      {
+        id: 'tbl4', cat: 'table', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'pictograph' },
+        bm: {
+          catName: 'Tukar Jadual ke Piktograf',
+          prompt: 'Jika 1 simbol mewakili 5 batang pensel, berapa simbol perlu dilukis untuk mewakili 30 batang pensel?',
+          correctMsg: 'Hebat! 30 ÷ 5 = 6 simbol.',
+          m1: [
+            'Langkah 1: Setiap 1 simbol bernilai 5 batang pensel.',
+            'Langkah 2: Bilang lima-lima sehingga mencapai 30: 5, 10, 15, 20, 25, 30.',
+            'Langkah 3: Kira berapa kali kita membilang: 6 kali.',
+            'Langkah 4: Maka perlu dilukis 6 simbol.'
+          ],
+          m2: [
+            'Langkah 1: Gunakan operasi bahagi: 30 ÷ 5.',
+            'Langkah 2: Rujuk Sifir 5: 6 × 5 = 30.',
+            'Langkah 3: Jadi 30 ÷ 5 = 6.',
+            'Langkah 4: Jawapannya ialah 6 simbol.'
+          ]
+        },
+        en: {
+          catName: 'Table to Pictograph',
+          prompt: 'If 1 symbol represents 5 pencils, how many symbols are needed to represent 30 pencils?',
+          correctMsg: 'Awesome! 30 ÷ 5 = 6 symbols.',
+          m1: [
+            'Step 1: Each symbol equals 5 pencils.',
+            'Step 2: Count in fives up to 30: 5, 10, 15, 20, 25, 30.',
+            'Step 3: Count how many steps we took: 6 steps.',
+            'Step 4: So 6 symbols must be drawn.'
+          ],
+          m2: [
+            'Step 1: Use division: 30 ÷ 5.',
+            'Step 2: Check the 5 times table: 6 × 5 = 30.',
+            'Step 3: Thus 30 ÷ 5 = 6.',
+            'Step 4: The answer is 6 symbols.'
+          ]
+        },
+        ansBM: '6 simbol', ansEN: '6 symbols',
+        distractorsBM: ['5 simbol', '10 simbol', '30 simbol'],
+        distractorsEN: ['5 symbols', '10 symbols', '30 symbols'],
+        renderQ: (lang) => renderMethod2CalcSVG([lang === 'bm' ? 'Sasaran: 30 batang pensel' : 'Target: 30 pencils', lang === 'bm' ? 'Petunjuk: 1 simbol = 5 pensel' : 'Key: 1 symbol = 5 pencils', '[ ? ] simbol'], [lang === 'bm' ? 'Sasaran: 30 batang pensel' : 'Target: 30 pencils', 'Key: 1 symbol = 5 pencils', '[ ? ] symbols'], 'Penukaran Piktograf', 'Pictograph Conversion', lang),
+        renderStepM1: (step, lang) => renderMethod2CalcSVG(['5, 10, 15, 20, 25, 30', 'Ada 6 kumpulan lima', 'Jawapan = 6 simbol'], ['5, 10, 15, 20, 25, 30', 'There are 6 groups of five', 'Answer = 6 symbols'], 'Bilang Lima-Lima', 'Count in Fives', lang),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Jumlah = 30', 'Nilai 1 simbol = 5', '30 ÷ 5 = 6 simbol'], ['Total = 30', '1 symbol = 5', '30 ÷ 5 = 6 symbols'], 'Bahagi dengan Nilai Simbol', 'Divide by Key Value', lang)
+      },
+      {
+        id: 'tbl5', cat: 'table', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Semak Jadual & Carta',
+          prompt: 'Kategori manakah pada carta palang yang TIDAK sepadan dengan nilai dalam jadual di sebelah kiri?',
+          correctMsg: 'Tepat! Jadual tunjuk C = 10, tetapi palang C cuma tinggi 6.',
+          m1: [
+            'Langkah 1: Semak A: Jadual = 8, Palang = 8 (Sepadan ✓).',
+            'Langkah 2: Semak B: Jadual = 4, Palang = 4 (Sepadan ✓).',
+            'Langkah 3: Semak C: Jadual = 10, tetapi ketinggian Palang C hanya sampai 6 (TIDAK sepadan!).',
+            'Langkah 4: Maka kategori yang salah ialah Kategori C.'
+          ],
+          m2: [
+            'Langkah 1: Semak D juga: Jadual = 6, Palang = 6 (Sepadan ✓).',
+            'Langkah 2: Bandingkan ketinggian sepatutnya bagi C (10) yang mesti paling tinggi.',
+            'Langkah 3: Pada carta, C cuma setinggi 6.',
+            'Langkah 4: Jawapannya ialah Kategori C.'
+          ]
+        },
+        en: {
+          catName: 'Matching Table & Chart',
+          prompt: 'Which category on the bar chart does NOT match the value in the table on the left?',
+          correctMsg: 'Spot on! The table shows C = 10, but bar C only reaches 6.',
+          m1: [
+            'Step 1: Check A: Table = 8, Bar = 8 (Matches ✓).',
+            'Step 2: Check B: Table = 4, Bar = 4 (Matches ✓).',
+            'Step 3: Check C: Table = 10, but Bar C only reaches 6 (Does NOT match!).',
+            'Step 4: So the mismatched category is Category C.'
+          ],
+          m2: [
+            'Step 1: Check D too: Table = 6, Bar = 6 (Matches ✓).',
+            'Step 2: C (10) should be the tallest bar of all.',
+            'Step 3: On the chart, C only reaches 6.',
+            'Step 4: The answer is Category C.'
+          ]
+        },
+        ansBM: 'Kategori C', ansEN: 'Category C',
+        distractorsBM: ['Kategori A', 'Kategori B', 'Kategori D'],
+        distractorsEN: ['Category A', 'Category B', 'Category D'],
+        renderQ: (lang) => renderTableVsBarMismatchSVG(lang, 0),
+        renderStepM1: (step, lang) => renderTableVsBarMismatchSVG(lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['A: 8 = 8 ✓  |  B: 4 = 4 ✓', 'C: Jadual 10 ≠ Carta 6 ✗', 'D: 6 = 6 ✓'], ['A: 8 = 8 ✓  |  B: 4 = 4 ✓', 'C: Table 10 ≠ Chart 6 ✗', 'D: 6 = 6 ✓'], 'Semakan Jadual vs Carta', 'Table vs Chart Check', lang)
+      },
+      {
+        id: 'tbl6', cat: 'table', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'bar' },
+        bm: {
+          catName: 'Penyelesaian Masalah Data',
+          prompt: 'Jumlah murid di dalam kelas ialah 32 orang. Berapakah bilangan murid yang suka Arnab?',
+          correctMsg: 'Syabas! 12 + 8 + 5 = 25, maka baki untuk Arnab ialah 32 − 25 = 7 orang.',
+          m1: [
+            'Langkah 1: Tambah bilangan murid yang sudah diketahui: Kucing (12) + Ikan (8) + Burung (5).',
+            'Langkah 2: 12 + 8 = 20, kemudian 20 + 5 = 25 orang.',
+            'Langkah 3: Tolak jumlah itu daripada jumlah keseluruhan kelas (32 orang): 32 − 25.',
+            'Langkah 4: 32 − 25 = 7 orang murid suka Arnab.'
+          ],
+          m2: [
+            'Langkah 1: Kira baki dengan bilang menaik dari 25 ke 32.',
+            'Langkah 2: 25 ke 30 = +5.',
+            'Langkah 3: 30 ke 32 = +2.',
+            'Langkah 4: 5 + 2 = 7 orang.'
+          ]
+        },
+        en: {
+          catName: 'Data Problem Solving',
+          prompt: 'There are 32 pupils in the class altogether. How many pupils like Rabbits?',
+          correctMsg: 'Well done! 12 + 8 + 5 = 25, so Rabbit = 32 − 25 = 7 pupils.',
+          m1: [
+            'Step 1: Add the known values first: Cat (12) + Fish (8) + Bird (5).',
+            'Step 2: 12 + 8 = 20, then 20 + 5 = 25 pupils.',
+            'Step 3: Subtract that subtotal from the class total (32): 32 − 25.',
+            'Step 4: 32 − 25 = 7 pupils like Rabbits.'
+          ],
+          m2: [
+            'Step 1: Count up from 25 to 32.',
+            'Step 2: 25 to 30 = +5.',
+            'Step 3: 30 to 32 = +2.',
+            'Step 4: 5 + 2 = 7 pupils.'
+          ]
+        },
+        ans: '7', distractors: ['8', '6', '25'],
+        renderQ: (lang) => renderDataTableSVG({ titleBM: 'Haiwan Pilihan Kelas 2 Zamrud (Jumlah = 32)', titleEN: 'Class 2 Zamrud Pets (Total = 32)', capBM: 'Cari nilai yang hilang di dalam petak [ ? ]', capEN: 'Find the missing value in [ ? ]', ansReveal: '7', rows: [{ labelBM: 'Kucing', labelEN: 'Cat', val: 12 }, { labelBM: 'Ikan', labelEN: 'Fish', val: 8 }, { labelBM: 'Burung', labelEN: 'Bird', val: 5 }, { labelBM: 'Arnab', labelEN: 'Rabbit', val: '?' }] }, lang, 0),
+        renderStepM1: (step, lang) => renderDataTableSVG({ titleBM: 'Haiwan Pilihan Kelas 2 Zamrud (Jumlah = 32)', titleEN: 'Class 2 Zamrud Pets (Total = 32)', capBM: '32 − 25 = 7', capEN: '32 − 25 = 7', ansReveal: '7', rows: [{ labelBM: 'Kucing', labelEN: 'Cat', val: 12 }, { labelBM: 'Ikan', labelEN: 'Fish', val: 8 }, { labelBM: 'Burung', labelEN: 'Bird', val: 5 }, { labelBM: 'Arnab', labelEN: 'Rabbit', val: '?' }] }, lang, step),
+        renderStepM2: (step, lang) => renderMethod2CalcSVG(['Jumlah diketahui: 12 + 8 + 5 = 25', 'Jumlah keseluruhan = 32', 'Arnab = 32 − 25 = 7 orang'], ['Known subtotal: 12 + 8 + 5 = 25', 'Class total = 32', 'Rabbit = 32 − 25 = 7 pupils'], 'Cari Nilai yang Hilang', 'Find Missing Value', lang)
+      }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES SHUFFLE, SET() UNIQUENESS & A/B/C/D POSITION BALANCER
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildUniqueOptions(card) {
+      const correctBM = card.ansBM || card.ans;
+      const correctEN = card.ansEN || card.ans;
+      const distBM = card.distractorsBM || card.distractors || [];
+      const distEN = card.distractorsEN || card.distractors || [];
+
+      const seenBM = new Set([correctBM]);
+      const seenEN = new Set([correctEN]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+
+      for (let i = 0; i < distBM.length; i++) {
+        const bmVal = distBM[i];
+        const enVal = distEN[i] || bmVal;
+        if (!seenBM.has(bmVal) && !seenEN.has(enVal) && pool.length < 4) {
+          seenBM.add(bmVal);
+          seenEN.add(enVal);
+          pool.push({ bm: bmVal, en: enVal, isCorrect: false });
+        }
+      }
+
+      let shuffled = fisherYatesShuffle(pool);
+
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currIdx = shuffled.findIndex(o => o.isCorrect);
+        if (currIdx === forbiddenIdx && shuffled.length > 1) {
+          const swapIdx = safeIndex(currIdx + 1, shuffled.length);
+          [shuffled[currIdx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currIdx]];
+        }
+      }
+
+      const finalCorrectIdx = shuffled.findIndex(o => o.isCorrect);
+      prevCorrectPositions.push(finalCorrectIdx);
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ INITIALIZATION & RENDERING
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+
+      score = 0;
+      currentIdx = 0;
+      answersHistory = [];
+      prevCorrectPositions = [];
+      sessionStartTime = Date.now();
+
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority));
+        orderedPool = [...hardCards, ...normCards].slice(0, 20);
+        orderedPool = fisherYatesShuffle(orderedPool);
+      } else {
+        orderedPool = fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      }
+
+      sessionDeck = orderedPool.map(card => ({
+        ...card,
+        options: buildUniqueOptions(card)
+      }));
+
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.remove('hidden');
+      if (resSec) resSec.classList.add('hidden');
+
+      updateStaticUIText();
+      renderProgressStrip();
+      renderQuestion();
+    }
+
+    function switchMode(mode) {
+      if (currentMode === mode) return;
+      clearChallengeTimer();
+      clearAllModalTimers();
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm';
+      localStorage.setItem('ds_lang', currentLang);
+      updateStaticUIText();
+
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec && !quizSec.classList.contains('hidden')) {
+        renderQuestion(true);
+      } else {
+        renderResultScreen();
+      }
+      const notesModal = document.getElementById('notesModal');
+      if (notesModal && !notesModal.classList.contains('hidden')) {
+        renderNotesContent();
+      }
+      const corrModal = document.getElementById('correctionModal');
+      if (corrModal && !corrModal.classList.contains('hidden')) {
+        renderModalStep(true);
+      }
+      if (scratchOpen) {
+        drawScratchTemplateLayer();
+      }
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      const btnBM = document.getElementById('btnLangBM');
+      const btnEN = document.getElementById('btnLangEN');
+      if (btnBM) {
+        btnBM.className = isBM
+          ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+      }
+      if (btnEN) {
+        btnEN.className = !isBM
+          ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+      }
+
+      setText('hdrTitle', isBM
+        ? 'Kuiz Matematik Tahun 2: Pengurusan Data'
+        : 'Year 2 Maths Quiz: Data Management');
+      setText('hdrSub', isBM
+        ? 'KSSR Semakan Tahun 2 • Bab 10: Jadual Gundalan, Piktograf & Carta Palang'
+        : 'KSSR Revised Year 2 • Chapter 10: Tally Tables, Pictographs & Bar Charts');
+
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 2 • KSSR SEMAKAN' : 'YEAR 2 MATHEMATICS • KSSR REVISED');
+      setText('heroHeading', isBM
+        ? 'Jom Belajar Pengurusan Data: Piktograf & Carta Palang!'
+        : "Let's Learn Data Management: Pictographs & Bar Charts!");
+      setText('heroDesc', isBM
+        ? 'Tafsir piktograf mengikut petunjuk simbol, baca carta palang menegak dan mengufuk, serta tukar data jadual gundalan dengan tepat!'
+        : 'Interpret pictographs using symbol keys, read vertical and horizontal bar charts, and convert tally table data accurately!');
+
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const btnNotes = document.getElementById('btnNotes');
+      const timerBadge = document.getElementById('challengeTimerBadge');
+      const btnP = document.getElementById('btnModePractice');
+      const btnC = document.getElementById('btnModeChallenge');
+
+      if (currentMode === 'practice') {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        if (btnNotes) {
+          btnNotes.disabled = false;
+          btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm';
+          btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes';
+        }
+        if (timerBadge) timerBadge.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (btnNotes) {
+          btnNotes.disabled = true;
+          btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed';
+          btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked';
+        }
+        if (timerBadge) timerBadge.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM
+        ? `⭐ Skor: ${score} / 20 • Soalan ${Math.min(currentIdx + 1, 20)}`
+        : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+
+      setText('scratchTitle', isBM
+        ? '✏️ Kertas Conteng (Kiraan Data & Carta)'
+        : '✏️ Scratchpad (Data & Chart Working)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen
+        ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad')
+        : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        let cls = 'h-2.5 rounded-full transition-all ';
+        if (ansObj) {
+          cls += ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500';
+        } else if (i === currentIdx) {
+          cls += 'bg-amber-400 ring-2 ring-amber-500';
+        } else {
+          cls += 'bg-emerald-100';
+        }
+        dot.className = cls;
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText();
+      renderProgressStrip();
+
+      setText('qCategoryBadge', content.catName);
+      setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const visBox = document.getElementById('visualContainer');
+      if (visBox) {
+        if (currentMode === 'practice' || card.requiresDiagram) {
+          visBox.innerHTML = card.renderQ(currentLang);
+        } else {
+          visBox.innerHTML = `
+            <div class="py-4 px-5 text-center space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+                🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}
+              </span>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600">
+                ${isBM ? 'Gunakan kertas conteng petak kosong jika perlu.' : 'Use the blank grid scratchpad if needed.'}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">
+            ${letters[idx]}
+          </span>
+          <span>${isBM ? opt.bm : opt.en}</span>
+        `;
+
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!existingAns) {
+          fb.classList.add('hidden');
+          questionStartTime = Date.now();
+          if (currentMode === 'challenge') startChallengeTimer();
+        } else if (preserveAnsweredState) {
+          showFeedbackBanner(existingAns.isCorrect);
+        }
+      }
+
+      if (scratchOpen) {
+        setupTwoLayerScratchpad(!preserveAnsweredState);
+      }
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer();
+      challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge');
+      const txt = document.getElementById('timerText');
+      if (badge) badge.classList.remove('timer-danger');
+      if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && badge) {
+          badge.classList.add('timer-danger');
+        }
+        if (challengeSecondsLeft <= 0) {
+          clearChallengeTimer();
+          handleAnswer(-1);
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      clearChallengeTimer();
+
+      const card = sessionDeck[currentIdx];
+      if (!card) return;
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timeTaken });
+
+      const btns = document.querySelectorAll('#optionsGrid .option-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+
+      updateStaticUIText();
+      renderProgressStrip();
+
+      showFeedbackBanner(isCorrect);
+      if (currentMode === 'practice' && !isCorrect) {
+        openCorrectionModal(currentIdx);
+      }
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[currentIdx];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner');
+      const fbText = document.getElementById('feedbackText');
+      const btnSteps = document.getElementById('btnOpenSteps');
+      const btnNext = document.getElementById('btnNextQ');
+      if (!fb || !fbText || !btnSteps || !btnNext) return;
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbText.textContent = `✅ ${content.correctMsg}`;
+        btnSteps.classList.add('hidden');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? (card.ansBM || card.ans) : (card.ansEN || card.ans);
+        fbText.textContent = isBM
+          ? `❌ Jawapan tepat ialah ${ansStr}.`
+          : `❌ The correct answer is ${ansStr}.`;
+
+        if (currentMode === 'practice') {
+          btnSteps.classList.remove('hidden');
+          btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution';
+        } else {
+          btnSteps.classList.add('hidden');
+        }
+      }
+
+      btnNext.textContent = currentIdx === 19
+        ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆')
+        : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      if (currentIdx < 19) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishSession();
+      }
+    }
+
+    // =========================================================================
+    // 6. FINAL SUMMARY & LOCALSTORAGE TELEMETRY (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: 'data-tahun-2',
+          grade_level: 'Tahun 2',
+          mode: currentMode,
+          score: score,
+          total: 20,
+          duration_seconds: totalSeconds,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {
+        console.warn('Could not save ds_attempts:', e);
+      }
+
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.add('hidden');
+      if (resSec) resSec.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(totalSeconds = 120) {
+      const isBM = currentLang === 'bm';
+      const avgSec = totalSeconds / 20;
+      const isHigh = score >= 16;
+
+      const trophyBox = document.getElementById('trophyContainer');
+      if (trophyBox) {
+        trophyBox.classList.remove('spring-pop');
+        void trophyBox.offsetWidth;
+        trophyBox.classList.add('spring-pop');
+      }
+
+      setText('trophyEmoji', currentMode === 'challenge'
+        ? (isHigh ? '🏆' : '🎖️')
+        : (isHigh ? '🌟' : '👏'));
+
+      const speedBadge = document.getElementById('speedBadge');
+      if (speedBadge) {
+        if (currentMode === 'challenge' && isHigh && avgSec < 15) {
+          speedBadge.classList.remove('hidden');
+          speedBadge.textContent = isBM
+            ? '⚡ Lencana Bonus Laju (< 15s / soalan)'
+            : '⚡ Speed Bonus Badge (< 15s / question)';
+        } else {
+          speedBadge.classList.add('hidden');
+        }
+      }
+
+      setText('resTitle', isBM
+        ? (isHigh ? 'Cemerlang! Anda Pakar Data Tahun 2!' : 'Tahniah! Sesi Latihan Selesai!')
+        : (isHigh ? 'Excellent! Year 2 Data Master!' : 'Well Done! Practice Session Complete!'));
+
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM
+        ? `Anda menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.`
+        : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect);
+      const revBox = document.getElementById('reviewMistakesBox');
+      const revList = document.getElementById('reviewMistakesList');
+
+      if (revBox && revList) {
+        if (currentMode === 'challenge' && mistakes.length > 0) {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM
+            ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)`
+            : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`);
+          revList.innerHTML = '';
+          mistakes.forEach(m => {
+            const c = sessionDeck[m.qIndex];
+            if (!c) return;
+            const txt = isBM ? c.bm.prompt : c.en.prompt;
+            const ans = isBM ? (c.ansBM || c.ans) : (c.ansEN || c.ans);
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            itemBtn.innerHTML = `
+              <span class="truncate">${isBM ? 'Soalan' : 'Question'} ${m.qIndex + 1}: ${txt}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold shrink-0">${ans} →</span>
+            `;
+            itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+            revList.appendChild(itemBtn);
+          });
+        } else {
+          revBox.classList.add('hidden');
+        }
+      }
+
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share to WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnBackDashEnd', isBM ? '🏫 Kembali ke Lobi Sekolah' : '🏫 Back to School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 2 (Pengurusan Data) di DigiSchool.my dengan skor ${score}/20!`
+        : `Mom/Dad, I just completed Year 2 Maths Quiz (Data Management) on DigiSchool.my with a score of ${score}/20!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. ZERO-TO-MASTERY 2-METHOD CORRECTION MODAL ENGINE
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalCardObj = sessionDeck[safeIndex(qIdx, sessionDeck.length)];
+      if (!modalCardObj) return;
+      modalMethod = 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+
+      const modal = document.getElementById('correctionModal');
+      if (modal) modal.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const modal = document.getElementById('correctionModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function selectModalMethod(m) {
+      clearAllModalTimers();
+      modalMethod = m;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayAllSteps() {
+      clearAllModalTimers();
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayCurrentStep() {
+      clearAllModalTimers();
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused
+        ? (isBM ? '▶ Sambung' : '▶ Resume')
+        : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      if (!isTypewriterPaused && !typewriterTimer && !autoAdvanceStepTimer) {
+        scheduleAutoNextStep();
+      }
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      const out = document.getElementById('typewriterOutput');
+      if (out) out.textContent = currentFullStepText;
+      scheduleAutoNextStep();
+    }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? modalCardObj.bm : modalCardObj.en;
+      const stepsArr = modalMethod === 1 ? content.m1 : content.m2;
+      if (!stepsArr || stepsArr.length === 0) return;
+
+      if (modalStepIdx >= stepsArr.length) modalStepIdx = stepsArr.length - 1;
+      if (modalStepIdx < 0) modalStepIdx = 0;
+
+      setText('modalErrBadge', isBM
+        ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah'
+        : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused
+        ? (isBM ? '▶ Sambung' : '▶ Resume')
+        : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Teruskan →' : 'Got It, Continue →');
+
+      const t1 = document.getElementById('tabMethod1');
+      const t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        t1.textContent = isBM
+          ? '🎨 Kaedah 1: Bacaan Rajah & Sorotan Data'
+          : '🎨 Method 1: Diagram Reading & Data Highlight';
+        t2.textContent = isBM
+          ? '⚡ Kaedah 2: Bilang Melangkau / Bentuk Lazim'
+          : '⚡ Method 2: Skip Counting / Vertical Working';
+
+        if (modalMethod === 1) {
+          t1.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition';
+          t2.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+        } else {
+          t1.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+          t2.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition';
+        }
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${
+            idx === modalStepIdx
+              ? 'active'
+              : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
+          }`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.onclick = () => {
+            clearAllModalTimers();
+            modalStepIdx = idx;
+            isTypewriterPaused = false;
+            renderModalStep(false);
+          };
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stage = document.getElementById('modalSvgStage');
+      if (stage) {
+        stage.innerHTML = modalMethod === 1
+          ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang)
+          : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      }
+
+      setText('activeStepTitle', isBM
+        ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}`
+        : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+
+      currentFullStepText = stepsArr[modalStepIdx];
+      const out = document.getElementById('typewriterOutput');
+      if (!out) return;
+
+      if (instantText) {
+        out.textContent = currentFullStepText;
+        return;
+      }
+
+      currentTypedCharIdx = 0;
+      out.innerHTML = `<span class="cursor-blink"></span>`;
+
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          const slice = currentFullStepText.slice(0, currentTypedCharIdx);
+          out.innerHTML = `${slice}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.textContent = currentFullStepText;
+          scheduleAutoNextStep();
+        }
+      }, 24);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? modalCardObj.bm : modalCardObj.en;
+      const stepsArr = modalMethod === 1 ? content.m1 : content.m2;
+      if (stepsArr && modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2500);
+      }
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER RESPONSIVE SCRATCHPAD ENGINE (TEMPLATE + DRAWING CANVAS)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const drawer = document.getElementById('scratchpadDrawer');
+      if (!drawer) return;
+      if (scratchOpen) {
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => setupTwoLayerScratchpad(true));
+      } else {
+        drawer.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+
+    function setPenColor(color, eraser = false) {
+      penColor = color;
+      isEraser = eraser;
+
+      const btnRed = document.getElementById('btnPenRed');
+      const btnBlue = document.getElementById('btnPenBlue');
+      const btnBlack = document.getElementById('btnPenBlack');
+      const btnEr = document.getElementById('btnEraser');
+
+      [btnRed, btnBlue, btnBlack].forEach(b => {
+        if (b) b.classList.remove('ring-2', 'ring-offset-1', 'ring-red-600', 'ring-blue-600', 'ring-slate-900', 'scale-110');
+      });
+      if (btnEr) btnEr.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+
+      if (eraser && btnEr) {
+        btnEr.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      } else if (color === '#dc2626' && btnRed) {
+        btnRed.classList.add('ring-2', 'ring-offset-1', 'ring-red-600', 'scale-110');
+      } else if (color === '#2563eb' && btnBlue) {
+        btnBlue.classList.add('ring-2', 'ring-offset-1', 'ring-blue-600', 'scale-110');
+      } else if (btnBlack) {
+        btnBlack.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+      }
+    }
+
+    function clearScratchpad() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.save();
+      dCtx.setTransform(1, 0, 0, 1, 0, 0);
+      dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      dCtx.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const stage = document.getElementById('scratchStage');
+      const tplCanvas = document.getElementById('templateCanvas');
+      const drawCanvas = document.getElementById('drawCanvas');
+      const drawer = document.getElementById('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+
+      const stageHeight = 300;
+      stage.style.height = `${stageHeight}px`;
+
+      const rect = stage.getBoundingClientRect();
+      const cssW = Math.max(300, Math.floor(rect.width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr;
+      tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr;
+      drawCanvas.height = cssH * dpr;
+
+      const tCtx = tplCanvas.getContext('2d');
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (savedInk) {
+        dCtx.drawImage(savedInk, 0, 0, cssW, cssH);
+      }
+
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const {
+        fill = '#ffffff',
+        stroke = '#64748b',
+        lineWidth = 1.8,
+        dashed = false,
+        text = '',
+        textColor = '#0f172a',
+        font = '800 16px "Quicksand", sans-serif'
+      } = options;
+
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, w, h, 8);
+      } else {
+        ctx.rect(x, y, w, h);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      if (text !== '') {
+        ctx.setLineDash([]);
+        ctx.fillStyle = textColor;
+        ctx.font = font;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(text), x + w / 2, y + h / 2 + 1, Math.max(20, w - 8));
+      }
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas');
+      const stage = document.getElementById('scratchStage');
+      if (!tplCanvas || !stage) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(300, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '300', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Subtle graph background
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, cssH);
+        ctx.stroke();
+      }
+      for (let y = 24; y < cssH; y += 24) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(cssW, y);
+        ctx.stroke();
+      }
+
+      const card = sessionDeck[currentIdx];
+      const isBM = currentLang === 'bm';
+      const hintEl = document.getElementById('scratchHint');
+
+      // CHALLENGE MODE: Blank grid paper only
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate) {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Mod Cabaran: Petak grid kosong sahaja — catat dan kira nilai data anda sendiri dengan kemas.'
+            : 'Challenge Mode: Blank grid paper only — write and calculate your own data values neatly.';
+        }
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+      const maxTextW = cssW - 32;
+
+      // TEMPLATE 1: PICTOGRAPH SYMBOL MULTIPLIER (ZERO ANSWER LEAK)
+      if (tpl.type === 'pictograph') {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Templat Piktograf: Tulis bilangan simbol dan nilai 1 simbol (daripada petunjuk), kemudian kira hasilnya.'
+            : 'Pictograph Template: Write the symbol count and key value in the empty boxes, then multiply or skip-count.';
+        }
+        const boxW = Math.min(82, Math.floor((cssW - 96) / 3));
+        const startX = Math.floor((cssW - (boxW * 3 + 52)) / 2);
+
+        ctx.save();
+        ctx.fillStyle = '#065f46';
+        ctx.font = '800 11.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBM ? 'Bil. Simbol' : 'Symbol Count', startX + boxW / 2, 32, boxW + 10);
+        ctx.fillText(isBM ? 'Nilai 1 Simbol' : 'Key Value', startX + boxW + 26 + boxW / 2, 32, boxW + 10);
+        ctx.fillText(isBM ? 'Nilai Sebenar' : 'Actual Value', startX + boxW * 2 + 52 + boxW / 2, 32, boxW + 10);
+        ctx.restore();
+
+        drawBoxCell(ctx, startX, 44, boxW, 56, { fill: '#ffffff', stroke: '#475569' });
+        ctx.save();
+        ctx.fillStyle = '#059669';
+        ctx.font = '800 22px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('×', startX + boxW + 13, 79, 20);
+        ctx.restore();
+
+        drawBoxCell(ctx, startX + boxW + 26, 44, boxW, 56, { fill: '#fffbeb', stroke: '#f59e0b' });
+        ctx.save();
+        ctx.fillStyle = '#059669';
+        ctx.font = '800 22px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('=', startX + boxW * 2 + 39, 79, 20);
+        ctx.restore();
+
+        drawBoxCell(ctx, startX + boxW * 2 + 52, 44, boxW, 56, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2.2 });
+
+        drawBoxCell(ctx, 20, 122, cssW - 40, 152, { fill: '#f8fafc', stroke: '#cbd5e1', dashed: true });
+        ctx.save();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 11.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBM ? 'Ruang Bilang Melangkau / Kiraan Tambah & Tolak' : 'Skip-Counting / Addition & Subtraction Space', cssW / 2, 142, maxTextW);
+        ctx.restore();
+        return;
+      }
+
+      // TEMPLATE 2: TALLY TABLE HELPER (ZERO ANSWER LEAK)
+      if (tpl.type === 'tally') {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Templat Gundalan: Ingat 1 ikatan berpalang = 5. Kira bilangan ikatan dan garis tunggal dalam kotak kosong.'
+            : 'Tally Template: Remember 1 slashed bundle = 5. Note the bundles and single marks in the empty boxes.';
+        }
+        const boxW = Math.min(82, Math.floor((cssW - 96) / 3));
+        const startX = Math.floor((cssW - (boxW * 3 + 52)) / 2);
+
+        ctx.save();
+        ctx.fillStyle = '#065f46';
+        ctx.font = '800 11.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBM ? 'Kumpulan 5' : 'Groups of 5', startX + boxW / 2, 32, boxW + 10);
+        ctx.fillText(isBM ? 'Garis Tunggal' : 'Single Marks', startX + boxW + 26 + boxW / 2, 32, boxW + 10);
+        ctx.fillText(isBM ? 'Jumlah' : 'Total', startX + boxW * 2 + 52 + boxW / 2, 32, boxW + 10);
+        ctx.restore();
+
+        drawBoxCell(ctx, startX, 44, boxW, 56, { fill: '#ffffff', stroke: '#475569' });
+        ctx.save();
+        ctx.fillStyle = '#059669';
+        ctx.font = '800 22px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('+', startX + boxW + 13, 79, 20);
+        ctx.restore();
+
+        drawBoxCell(ctx, startX + boxW + 26, 44, boxW, 56, { fill: '#ffffff', stroke: '#475569' });
+        ctx.save();
+        ctx.fillStyle = '#059669';
+        ctx.font = '800 22px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('=', startX + boxW * 2 + 39, 79, 20);
+        ctx.restore();
+
+        drawBoxCell(ctx, startX + boxW * 2 + 52, 44, boxW, 56, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2.2 });
+
+        drawBoxCell(ctx, 20, 122, cssW - 40, 152, { fill: '#ffffff', stroke: '#94a3b8', dashed: true });
+        ctx.save();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 11.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBM ? 'Ruang Contengan & Gundalan' : 'Tally & Scribble Space', cssW / 2, 142, maxTextW);
+        ctx.restore();
+        return;
+      }
+
+      // TEMPLATE 3: VERTICAL DATA CALCULATION (PULUH | SA, ZERO ANSWER LEAK)
+      if (hintEl) {
+        hintEl.textContent = isBM
+          ? 'Templat Bentuk Lazim Data: Catat nilai palang atau jadual ke dalam petak Puluh dan Sa di bawah untuk menambah atau menolak.'
+          : 'Data Vertical Template: Write the bar or table values into the Tens and Ones boxes below to add or subtract.';
+      }
+      const cols = 3;
+      const colW = Math.max(48, Math.min(64, Math.floor((cssW - 110) / cols)));
+      const gap = 10;
+      const startX = Math.max(48, Math.floor((cssW - (cols * colW + (cols - 1) * gap)) / 2));
+      const headers = isBM ? ['Ratus', 'Puluh', 'Sa'] : ['H', 'T', 'O'];
+
+      for (let i = 0; i < cols; i++) {
+        const cx = startX + i * (colW + gap);
+        ctx.save();
+        ctx.fillStyle = '#047857';
+        ctx.font = '800 11px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(headers[i], cx + colW / 2, 22, colW);
+        ctx.restore();
+
+        drawBoxCell(ctx, cx, 32, colW, 34, { fill: '#fffbeb', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, cx, 74, colW, 46, { fill: '#ffffff', stroke: '#475569' });
+        drawBoxCell(ctx, cx, 130, colW, 46, { fill: '#ffffff', stroke: '#475569' });
+        drawBoxCell(ctx, cx, 194, colW, 50, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+      }
+
+      ctx.save();
+      ctx.fillStyle = '#059669';
+      ctx.font = '800 20px "Quicksand", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('+/−', startX - 24, 158, 36);
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(startX - 30, 185);
+      ctx.lineTo(startX + cols * (colW + gap), 185);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 11px "Quicksand", sans-serif';
+      ctx.fillText(
+        isBM ? 'Tulis tanda + atau − di kiri dan kira dari kanan ke kiri' : 'Write + or − on the left and calculate right to left',
+        cssW / 2,
+        cssH - 16,
+        maxTextW
+      );
+      ctx.restore();
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+
+      function getCoords(e) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const touch = e.touches && e.touches[0] ? e.touches[0] : null;
+        const clientX = touch ? touch.clientX : e.clientX;
+        const clientY = touch ? touch.clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startPos(e) {
+        isDrawing = true;
+        const pos = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function movePos(e) {
+        if (!isDrawing) return;
+        const pos = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = penColor;
+        }
+
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function endPos() {
+        isDrawing = false;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      drawCanvas.addEventListener('mousedown', startPos);
+      drawCanvas.addEventListener('mousemove', movePos);
+      window.addEventListener('mouseup', endPos);
+
+      drawCanvas.addEventListener('touchstart', startPos, { passive: false });
+      drawCanvas.addEventListener('touchmove', movePos, { passive: false });
+      drawCanvas.addEventListener('touchend', endPos);
+
+      window.addEventListener('resize', () => {
+        if (scratchOpen) {
+          setupTwoLayerScratchpad(false);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL (PICTOGRAPHS, BAR CHARTS & TALLY)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentMode === 'challenge') return;
+      renderNotesContent();
+      const modal = document.getElementById('notesModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const modal = document.getElementById('notesModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesHeaderBadge', isBM
+        ? '📖 Nota Konsep Bergambar: Pengurusan Data'
+        : '📖 Illustrated Concept Notes: Data Management');
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+
+      const body = document.getElementById('notesCardsBody');
+      if (!body) return;
+
+      body.innerHTML = `
+        <!-- FORMULA & WARNING BANNER -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">
+            ${isBM ? '📌 Rumus Asas Pengurusan Data (Silibus Tahun 2)' : '📌 Year 2 Data Management Formula Sheet'}
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+            <div class="bg-white border border-emerald-200 rounded-xl px-3 py-2.5">
+              <p class="text-[11px] font-bold text-emerald-700">${isBM ? 'Nilai Piktograf' : 'Pictograph Value'}</p>
+              <p class="text-xs sm:text-sm font-extrabold text-emerald-950">${isBM ? 'Bil. Simbol × Nilai 1 Simbol' : 'Symbols × Key Value'}</p>
+            </div>
+            <div class="bg-white border border-sky-200 rounded-xl px-3 py-2.5">
+              <p class="text-[11px] font-bold text-sky-700">${isBM ? 'Beza / Lebih / Kurang' : 'Difference / More / Less'}</p>
+              <p class="text-xs sm:text-sm font-extrabold text-sky-950">${isBM ? 'Nilai Besar − Nilai Kecil' : 'Larger − Smaller'}</p>
+            </div>
+            <div class="bg-white border border-amber-200 rounded-xl px-3 py-2.5">
+              <p class="text-[11px] font-bold text-amber-700">${isBM ? 'Jumlah Keseluruhan' : 'Grand Total'}</p>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-950">${isBM ? 'Tambah Semua Nilai' : 'Add All Values'}</p>
+            </div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            ⚠️ <strong>${isBM ? 'AMARAN PENTING:' : 'IMPORTANT WARNING:'}</strong>
+            <strong>${isBM
+              ? 'Sentiasa semak PETUNJUK (1 simbol = 1, 2, 5 atau 10) pada piktograf dan SKALA PAKSI pada carta palang sebelum menjawab!'
+              : 'Always check the KEY (1 symbol = 1, 2, 5, or 10) on pictographs and the AXIS SCALE on bar charts before answering!'}</strong>
+          </div>
+        </div>
+
+        <!-- CARD 1: PICTOGRAPH WITH KEY > 1 -->
+        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-emerald-950">
+            ${isBM ? '1. Membaca & Mentafsir Piktograf' : '1. Reading & Interpreting Pictographs'}
+          </h3>
+          <svg viewBox="0 0 440 150" class="w-full max-w-lg mx-auto">
+            <rect x="12" y="6" width="416" height="138" rx="14" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5" />
+            <rect x="28" y="18" width="384" height="72" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+            <line x1="130" y1="18" x2="130" y2="90" stroke="#94a3b8" stroke-width="1.4" />
+            <line x1="28" y1="54" x2="412" y2="54" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="79" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${isBM ? 'Epal' : 'Apple'}</text>
+            ${svgIconSymbol('apple', 160, 36)} ${svgIconSymbol('apple', 196, 36)} ${svgIconSymbol('apple', 232, 36)}
+            <text x="394" y="40" text-anchor="end" font-size="11" font-weight="800" fill="#059669">= 3 × 2 = 6</text>
+            <text x="79" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${isBM ? 'Mangga' : 'Mango'}</text>
+            ${svgIconSymbol('apple', 160, 72)} ${svgIconSymbol('apple', 196, 72)}
+            <text x="394" y="76" text-anchor="end" font-size="11" font-weight="800" fill="#0369a1">= 2 × 2 = 4</text>
+            <rect x="28" y="102" width="384" height="30" rx="12" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.4" />
+            ${svgIconSymbol('apple', 110, 117)}
+            <text x="128" y="121" font-size="11" font-weight="800" fill="#854d0e">${isBM ? 'Petunjuk: 1 simbol = 2 biji buah' : 'Key: 1 symbol = 2 fruits'}</text>
+          </svg>
+          <div class="bg-white border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 space-y-1.5 leading-relaxed">
+            <p class="font-extrabold text-emerald-900">
+              ${isBM ? '📝 Contoh Pengiraan Langkah Demi Langkah (Epal di atas):' : '📝 Step-by-Step Calculation (Apple above):'}
+            </p>
+            <p>${isBM
+              ? '<strong>Langkah 1:</strong> Baca petunjuk → <strong>1 simbol = 2 biji buah</strong>.<br><strong>Langkah 2:</strong> Kira simbol Epal → <strong>3 simbol</strong>.<br><strong>Langkah 3:</strong> Bilang dua-dua atau darab → <strong>3 × 2 = 6 biji epal</strong>. Beza Epal dan Mangga = <strong>6 − 4 = 2 biji</strong>.'
+              : '<strong>Step 1:</strong> Read the key → <strong>1 symbol = 2 fruits</strong>.<br><strong>Step 2:</strong> Count Apple symbols → <strong>3 symbols</strong>.<br><strong>Step 3:</strong> Skip-count by 2s or multiply → <strong>3 × 2 = 6 apples</strong>. Difference = <strong>6 − 4 = 2 fruits</strong>.'}</p>
+          </div>
+        </div>
+
+        <!-- CARD 2: BAR CHARTS (VERTICAL & HORIZONTAL) -->
+        <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-sky-950">
+            ${isBM ? '2. Carta Palang Menegak & Mengufuk' : '2. Vertical & Horizontal Bar Charts'}
+          </h3>
+          <svg viewBox="0 0 440 150" class="w-full max-w-lg mx-auto">
+            <rect x="12" y="6" width="416" height="138" rx="14" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5" />
+            ${[0,2,4,6,8].map(v => {
+              const gy = 104 - (v / 8) * 76;
+              return `<line x1="66" y1="${gy}" x2="245" y2="${gy}" stroke="${v === 0 ? '#0f172a' : '#e2e8f0'}" stroke-width="1.2" />
+                      <text x="60" y="${gy + 3.5}" text-anchor="end" font-size="9" font-weight="800" fill="#475569">${v}</text>`;
+            }).join('')}
+            <rect x="92" y="47" width="34" height="57" rx="3" fill="#059669" />
+            <text x="109" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">A (6)</text>
+            <rect x="148" y="56.5" width="34" height="47.5" rx="3" fill="#f59e0b" />
+            <text x="165" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">B (5)</text>
+            <rect x="202" y="28" width="34" height="76" rx="3" fill="#0ea5e9" />
+            <text x="219" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">C (8)</text>
+
+            <rect x="262" y="22" width="150" height="90" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2" />
+            <text x="337" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? 'Palang B di tengah' : 'Bar B is halfway'}</text>
+            <text x="337" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? 'antara 4 dan 6' : 'between 4 and 6'}</text>
+            <text x="337" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">${isBM ? 'Nilai B = 5' : 'Value B = 5'}</text>
+          </svg>
+          <p class="bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-amber-950 font-bold leading-relaxed">
+            💡 ${isBM
+              ? '<strong>Tip Carta Palang:</strong> Jika puncak palang berhenti di tengah antara dua nombor paksi (contoh: antara 4 dan 6), nilainya ialah nombor pertengahan (<strong>5</strong>).'
+              : '<strong>Bar Chart Tip:</strong> If a bar stops halfway between two axis numbers (e.g., between 4 and 6), its value is the midpoint (<strong>5</strong>).'}
+          </p>
+        </div>
+
+        <!-- CARD 3: TALLY TABLE & DATA CONVERSION -->
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-amber-950">
+            ${isBM ? '3. Jadual Gundalan & Tukar Data ke Simbol' : '3. Tally Tables & Converting Data to Symbols'}
+          </h3>
+          <svg viewBox="0 0 440 135" class="w-full max-w-lg mx-auto">
+            <rect x="12" y="6" width="416" height="122" rx="14" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5" />
+            <rect x="28" y="20" width="175" height="66" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+            ${svgTallyGroup(7, 56, 52)}
+            <text x="155" y="56" font-size="13" font-weight="800" fill="#059669">= 5 + 2 = 7</text>
+
+            <rect x="218" y="20" width="194" height="66" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.3" />
+            <text x="315" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${isBM ? 'Tukar ke Piktograf:' : 'Convert to Pictograph:'}</text>
+            <text x="315" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">12 ÷ 4 = 3 ${isBM ? 'simbol' : 'symbols'}</text>
+            <text x="315" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">(${isBM ? 'jika 1 simbol = 4' : 'if 1 symbol = 4'})</text>
+
+            <rect x="28" y="96" width="384" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+            <text x="220" y="111" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">
+              ${isBM ? '1 ikatan gundalan berpalang = 5  •  Cari bilangan simbol = Jumlah ÷ Nilai 1 Simbol' : '1 slashed tally bundle = 5  •  Symbols needed = Total ÷ Key Value'}
+            </text>
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. SAFE DOMCONTENTLOADED BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindCanvasEvents();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

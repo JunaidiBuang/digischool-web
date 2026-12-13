@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Kuiz Matematik Interaktif (Tahun 1 – Tingkatan 5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="manifest" href="manifest.json" />
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }</script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">D</div>
+        <span class="font-extrabold text-xl tracking-tight text-slate-900">DigiSchool<span class="text-blue-600">.my</span></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openAuthModal('login')" class="text-sm font-semibold text-slate-600 hover:text-blue-600 px-3 py-2">Log Masuk</button>
+        <button onclick="openAuthModal('register')" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">Cuba 3 Set Percuma</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="max-w-5xl mx-auto px-4 pt-14 pb-16 text-center">
+    <span class="inline-block bg-blue-50 text-blue-700 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 border border-blue-100">
+      Silibus KSSR Semakan & KSSM (Tahun 1 – Tingkatan 5)
+    </span>
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight mb-5">
+      Bantu Anak Kuasai Matematik Melalui <span class="text-blue-600">Visual & Pembetulan Langkah Demi Langkah</span>
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+      Bukan sekadar soalan A, B, C, D. Setiap jawapan salah disertakan animasi visual & jalan kerja bertulis satu persatu supaya anak faham konsep sebenar.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-3">
+      <button onclick="openAuthModal('register')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-blue-600/20 text-base transition">
+        Daftar & Cuba 3 Set Percuma Sekarang
+      </button>
+      <a href="#harga" class="bg-white hover:bg-slate-100 text-slate-700 font-semibold px-7 py-4 rounded-2xl border border-slate-200 text-base transition">
+        Lihat Pelan Keluarga
+      </a>
+    </div>
+    <p class="text-xs text-slate-500 mt-4">Tiada kad kredit diperlukan untuk percubaan • Boleh dipasang terus ke skrin utama telefon</p>
+  </header>
+
+  <!-- CIRI UTAMA -->
+  <section class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="text-2xl mb-3">🎯</div>
+      <h3 class="font-bold text-lg text-slate-900 mb-2">Animasi & Jalan Kerja Automatik</h3>
+      <p class="text-sm text-slate-600 leading-relaxed">Bila anak tersalah pilih jawapan, paparan jalan pengiraan muncul secara automatik menerangkan punca kesilapan dengan jelas.</p>
+    </div>
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="text-2xl mb-3">📊</div>
+      <h3 class="font-bold text-lg text-slate-900 mb-2">Laporan Prestasi di WhatsApp</h3>
+      <p class="text-sm text-slate-600 leading-relaxed">Pelanggan Pro menerima laporan prestasi anak setiap hujung bulan terus di WhatsApp—lengkap dengan bab cemerlang & bab yang perlu latihan.</p>
+    </div>
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="text-2xl mb-3">🏆</div>
+      <h3 class="font-bold text-lg text-slate-900 mb-2">Tabung Hadiah Top 10 Bulanan</h3>
+      <p class="text-sm text-slate-600 leading-relaxed">10 profil pelajar paling rajin & tepat setiap bulan memenangi ganjaran tunai daripada tabung komuniti (layak menang 1 kali setiap 3 bulan).</p>
+    </div>
+  </section>
+
+  <!-- KALKULATOR HARGA TELUS -->
+  <section id="harga" class="max-w-4xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Pelan Keluarga Telus & Mampu Milik</h2>
+      <p class="text-sm sm:text-base text-slate-600">1 akaun ibu bapa boleh tambah profil berasingan untuk setiap anak (1 peranti aktif pada satu masa).</p>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <!-- Pilih Tempoh -->
+      <div class="mb-6">
+        <label class="block text-sm font-bold text-slate-700 mb-3">1. Pilih Tempoh Langganan:</label>
+        <div class="grid grid-cols-3 gap-3">
+          <button type="button" onclick="selectPlan('1_month')" id="btn-1_month" class="plan-btn border-2 border-blue-600 bg-blue-50 text-blue-700 rounded-2xl p-4 text-center transition">
+            <div class="font-extrabold text-lg">1 Bulan</div>
+            <div class="text-xs mt-1">RM5.00 profil pertama</div>
+          </button>
+          <button type="button" onclick="selectPlan('6_months')" id="btn-6_months" class="plan-btn border-2 border-slate-200 hover:border-blue-300 rounded-2xl p-4 text-center transition">
+            <div class="font-extrabold text-lg">6 Bulan</div>
+            <div class="text-xs mt-1">RM28.00 (Jimat RM2)</div>
+          </button>
+          <button type="button" onclick="selectPlan('1_year')" id="btn-1_year" class="plan-btn border-2 border-slate-200 hover:border-blue-300 rounded-2xl p-4 text-center transition">
+            <div class="font-extrabold text-lg">1 Tahun</div>
+            <div class="text-xs mt-1">RM50.00 (Jimat RM10)</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pilih Bilangan Profil Anak -->
+      <div class="mb-8">
+        <label class="block text-sm font-bold text-slate-700 mb-3">2. Bilangan Profil Anak (Diskaun 30% untuk profil ke-2 & seterusnya):</label>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="changeProfileCount(-1)" class="w-11 h-11 rounded-xl border border-slate-300 font-bold text-xl hover:bg-slate-100">-</button>
+          <div class="text-center min-w-[100px]">
+            <span id="profile-count-display" class="text-2xl font-extrabold text-slate-900">1</span>
+            <span class="block text-xs text-slate-500">Profil Pelajar</span>
+          </div>
+          <button type="button" onclick="changeProfileCount(1)" class="w-11 h-11 rounded-xl border border-slate-300 font-bold text-xl hover:bg-slate-100">+</button>
+        </div>
+      </div>
+
+<!-- Kod Promo Alumni -->
+      <div class="mb-6">
+        <label class="block text-sm font-bold text-slate-700 mb-2">3. Kod Promo Khas (Jika ada):</label>
+        <div class="flex gap-2">
+          <input type="text" id="promo-code-input" placeholder="Masukkan kod promo" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:border-blue-600" />
+          <button type="button" onclick="applyPromoCode()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">Guna Kod</button>
+        </div>
+        <p id="promo-status-msg" class="text-xs font-semibold mt-1.5"></p>
+      </div>
+      <!-- Ringkasan Pecahan Harga Telus -->
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-2.5 text-sm">
+        <div class="flex justify-between">
+          <span class="text-slate-600">Profil Utama (Anak Pertama):</span>
+          <span id="price-first" class="font-semibold text-slate-900">RM5.00</span>
+        </div>
+        <div class="flex justify-between" id="row-extra-profiles" style="display:none;">
+          <span class="text-slate-600">Profil Tambahan (<span id="extra-count">0</span> profil × <span id="extra-unit-price">RM3.50</span>):</span>
+          <span id="price-extra" class="font-semibold text-slate-900">RM0.00</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-600">Caj Gerbang Pembayaran FPX (Tetap / transaksi):</span>
+          <span class="font-semibold text-slate-900">RM1.00</span>
+        </div>
+        <div class="border-t border-slate-200 pt-3 flex justify-between items-center text-base">
+          <span class="font-bold text-slate-900">Jumlah Bayaran:</span>
+          <span id="price-total" class="text-2xl font-extrabold text-blue-600">RM6.00</span>
+        </div>
+      </div>
+
+      <div class="mt-6 text-center">
+        <button onclick="openAuthModal('register')" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-2xl transition">
+          Mula dengan 3 Set Percuma Dahulu
+        </button>
+        <p class="text-xs text-slate-500 mt-3">
+          Langganan Pro menyokong pembaharuan automatik (Auto-Renew) dengan persetujuan jelas semasa pendaftaran. Anda boleh batalkan pada bila-bila masa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DAFTAR & LOG MASUK -->
+  <div id="auth-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+      
+      <!-- Tab Switcher -->
+      <div class="flex gap-2 bg-slate-100 p-1 rounded-xl mb-6">
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm">Daftar Baru</button>
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-sm font-bold text-slate-600">Log Masuk</button>
+      </div>
+
+      <!-- Borang Daftar Baru -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Ibu Bapa / Penjaga</label>
+          <input type="text" id="reg-parent-name" required placeholder="Contoh: Pn. Sarah Ahmad" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Emel Ibu Bapa</label>
+          <input type="email" id="reg-email" required placeholder="sarah@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp (Untuk Laporan Prestasi Pro)</label>
+          <input type="tel" id="reg-whatsapp" required placeholder="0123456789" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Anak Pertama</label>
+            <input type="text" id="reg-student-name" required placeholder="Aiman" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tahap / Kelas</label>
+            <select id="reg-grade" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
+              <option value="Tahun 1">Tahun 1</option>
+              <option value="Tahun 2">Tahun 2</option>
+              <option value="Tahun 3">Tahun 3</option>
+              <option value="Tahun 4" selected>Tahun 4</option>
+              <option value="Tahun 5">Tahun 5</option>
+              <option value="Tahun 6">Tahun 6</option>
+              <option value="Tingkatan 1">Tingkatan 1</option>
+              <option value="Tingkatan 2">Tingkatan 2</option>
+              <option value="Tingkatan 3">Tingkatan 3</option>
+              <option value="Tingkatan 4">Tingkatan 4</option>
+              <option value="Tingkatan 5">Tingkatan 5</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan</label>
+          <input type="password" id="reg-password" required minlength="6" placeholder="Minimum 6 aksara" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+        </div>
+
+        <!-- Terma Jelas & Auto-Renew Disclosure -->
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-600">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" id="reg-consent" required class="mt-0.5 rounded text-blue-600" />
+            <span>Saya mengesahkan pendaftaran dibuat oleh Ibu Bapa/Penjaga dan bersetuju dengan Dasar Privasi (PDPA) serta Terma DigiSchool.my.</span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" id="reg-autorenew" checked class="mt-0.5 rounded text-blue-600" />
+            <span>Saya maklum pelan berbayar menyokong pembaharuan automatik (Auto-Renew) dan caj FPX RM1.00/transaksi apabila dinaik taraf kelak.</span>
+          </label>
+        </div>
+
+        <button type="submit" id="btn-submit-reg" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition">
+          Cipta Akaun & Dapat 3 Set Percuma
+        </button>
+      </form>
+
+      <!-- Borang Log Masuk -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Emel Berdaftar</label>
+          <input type="email" id="login-email" required placeholder="sarah@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan</label>
+          <input type="password" id="login-password" required placeholder="Kata laluan anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+        </div>
+        <button type="submit" id="btn-submit-login" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition">
+          Log Masuk ke DigiSchool
+        </button>
+      </form>
+
+      <p id="auth-message" class="text-xs text-center mt-4 font-semibold"></p>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // KONFIGURASI SUPABASE (GANTIKAN ANON KEY)
+    // ==========================================
+    const SUPABASE_URL = 'https://uhzjmiqlsaaoavthxjsa.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_PpnjPUoUclkw0WqLuP1xkA_1JWW4ZRl';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // KALKULATOR HARGA
+    const PRICING = {
+      '1_month': { first: 5.00, extra: 3.50 },
+      '6_months': { first: 28.00, extra: 19.50 },
+      '1_year': { first: 50.00, extra: 35.00 }
+    };
+    let selectedPlan = '1_month';
+    let profileCount = 1;
+
+    function selectPlan(plan) {
+      selectedPlan = plan;
+      document.querySelectorAll('.plan-btn').forEach(btn => {
+        btn.classList.remove('border-blue-600', 'bg-blue-50', 'text-blue-700');
+        btn.classList.add('border-slate-200');
+      });
+      const activeBtn = document.getElementById('btn-' + plan);
+      activeBtn.classList.remove('border-slate-200');
+      activeBtn.classList.add('border-blue-600', 'bg-blue-50', 'text-blue-700');
+      updatePriceDisplay();
+    }
+
+    function changeProfileCount(delta) {
+      profileCount = Math.max(1, Math.min(10, profileCount + delta));
+      document.getElementById('profile-count-display').textContent = profileCount;
+      updatePriceDisplay();
+    }
+
+let promoDiscountRate = 0;
+// Senarai kod rahsia mengikut sekolah & universiti (semua bagi diskaun 25%)
+    const ALUMNI_CODES = {
+      'JENAN99':   { discount: 0.25, label: 'Alumni Sekolah Jenan' },
+      'SMKRMM':    { discount: 0.25, label: 'Alumni Sekolah Raja Musa' },
+      'SHARODZ':   { discount: 0.25, label: 'SHARODZ' },
+      'KHO':    { discount: 0.25, label: 'KHO' },
+      'AYSK':    { discount: 0.25, label: 'AYSK' }
+    };
+
+    let activePromoCode = null;
+
+    function applyPromoCode() {
+      const code = document.getElementById('promo-code-input').value.trim().toUpperCase();
+      const msg = document.getElementById('promo-status-msg');
+      const promo = ALUMNI_CODES[code];
+
+      if (promo) {
+        promoDiscountRate = promo.discount;
+        activePromoCode = code;
+        msg.className = 'text-xs font-semibold mt-1.5 text-emerald-600';
+        msg.textContent = `✓ Kod ${code} (${promo.label}) sah! Diskaun 25% telah ditolak daripada harga pelan.`;
+      } else {
+        promoDiscountRate = 0;
+        activePromoCode = null;
+        msg.className = 'text-xs font-semibold mt-1.5 text-red-600';
+        msg.textContent = 'Kod promo tidak sah atau telah tamat tempoh.';
+      }
+      updatePriceDisplay();
+    }
+    function updatePriceDisplay() {
+      const p = PRICING[selectedPlan];
+      const extraCount = profileCount - 1;
+      const subtotal = p.first + (extraCount * p.extra);
+      const discountAmount = subtotal * promoDiscountRate;
+      const grandTotal = (subtotal - discountAmount) + 1.00; // + RM1.00 FPX
+
+      document.getElementById('price-first').textContent = 'RM' + p.first.toFixed(2);
+      const extraRow = document.getElementById('row-extra-profiles');
+      if (extraCount > 0) {
+        extraRow.style.display = 'flex';
+        document.getElementById('extra-count').textContent = extraCount;
+        document.getElementById('extra-unit-price').textContent = 'RM' + p.extra.toFixed(2);
+        document.getElementById('price-extra').textContent = 'RM' + (extraCount * p.extra).toFixed(2);
+      } else {
+        extraRow.style.display = 'none';
+      }
+      document.getElementById('price-total').textContent = 'RM' + grandTotal.toFixed(2);
+    }
+
+    // MODAL AUTH
+    function openAuthModal(tab) {
+      document.getElementById('auth-modal').classList.remove('hidden');
+      document.getElementById('auth-modal').classList.add('flex');
+      switchAuthTab(tab);
+    }
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('flex');
+    }
+    function switchAuthTab(tab) {
+      const isReg = tab === 'register';
+      document.getElementById('form-register').classList.toggle('hidden', !isReg);
+      document.getElementById('form-login').classList.toggle('hidden', isReg);
+      document.getElementById('tab-register').className = isReg ? 'flex-1 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm' : 'flex-1 py-2 rounded-lg text-sm font-bold text-slate-600';
+      document.getElementById('tab-login').className = !isReg ? 'flex-1 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm' : 'flex-1 py-2 rounded-lg text-sm font-bold text-slate-600';
+      document.getElementById('auth-message').textContent = '';
+    }
+
+    // DAFTAR AKAUN BARU (DIURUSKAN OLEH TRIGGER PELAYAN)
+    async function handleRegister(e) {
+      e.preventDefault();
+      const msg = document.getElementById('auth-message');
+      const btn = document.getElementById('btn-submit-reg');
+      btn.disabled = true;
+      btn.textContent = 'Mendaftarkan akaun...';
+      msg.className = 'text-xs text-center mt-4 font-semibold text-blue-600';
+      msg.textContent = 'Sila tunggu sebentar...';
+
+      const parentName = document.getElementById('reg-parent-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const whatsapp = document.getElementById('reg-whatsapp').value.trim();
+      const studentName = document.getElementById('reg-student-name').value.trim();
+      const gradeLevel = document.getElementById('reg-grade').value;
+      const password = document.getElementById('reg-password').value;
+      const autoRenew = document.getElementById('reg-autorenew').checked;
+
+      const sessionToken = crypto.randomUUID();
+      localStorage.setItem('digischool_session_token', sessionToken);
+
+      const { error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            parent_name: parentName,
+            whatsapp_number: whatsapp,
+            student_name: studentName,
+            grade_level: gradeLevel,
+            auto_renew_enabled: autoRenew,
+            session_token: sessionToken
+          }
+        }
+      });
+
+      if (error) {
+        msg.className = 'text-xs text-center mt-4 font-semibold text-red-600';
+        msg.textContent = 'Ralat pendaftaran: ' + error.message;
+        btn.disabled = false;
+        btn.textContent = 'Cipta Akaun & Dapat 3 Set Percuma';
+        return;
+      }
+
+      msg.className = 'text-xs text-center mt-4 font-semibold text-green-600';
+      msg.textContent = 'Berjaya! Mengalihkan ke papan pemuka pelajar...';
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+    }
+
+    // LOG MASUK & KUNCI 1 PERANTI
+    async function handleLogin(e) {
+      e.preventDefault();
+      const msg = document.getElementById('auth-message');
+      const btn = document.getElementById('btn-submit-login');
+      btn.disabled = true;
+      btn.textContent = 'Sedang log masuk...';
+
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        msg.className = 'text-xs text-center mt-4 font-semibold text-red-600';
+        msg.textContent = 'Emel atau kata laluan tidak tepat.';
+        btn.disabled = false;
+        btn.textContent = 'Log Masuk ke DigiSchool';
+        return;
+      }
+
+      // Jana token sesi baharu untuk kunci 1 peranti
+      const newToken = crypto.randomUUID();
+      localStorage.setItem('digischool_session_token', newToken);
+      await supabaseClient.from('accounts').update({ active_session_token: newToken }).eq('id', data.user.id);
+
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

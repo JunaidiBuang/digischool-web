@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuiz Matematik Tahun 1: Pecahan (Setengah & Suku) | DigiSchool.my</title>
+  <style>
+    :root {
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --sky-light: #e0f2fe;
+      --sky-border: #bae6fd;
+      --gold: #f59e0b;
+      --gold-bg: #fef9c3;
+      --gold-border: #facc15;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Comic Sans MS", "Chalkboard SE", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f0f9ff;
+      background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 44px;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 2px solid var(--sky-border);
+      padding: 12px 16px;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.08);
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .back-lobby-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--sky);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--sky-dark);
+      flex-shrink: 0;
+    }
+    .title-group h1 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #0c4a6e;
+    }
+    .title-group p {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill {
+      background: var(--gold-bg);
+      color: #854d0e;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #e0f2fe;
+      border: 2px solid var(--sky-border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0369a1;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--sky);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .kid-banner {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
+      border: 2px solid var(--sky-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
+    }
+    .kssr-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--sky-dark);
+      border: 1.5px solid #7dd3fc;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+    .kid-banner h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .kid-banner p {
+      font-size: 13.5px;
+      color: #334155;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .toggle-group {
+      display: inline-flex;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 999px;
+      border: 2px solid var(--sky-border);
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .toggle-btn.active-latihan {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .toggle-btn.active-cabaran {
+      background: var(--gold);
+      color: #ffffff;
+    }
+    .sky-btn {
+      background: var(--sky);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--sky-dark);
+    }
+    .sky-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--sky-dark); }
+    .note-btn {
+      background: #ffffff;
+      color: var(--sky-dark);
+      border: 2px solid #7dd3fc;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .note-btn:hover { background: #e0f2fe; }
+
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+    .prog-dot {
+      height: 9px;
+      border-radius: 999px;
+      background: #bae6fd;
+      transition: all 0.2s;
+    }
+    .prog-dot.current { background: var(--sky); transform: scaleY(1.25); }
+    .prog-dot.correct { background: var(--green); }
+    .prog-dot.wrong { background: var(--red); }
+
+    .quiz-card {
+      background: var(--card);
+      border: 2px solid var(--sky-border);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+    }
+    .mode-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .badge-latihan { background: var(--green-bg); color: var(--green); }
+    .badge-cabaran { background: var(--gold-bg); color: #92400e; }
+
+    .visual-stage {
+      background: #f8fafc;
+      border: 2px dashed #7dd3fc;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 156px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .question-text {
+      font-size: 17.5px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #e2e8f0;
+      transition: all 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--sky);
+      background: #f0f9ff;
+      transform: translateY(-1px);
+    }
+    .opt-btn:disabled { cursor: default; box-shadow: none; }
+    .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .opt-btn.is-correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: #14532d;
+    }
+    .opt-btn.is-correct .opt-letter { background: var(--green); color: #fff; }
+    .opt-btn.is-wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: #7f1d1d;
+    }
+    .opt-btn.is-wrong .opt-letter { background: var(--red); color: #fff; }
+
+    .correct-box {
+      margin-top: 18px;
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: none;
+    }
+    .correct-box.show { display: block; }
+    .correct-box p { font-size: 14.5px; color: #166534; font-weight: 700; }
+
+    .next-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .next-btn {
+      background: var(--sky);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--sky-dark);
+    }
+    .next-btn:hover { background: var(--sky-dark); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border: 3px solid var(--sky-border);
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .modal-tag {
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .anim-board {
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .anim-step-pill {
+      display: inline-block;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .anim-caption {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+      min-height: 40px;
+      margin-top: 4px;
+    }
+    .anim-controls {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .step-dot-btn {
+      border: 1.5px solid #7dd3fc;
+      background: #ffffff;
+      color: #0369a1;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .step-dot-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    @keyframes popInAnim {
+      0% { transform: scale(0.5); opacity: 0.2; }
+      70% { transform: scale(1.14); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .svg-pop { animation: popInAnim 0.45s ease-out forwards; transform-origin: center; transform-box: fill-box; }
+
+    .typewriter-text {
+      font-size: 14px;
+      color: var(--text);
+      white-space: pre-line;
+      min-height: 46px;
+      line-height: 1.55;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+    }
+    .deep-tutorial {
+      margin-top: 10px;
+      border-top: 2px dashed #bae6fd;
+      font-size: 13.5px;
+      color: #334155;
+      white-space: pre-line;
+      background: #f0f9ff;
+      padding: 12px;
+      border-radius: 14px;
+      display: none;
+    }
+    .deep-tutorial.show { display: block; }
+    .modal-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary-modal {
+      background: var(--sky);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--sky-dark);
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 2px solid var(--sky-border);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      display: none;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+    }
+    .summary-card.show { display: block; }
+    .big-score {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--sky);
+      margin: 10px 0;
+    }
+    .summary-btns {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="title-group">
+        <a href="../dashboard.html" class="back-lobby-icon" title="Kembali ke Lobi Sekolah">🍕</a>
+        <div>
+          <h1 id="topicTitle">Kuiz Matematik Tahun 1: Pecahan</h1>
+          <p id="topicSub">KSSR Semakan Tahun 1 • Setengah, Suku, Dua Perempat & Tiga Perempat</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="score-pill" id="headerStatus">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="lang-switch">
+          <button id="langBM" class="lang-btn active" onclick="setLang('bm')">BM</button>
+          <button id="langEN" class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kid-banner">
+      <span class="kssr-pill" id="kssrBadge">MATEMATIK TAHUN 1 • KSSR SEMAKAN</span>
+      <h2 id="heroHeading">Jom Kenali Setengah & Suku!</h2>
+      <p id="heroDesc">Perhatikan bahagian yang berwarna daripada keseluruhan bentuk. Pilih nama pecahan yang tepat!</p>
+
+      <div class="toolbar-row">
+        <div class="toggle-group">
+          <button id="btnLatihan" class="toggle-btn active-latihan" onclick="setMode('latihan')">Mod Latihan</button>
+          <button id="btnCabaran" class="toggle-btn" onclick="setMode('cabaran')">Mod Cabaran</button>
+        </div>
+        <button class="note-btn" id="btnNote" onclick="openTheoryModal()">📖 Nota Konsep</button>
+        <button class="sky-btn" id="btnRegen" onclick="initQuiz()">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </div>
+
+    <div class="progress-strip" id="progressStrip"></div>
+
+    <section class="quiz-card" id="quizCard">
+      <span class="mode-badge badge-latihan" id="modeBadge">Mod Latihan (Berpandu)</span>
+      <div class="visual-stage" id="visualStage"></div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="correct-box" id="correctBox">
+        <p id="correctReason"></p>
+        <div class="next-row">
+          <button class="next-btn" id="btnNextCorrect" onclick="nextQuestion()">Soalan Seterusnya →</button>
+        </div>
+      </div>
+
+      <div class="next-row" id="wrongNextRow" style="display:none;">
+        <button class="next-btn" id="btnNextWrong" onclick="nextQuestion()">Soalan Seterusnya →</button>
+      </div>
+    </section>
+
+    <section class="summary-card" id="summaryCard">
+      <span class="mode-badge badge-latihan" id="summaryBadge">Tamat Sesi</span>
+      <h2 id="summaryHeading">Tahniah! Sesi Latihan Selesai</h2>
+      <div class="big-score" id="finalScoreText">⭐ 0 / 20</div>
+      <p id="finalRemark" style="color: var(--muted); font-size: 14.5px; font-weight: 700;"></p>
+      <div class="summary-btns">
+        <button class="note-btn" id="btnSummaryRegen" onclick="initQuiz()">↻ Jana Semula Set Ini</button>
+        <button class="sky-btn" id="btnSwitchModeSummary" onclick="switchFromSummary()">Cuba Mod Cabaran →</button>
+        <a href="../dashboard.html" class="btn-secondary" id="btnBackLobby" style="text-decoration:none;">Kembali ke Lobi Sekolah</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="wrongModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-tag" id="modalTag">✗ Kurang Tepat — Mari Bilang Bahagian</span>
+        <button class="btn-secondary" id="btnReplayAnim" style="padding:4px 12px; font-size:11px;" onclick="replayStepAnimation()">↻ Ulang Animasi</button>
+      </div>
+
+      <div class="anim-board">
+        <span class="anim-step-pill" id="animStepBadge">Langkah 1 / 3</span>
+        <div id="animSvgContainer"></div>
+        <div class="anim-caption" id="animCaptionText"></div>
+        <div class="anim-controls">
+          <button class="step-dot-btn active" id="stepBtn1" onclick="jumpToAnimStep(1)">1. Semua Bahagian</button>
+          <button class="step-dot-btn" id="stepBtn2" onclick="jumpToAnimStep(2)">2. Bahagian Warna</button>
+          <button class="step-dot-btn" id="stepBtn3" onclick="jumpToAnimStep(3)">3. Nama Pecahan</button>
+        </div>
+      </div>
+
+      <div class="typewriter-text" id="typewriterText"></div>
+      <div class="deep-tutorial" id="deepTutorialBox"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnMoreDetail" onclick="toggleDeepTutorial()">Terangkan Lebih Lanjut</button>
+        <button class="btn-primary-modal" id="btnUnderstand" onclick="closeWrongModal()">Faham, Teruskan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="theoryModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-tag" style="background:#e0f2fe; color:#0369a1;" id="theoryTag">📖 Panduan Ibu Bapa & Murid</span>
+        <button class="btn-secondary" style="padding:4px 12px; font-size:11px;" onclick="closeTheoryModal()">✕</button>
+      </div>
+      <div id="theoryContent" style="font-size:14px; line-height:1.65; color:#1e293b;"></div>
+      <div class="modal-actions">
+        <button class="btn-primary-modal" id="btnCloseTheory" onclick="closeTheoryModal()">Faham, Teruskan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = localStorage.getItem('ds_lang') || 'bm';
+    let currentMode = 'latihan';
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let results = [];
+    let typeTimer = null;
+    let animLoopTimer = null;
+    let currentAnimStep = 1;
+    let fullShortMsg = '';
+    let quizStartTime = Date.now();
+    let fractionDeck = [];
+
+    const UI = {
+      bm: {
+        title: 'Kuiz Matematik Tahun 1: Pecahan',
+        sub: 'KSSR Semakan Tahun 1 • Setengah, Suku, Dua Perempat & Tiga Perempat',
+        kssrBadge: 'MATEMATIK TAHUN 1 • KSSR SEMAKAN',
+        heroHeading: 'Jom Kenali Setengah & Suku!',
+        heroDesc: 'Perhatikan bahagian yang berwarna daripada keseluruhan bentuk. Pilih nama pecahan yang tepat!',
+        btnLatihan: 'Mod Latihan',
+        btnCabaran: 'Mod Cabaran',
+        btnNote: '📖 Nota Konsep',
+        btnRegen: '↻ Jana 20 Soalan Baharu',
+        badgeLatihan: 'Mod Latihan (Berpandu)',
+        badgeCabaran: 'Mod Cabaran (Tahap Ujian)',
+        scoreFmt: (s, i) => `⭐ Skor: ${s} / 20 • Soalan Nombor ${i}`,
+        nextQ: 'Soalan Seterusnya →',
+        finishQ: 'Lihat Keputusan Akhir →',
+        modalTag: '✗ Kurang Tepat — Mari Bilang Bahagian',
+        replayAnim: '↻ Ulang Animasi',
+        step1Label: '1. Semua Bahagian',
+        step2Label: '2. Bahagian Warna',
+        step3Label: '3. Nama Pecahan',
+        moreDetail: 'Terangkan Lebih Lanjut',
+        understand: 'Faham, Teruskan',
+        summaryBadgeLatihan: 'Selesai Mod Latihan',
+        summaryBadgeCabaran: 'Selesai Mod Cabaran',
+        summaryHeading: 'Tahniah! Sesi Latihan Selesai',
+        summaryRegen: '↻ Jana Semula Set Ini',
+        summarySwitch: 'Cuba Mod Cabaran →',
+        backLobby: 'Kembali ke Lobi Sekolah',
+        remHigh: 'Cemerlang! Kamu sudah mahir mengenal setengah, suku dan tiga perempat.',
+        remMid: 'Bagus! Cuba jana set baharu untuk capai bintang penuh 20 / 20.',
+        remLow: 'Jangan putus asa! Tekan Nota Konsep untuk semak maksud setengah dan suku.'
+      },
+      en: {
+        title: 'Year 1 Maths Quiz: Fractions',
+        sub: 'KSSR Revised Year 1 • Half, Quarter, Two Quarters & Three Quarters',
+        kssrBadge: 'YEAR 1 MATHEMATICS • KSSR REVISED',
+        heroHeading: 'Let’s Learn Half & Quarter!',
+        heroDesc: 'Look at the shaded parts out of the whole shape. Pick the correct fraction name!',
+        btnLatihan: 'Practice Mode',
+        btnCabaran: 'Challenge Mode',
+        btnNote: '📖 Concept Notes',
+        btnRegen: '↻ Generate 20 New Questions',
+        badgeLatihan: 'Practice Mode (Guided)',
+        badgeCabaran: 'Challenge Mode (Exam Level)',
+        scoreFmt: (s, i) => `⭐ Score: ${s} / 20 • Question ${i}`,
+        nextQ: 'Next Question →',
+        finishQ: 'View Final Result →',
+        modalTag: '✗ Not Quite — Let’s Count the Parts',
+        replayAnim: '↻ Replay Animation',
+        step1Label: '1. Total Parts',
+        step2Label: '2. Shaded Parts',
+        step3Label: '3. Fraction Name',
+        moreDetail: 'Explain Further',
+        understand: 'Got It, Continue',
+        summaryBadgeLatihan: 'Practice Mode Completed',
+        summaryBadgeCabaran: 'Challenge Mode Completed',
+        summaryHeading: 'Congratulations! Session Completed',
+        summaryRegen: '↻ Regenerate This Set',
+        summarySwitch: 'Try Challenge Mode →',
+        backLobby: 'Back to School Lobby',
+        remHigh: 'Excellent! You have mastered half, quarter, and three quarters.',
+        remMid: 'Good job! Generate a new set to reach a full 20 / 20 score.',
+        remLow: 'Don’t give up! Tap Concept Notes to review half and quarter.'
+      }
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Lukis SVG Bentuk Pecahan (shapeType: 'circle', 'bar', 'grid4', 'stars')
+    function renderFractionSVG(shapeType, totalParts, shadedIndices, color = '#0284c7') {
+      const w = 260, h = 136;
+
+      if (shapeType === 'circle') {
+        const cx = 130, cy = 68, r = 54;
+        if (totalParts === 2) {
+          const leftFill = shadedIndices.includes(0) ? color : '#ffffff';
+          const rightFill = shadedIndices.includes(1) ? color : '#ffffff';
+          return `
+            <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+              <path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} Z" fill="${leftFill}" stroke="#0f172a" stroke-width="2.5"/>
+              <path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} Z" fill="${rightFill}" stroke="#0f172a" stroke-width="2.5"/>
+            </svg>
+          `;
+        } else {
+          const q0 = shadedIndices.includes(0) ? color : '#ffffff'; // atas kanan
+          const q1 = shadedIndices.includes(1) ? color : '#ffffff'; // bawah kanan
+          const q2 = shadedIndices.includes(2) ? color : '#ffffff'; // bawah kiri
+          const q3 = shadedIndices.includes(3) ? color : '#ffffff'; // atas kiri
+          return `
+            <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+              <path d="M ${cx} ${cy} L ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx + r} ${cy} Z" fill="${q0}" stroke="#0f172a" stroke-width="2.5"/>
+              <path d="M ${cx} ${cy} L ${cx + r} ${cy} A ${r} ${r} 0 0 1 ${cx} ${cy + r} Z" fill="${q1}" stroke="#0f172a" stroke-width="2.5"/>
+              <path d="M ${cx} ${cy} L ${cx} ${cy + r} A ${r} ${r} 0 0 1 ${cx - r} ${cy} Z" fill="${q2}" stroke="#0f172a" stroke-width="2.5"/>
+              <path d="M ${cx} ${cy} L ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx} ${cy - r} Z" fill="${q3}" stroke="#0f172a" stroke-width="2.5"/>
+            </svg>
+          `;
+        }
+      } else if (shapeType === 'bar') {
+        const barW = 208, barH = 64, startX = 26, startY = 36;
+        const partW = barW / totalParts;
+        let rects = '';
+        for (let i = 0; i < totalParts; i++) {
+          const fill = shadedIndices.includes(i) ? color : '#ffffff';
+          rects += `<rect x="${startX + i * partW}" y="${startY}" width="${partW}" height="${barH}" fill="${fill}" stroke="#0f172a" stroke-width="2.5"/>`;
+        }
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${rects}</svg>`;
+      } else if (shapeType === 'grid4') {
+        // Segi empat 2x2
+        const sx = 76, sy = 16, cellW = 54, cellH = 52;
+        const coords = [
+          [sx, sy], [sx + cellW, sy],
+          [sx, sy + cellH], [sx + cellW, sy + cellH]
+        ];
+        let cells = '';
+        for (let i = 0; i < 4; i++) {
+          const fill = shadedIndices.includes(i) ? color : '#ffffff';
+          cells += `<rect x="${coords[i][0]}" y="${coords[i][1]}" width="${cellW}" height="${cellH}" fill="${fill}" stroke="#0f172a" stroke-width="2.5"/>`;
+        }
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${cells}</svg>`;
+      } else {
+        // Kumpulan bulatan/bintang (2 atau 4 biji)
+        const spacing = totalParts === 2 ? 76 : 52;
+        const startX = totalParts === 2 ? 92 : 52;
+        let items = '';
+        for (let i = 0; i < totalParts; i++) {
+          const fill = shadedIndices.includes(i) ? color : '#ffffff';
+          items += `<circle cx="${startX + i * spacing}" cy="68" r="20" fill="${fill}" stroke="#0f172a" stroke-width="2.5"/>`;
+        }
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${items}</svg>`;
+      }
+    }
+
+    function buildUniqueOptions(correctBM, correctEN, candidateList) {
+      const seen = new Set([String(correctBM)]);
+      const uniqueWrongs = [];
+      for (const item of candidateList) {
+        const key = String(item.bm);
+        if (!seen.has(key)) {
+          seen.add(key);
+          uniqueWrongs.push(item);
+        }
+        if (uniqueWrongs.length === 3) break;
+      }
+      const combined = [
+        { bm: String(correctBM), en: String(correctEN), isCorrect: true },
+        ...uniqueWrongs.map(w => ({ bm: String(w.bm), en: String(w.en), isCorrect: false }))
+      ];
+      return shuffle(combined);
+    }
+
+    // 22 Kad Pecahan Unik — Dikocok tanpa ulang supaya 20 soalan 100% berbeza!
+    function buildFractionDeck() {
+      const deck = [
+        // 1. Bulatan Setengah (Kiri)
+        {
+          shapeType: 'circle', total: 2, shaded: [0], color: '#0284c7',
+          ansBM: 'Setengah (Satu perdua)', ansEN: 'One half',
+          promptBM: 'Berapakah pecahan bahagian yang berwarna biru pada bulatan ini?',
+          promptEN: 'What fraction of the circle is shaded blue?',
+          wrongs: [{ bm: 'Suku (Satu perempat)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Satu penuh', en: 'One whole' }]
+        },
+        // 2. Bulatan Setengah (Kanan)
+        {
+          shapeType: 'circle', total: 2, shaded: [1], color: '#16a34a',
+          ansBM: 'Setengah (Satu perdua)', ansEN: 'One half',
+          promptBM: 'Sebiji piza dipotong kepada 2 bahagian sama besar. 1 bahagian berwarna hijau. Apakah pecahannya?',
+          promptEN: 'A pizza is cut into 2 equal parts. 1 part is shaded green. What fraction is that?',
+          wrongs: [{ bm: 'Suku (Satu perempat)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Dua perempat', en: 'Two quarters' }]
+        },
+        // 3. Bar Setengah (Kiri)
+        {
+          shapeType: 'bar', total: 2, shaded: [0], color: '#f59e0b',
+          ansBM: 'Satu perdua (Setengah)', ansEN: 'One half',
+          promptBM: 'Sekeping kad dibahagikan kepada 2 bahagian sama besar. Nyatakan pecahan bahagian kuning.',
+          promptEN: 'A card is divided into 2 equal parts. State the fraction of the yellow part.',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Sifar', en: 'Zero' }]
+        },
+        // 4. Bar Setengah (Kanan)
+        {
+          shapeType: 'bar', total: 2, shaded: [1], color: '#ec4899',
+          ansBM: 'Satu perdua (Setengah)', ansEN: 'One half',
+          promptBM: 'Riben ini dilipat dua sama panjang. Bahagian merah jambu mewakili pecahan apa?',
+          promptEN: 'This ribbon is folded into two equal lengths. What fraction does the pink part represent?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Satu penuh', en: 'One whole' }]
+        },
+        // 5. Kumpulan 2 Objek (1 Berwarna)
+        {
+          shapeType: 'stars', total: 2, shaded: [0], color: '#8b5cf6',
+          ansBM: 'Setengah (Satu perdua)', ansEN: 'One half',
+          promptBM: 'Terdapat 2 biji guli. 1 daripadanya berwarna ungu. Berapakah pecahan guli ungu?',
+          promptEN: 'There are 2 marbles. 1 of them is purple. What fraction of the marbles is purple?',
+          wrongs: [{ bm: 'Suku (Satu perempat)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Dua penuh', en: 'Two wholes' }]
+        },
+        // 6. Bulatan Suku (Suku atas kanan)
+        {
+          shapeType: 'circle', total: 4, shaded: [0], color: '#0284c7',
+          ansBM: 'Suku (Satu perempat)', ansEN: 'One quarter',
+          promptBM: 'Kek ini dipotong kepada 4 bahagian sama besar. 1 bahagian berwarna biru. Apakah pecahannya?',
+          promptEN: 'This cake is cut into 4 equal slices. 1 slice is shaded blue. What fraction is it?',
+          wrongs: [{ bm: 'Setengah (Satu perdua)', en: 'One half' }, { bm: 'Dua perempat', en: 'Two quarters' }, { bm: 'Tiga perempat', en: 'Three quarters' }]
+        },
+        // 7. Bulatan Suku (Suku bawah kiri)
+        {
+          shapeType: 'circle', total: 4, shaded: [2], color: '#16a34a',
+          ansBM: 'Suku (Satu perempat)', ansEN: 'One quarter',
+          promptBM: 'Lihat bahagian berwarna hijau pada bulatan di atas. Apakah nama pecahan ini?',
+          promptEN: 'Look at the green shaded part of the circle above. What is the name of this fraction?',
+          wrongs: [{ bm: 'Setengah (Satu perdua)', en: 'One half' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Dua perempat', en: 'Two quarters' }]
+        },
+        // 8. Bar Coklat 4 Petak (1 Berwarna)
+        {
+          shapeType: 'bar', total: 4, shaded: [0], color: '#b45309',
+          ansBM: 'Satu perempat (Suku)', ansEN: 'One quarter',
+          promptBM: 'Sebatang coklat ada 4 petak sama besar. Adam makan 1 petak coklat. Berapakah pecahan coklat yang dimakan?',
+          promptEN: 'A chocolate bar has 4 equal squares. Adam eats 1 square. What fraction of the chocolate did he eat?',
+          wrongs: [{ bm: 'Satu perdua (Setengah)', en: 'One half' }, { bm: 'Dua perempat', en: 'Two quarters' }, { bm: 'Tiga perempat', en: 'Three quarters' }]
+        },
+        // 9. Grid 2x2 (1 Berwarna)
+        {
+          shapeType: 'grid4', total: 4, shaded: [1], color: '#f59e0b',
+          ansBM: 'Satu perempat (Suku)', ansEN: 'One quarter',
+          promptBM: 'Segi empat sama ini dibahagi kepada 4 bahagian sama besar. Nyatakan pecahan petak kuning.',
+          promptEN: 'This square is divided into 4 equal parts. State the fraction of the yellow square.',
+          wrongs: [{ bm: 'Satu perdua (Setengah)', en: 'One half' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Empat penuh', en: 'Four wholes' }]
+        },
+        // 10. Kumpulan 4 Objek (1 Berwarna)
+        {
+          shapeType: 'stars', total: 4, shaded: [0], color: '#0284c7',
+          ansBM: 'Satu perempat (Suku)', ansEN: 'One quarter',
+          promptBM: 'Ada 4 biji butang. 1 daripadanya berwarna biru. Berapakah pecahan butang biru?',
+          promptEN: 'There are 4 buttons. 1 of them is blue. What fraction of the buttons is blue?',
+          wrongs: [{ bm: 'Setengah (Satu perdua)', en: 'One half' }, { bm: 'Dua perempat', en: 'Two quarters' }, { bm: 'Tiga perempat', en: 'Three quarters' }]
+        },
+        // 11. Bulatan Dua Perempat (2 bahagian)
+        {
+          shapeType: 'circle', total: 4, shaded: [0, 1], color: '#0284c7',
+          ansBM: 'Dua perempat', ansEN: 'Two quarters',
+          promptBM: '2 daripada 4 bahagian bulatan ini berwarna biru. Apakah pecahannya?',
+          promptEN: '2 out of 4 parts of this circle are shaded blue. What fraction is this?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Satu penuh', en: 'One whole' }]
+        },
+        // 12. Grid 2x2 Dua Perempat (Diagonal)
+        {
+          shapeType: 'grid4', total: 4, shaded: [0, 3], color: '#16a34a',
+          ansBM: 'Dua perempat', ansEN: 'Two quarters',
+          promptBM: 'Bilang petak berwarna hijau daripada 4 petak keseluruhan. Apakah pecahannya?',
+          promptEN: 'Count the green squares out of 4 total squares. What fraction is that?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Empat perempat', en: 'Four quarters' }]
+        },
+        // 13. Bar 4 Petak Dua Perempat
+        {
+          shapeType: 'bar', total: 4, shaded: [1, 2], color: '#8b5cf6',
+          ansBM: 'Dua perempat', ansEN: 'Two quarters',
+          promptBM: '2 bahagian daripada 4 bahagian jalur ini diwarnakan ungu. Nyatakan pecahannya.',
+          promptEN: '2 parts out of 4 parts of this strip are shaded purple. State the fraction.',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Satu penuh', en: 'One whole' }]
+        },
+        // 14. Bulatan Tiga Perempat
+        {
+          shapeType: 'circle', total: 4, shaded: [0, 1, 2], color: '#0284c7',
+          ansBM: 'Tiga perempat', ansEN: 'Three quarters',
+          promptBM: '3 daripada 4 bahagian bulatan di atas berwarna biru. Apakah nama pecahannya?',
+          promptEN: '3 out of 4 parts of the circle above are shaded blue. What is the fraction called?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Setengah (Satu perdua)', en: 'One half' }, { bm: 'Dua perempat', en: 'Two quarters' }]
+        },
+        // 15. Grid 2x2 Tiga Perempat
+        {
+          shapeType: 'grid4', total: 4, shaded: [0, 1, 2], color: '#ec4899',
+          ansBM: 'Tiga perempat', ansEN: 'Three quarters',
+          promptBM: '3 petak daripada 4 petak sama besar berwarna merah jambu. Apakah pecahannya?',
+          promptEN: '3 squares out of 4 equal squares are shaded pink. What fraction is that?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Dua perempat', en: 'Two quarters' }, { bm: 'Setengah (Satu perdua)', en: 'One half' }]
+        },
+        // 16. Bar 4 Petak Tiga Perempat
+        {
+          shapeType: 'bar', total: 4, shaded: [0, 1, 2], color: '#f59e0b',
+          ansBM: 'Tiga perempat', ansEN: 'Three quarters',
+          promptBM: 'Siti mewarnakan 3 daripada 4 bahagian sama besar. Apakah pecahan bahagian berwarna?',
+          promptEN: 'Siti colours 3 out of 4 equal parts. What fraction of the shape is coloured?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Dua perempat', en: 'Two quarters' }, { bm: 'Satu perdua (Setengah)', en: 'One half' }]
+        },
+        // 17. Kumpulan 4 Objek Tiga Perempat
+        {
+          shapeType: 'stars', total: 4, shaded: [0, 1, 2], color: '#16a34a',
+          ansBM: 'Tiga perempat', ansEN: 'Three quarters',
+          promptBM: '3 daripada 4 biji bola berwarna hijau. Apakah pecahan bola yang berwarna hijau?',
+          promptEN: '3 out of 4 balls are green. What fraction of the balls are green?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Setengah (Satu perdua)', en: 'One half' }, { bm: 'Dua perempat', en: 'Two quarters' }]
+        },
+        // 18. Soalan Baki Bahagian Putih (1 biru -> 3 putih)
+        {
+          shapeType: 'circle', total: 4, shaded: [0], color: '#0284c7',
+          ansBM: 'Tiga perempat', ansEN: 'Three quarters',
+          promptBM: '1 bahagian kek telah dimakan (biru). Berapakah pecahan kek yang MASIH TINGGAL (putih)?',
+          promptEN: '1 slice of cake was eaten (blue). What fraction of the cake is LEFT (white)?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Setengah (Satu perdua)', en: 'One half' }, { bm: 'Dua perempat', en: 'Two quarters' }]
+        },
+        // 19. Soalan Baki Bahagian Putih (3 kuning -> 1 putih)
+        {
+          shapeType: 'grid4', total: 4, shaded: [0, 1, 2], color: '#f59e0b',
+          ansBM: 'Satu perempat (Suku)', ansEN: 'One quarter',
+          promptBM: '3 petak sudah diwarnakan kuning. Berapakah pecahan petak yang BELUM diwarna (putih)?',
+          promptEN: '3 squares are already coloured yellow. What fraction of the squares is NOT coloured (white)?',
+          wrongs: [{ bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Setengah (Satu perdua)', en: 'One half' }, { bm: 'Dua perempat', en: 'Two quarters' }]
+        },
+        // 20. Kesamaan Dua Perempat = Setengah
+        {
+          shapeType: 'circle', total: 4, shaded: [0, 1], color: '#16a34a',
+          ansBM: 'Setengah (Satu perdua)', ansEN: 'One half',
+          promptBM: '2 daripada 4 bahagian (dua perempat) bulatan ini berwarna hijau. Ia sama besar dengan pecahan apa?',
+          promptEN: '2 out of 4 parts (two quarters) of this circle are green. It is equal in size to which fraction?',
+          wrongs: [{ bm: 'Satu perempat (Suku)', en: 'One quarter' }, { bm: 'Tiga perempat', en: 'Three quarters' }, { bm: 'Satu penuh', en: 'One whole' }]
+        }
+      ];
+
+      return shuffle(deck);
+    }
+
+    function generateQuestion(index) {
+      const card = fractionDeck[index % fractionDeck.length];
+      const shadedCount = card.shaded.length;
+      const totalParts = card.total;
+
+      return {
+        fracMeta: {
+          shapeType: card.shapeType,
+          total: totalParts,
+          shaded: card.shaded,
+          color: card.color,
+          ansBM: card.ansBM,
+          ansEN: card.ansEN
+        },
+        renderSVG: () => renderFractionSVG(card.shapeType, totalParts, card.shaded, card.color),
+        bm: {
+          prompt: card.promptBM,
+          correctMsg: `Tepat! Jawapannya ialah ${card.ansBM}.`,
+          shortExplain: `Ringkasan: Bentuk ini ada ${totalParts} bahagian sama besar. Jawapannya ialah ${card.ansBM}.`,
+          deepExplain: `Langkah Terperinci:\n1. Bilang semua bahagian sama besar: ada ${totalParts} bahagian.\n2. Perhatikan bahagian yang ditanya (${shadedCount} berwarna, ${totalParts - shadedCount} putih).\n3. Maka nama pecahannya ialah ${card.ansBM}.`
+        },
+        en: {
+          prompt: card.promptEN,
+          correctMsg: `Spot on! The answer is ${card.ansEN}.`,
+          shortExplain: `Summary: The shape has ${totalParts} equal parts. The answer is ${card.ansEN}.`,
+          deepExplain: `Detailed Steps:\n1. Count all equal parts: there are ${totalParts} parts.\n2. Check the asked parts (${shadedCount} shaded, ${totalParts - shadedCount} white).\n3. Therefore, the fraction is ${card.ansEN}.`
+        },
+        options: buildUniqueOptions(card.ansBM, card.ansEN, card.wrongs)
+      };
+    }
+
+    function renderAnimatedStepSVG(meta, step, lang) {
+      const { shapeType, total, shaded, color, ansBM, ansEN } = meta;
+      let badgeText = '';
+      let caption = '';
+      let svgHTML = '';
+
+      if (step === 1) {
+        badgeText = lang === 'bm' ? 'Langkah 1 / 3 • Bilang Semua Bahagian' : 'Step 1 / 3 • Count All Parts';
+        caption = lang === 'bm'
+          ? `Bentuk ini dibahagikan kepada ${total} bahagian yang sama besar.`
+          : `This shape is divided into ${total} equal parts.`;
+        svgHTML = `<div class="svg-pop">${renderFractionSVG(shapeType, total, [], color)}</div>`;
+      } else if (step === 2) {
+        badgeText = lang === 'bm' ? 'Langkah 2 / 3 • Lihat Bahagian Berwarna' : 'Step 2 / 3 • Check Shaded Parts';
+        caption = lang === 'bm'
+          ? `Ada ${shaded.length} daripada ${total} bahagian yang diwarnakan.`
+          : `${shaded.length} out of ${total} equal parts are shaded.`;
+        svgHTML = `<div class="svg-pop">${renderFractionSVG(shapeType, total, shaded, color)}</div>`;
+      } else {
+        badgeText = lang === 'bm' ? 'Langkah 3 / 3 • Nama Pecahan' : 'Step 3 / 3 • Fraction Name';
+        caption = lang === 'bm'
+          ? `Jawapan yang tepat ialah ${ansBM}!`
+          : `The correct answer is ${ansEN}!`;
+        svgHTML = `<div class="svg-pop" style="font-size:22px; font-weight:900; color:#16a34a; padding:24px 12px;">${lang === 'bm' ? ansBM : ansEN}</div>`;
+      }
+
+      document.getElementById('animStepBadge').textContent = badgeText;
+      document.getElementById('animCaptionText').textContent = caption;
+      [1, 2, 3].forEach(s => {
+        document.getElementById('stepBtn' + s).classList.toggle('active', s === step);
+      });
+      document.getElementById('animSvgContainer').innerHTML = svgHTML;
+    }
+
+    function startStepAnimationLoop() {
+      clearInterval(animLoopTimer);
+      const q = questions[currentIndex];
+      if (!q || !q.fracMeta) return;
+      currentAnimStep = 1;
+      renderAnimatedStepSVG(q.fracMeta, currentAnimStep, currentLang);
+
+      animLoopTimer = setInterval(() => {
+        currentAnimStep = currentAnimStep >= 3 ? 1 : currentAnimStep + 1;
+        renderAnimatedStepSVG(q.fracMeta, currentAnimStep, currentLang);
+      }, 2200);
+    }
+
+    function jumpToAnimStep(stepNum) {
+      clearInterval(animLoopTimer);
+      const q = questions[currentIndex];
+      if (!q || !q.fracMeta) return;
+      currentAnimStep = stepNum;
+      renderAnimatedStepSVG(q.fracMeta, currentAnimStep, currentLang);
+    }
+
+    function replayStepAnimation() {
+      startStepAnimationLoop();
+    }
+
+    function applyLanguageUI() {
+      const t = UI[currentLang];
+      document.getElementById('langBM').className = 'lang-btn' + (currentLang === 'bm' ? ' active' : '');
+      document.getElementById('langEN').className = 'lang-btn' + (currentLang === 'en' ? ' active' : '');
+      document.getElementById('topicTitle').textContent = t.title;
+      document.getElementById('topicSub').textContent = t.sub;
+      document.getElementById('kssrBadge').textContent = t.kssrBadge;
+      document.getElementById('heroHeading').textContent = t.heroHeading;
+      document.getElementById('heroDesc').textContent = t.heroDesc;
+      document.getElementById('btnLatihan').textContent = t.btnLatihan;
+      document.getElementById('btnCabaran').textContent = t.btnCabaran;
+      document.getElementById('btnNote').textContent = t.btnNote;
+      document.getElementById('btnRegen').textContent = t.btnRegen;
+      document.getElementById('modalTag').textContent = t.modalTag;
+      document.getElementById('btnReplayAnim').textContent = t.replayAnim;
+      document.getElementById('stepBtn1').textContent = t.step1Label;
+      document.getElementById('stepBtn2').textContent = t.step2Label;
+      document.getElementById('stepBtn3').textContent = t.step3Label;
+      document.getElementById('btnMoreDetail').textContent = t.moreDetail;
+      document.getElementById('btnUnderstand').textContent = t.understand;
+      document.getElementById('summaryHeading').textContent = t.summaryHeading;
+      document.getElementById('btnSummaryRegen').textContent = t.summaryRegen;
+      document.getElementById('btnSwitchModeSummary').textContent = t.summarySwitch;
+      document.getElementById('btnBackLobby').textContent = t.backLobby;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('ds_lang', lang);
+      applyLanguageUI();
+      if (document.getElementById('summaryCard').classList.contains('show')) {
+        showSummary();
+      } else {
+        renderQuestion(true);
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btnLatihan').className =
+        'toggle-btn' + (mode === 'latihan' ? ' active-latihan' : '');
+      document.getElementById('btnCabaran').className =
+        'toggle-btn' + (mode === 'cabaran' ? ' active-cabaran' : '');
+      applyLanguageUI();
+      initQuiz();
+    }
+
+    function initQuiz() {
+      fractionDeck = buildFractionDeck();
+      questions = [];
+      for (let i = 0; i < 20; i++) {
+        questions.push(generateQuestion(i));
+      }
+      currentIndex = 0;
+      score = 0;
+      results = new Array(20).fill(null);
+      quizStartTime = Date.now();
+
+      document.getElementById('summaryCard').classList.remove('show');
+      document.getElementById('quizCard').style.display = 'block';
+      applyLanguageUI();
+      renderQuestion(false);
+    }
+
+    function renderProgress() {
+      const strip = document.getElementById('progressStrip');
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'prog-dot';
+        if (results[i] === 'correct') dot.classList.add('correct');
+        else if (results[i] === 'wrong') dot.classList.add('wrong');
+        else if (i === currentIndex) dot.classList.add('current');
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      const t = UI[currentLang];
+      const q = questions[currentIndex];
+      const content = q[currentLang];
+
+      document.getElementById('headerStatus').textContent = t.scoreFmt(score, currentIndex + 1);
+
+      const badge = document.getElementById('modeBadge');
+      badge.textContent = currentMode === 'latihan' ? t.badgeLatihan : t.badgeCabaran;
+      badge.className = 'mode-badge ' + (currentMode === 'latihan' ? 'badge-latihan' : 'badge-cabaran');
+
+      document.getElementById('visualStage').innerHTML = q.renderSVG(currentLang);
+      document.getElementById('questionText').textContent = `${currentIndex + 1}. ${content.prompt}`;
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const alreadyAnswered = results[currentIndex] !== null;
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        const label = currentLang === 'bm' ? opt.bm : opt.en;
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${label}</span>`;
+
+        if (alreadyAnswered && preserveAnsweredState) {
+          btn.disabled = true;
+          if (opt.isCorrect) {
+            btn.classList.add('is-correct');
+            btn.querySelector('.opt-letter').textContent = '✓';
+          }
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const nextLabel = currentIndex === 19 ? t.finishQ : t.nextQ;
+      document.getElementById('btnNextCorrect').textContent = nextLabel;
+      document.getElementById('btnNextWrong').textContent = nextLabel;
+
+      if (alreadyAnswered && preserveAnsweredState) {
+        if (results[currentIndex] === 'correct') {
+          document.getElementById('correctReason').textContent = '✓ ' + content.correctMsg;
+          document.getElementById('correctBox').classList.add('show');
+        }
+      } else {
+        document.getElementById('correctBox').classList.remove('show');
+        document.getElementById('wrongNextRow').style.display = 'none';
+      }
+
+      renderProgress();
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (results[currentIndex] !== null) return;
+      const t = UI[currentLang];
+      const q = questions[currentIndex];
+      const content = q[currentLang];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (q.options[idx].isCorrect) {
+          btn.classList.add('is-correct');
+          btn.querySelector('.opt-letter').textContent = '✓';
+        } else if (idx === selectedIdx) {
+          btn.classList.add('is-wrong');
+          btn.querySelector('.opt-letter').textContent = '✗';
+        }
+      });
+
+      if (q.options[selectedIdx].isCorrect) {
+        score++;
+        results[currentIndex] = 'correct';
+        document.getElementById('headerStatus').textContent = t.scoreFmt(score, currentIndex + 1);
+        document.getElementById('correctReason').textContent = '✓ ' + content.correctMsg;
+        document.getElementById('correctBox').classList.add('show');
+        renderProgress();
+      } else {
+        results[currentIndex] = 'wrong';
+        renderProgress();
+        openWrongModal(content);
+      }
+    }
+
+    function openWrongModal(content) {
+      clearInterval(typeTimer);
+      fullShortMsg = content.shortExplain;
+      const twEl = document.getElementById('typewriterText');
+      const deepEl = document.getElementById('deepTutorialBox');
+      const btnMore = document.getElementById('btnMoreDetail');
+
+      twEl.textContent = '';
+      deepEl.textContent = content.deepExplain;
+      deepEl.classList.remove('show');
+      btnMore.style.display = 'inline-block';
+
+      document.getElementById('wrongModal').classList.add('show');
+      startStepAnimationLoop();
+
+      let i = 0;
+      typeTimer = setInterval(() => {
+        twEl.textContent += fullShortMsg.charAt(i);
+        i++;
+        if (i >= fullShortMsg.length) {
+          clearInterval(typeTimer);
+        }
+      }, 15);
+    }
+
+    function toggleDeepTutorial() {
+      clearInterval(typeTimer);
+      document.getElementById('typewriterText').textContent = fullShortMsg;
+      document.getElementById('deepTutorialBox').classList.add('show');
+      document.getElementById('btnMoreDetail').style.display = 'none';
+    }
+
+    function closeWrongModal() {
+      clearInterval(typeTimer);
+      clearInterval(animLoopTimer);
+      document.getElementById('wrongModal').classList.remove('show');
+      document.getElementById('wrongNextRow').style.display = 'flex';
+    }
+
+    function nextQuestion() {
+      if (currentIndex < 19) {
+        currentIndex++;
+        renderQuestion(false);
+      } else {
+        showSummary();
+      }
+    }
+
+    function recordQuizAttempt(topicSlug, gradeLevel, mode, finalScore, durationSec) {
+      const attempts = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+      attempts.push({
+        topic_slug: topicSlug,
+        grade_level: gradeLevel,
+        mode: mode,
+        score: finalScore,
+        total: 20,
+        duration_seconds: durationSec,
+        completed_at: new Date().toISOString()
+      });
+      localStorage.setItem('ds_attempts', JSON.stringify(attempts));
+    }
+
+    function showSummary() {
+      const t = UI[currentLang];
+      const durationSec = Math.max(5, Math.round((Date.now() - quizStartTime) / 1000));
+      recordQuizAttempt('pecahan-t1', 'Tahun 1', currentMode, score, durationSec);
+
+      document.getElementById('quizCard').style.display = 'none';
+      const summary = document.getElementById('summaryCard');
+      summary.classList.add('show');
+
+      document.getElementById('summaryBadge').textContent =
+        currentMode === 'latihan' ? t.summaryBadgeLatihan : t.summaryBadgeCabaran;
+      document.getElementById('finalScoreText').textContent = `⭐ ${score} / 20`;
+
+      let remark = '';
+      if (score >= 16) remark = t.remHigh;
+      else if (score >= 10) remark = t.remMid;
+      else remark = t.remLow;
+      document.getElementById('finalRemark').textContent = remark;
+
+      const switchBtn = document.getElementById('btnSwitchModeSummary');
+      if (currentMode === 'latihan') {
+        switchBtn.textContent = t.summarySwitch;
+        switchBtn.style.display = 'inline-block';
+      } else {
+        switchBtn.style.display = 'none';
+      }
+    }
+
+    function switchFromSummary() {
+      setMode('cabaran');
+    }
+
+    function openTheoryModal() {
+      const tag = document.getElementById('theoryTag');
+      const box = document.getElementById('theoryContent');
+      const btn = document.getElementById('btnCloseTheory');
+
+      if (currentLang === 'bm') {
+        tag.textContent = '📖 Nota Teori: Pecahan Tahun 1';
+        btn.textContent = 'Faham, Teruskan';
+        box.innerHTML = `
+          <p style="margin-bottom:10px;"><strong>1. Setengah (Satu perdua):</strong><br>
+          1 daripada <strong>2 bahagian sama besar</strong>.</p>
+
+          <p style="margin-bottom:10px;"><strong>2. Suku (Satu perempat):</strong><br>
+          1 daripada <strong>4 bahagian sama besar</strong>.</p>
+
+          <p><strong>3. Dua Perempat & Tiga Perempat:</strong><br>
+          • <strong>Dua perempat</strong> = 2 daripada 4 bahagian (sama besar dengan setengah).<br>
+          • <strong>Tiga perempat</strong> = 3 daripada 4 bahagian.</p>
+        `;
+      } else {
+        tag.textContent = '📖 Concept Notes: Year 1 Fractions';
+        btn.textContent = 'Got It, Continue';
+        box.innerHTML = `
+          <p style="margin-bottom:10px;"><strong>1. Half (One half):</strong><br>
+          1 out of <strong>2 equal parts</strong>.</p>
+
+          <p style="margin-bottom:10px;"><strong>2. Quarter (One quarter):</strong><br>
+          1 out of <strong>4 equal parts</strong>.</p>
+
+          <p><strong>3. Two Quarters & Three Quarters:</strong><br>
+          • <strong>Two quarters</strong> = 2 out of 4 parts (equal to one half).<br>
+          • <strong>Three quarters</strong> = 3 out of 4 parts.</p>
+        `;
+      }
+
+      document.getElementById('theoryModal').classList.add('show');
+    }
+
+    function closeTheoryModal() {
+      document.getElementById('theoryModal').classList.remove('show');
+    }
+
+    initQuiz();
+  </script>
+</body>
+</html>

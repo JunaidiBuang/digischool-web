@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 2: Ruang (Bentuk 3D &amp; 2D)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #ecfdf5;
+      background-image: radial-gradient(#6ee7b7 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #a7f3d0;
+    }
+    .gold-pill {
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      color: #854d0e;
+      font-weight: 800;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+    }
+    .hero-card {
+      background: #d1fae5;
+      border: 2px solid #6ee7b7;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.08);
+    }
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 18px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #10b981;
+      background: #ecfdf5;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      background: #ffe4e6 !important;
+      color: #881337 !important;
+    }
+    .step-pill {
+      transition: all 0.2s ease;
+    }
+    .step-pill.active {
+      background: #059669;
+      color: #ffffff;
+      border-color: #047857;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #059669;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes springPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+    }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+
+    /* Responsive 20-segment progress strip */
+    .progress-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .progress-grid-20 {
+        grid-template-columns: repeat(20, minmax(0, 1fr));
+      }
+    }
+
+    /* Two-layer stacked scratchpad wrapper */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #34d399;
+      overflow: hidden;
+    }
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #templateCanvas {
+      z-index: 1;
+      pointer-events: none;
+    }
+    #drawCanvas {
+      z-index: 2;
+      touch-action: none;
+      cursor: crosshair;
+      background: transparent;
+    }
+    .scratch-hint-wrap {
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Back + Title -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah"
+           class="w-10 h-10 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold flex items-center justify-center text-lg border border-emerald-300 transition">
+          ←
+        </a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-emerald-950 leading-tight">
+            Kuiz Matematik Tahun 2: Ruang (Bentuk 3D &amp; 2D)
+          </h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-emerald-700 leading-snug">
+            KSSR Semakan Tahun 2 • Bab 9: Bentuk 3D, Bentangan, Bentuk 2D &amp; Pola
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Gold Score Pill + Language Switcher -->
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">
+          ⭐ Skor: 0 / 20 • Soalan 1
+        </div>
+        <div class="inline-flex rounded-full bg-emerald-100 p-1 border border-emerald-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')"
+                  class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white">
+            BM
+          </button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')"
+                  class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200">
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <!-- Hero Banner Card -->
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-emerald-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">
+          MATEMATIK TAHUN 2 • KSSR SEMAKAN
+        </span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">
+          ⏱️ <span id="timerText">35s</span>
+        </div>
+      </div>
+
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-emerald-950 mb-1">
+        Jom Belajar Ruang: Bentuk 3D &amp; Bentuk 2D!
+      </h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-emerald-900/90 font-medium leading-relaxed mb-4">
+        Kenali ciri-ciri bentuk 3D (muka rata, permukaan melengkung, bucu, sisi lurus), bentangan asas, bentuk 2D, dan lengkapkan pola bentuk!
+      </p>
+
+      <!-- Action Controls Bar -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-emerald-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white">
+            🌱 Mod Latihan
+          </button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50">
+            🔥 Mod Cabaran (35s)
+          </button>
+        </div>
+
+        <!-- Concept Notes Button -->
+        <button type="button" id="btnNotes" onclick="openNotesModal()"
+                class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">
+          📖 Nota Konsep
+        </button>
+
+        <!-- Regenerate Deck Button -->
+        <button type="button" id="btnRegen" onclick="initQuiz()"
+                class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">
+          ↻ Jana 20 Soalan Baharu
+        </button>
+      </div>
+    </section>
+
+    <!-- 20-Segment Progress Strip -->
+    <section class="bg-white/90 border border-emerald-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-emerald-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-emerald-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <!-- Category & Scratchpad Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+          Bentuk 3D
+        </span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()"
+                class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-900 font-extrabold text-xs transition">
+          ✏️ Buka Kertas Conteng
+        </button>
+      </div>
+
+      <!-- Visual Aid Container -->
+      <div id="visualContainer" class="w-full bg-emerald-50/60 border-2 border-emerald-200/80 rounded-2xl p-3 sm:p-4 flex items-center justify-center overflow-x-auto">
+      </div>
+
+      <!-- Question Prompt -->
+      <div class="space-y-1">
+        <p id="qPromptText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug"></p>
+      </div>
+
+      <!-- 4 Answer Options Grid -->
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <!-- Immediate Feedback Banner -->
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)"
+                  class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+            🔍 Lihat Jalan Kira 2 Kaedah
+          </button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">
+            Soalan Seterusnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-Docked Two-Layer Responsive Scratchpad Drawer -->
+      <div id="scratchpadDrawer" class="hidden bg-emerald-50/95 border-2 border-emerald-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-emerald-950">
+            ✏️ Kertas Conteng (Lakar &amp; Kira Ciri Bentuk)
+          </span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenRed" onclick="setPenColor('#dc2626', false)"
+                    class="w-8 h-8 rounded-full bg-red-600 border-2 border-white ring-2 ring-red-600 shadow transition" title="Pen Merah / Red Pen"></button>
+            <button type="button" id="btnPenBlue" onclick="setPenColor('#2563eb', false)"
+                    class="w-8 h-8 rounded-full bg-blue-600 border-2 border-white shadow transition" title="Pen Biru / Blue Pen"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)"
+                    class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition" title="Pen Hitam / Black Pen"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)"
+                    class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">
+              Pemadam
+            </button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()"
+                    class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">
+              Padam Contengan
+            </button>
+          </div>
+        </div>
+
+        <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-emerald-900 leading-relaxed"></p>
+
+        <!-- Two-Layer Stacked Canvas Stage -->
+        <div id="scratchStage" class="scratch-stage shadow-inner">
+          <canvas id="templateCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Result & Trophy Screen -->
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">
+          ⚡ Lencana Bonus Laju (&lt; 15s / soalan)
+        </span>
+      </div>
+
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-emerald-950">
+        Tahniah! Latihan Selesai!
+      </h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-emerald-600">
+        18 / 20
+      </p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+
+      <!-- Challenge Mode Review Mistakes List -->
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">
+          📋 Semak Kesilapan (Klik mana-mana soalan untuk belajar 2 Kaedah)
+        </h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()"
+                class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+          📲 Kongsi ke WhatsApp
+        </button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()"
+                class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+          ↻ Main Semula (20 Soalan Baharu)
+        </button>
+        <a href="../dashboard.html" id="btnBackDashEnd"
+           class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">
+          🏫 Kembali ke Lobi Sekolah
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ZERO-TO-MASTERY 2-METHOD CORRECTION MODAL -->
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-emerald-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">
+          ✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold transition">
+            ↻ Ulang Animasi
+          </button>
+          <button type="button" onclick="closeCorrectionModal()"
+                  class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 2 Method Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition">
+          🎨 Kaedah 1: Sorotan Rajah &amp; Kiraan Ciri
+        </button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition">
+          ⚡ Kaedah 2: Jadual Ciri / Lipatan &amp; Pola
+        </button>
+      </div>
+
+      <!-- Step Pills Bar -->
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <!-- Animated Step SVG Stage -->
+      <div id="modalSvgStage" class="w-full bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto"></div>
+
+      <!-- Synchronized Typewriter Explanation Box -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-emerald-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
+              ⏸ Jeda
+            </button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">
+              ↻ Ulang Langkah
+            </button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+              ⏭ Langkau Teks
+            </button>
+          </div>
+        </div>
+        <p id="typewriterOutput" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[76px]"></p>
+      </div>
+
+      <!-- Modal Bottom Action -->
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+          Faham, Teruskan →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ILLUSTRATED SVG CONCEPT NOTES MODAL -->
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">
+          📖 Nota Konsep Bergambar: Ruang (Bentuk 3D &amp; 2D)
+        </span>
+        <button type="button" onclick="closeNotesModal()"
+                class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div id="notesCardsBody" class="space-y-4"></div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+          Faham, Mula Latihan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE, DOM HELPERS & TIMER MANAGEMENT
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice'; // 'practice' | 'challenge'
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    // Two-Layer Scratchpad State
+    let scratchOpen = false;
+    let isDrawing = false;
+    let penColor = '#dc2626';
+    let isEraser = false;
+
+    function setText(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    function safeIndex(idx, len) {
+      if (!len || len <= 0) return 0;
+      return ((idx % len) + len) % len;
+    }
+
+    function clearAllModalTimers() {
+      if (typewriterTimer) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+      if (autoAdvanceStepTimer) {
+        clearTimeout(autoAdvanceStepTimer);
+        autoAdvanceStepTimer = null;
+      }
+    }
+
+    function clearChallengeTimer() {
+      if (challengeInterval) {
+        clearInterval(challengeInterval);
+        challengeInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 2. SVG GEOMETRY ENGINE (3D SHAPES, NETS, 2D SHAPES, PATTERNS & STEPS)
+    // =========================================================================
+    function svg3DShapeArtwork(shape, cx, cy, scale = 1, hiMode = 'none') {
+      // hiMode: 'none' | 'faces' | 'vertices' | 'edges' | 'curved'
+      const vCol = hiMode === 'vertices' ? '#dc2626' : '#0f172a';
+      const eCol = hiMode === 'edges' ? '#2563eb' : '#065f46';
+      const eW = hiMode === 'edges' ? 3.2 : 1.8;
+      const fFill = hiMode === 'faces' ? '#fde68a' : '#a7f3d0';
+      const fTop = hiMode === 'faces' ? '#fef08a' : '#d1fae5';
+      const fSide = hiMode === 'faces' ? '#fcd34d' : '#6ee7b7';
+
+      let inner = '';
+      if (shape === 'cube') {
+        inner = `
+          <polygon points="-32,-18 0,-36 32,-18 0,0" fill="${fTop}" stroke="${eCol}" stroke-width="${eW}" />
+          <polygon points="-32,-18 0,0 0,36 -32,18" fill="${fFill}" stroke="${eCol}" stroke-width="${eW}" />
+          <polygon points="0,0 32,-18 32,18 0,36" fill="${fSide}" stroke="${eCol}" stroke-width="${eW}" />
+          <line x1="-32" y1="-18" x2="0" y2="0" stroke="${eCol}" stroke-width="${eW}" />
+          <line x1="0" y1="0" x2="32" y2="-18" stroke="${eCol}" stroke-width="${eW}" />
+          <line x1="0" y1="0" x2="0" y2="36" stroke="${eCol}" stroke-width="${eW}" />
+          <line x1="0" y1="-36" x2="0" y2="0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+          <line x1="-32" y1="18" x2="0" y2="0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+          <line x1="32" y1="18" x2="0" y2="0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+        `;
+        if (hiMode === 'vertices') {
+          const pts = [[0,-36],[-32,-18],[32,-18],[0,0],[-32,18],[32,18],[0,36]];
+          pts.forEach(p => { inner += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${vCol}" />`; });
+          inner += `<circle cx="0" cy="-2" r="4" fill="#f59e0b" />`;
+        }
+      } else if (shape === 'cuboid') {
+        inner = `
+          <polygon points="-44,-14 -8,-34 44,-14 8,6" fill="${fTop}" stroke="${eCol}" stroke-width="${eW}" />
+          <polygon points="-44,-14 8,6 8,36 -44,16" fill="${fFill}" stroke="${eCol}" stroke-width="${eW}" />
+          <polygon points="8,6 44,-14 44,16 8,36" fill="${fSide}" stroke="${eCol}" stroke-width="${eW}" />
+          <line x1="-8" y1="-34" x2="-8" y2="-4" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+        `;
+        if (hiMode === 'vertices') {
+          const pts = [[-8,-34],[-44,-14],[44,-14],[8,6],[-44,16],[44,16],[8,36],[-8,-4]];
+          pts.forEach(p => { inner += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${vCol}" />`; });
+        }
+      } else if (shape === 'pyramid') {
+        inner = `
+          <polygon points="0,-42 -36,14 4,28" fill="${fFill}" stroke="${eCol}" stroke-width="${eW}" />
+          <polygon points="0,-42 4,28 38,8" fill="${fSide}" stroke="${eCol}" stroke-width="${eW}" />
+          <line x1="-36" y1="14" x2="-2" y2="-2" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,3" />
+          <line x1="38" y1="8" x2="-2" y2="-2" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,3" />
+          <line x1="0" y1="-42" x2="-2" y2="-2" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,3" />
+        `;
+        if (hiMode === 'vertices') {
+          const pts = [[0,-42],[-36,14],[4,28],[38,8],[-2,-2]];
+          pts.forEach(p => { inner += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${vCol}" />`; });
+        }
+      } else if (shape === 'cone') {
+        const cFill = hiMode === 'curved' ? '#bae6fd' : '#fde68a';
+        const bFill = hiMode === 'faces' ? '#f59e0b' : '#fcd34d';
+        inner = `
+          <path d="M 0 -42 L -32 22 A 32 11 0 0 0 32 22 Z" fill="${cFill}" stroke="#92400e" stroke-width="2" />
+          <ellipse cx="0" cy="22" rx="32" ry="11" fill="${bFill}" stroke="#92400e" stroke-width="1.8" />
+        `;
+        if (hiMode === 'vertices') {
+          inner += `<circle cx="0" cy="-42" r="5" fill="#dc2626" />`;
+        }
+      } else if (shape === 'cylinder') {
+        const bodyFill = hiMode === 'curved' ? '#bae6fd' : '#a5f3fc';
+        const capFill = hiMode === 'faces' ? '#fde047' : '#cffafe';
+        inner = `
+          <path d="M -30 -24 L -30 22 A 30 10 0 0 0 30 22 L 30 -24 Z" fill="${bodyFill}" stroke="#0369a1" stroke-width="2" />
+          <ellipse cx="0" cy="-24" rx="30" ry="10" fill="${capFill}" stroke="#0369a1" stroke-width="2" />
+          <ellipse cx="0" cy="22" rx="30" ry="10" fill="none" stroke="#0369a1" stroke-width="1.8" />
+        `;
+      } else {
+        // sphere
+        inner = `
+          <circle cx="0" cy="0" r="34" fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+          <ellipse cx="0" cy="0" rx="34" ry="10" fill="none" stroke="#9d174d" stroke-width="1.4" stroke-dasharray="3,3" />
+        `;
+      }
+
+      return `<g transform="translate(${cx},${cy}) scale(${scale})">${inner}</g>`;
+    }
+
+    function render3DQuestionSVG(shape, lang, stepState = 0, hiSeq = ['none','faces','vertices','edges']) {
+      const w = 440;
+      const h = 185;
+      const isBM = lang === 'bm';
+      const hiMode = stepState === 0 ? 'none' : (hiSeq[Math.min(stepState, hiSeq.length - 1)] || 'none');
+
+      const cap = stepState === 0
+        ? (isBM ? 'Perhatikan bentuk 3D dan ciri-cirinya dengan teliti' : 'Observe the 3D shape and its properties carefully')
+        : (isBM ? 'Perhatikan bahagian yang disorot pada rajah 3D' : 'Look at the highlighted parts on the 3D diagram');
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          ${svg3DShapeArtwork(shape, 220, 82, 1.35, hiMode)}
+          <rect x="26" y="${h - 34}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+          <text x="220" y="${h - 19}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${cap}</text>
+        </svg>
+      `;
+    }
+
+    function renderCompareCubeCuboidSVG(lang, stepState = 0) {
+      const w = 440;
+      const h = 175;
+      const isBM = lang === 'bm';
+      const hi = stepState >= 1 ? 'faces' : 'none';
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          ${svg3DShapeArtwork('cube', 130, 74, 1.15, hi)}
+          ${svg3DShapeArtwork('cuboid', 305, 74, 1.15, hi)}
+          <text x="130" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">${isBM ? 'Kubus' : 'Cube'}</text>
+          <text x="305" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${isBM ? 'Kuboid' : 'Cuboid'}</text>
+          <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+          <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+            ${isBM ? 'Bandingkan bentuk muka rata bagi kedua-dua bentuk 3D ini' : 'Compare the shape of the flat faces on these two 3D shapes'}
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderMysteryRiddleSVG(cluesBM, cluesEN, revealedShape, lang, stepState = 0) {
+      const w = 440;
+      const h = 170;
+      const isBM = lang === 'bm';
+      const clues = isBM ? cluesBM : cluesEN;
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          <rect x="36" y="24" width="120" height="92" rx="16" fill="#fef9c3" stroke="#f59e0b" stroke-width="2" />
+          ${stepState >= 2
+            ? svg3DShapeArtwork(revealedShape, 96, 70, 0.95, stepState >= 3 ? 'vertices' : 'faces')
+            : `<text x="96" y="82" text-anchor="middle" font-size="34" font-weight="800" fill="#b45309">?</text>`}
+          <rect x="174" y="24" width="228" height="92" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" />
+          <text x="288" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">
+            ${isBM ? 'Petunjuk Ciri:' : 'Property Clues:'}
+          </text>
+          <text x="288" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${clues[0]}</text>
+          <text x="288" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${clues[1]}</text>
+          <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">
+            ${isBM ? 'Padankan petunjuk ciri dengan bentuk 3D yang betul' : 'Match the property clues to the correct 3D shape'}
+          </text>
+        </svg>
+      `;
+    }
+
+    function svgNetArtwork(netType, cx, cy, scale = 1, hiColor = '#a7f3d0') {
+      let g = '';
+      const s = 26;
+      if (netType === 'cube') {
+        // 1-4-1 T-net
+        const sqs = [[-s*1.5,-s/2], [-s/2,-s/2], [s/2,-s/2], [s*1.5,-s/2], [-s/2,-s*1.5], [-s/2,s/2]];
+        sqs.forEach(p => {
+          g += `<rect x="${p[0]}" y="${p[1]}" width="${s}" height="${s}" fill="${hiColor}" stroke="#065f46" stroke-width="1.8" />`;
+        });
+      } else if (netType === 'cube_bad5') {
+        const sqs = [[-s*1.5,-s/2], [-s/2,-s/2], [s/2,-s/2], [-s/2,-s*1.5], [-s/2,s/2]];
+        sqs.forEach(p => {
+          g += `<rect x="${p[0]}" y="${p[1]}" width="${s}" height="${s}" fill="#fecaca" stroke="#991b1b" stroke-width="1.8" />`;
+        });
+      } else if (netType === 'cuboid_net') {
+        // 4 rects + 2 small squares
+        g += `<rect x="-36" y="-12" width="24" height="24" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8" />`;
+        g += `<rect x="-12" y="-12" width="32" height="24" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8" />`;
+        g += `<rect x="20" y="-12" width="24" height="24" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8" />`;
+        g += `<rect x="-12" y="-38" width="32" height="26" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8" />`;
+        g += `<rect x="-12" y="12" width="32" height="26" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8" />`;
+        g += `<rect x="-12" y="-64" width="32" height="26" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8" />`;
+      } else if (netType === 'pyramid') {
+        g += `<rect x="-16" y="-16" width="32" height="32" fill="#fde68a" stroke="#b45309" stroke-width="1.8" />`;
+        g += `<polygon points="-16,-16 16,-16 0,-46" fill="#fef08a" stroke="#b45309" stroke-width="1.8" />`;
+        g += `<polygon points="16,-16 16,16 46,0" fill="#fef08a" stroke="#b45309" stroke-width="1.8" />`;
+        g += `<polygon points="-16,16 16,16 0,46" fill="#fef08a" stroke="#b45309" stroke-width="1.8" />`;
+        g += `<polygon points="-16,-16 -16,16 -46,0" fill="#fef08a" stroke="#b45309" stroke-width="1.8" />`;
+      } else if (netType === 'cylinder') {
+        g += `<rect x="-38" y="-18" width="76" height="36" fill="#a5f3fc" stroke="#0369a1" stroke-width="1.8" />`;
+        g += `<circle cx="0" cy="-33" r="15" fill="#cffafe" stroke="#0369a1" stroke-width="1.8" />`;
+        g += `<circle cx="0" cy="33" r="15" fill="#cffafe" stroke="#0369a1" stroke-width="1.8" />`;
+      } else if (netType === 'cylinder_bad_same') {
+        g += `<rect x="-38" y="-14" width="76" height="34" fill="#fecaca" stroke="#991b1b" stroke-width="1.8" />`;
+        g += `<circle cx="-18" cy="-29" r="14" fill="#fee2e2" stroke="#991b1b" stroke-width="1.8" />`;
+        g += `<circle cx="18" cy="-29" r="14" fill="#fee2e2" stroke="#991b1b" stroke-width="1.8" />`;
+      } else if (netType === 'cylinder_bad_one') {
+        g += `<rect x="-38" y="-14" width="76" height="34" fill="#fecaca" stroke="#991b1b" stroke-width="1.8" />`;
+        g += `<circle cx="0" cy="-29" r="14" fill="#fee2e2" stroke="#991b1b" stroke-width="1.8" />`;
+      } else if (netType === 'cone') {
+        g += `<path d="M 0 -36 L -34 10 A 44 44 0 0 0 34 10 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.8" />`;
+        g += `<circle cx="0" cy="36" r="16" fill="#fef08a" stroke="#92400e" stroke-width="1.8" />`;
+      }
+      return `<g transform="translate(${cx},${cy}) scale(${scale})">${g}</g>`;
+    }
+
+    function renderSingleNetSVG(netType, lang, stepState = 0) {
+      const w = 440;
+      const h = 185;
+      const isBM = lang === 'bm';
+      const hiColor = stepState >= 2 ? '#fde68a' : '#a7f3d0';
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          ${svgNetArtwork(netType, 220, 82, 1.15, hiColor)}
+          <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+          <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+            ${isBM ? 'Perhatikan bilangan dan bentuk setiap muka pada bentangan ini' : 'Count and inspect the shape of every face on this net'}
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderFourNetsGridSVG(nets, lang, highlightIdx = -1) {
+      const w = 440;
+      const h = 225;
+      const isBM = lang === 'bm';
+      const labels = ['P', 'Q', 'R', 'S'];
+      const coords = [[115, 58], [325, 58], [115, 148], [325, 148]];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+
+      nets.forEach((nt, idx) => {
+        const [cx, cy] = coords[idx];
+        const isHi = idx === highlightIdx;
+        svg += `<rect x="${cx - 90}" y="${cy - 42}" width="180" height="82" rx="12" fill="${isHi ? '#fef9c3' : '#f8fafc'}" stroke="${isHi ? '#f59e0b' : '#cbd5e1'}" stroke-width="${isHi ? 2.5 : 1.5}" />`;
+        svg += `<text x="${cx - 76}" y="${cy - 22}" font-size="12.5" font-weight="800" fill="#065f46">${labels[idx]}</text>`;
+        svg += svgNetArtwork(nt, cx + 8, cy, 0.72, '#a7f3d0');
+      });
+
+      svg += `
+        <rect x="26" y="${h - 28}" width="388" height="20" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="${h - 14}" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">
+          ${isBM ? 'Pilih bentangan P, Q, R atau S yang tepat' : 'Choose the correct net P, Q, R, or S'}
+        </text>
+      </svg>`;
+      return svg;
+    }
+
+    function svg2DShapeArtwork(type, cx, cy, scale = 1, hiMode = 'none') {
+      const fill = hiMode === 'fill' ? '#fde68a' : (type === 'circle' ? '#bae6fd' : (type === 'triangle' ? '#fbcfe8' : (type === 'square' ? '#a7f3d0' : '#fed7aa')));
+      const stroke = hiMode === 'edges' ? '#2563eb' : '#0f172a';
+      const sw = hiMode === 'edges' ? 3.5 : 2;
+      let g = '';
+
+      if (type === 'square') {
+        g = `<rect x="-28" y="-28" width="56" height="56" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />`;
+        if (hiMode === 'vertices') {
+          [[-28,-28],[28,-28],[28,28],[-28,28]].forEach(p => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#dc2626" />`; });
+        }
+      } else if (type === 'rectangle') {
+        g = `<rect x="-46" y="-24" width="92" height="48" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />`;
+        if (hiMode === 'vertices') {
+          [[-46,-24],[46,-24],[46,24],[-46,24]].forEach(p => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#dc2626" />`; });
+        }
+      } else if (type === 'triangle') {
+        g = `<polygon points="0,-32 -34,26 34,26" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />`;
+        if (hiMode === 'vertices') {
+          [[0,-32],[-34,26],[34,26]].forEach(p => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#dc2626" />`; });
+        }
+      } else if (type === 'small_circle') {
+        g = `<circle cx="0" cy="0" r="16" fill="#bae6fd" stroke="${stroke}" stroke-width="${sw}" />`;
+      } else {
+        g = `<circle cx="0" cy="0" r="30" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />`;
+      }
+      return `<g transform="translate(${cx},${cy}) scale(${scale})">${g}</g>`;
+    }
+
+    function render2DQuestionSVG(type, lang, stepState = 0) {
+      const w = 440;
+      const h = 175;
+      const isBM = lang === 'bm';
+      const hiMode = stepState === 0 ? 'none' : (stepState === 1 ? 'edges' : (stepState === 2 ? 'vertices' : 'fill'));
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          ${svg2DShapeArtwork(type, 220, 78, 1.35, hiMode)}
+          <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+          <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+            ${isBM ? 'Perhatikan bilangan sisi lurus, sisi melengkung, dan bucu' : 'Check the straight sides, curved sides, and vertices'}
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderFour2DGridSVG(lang, highlightIdx = -1) {
+      const w = 440;
+      const h = 165;
+      const isBM = lang === 'bm';
+      const shapes = ['circle', 'triangle', 'square', 'rectangle'];
+      const labels = ['P', 'Q', 'R', 'S'];
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          ${shapes.map((sh, i) => {
+            const cx = 68 + i * 101;
+            const isHi = i === highlightIdx;
+            return `
+              <rect x="${cx - 44}" y="18" width="88" height="98" rx="12" fill="${isHi ? '#fef9c3' : '#f8fafc'}" stroke="${isHi ? '#f59e0b' : '#cbd5e1'}" stroke-width="${isHi ? 2.5 : 1.5}" />
+              <text x="${cx}" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${labels[i]}</text>
+              ${svg2DShapeArtwork(sh, cx, 74, 0.72, 'none')}
+            `;
+          }).join('')}
+          <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+          <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+            ${isBM ? 'Bandingkan panjang keempat-empat sisi pada setiap bentuk' : 'Compare the lengths of all four sides on each shape'}
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderTrace3DTo2DSVG(shape3D, highlightPart, lang, stepState = 0) {
+      const w = 440;
+      const h = 175;
+      const isBM = lang === 'bm';
+      const result2D = shape3D === 'cylinder' ? 'circle' : 'triangle';
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          ${svg3DShapeArtwork(shape3D, 130, 74, 1.25, stepState >= 1 ? 'faces' : 'none')}
+          <text x="220" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">→</text>
+          <rect x="268" y="34" width="110" height="80" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3" />
+          ${stepState >= 2
+            ? svg2DShapeArtwork(result2D, 323, 74, 0.9, 'fill')
+            : `<text x="323" y="84" text-anchor="middle" font-size="28" font-weight="800" fill="#64748b">?</text>`}
+          <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+          <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+            ${isBM ? (highlightPart === 'base' ? 'Surih tapak bawah objek di atas kertas' : 'Surih satu muka sisi condong di atas kertas') : (highlightPart === 'base' ? 'Trace the bottom base on paper' : 'Trace one slanted side face on paper')}
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderCompositeRocketSVG(lang, stepState = 0) {
+      const w = 440;
+      const h = 185;
+      const isBM = lang === 'bm';
+      const triStroke = stepState >= 1 ? '#dc2626' : '#0f172a';
+      const triSW = stepState >= 1 ? 3.2 : 1.8;
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="14" y="6" width="412" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          <!-- Rocket nose cone (Triangle 1) -->
+          <polygon points="220,18 192,56 248,56" fill="#fbcfe8" stroke="${triStroke}" stroke-width="${triSW}" />
+          <!-- Body (Rectangle) -->
+          <rect x="192" y="56" width="56" height="72" fill="#fed7aa" stroke="#0f172a" stroke-width="1.8" />
+          <!-- Window (Circle) -->
+          <circle cx="220" cy="82" r="13" fill="#bae6fd" stroke="#0f172a" stroke-width="1.8" />
+          <!-- Left fin (Triangle 2) -->
+          <polygon points="192,94 162,128 192,128" fill="#fbcfe8" stroke="${triStroke}" stroke-width="${triSW}" />
+          <!-- Right fin (Triangle 3) -->
+          <polygon points="248,94 278,128 248,128" fill="#fbcfe8" stroke="${triStroke}" stroke-width="${triSW}" />
+          ${stepState >= 2 ? `
+            <circle cx="220" cy="40" r="9" fill="#dc2626" /><text x="220" y="44" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">1</text>
+            <circle cx="179" cy="117" r="9" fill="#dc2626" /><text x="179" y="121" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">2</text>
+            <circle cx="261" cy="117" r="9" fill="#dc2626" /><text x="261" y="121" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">3</text>
+          ` : ''}
+          <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+          <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+            ${isBM ? 'Kira bentuk segi tiga pada roket di atas' : 'Count all the triangles in the rocket above'}
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderPatternSVG(items, is3D, lang, stepState = 0, groupSize = 2) {
+      const w = 440;
+      const h = 155;
+      const isBM = lang === 'bm';
+      const n = items.length;
+      const slotW = 62;
+      const startX = (w - n * slotW) / 2 + slotW / 2;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="10" y="6" width="420" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+
+      if (stepState >= 1) {
+        const numGroups = Math.ceil(n / groupSize);
+        for (let g = 0; g < numGroups; g++) {
+          const gx = startX - slotW / 2 + g * groupSize * slotW + 2;
+          const gw = Math.min(groupSize, n - g * groupSize) * slotW - 4;
+          svg += `<rect x="${gx}" y="22" width="${gw}" height="82" rx="10" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" />`;
+        }
+      }
+
+      items.forEach((item, idx) => {
+        const cx = startX + idx * slotW;
+        if (item === '?') {
+          svg += `<rect x="${cx - 24}" y="38" width="48" height="48" rx="10" fill="#fef9c3" stroke="#dc2626" stroke-width="2.2" />`;
+          svg += `<text x="${cx}" y="70" text-anchor="middle" font-size="22" font-weight="800" fill="#dc2626">?</text>`;
+        } else if (is3D) {
+          svg += svg3DShapeArtwork(item, cx, 62, 0.56, 'none');
+        } else {
+          svg += svg2DShapeArtwork(item, cx, 62, 0.62, 'none');
+        }
+      });
+
+      svg += `
+        <rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="${h - 17}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+          ${isBM ? 'Cari kumpulan bentuk yang berulang untuk isi [ ? ]' : 'Find the repeating shape group to fill [ ? ]'}
+        </text>
+      </svg>`;
+      return svg;
+    }
+
+    function renderMethod2TableSVG(rows, titleBM, titleEN, lang) {
+      const w = 440;
+      const h = 155;
+      const isBM = lang === 'bm';
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="16" y="8" width="408" height="138" rx="14" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" />
+          <text x="220" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${isBM ? titleBM : titleEN}</text>
+          ${rows.map((r, i) => {
+            const y = 44 + i * 24;
+            return `
+              <rect x="34" y="${y}" width="372" height="20" rx="6" fill="${i % 2 === 0 ? '#ecfdf5' : '#f8fafc'}" />
+              <text x="48" y="${y + 14}" font-size="11" font-weight="800" fill="#0f172a">${isBM ? r.bm : r.en}</text>
+              <text x="392" y="${y + 14}" text-anchor="end" font-size="11" font-weight="800" fill="#059669">${isBM ? (r.valBM || r.val) : (r.valEN || r.val)}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. BANK OF 30 UNIQUE SCENARIOS (YEAR 2 BAB 9: RUANG 3D & 2D)
+    // =========================================================================
+    const FULL_DECK = [
+      // --- A. BENTUK 3D & CIRI-CIRI (10 Cards) ---
+      {
+        id: 's3d1', cat: '3d', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Mengenal Bentuk 3D',
+          prompt: 'Apakah nama bentuk 3D yang ditunjukkan di atas?',
+          correctMsg: 'Tepat! Bentuk ini mempunyai 6 muka segi empat sama yang sama besar — ia ialah kubus.',
+          m1: [
+            'Langkah 1: Perhatikan semua muka rata pada bentuk 3D di atas.',
+            'Langkah 2: Setiap mukanya berbentuk segi empat sama yang sama saiz.',
+            'Langkah 3: Bentuk ini juga mempunyai 8 bucu dan 12 sisi lurus yang sama panjang.',
+            'Langkah 4: Maka nama bentuk 3D ini ialah Kubus.'
+          ],
+          m2: [
+            'Langkah 1: Bezakan Kubus daripada Kuboid — semua sisi kubus sama panjang.',
+            'Langkah 2: Bezakan daripada Piramid — piramid ada puncak tajam.',
+            'Langkah 3: Bezakan daripada Silinder — silinder ada permukaan melengkung.',
+            'Langkah 4: Jawapannya ialah Kubus (seperti dadu).'
+          ]
+        },
+        en: {
+          catName: 'Identifying 3D Shapes',
+          prompt: 'What is the name of the 3D shape shown above?',
+          correctMsg: 'Spot on! It has 6 identical square faces — it is a cube.',
+          m1: [
+            'Step 1: Look closely at all the flat faces on the 3D shape above.',
+            'Step 2: Every face is a square of the exact same size.',
+            'Step 3: It also has 8 vertices and 12 equal straight edges.',
+            'Step 4: Therefore, this 3D shape is a Cube.'
+          ],
+          m2: [
+            'Step 1: Tell Cube apart from Cuboid — all edges of a cube are equal.',
+            'Step 2: Tell apart from Pyramid — a pyramid has a pointed apex.',
+            'Step 3: Tell apart from Cylinder — a cylinder has a curved surface.',
+            'Step 4: The answer is Cube (like a dice).'
+          ]
+        },
+        ansBM: 'Kubus', ansEN: 'Cube',
+        distractorsBM: ['Kuboid', 'Piramid', 'Silinder'],
+        distractorsEN: ['Cuboid', 'Pyramid', 'Cylinder'],
+        renderQ: (lang) => render3DQuestionSVG('cube', lang, 0),
+        renderStepM1: (step, lang) => render3DQuestionSVG('cube', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Muka rata', en: 'Flat faces', valBM: '6 segi empat sama', valEN: '6 squares' },
+          { bm: 'Bucu', en: 'Vertices', val: '8' },
+          { bm: 'Sisi lurus', en: 'Straight edges', val: '12' },
+          { bm: 'Nama bentuk', en: 'Shape name', valBM: 'Kubus', valEN: 'Cube' }
+        ], 'Jadual Ciri Kubus', 'Cube Properties Table', lang)
+      },
+      {
+        id: 's3d2', cat: '3d', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Mengenal Bentuk 3D',
+          prompt: 'Namakan bentuk 3D bertapak segi empat sama dan bermuka sisi segi tiga di atas.',
+          correctMsg: 'Betul! Ia ialah piramid.',
+          m1: [
+            'Langkah 1: Perhatikan bentuk tapaknya di bawah — berbentuk segi empat sama.',
+            'Langkah 2: Perhatikan 4 muka sisinya yang condong ke atas membentuk segi tiga.',
+            'Langkah 3: Semua muka sisi bertemu pada satu bucu puncak di atas.',
+            'Langkah 4: Bentuk 3D ini dinamakan Piramid.'
+          ],
+          m2: [
+            'Langkah 1: Kon juga ada puncak, tetapi tapak kon ialah bulatan melengkung.',
+            'Langkah 2: Bentuk ini ada sisi lurus dan muka rata segi tiga.',
+            'Langkah 3: Jadi ia bukan kon dan bukan kuboid.',
+            'Langkah 4: Jawapannya ialah Piramid.'
+          ]
+        },
+        en: {
+          catName: 'Identifying 3D Shapes',
+          prompt: 'Name the 3D shape above with a square base and triangular side faces.',
+          correctMsg: 'Correct! It is a pyramid.',
+          m1: [
+            'Step 1: Look at the bottom base — it is a square.',
+            'Step 2: Look at the 4 slanted side faces — they are triangles.',
+            'Step 3: All triangular faces meet at one pointed vertex on top.',
+            'Step 4: This 3D shape is called a Pyramid.'
+          ],
+          m2: [
+            'Step 1: A cone also has a pointed tip, but its base is a curved circle.',
+            'Step 2: This shape has straight edges and flat triangular faces.',
+            'Step 3: So it is neither a cone nor a cuboid.',
+            'Step 4: The answer is Pyramid.'
+          ]
+        },
+        ansBM: 'Piramid', ansEN: 'Pyramid',
+        distractorsBM: ['Kon', 'Kubus', 'Kuboid'],
+        distractorsEN: ['Cone', 'Cube', 'Cuboid'],
+        renderQ: (lang) => render3DQuestionSVG('pyramid', lang, 0),
+        renderStepM1: (step, lang) => render3DQuestionSVG('pyramid', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Muka rata', en: 'Flat faces', valBM: '5 (1 tapak + 4 sisi)', valEN: '5 (1 base + 4 sides)' },
+          { bm: 'Bucu', en: 'Vertices', val: '5' },
+          { bm: 'Sisi lurus', en: 'Straight edges', val: '8' },
+          { bm: 'Nama bentuk', en: 'Shape name', valBM: 'Piramid', valEN: 'Pyramid' }
+        ], 'Jadual Ciri Piramid', 'Pyramid Properties Table', lang)
+      },
+      {
+        id: 's3d3', cat: '3d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Ciri-ciri Bentuk 3D',
+          prompt: 'Berapakah bilangan muka rata pada sebuah kubus?',
+          correctMsg: 'Syabas! Kubus mempunyai 6 muka rata (atas, bawah, depan, belakang, kiri, kanan).',
+          m1: [
+            'Langkah 1: Bayangkan sebiji dadu atau kotak kubus.',
+            'Langkah 2: Kira muka atas dan muka bawah: 2 muka rata.',
+            'Langkah 3: Kira 4 muka di sekeliling (depan, belakang, kiri, kanan): 4 muka rata.',
+            'Langkah 4: Jumlah muka rata = 2 + 4 = 6 muka rata.'
+          ],
+          m2: [
+            'Langkah 1: Ingat bilangan nombor pada dadu permainan (1 hingga 6).',
+            'Langkah 2: Setiap nombor dilukis pada satu muka rata.',
+            'Langkah 3: Nombor paling besar ialah 6.',
+            'Langkah 4: Maka sebuah kubus ada 6 muka rata.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Properties',
+          prompt: 'How many flat faces does a cube have?',
+          correctMsg: 'Well done! A cube has 6 flat faces (top, bottom, front, back, left, right).',
+          m1: [
+            'Step 1: Picture a playing dice or a cube box.',
+            'Step 2: Count the top and bottom faces: 2 flat faces.',
+            'Step 3: Count the 4 side faces (front, back, left, right): 4 flat faces.',
+            'Step 4: Total flat faces = 2 + 4 = 6 flat faces.'
+          ],
+          m2: [
+            'Step 1: Think of the numbers on a standard dice (1 to 6).',
+            'Step 2: Each number sits on one flat face.',
+            'Step 3: The highest number is 6.',
+            'Step 4: Therefore, a cube has 6 flat faces.'
+          ]
+        },
+        ans: '6', distractors: ['4', '8', '12'],
+        renderQ: (lang) => render3DQuestionSVG('cube', lang, 0),
+        renderStepM1: (step, lang) => render3DQuestionSVG('cube', lang, step, ['none','faces','faces','faces','faces']),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Atas + Bawah', en: 'Top + Bottom', val: '2' },
+          { bm: 'Depan + Belakang', en: 'Front + Back', val: '2' },
+          { bm: 'Kiri + Kanan', en: 'Left + Right', val: '2' },
+          { bm: 'Jumlah Muka Rata', en: 'Total Flat Faces', val: '6' }
+        ], 'Kiraan Muka Kubus', 'Counting Cube Faces', lang)
+      },
+      {
+        id: 's3d4', cat: '3d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Ciri-ciri Bentuk 3D',
+          prompt: 'Berapakah bilangan bucu pada sebuah kuboid?',
+          correctMsg: 'Tepat! Kuboid mempunyai 8 bucu (4 penjuru di atas dan 4 penjuru di bawah).',
+          m1: [
+            'Langkah 1: Bucu ialah titik penjuru tajam tempat sisi lurus bertemu.',
+            'Langkah 2: Kira bucu pada bahagian atas kuboid: ada 4 bucu.',
+            'Langkah 3: Kira bucu pada bahagian bawah kuboid: ada 4 bucu lagi.',
+            'Langkah 4: Jumlah bucu = 4 + 4 = 8 bucu.'
+          ],
+          m2: [
+            'Langkah 1: Kubus dan kuboid mempunyai bilangan ciri yang sama.',
+            'Langkah 2: Kedua-duanya ada 6 muka rata dan 12 sisi lurus.',
+            'Langkah 3: Bilangan bucunya juga sama iaitu 4 di atas + 4 di bawah.',
+            'Langkah 4: Jawapan akhir ialah 8.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Properties',
+          prompt: 'How many vertices does a cuboid have?',
+          correctMsg: 'Spot on! A cuboid has 8 vertices (4 corners on top and 4 on the bottom).',
+          m1: [
+            'Step 1: A vertex is a sharp corner where straight edges meet.',
+            'Step 2: Count the corners on the top of the cuboid: 4 vertices.',
+            'Step 3: Count the corners on the bottom of the cuboid: 4 more vertices.',
+            'Step 4: Total vertices = 4 + 4 = 8 vertices.'
+          ],
+          m2: [
+            'Step 1: A cube and a cuboid share the exact same feature counts.',
+            'Step 2: Both have 6 flat faces and 12 straight edges.',
+            'Step 3: Their vertex count is also 4 on top + 4 on bottom.',
+            'Step 4: The final answer is 8.'
+          ]
+        },
+        ans: '8', distractors: ['6', '12', '4'],
+        renderQ: (lang) => render3DQuestionSVG('cuboid', lang, 0),
+        renderStepM1: (step, lang) => render3DQuestionSVG('cuboid', lang, step, ['none','vertices','vertices','vertices','vertices']),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Bucu di bahagian atas', en: 'Top corners', val: '4' },
+          { bm: 'Bucu di bahagian bawah', en: 'Bottom corners', val: '4' },
+          { bm: 'Jumlah Bucu', en: 'Total Vertices', val: '4 + 4 = 8' }
+        ], 'Kiraan Bucu Kuboid', 'Counting Cuboid Vertices', lang)
+      },
+      {
+        id: 's3d5', cat: '3d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Ciri-ciri Bentuk 3D',
+          prompt: 'Berapakah bilangan sisi lurus pada sebuah piramid bertapak segi empat sama?',
+          correctMsg: 'Hebat! Ada 4 sisi di tapak dan 4 sisi condong ke puncak: 4 + 4 = 8 sisi lurus.',
+          m1: [
+            'Langkah 1: Sisi lurus ialah garisan lurus yang menyambungkan dua bucu.',
+            'Langkah 2: Kira sisi lurus pada tapak segi empat sama di bawah: 4 sisi lurus.',
+            'Langkah 3: Kira sisi lurus yang naik ke puncak atas: 4 sisi lurus lagi.',
+            'Langkah 4: Jumlah sisi lurus = 4 + 4 = 8 sisi lurus.'
+          ],
+          m2: [
+            'Langkah 1: Bahagikan kepada dua kumpulan: sisi tapak dan sisi tegak.',
+            'Langkah 2: Tapak segi empat sama = 4 sisi.',
+            'Langkah 3: Garis dari 4 penjuru tapak ke puncak = 4 sisi.',
+            'Langkah 4: 4 + 4 = 8 sisi lurus.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Properties',
+          prompt: 'How many straight edges does a square-based pyramid have?',
+          correctMsg: 'Awesome! 4 edges on the base plus 4 slanted edges to the top: 4 + 4 = 8 straight edges.',
+          m1: [
+            'Step 1: A straight edge is a straight line joining two vertices.',
+            'Step 2: Count the edges around the square base: 4 straight edges.',
+            'Step 3: Count the slanted edges going up to the top apex: 4 more straight edges.',
+            'Step 4: Total straight edges = 4 + 4 = 8 straight edges.'
+          ],
+          m2: [
+            'Step 1: Split into two groups: base edges and slanted edges.',
+            'Step 2: Square base = 4 edges.',
+            'Step 3: Lines from the 4 base corners to the apex = 4 edges.',
+            'Step 4: 4 + 4 = 8 straight edges.'
+          ]
+        },
+        ans: '8', distractors: ['5', '6', '4'],
+        renderQ: (lang) => render3DQuestionSVG('pyramid', lang, 0),
+        renderStepM1: (step, lang) => render3DQuestionSVG('pyramid', lang, step, ['none','edges','edges','edges','edges']),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Sisi tapak (segi empat sama)', en: 'Base edges (square)', val: '4' },
+          { bm: 'Sisi condong ke puncak', en: 'Slanted edges to apex', val: '4' },
+          { bm: 'Jumlah Sisi Lurus', en: 'Total Straight Edges', val: '4 + 4 = 8' }
+        ], 'Kiraan Sisi Lurus Piramid', 'Counting Pyramid Edges', lang)
+      },
+      {
+        id: 's3d6', cat: '3d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Ciri-ciri Bentuk 3D',
+          prompt: 'Berapakah bilangan muka rata dan permukaan melengkung pada sebuah kon?',
+          correctMsg: 'Tepat! Kon ada 1 muka rata (bulatan di bawah) dan 1 permukaan melengkung.',
+          m1: [
+            'Langkah 1: Perhatikan bahagian bawah kon — tapaknya rata berbentuk bulatan (1 muka rata).',
+            'Langkah 2: Perhatikan bahagian badan kon yang membalut dari tapak ke puncak — ia melengkung (1 permukaan melengkung).',
+            'Langkah 3: Kon hanya mempunyai 1 puncak tajam (bucu) dan tiada sisi lurus.',
+            'Langkah 4: Jadi kon mempunyai 1 muka rata dan 1 permukaan melengkung.'
+          ],
+          m2: [
+            'Langkah 1: Uji sama ada kon boleh meluncur atau bergolek.',
+            'Langkah 2: Tapak rata di bawah membolehkan kon berdiri tegak (1 muka rata).',
+            'Langkah 3: Badan melengkung membolehkan kon bergolek apabila dibaringkan (1 permukaan melengkung).',
+            'Langkah 4: Jawapan: 1 muka rata, 1 permukaan melengkung.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Properties',
+          prompt: 'How many flat faces and curved faces does a cone have?',
+          correctMsg: 'Spot on! A cone has 1 flat face (circular base) and 1 curved face.',
+          m1: [
+            'Step 1: Look at the bottom of the cone — it has a flat circular base (1 flat face).',
+            'Step 2: Look at the body wrapping around to the tip — it is curved (1 curved face).',
+            'Step 3: A cone also has 1 pointed vertex and 0 straight edges.',
+            'Step 4: So a cone has 1 flat face and 1 curved face.'
+          ],
+          m2: [
+            'Step 1: Think about whether a cone can stand or roll.',
+            'Step 2: Its flat bottom lets it stand upright (1 flat face).',
+            'Step 3: Its curved body lets it roll when placed on its side (1 curved face).',
+            'Step 4: Answer: 1 flat face, 1 curved face.'
+          ]
+        },
+        ansBM: '1 muka rata, 1 permukaan melengkung', ansEN: '1 flat face, 1 curved face',
+        distractorsBM: ['2 muka rata, 1 permukaan melengkung', '1 muka rata, 0 permukaan melengkung', '0 muka rata, 1 permukaan melengkung'],
+        distractorsEN: ['2 flat faces, 1 curved face', '1 flat face, 0 curved faces', '0 flat faces, 1 curved face'],
+        renderQ: (lang) => render3DQuestionSVG('cone', lang, 0),
+        renderStepM1: (step, lang) => render3DQuestionSVG('cone', lang, step, ['none','faces','curved','curved','faces']),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Muka rata (tapak bulatan)', en: 'Flat face (circular base)', val: '1' },
+          { bm: 'Permukaan melengkung', en: 'Curved face', val: '1' },
+          { bm: 'Bucu (puncak)', en: 'Vertex (apex)', val: '1' },
+          { bm: 'Sisi lurus', en: 'Straight edges', val: '0' }
+        ], 'Jadual Ciri Kon', 'Cone Properties Table', lang)
+      },
+      {
+        id: 's3d7', cat: '3d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Ciri-ciri Bentuk 3D',
+          prompt: 'Berapakah bilangan bucu dan sisi lurus pada sebuah silinder?',
+          correctMsg: 'Betul! Silinder mempunyai 0 bucu dan 0 sisi lurus.',
+          m1: [
+            'Langkah 1: Lihat keseluruhan silinder (seperti tin minuman). Adakah terdapat penjuru tajam? Tiada (0 bucu).',
+            'Langkah 2: Perhatikan garisan tepi atas dan bawah silinder — kedua-duanya bulat melengkung, bukan garis lurus.',
+            'Langkah 3: Maka silinder mempunyai 0 sisi lurus.',
+            'Langkah 4: Jawapannya ialah 0 bucu, 0 sisi lurus.'
+          ],
+          m2: [
+            'Langkah 1: Ingat silibus Tahun 2: sisi pada silinder dan kon ialah tepi melengkung, bukan sisi lurus.',
+            'Langkah 2: Silinder ada 2 muka rata (bulatan) dan 1 permukaan melengkung.',
+            'Langkah 3: Tiada penjuru tajam bermakna 0 bucu.',
+            'Langkah 4: Maka jawapannya 0 bucu, 0 sisi lurus.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Properties',
+          prompt: 'How many vertices and straight edges does a cylinder have?',
+          correctMsg: 'Correct! A cylinder has 0 vertices and 0 straight edges.',
+          m1: [
+            'Step 1: Look at the whole cylinder (like a soda can). Are there any sharp corners? None (0 vertices).',
+            'Step 2: Look at the top and bottom rims — both are curved circles, not straight lines.',
+            'Step 3: Therefore, a cylinder has 0 straight edges.',
+            'Step 4: The answer is 0 vertices, 0 straight edges.'
+          ],
+          m2: [
+            'Step 1: Remember: the rims on cylinders and cones are curved, not straight edges.',
+            'Step 2: A cylinder has 2 flat circular faces and 1 curved face.',
+            'Step 3: No sharp corners means 0 vertices.',
+            'Step 4: So the answer is 0 vertices, 0 straight edges.'
+          ]
+        },
+        ansBM: '0 bucu, 0 sisi lurus', ansEN: '0 vertices, 0 straight edges',
+        distractorsBM: ['2 bucu, 2 sisi lurus', '0 bucu, 2 sisi lurus', '1 bucu, 0 sisi lurus'],
+        distractorsEN: ['2 vertices, 2 straight edges', '0 vertices, 2 straight edges', '1 vertex, 0 straight edges'],
+        renderQ: (lang) => render3DQuestionSVG('cylinder', lang, 0),
+        renderStepM1: (step, lang) => render3DQuestionSVG('cylinder', lang, step, ['none','faces','curved','curved','faces']),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Muka rata', en: 'Flat faces', val: '2' },
+          { bm: 'Permukaan melengkung', en: 'Curved face', val: '1' },
+          { bm: 'Bucu', en: 'Vertices', val: '0' },
+          { bm: 'Sisi lurus', en: 'Straight edges', val: '0' }
+        ], 'Jadual Ciri Silinder', 'Cylinder Properties Table', lang)
+      },
+      {
+        id: 's3d8', cat: '3d', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Teka Bentuk 3D',
+          prompt: 'Saya mempunyai 5 muka rata, 5 bucu dan 8 sisi lurus. Bentuk 3D apakah saya?',
+          correctMsg: 'Syabas! Bentuk dengan 5 muka rata, 5 bucu dan 8 sisi lurus ialah Piramid.',
+          m1: [
+            'Langkah 1: Semak petunjuk pertama: 5 muka rata (kubus dan kuboid ada 6 muka, jadi bukan kedua-duanya!).',
+            'Langkah 2: Semak petunjuk kedua: 5 bucu (kon cuma ada 1 bucu, silinder ada 0 bucu).',
+            'Langkah 3: Semak petunjuk ketiga: 8 sisi lurus (4 di tapak segi empat sama + 4 ke puncak).',
+            'Langkah 4: Bentuk yang menepati semua ciri itu ialah Piramid.'
+          ],
+          m2: [
+            'Langkah 1: Singkirkan Kon dan Silinder kerana ia ada permukaan melengkung.',
+            'Langkah 2: Bandingkan Kubus/Kuboid (6 muka, 8 bucu, 12 sisi) dengan Piramid (5 muka, 5 bucu, 8 sisi).',
+            'Langkah 3: Petunjuk menyebut 5 muka, 5 bucu, 8 sisi.',
+            'Langkah 4: Jawapannya ialah Piramid.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Riddle',
+          prompt: 'I have 5 flat faces, 5 vertices, and 8 straight edges. Which 3D shape am I?',
+          correctMsg: 'Well done! The shape with 5 flat faces, 5 vertices, and 8 straight edges is a Pyramid.',
+          m1: [
+            'Step 1: Check clue 1: 5 flat faces (cubes and cuboids have 6 faces, so rule them out!).',
+            'Step 2: Check clue 2: 5 vertices (a cone has only 1 vertex, a cylinder has 0).',
+            'Step 3: Check clue 3: 8 straight edges (4 around the square base + 4 up to the apex).',
+            'Step 4: The shape matching all clues is a Pyramid.'
+          ],
+          m2: [
+            'Step 1: Eliminate Cone and Cylinder because they have curved surfaces.',
+            'Step 2: Compare Cube/Cuboid (6 faces, 8 vertices, 12 edges) vs Pyramid (5 faces, 5 vertices, 8 edges).',
+            'Step 3: The clues state 5 faces, 5 vertices, 8 edges.',
+            'Step 4: The answer is Pyramid.'
+          ]
+        },
+        ansBM: 'Piramid', ansEN: 'Pyramid',
+        distractorsBM: ['Kon', 'Kubus', 'Kuboid'],
+        distractorsEN: ['Cone', 'Cube', 'Cuboid'],
+        renderQ: (lang) => renderMysteryRiddleSVG(['5 muka rata • 5 bucu', '8 sisi lurus'], ['5 flat faces • 5 vertices', '8 straight edges'], 'pyramid', lang, 0),
+        renderStepM1: (step, lang) => renderMysteryRiddleSVG(['5 muka rata • 5 bucu', '8 sisi lurus'], ['5 flat faces • 5 vertices', '8 straight edges'], 'pyramid', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Kubus / Kuboid', en: 'Cube / Cuboid', valBM: '6 muka, 8 bucu, 12 sisi', valEN: '6 faces, 8 vert., 12 edges' },
+          { bm: 'Piramid ✓', en: 'Pyramid ✓', valBM: '5 muka, 5 bucu, 8 sisi', valEN: '5 faces, 5 vert., 8 edges' },
+          { bm: 'Kon', en: 'Cone', valBM: '1 muka rata, 1 bucu, 0 sisi', valEN: '1 flat face, 1 vert., 0 edges' }
+        ], 'Bandingkan Ciri Bentuk 3D', 'Compare 3D Properties', lang)
+      },
+      {
+        id: 's3d9', cat: '3d', requiresDiagram: false, challengePriority: false,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Teka Bentuk 3D',
+          prompt: 'Saya mempunyai 2 muka rata berbentuk bulatan, 1 permukaan melengkung dan 0 bucu. Apakah saya?',
+          correctMsg: 'Tepat! Bentuk tersebut ialah Silinder.',
+          m1: [
+            'Langkah 1: Bentuk ini ada 2 muka rata berbentuk bulatan (atas dan bawah).',
+            'Langkah 2: Kon hanya ada 1 muka rata bulatan; Sfera ada 0 muka rata.',
+            'Langkah 3: Badan bentuk ini ada 1 permukaan melengkung dan tiada bucu.',
+            'Langkah 4: Maka bentuk 3D ini ialah Silinder.'
+          ],
+          m2: [
+            'Langkah 1: Fikirkan objek harian yang ada 2 bulatan rata di hujung dan boleh bergolek.',
+            'Langkah 2: Contohnya ialah tin susu atau bateri.',
+            'Langkah 3: Bentuk geometri tin susu ialah silinder.',
+            'Langkah 4: Jawapannya ialah Silinder.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Riddle',
+          prompt: 'I have 2 flat circular faces, 1 curved face, and 0 vertices. What am I?',
+          correctMsg: 'Spot on! That shape is a Cylinder.',
+          m1: [
+            'Step 1: This shape has 2 flat circular faces (top and bottom).',
+            'Step 2: A cone has only 1 flat circular face; a sphere has 0 flat faces.',
+            'Step 3: Its body has 1 curved face and no vertices.',
+            'Step 4: Therefore, this 3D shape is a Cylinder.'
+          ],
+          m2: [
+            'Step 1: Picture an everyday object with 2 flat circles at its ends that can roll.',
+            'Step 2: Examples are a milk tin or a battery.',
+            'Step 3: The 3D shape of a tin is a cylinder.',
+            'Step 4: The answer is Cylinder.'
+          ]
+        },
+        ansBM: 'Silinder', ansEN: 'Cylinder',
+        distractorsBM: ['Kon', 'Sfera', 'Kuboid'],
+        distractorsEN: ['Cone', 'Sphere', 'Cuboid'],
+        renderQ: (lang) => renderMysteryRiddleSVG(['2 muka rata (bulatan)', '1 permukaan melengkung • 0 bucu'], ['2 flat circular faces', '1 curved face • 0 vertices'], 'cylinder', lang, 0),
+        renderStepM1: (step, lang) => renderMysteryRiddleSVG(['2 muka rata (bulatan)', '1 permukaan melengkung • 0 bucu'], ['2 flat circular faces', '1 curved face • 0 vertices'], 'cylinder', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Silinder ✓', en: 'Cylinder ✓', valBM: '2 rata, 1 lengkung, 0 bucu', valEN: '2 flat, 1 curved, 0 vert.' },
+          { bm: 'Kon', en: 'Cone', valBM: '1 rata, 1 lengkung, 1 bucu', valEN: '1 flat, 1 curved, 1 vert.' },
+          { bm: 'Sfera', en: 'Sphere', valBM: '0 rata, 1 lengkung, 0 bucu', valEN: '0 flat, 1 curved, 0 vert.' }
+        ], 'Bandingkan Bentuk Melengkung', 'Compare Curved 3D Shapes', lang)
+      },
+      {
+        id: 's3d10', cat: '3d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '3d_count' },
+        bm: {
+          catName: 'Banding Bentuk 3D',
+          prompt: 'Apakah perbezaan utama antara kubus dengan kuboid?',
+          correctMsg: 'Betul! Semua 6 muka kubus berbentuk segi empat sama, manakala kuboid mempunyai muka segi empat tepat.',
+          m1: [
+            'Langkah 1: Perhatikan persamaan dahulu: kubus dan kuboid sama-sama ada 6 muka rata, 8 bucu, dan 12 sisi lurus.',
+            'Langkah 2: Lihat bentuk muka kubus (kiri): kesemua 6 mukanya ialah segi empat sama.',
+            'Langkah 3: Lihat bentuk muka kuboid (kanan): ia mempunyai muka segi empat tepat yang lebih panjang.',
+            'Langkah 4: Jadi perbezaan utamanya terletak pada bentuk muka ratanya.'
+          ],
+          m2: [
+            'Langkah 1: Semak setiap pilihan jawapan — singkirkan pilihan yang salah tentang bucu atau sisi lurus.',
+            'Langkah 2: Kedua-duanya tetap mempunyai 8 bucu dan 12 sisi lurus.',
+            'Langkah 3: Hanya bentuk muka yang membezakan kubus (segi empat sama) dan kuboid (segi empat tepat).',
+            'Langkah 4: Pilihan pertama adalah tepat.'
+          ]
+        },
+        en: {
+          catName: 'Comparing 3D Shapes',
+          prompt: 'What is the main difference between a cube and a cuboid?',
+          correctMsg: 'Correct! All 6 faces of a cube are squares, while a cuboid has rectangular faces.',
+          m1: [
+            'Step 1: Check what is the same first: both have 6 flat faces, 8 vertices, and 12 straight edges.',
+            'Step 2: Look at the cube (left): all 6 of its faces are equal squares.',
+            'Step 3: Look at the cuboid (right): it has longer rectangular faces.',
+            'Step 4: So the main difference is the shape of their flat faces.'
+          ],
+          m2: [
+            'Step 1: Check each option — eliminate wrong claims about vertices or edges.',
+            'Step 2: Both shapes still have 8 vertices and 12 straight edges.',
+            'Step 3: Only the face shape distinguishes a cube (squares) from a cuboid (rectangles).',
+            'Step 4: The matching statement is the correct answer.'
+          ]
+        },
+        ansBM: 'Kubus ada 6 muka segi empat sama; kuboid ada muka segi empat tepat',
+        ansEN: 'A cube has 6 square faces; a cuboid has rectangular faces',
+        distractorsBM: ['Kubus ada 8 bucu; kuboid ada 6 bucu', 'Kubus ada 12 sisi lurus; kuboid ada 8 sisi lurus', 'Kubus tiada muka rata; kuboid ada 6 muka rata'],
+        distractorsEN: ['A cube has 8 vertices; a cuboid has 6 vertices', 'A cube has 12 edges; a cuboid has 8 edges', 'A cube has no flat faces; a cuboid has 6 flat faces'],
+        renderQ: (lang) => renderCompareCubeCuboidSVG(lang, 0),
+        renderStepM1: (step, lang) => renderCompareCubeCuboidSVG(lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Muka Kubus', en: 'Cube Faces', valBM: '6 segi empat sama', valEN: '6 squares' },
+          { bm: 'Muka Kuboid', en: 'Cuboid Faces', valBM: 'Ada segi empat tepat', valEN: 'Has rectangles' },
+          { bm: 'Bucu & Sisi Lurus', en: 'Vertices & Edges', valBM: 'Sama (8 & 12)', valEN: 'Same (8 & 12)' }
+        ], 'Perbandingan Kubus vs Kuboid', 'Cube vs Cuboid Comparison', lang)
+      },
+
+      // --- B. BENTANGAN BENTUK 3D (6 Cards) ---
+      {
+        id: 'net1', cat: 'net', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'net' },
+        bm: {
+          catName: 'Bentangan Bentuk 3D',
+          prompt: 'Bentangan di atas akan membentuk bentuk 3D yang mana apabila dilipat?',
+          correctMsg: 'Tepat! 6 segi empat sama yang sama saiz dilipat membentuk Kubus.',
+          m1: [
+            'Langkah 1: Kira jumlah petak pada bentangan di atas: ada 6 petak kesemuanya.',
+            'Langkah 2: Perhatikan bentuk setiap petak — semuanya segi empat sama yang sama saiz.',
+            'Langkah 3: Jika dilipat ke atas di sekeliling petak tengah, ia menutup rapat menjadi sebuah kotak sama sisi.',
+            'Langkah 4: Bentuk 3D yang terhasil ialah Kubus.'
+          ],
+          m2: [
+            'Langkah 1: Padankan 6 muka segi empat sama dengan jadual bentuk 3D.',
+            'Langkah 2: Piramid hanya ada 5 muka (ada segi tiga); Silinder ada 2 bulatan.',
+            'Langkah 3: Kuboid mempunyai muka segi empat tepat yang panjang.',
+            'Langkah 4: Maka jawapannya ialah Kubus.'
+          ]
+        },
+        en: {
+          catName: 'Nets of 3D Shapes',
+          prompt: 'Which 3D shape will this net form when folded?',
+          correctMsg: 'Spot on! 6 equal squares fold up to form a Cube.',
+          m1: [
+            'Step 1: Count the total squares on the net above: there are 6 squares in total.',
+            'Step 2: Check each piece — every face is an identical square.',
+            'Step 3: Folding the flaps upward around the middle closes into an equal-sided box.',
+            'Step 4: The resulting 3D shape is a Cube.'
+          ],
+          m2: [
+            'Step 1: Match 6 square faces to the 3D shape table.',
+            'Step 2: A pyramid has 5 faces (with triangles); a cylinder has 2 circles.',
+            'Step 3: A cuboid has longer rectangular faces.',
+            'Step 4: Therefore, the answer is Cube.'
+          ]
+        },
+        ansBM: 'Kubus', ansEN: 'Cube',
+        distractorsBM: ['Kuboid', 'Piramid', 'Silinder'],
+        distractorsEN: ['Cuboid', 'Pyramid', 'Cylinder'],
+        renderQ: (lang) => renderSingleNetSVG('cube', lang, 0),
+        renderStepM1: (step, lang) => renderSingleNetSVG('cube', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Bilangan muka', en: 'Number of faces', val: '6' },
+          { bm: 'Bentuk muka', en: 'Face shape', valBM: 'Semua segi empat sama', valEN: 'All squares' },
+          { bm: 'Bentuk 3D', en: '3D Shape', valBM: 'Kubus', valEN: 'Cube' }
+        ], 'Analisis Bentangan Kubus', 'Cube Net Analysis', lang)
+      },
+      {
+        id: 'net2', cat: 'net', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'net' },
+        bm: {
+          catName: 'Bentangan Bentuk 3D',
+          prompt: 'Apakah bentuk 3D yang terhasil daripada bentangan di atas?',
+          correctMsg: 'Syabas! 1 tapak segi empat sama dan 4 segi tiga membentuk Piramid.',
+          m1: [
+            'Langkah 1: Lihat bahagian tengah bentangan — ia berbentuk 1 segi empat sama (tapak).',
+            'Langkah 2: Kira bentuk di sekeliling tapak: terdapat 4 buah segi tiga.',
+            'Langkah 3: Apabila keempat-empat segi tiga dilipat naik, hujungnya bertemu di satu puncak.',
+            'Langkah 4: Bentuk 3D yang terhasil ialah Piramid.'
+          ],
+          m2: [
+            'Langkah 1: Kenal pasti ciri bentangan: 1 segi empat sama + 4 segi tiga = 5 muka.',
+            'Langkah 2: Kon tiada muka segi empat sama (ia guna bulatan dan sektor).',
+            'Langkah 3: Kubus dan kuboid tiada muka segi tiga.',
+            'Langkah 4: Jawapannya ialah Piramid.'
+          ]
+        },
+        en: {
+          catName: 'Nets of 3D Shapes',
+          prompt: 'Which 3D shape is formed from the net shown above?',
+          correctMsg: 'Well done! 1 square base and 4 triangles fold into a Pyramid.',
+          m1: [
+            'Step 1: Look at the centre of the net — it is 1 square (the base).',
+            'Step 2: Count the shapes around the base: there are 4 triangles.',
+            'Step 3: When all 4 triangles fold up, their tips meet at a single apex.',
+            'Step 4: The 3D shape formed is a Pyramid.'
+          ],
+          m2: [
+            'Step 1: Identify the net parts: 1 square + 4 triangles = 5 faces.',
+            'Step 2: A cone has no squares (it uses a circle and a curved sector).',
+            'Step 3: Cubes and cuboids have no triangles.',
+            'Step 4: The answer is Pyramid.'
+          ]
+        },
+        ansBM: 'Piramid', ansEN: 'Pyramid',
+        distractorsBM: ['Kon', 'Kubus', 'Kuboid'],
+        distractorsEN: ['Cone', 'Cube', 'Cuboid'],
+        renderQ: (lang) => renderSingleNetSVG('pyramid', lang, 0),
+        renderStepM1: (step, lang) => renderSingleNetSVG('pyramid', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Tapak tengah', en: 'Centre base', valBM: '1 segi empat sama', valEN: '1 square' },
+          { bm: 'Muka sisi', en: 'Side faces', valBM: '4 segi tiga', valEN: '4 triangles' },
+          { bm: 'Bentuk 3D', en: '3D Shape', valBM: 'Piramid', valEN: 'Pyramid' }
+        ], 'Analisis Bentangan Piramid', 'Pyramid Net Analysis', lang)
+      },
+      {
+        id: 'net3', cat: 'net', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'net' },
+        bm: {
+          catName: 'Bentangan Bentuk 3D',
+          prompt: 'Apabila bentangan di atas digulung dan ditutup, bentuk 3D apakah yang terhasil?',
+          correctMsg: 'Betul! 1 segi empat tepat yang digulung dan 2 bulatan di hujung bertentangan membentuk Silinder.',
+          m1: [
+            'Langkah 1: Perhatikan bahagian tengahnya: 1 segi empat tepat yang akan digulung menjadi permukaan melengkung.',
+            'Langkah 2: Perhatikan terdapat 2 bulatan pada sisi atas dan bawah (bertentangan).',
+            'Langkah 3: Kedua-dua bulatan menutup bahagian atas dan bawah gulungan itu.',
+            'Langkah 4: Bentuk 3D yang terhasil ialah Silinder.'
+          ],
+          m2: [
+            'Langkah 1: Kira bilangan bulatan pada bentangan: ada 2 bulatan.',
+            'Langkah 2: Kon hanya ada 1 bulatan, manakala Sfera tiada bentangan rata.',
+            'Langkah 3: Silinder tepat mempunyai 2 muka bulat + 1 badan melengkung.',
+            'Langkah 4: Jawapannya ialah Silinder.'
+          ]
+        },
+        en: {
+          catName: 'Nets of 3D Shapes',
+          prompt: 'When the net above is rolled and closed, which 3D shape does it make?',
+          correctMsg: 'Correct! 1 rolled rectangle and 2 opposite circles form a Cylinder.',
+          m1: [
+            'Step 1: Look at the middle piece: 1 rectangle that rolls into a curved surface.',
+            'Step 2: Look at the 2 circles on opposite sides (top and bottom).',
+            'Step 3: Both circles close the top and bottom openings of the roll.',
+            'Step 4: The resulting 3D shape is a Cylinder.'
+          ],
+          m2: [
+            'Step 1: Count the circles in the net: there are 2 circles.',
+            'Step 2: A cone has only 1 circle, and a sphere has no flat net.',
+            'Step 3: A cylinder has 2 circular faces + 1 curved body.',
+            'Step 4: The answer is Cylinder.'
+          ]
+        },
+        ansBM: 'Silinder', ansEN: 'Cylinder',
+        distractorsBM: ['Kon', 'Sfera', 'Kuboid'],
+        distractorsEN: ['Cone', 'Sphere', 'Cuboid'],
+        renderQ: (lang) => renderSingleNetSVG('cylinder', lang, 0),
+        renderStepM1: (step, lang) => renderSingleNetSVG('cylinder', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Badan digulung', en: 'Rolled body', valBM: '1 segi empat tepat', valEN: '1 rectangle' },
+          { bm: 'Penutup hujung', en: 'End caps', valBM: '2 bulatan bertentangan', valEN: '2 opposite circles' },
+          { bm: 'Bentuk 3D', en: '3D Shape', valBM: 'Silinder', valEN: 'Cylinder' }
+        ], 'Analisis Bentangan Silinder', 'Cylinder Net Analysis', lang)
+      },
+      {
+        id: 'net4', cat: 'net', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'net' },
+        bm: {
+          catName: 'Bentangan Bentuk 3D',
+          prompt: 'Bentangan yang ditunjukkan di atas ialah bentangan bagi bentuk 3D yang mana?',
+          correctMsg: 'Hebat! 1 sektor melengkung (bentuk kipas) dan 1 bulatan membentuk Kon.',
+          m1: [
+            'Langkah 1: Perhatikan bahagian atas bentangan — berbentuk kipas/sektor bulatan yang boleh digulung tajam.',
+            'Langkah 2: Perhatikan bahagian bawah — hanya ada 1 bulatan sebagai tapak.',
+            'Langkah 3: Apabila digulung, bentuk kipas membentuk badan kon yang runcing ke atas.',
+            'Langkah 4: Ini ialah bentangan bagi sebuah Kon.'
+          ],
+          m2: [
+            'Langkah 1: Bandingkan bentangan Kon dan Silinder.',
+            'Langkah 2: Silinder guna 1 segi empat tepat dan 2 bulatan.',
+            'Langkah 3: Kon guna 1 bentuk kipas dan 1 bulatan sahaja.',
+            'Langkah 4: Jawapannya ialah Kon.'
+          ]
+        },
+        en: {
+          catName: 'Nets of 3D Shapes',
+          prompt: 'The net shown above belongs to which 3D shape?',
+          correctMsg: 'Awesome! 1 fan-shaped sector and 1 circle fold into a Cone.',
+          m1: [
+            'Step 1: Look at the top part — a fan-shaped sector that curls to a point.',
+            'Step 2: Look at the bottom part — only 1 circle for the base.',
+            'Step 3: When rolled, the fan forms the pointed curved body.',
+            'Step 4: This is the net of a Cone.'
+          ],
+          m2: [
+            'Step 1: Compare the nets of a Cone and a Cylinder.',
+            'Step 2: A cylinder uses 1 rectangle and 2 circles.',
+            'Step 3: A cone uses 1 fan sector and just 1 circle.',
+            'Step 4: The answer is Cone.'
+          ]
+        },
+        ansBM: 'Kon', ansEN: 'Cone',
+        distractorsBM: ['Silinder', 'Piramid', 'Sfera'],
+        distractorsEN: ['Cylinder', 'Pyramid', 'Sphere'],
+        renderQ: (lang) => renderSingleNetSVG('cone', lang, 0),
+        renderStepM1: (step, lang) => renderSingleNetSVG('cone', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Badan melengkung', en: 'Curved body', valBM: '1 sektor (bentuk kipas)', valEN: '1 fan sector' },
+          { bm: 'Tapak', en: 'Base', valBM: '1 bulatan', valEN: '1 circle' },
+          { bm: 'Bentuk 3D', en: '3D Shape', valBM: 'Kon', valEN: 'Cone' }
+        ], 'Analisis Bentangan Kon', 'Cone Net Analysis', lang)
+      },
+      {
+        id: 'net5', cat: 'net', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'net' },
+        bm: {
+          catName: 'Pilih Bentangan Sah',
+          prompt: 'Antara bentangan P, Q, R dan S, yang manakah bentangan yang betul bagi sebuah KUBUS?',
+          correctMsg: 'Tepat! Bentangan Q mempunyai 6 segi empat sama yang lengkap dan tersusun betul.',
+          m1: [
+            'Langkah 1: Ingat syarat bentangan kubus — mesti ada tepat 6 muka segi empat sama.',
+            'Langkah 2: Semak P: hanya ada 5 petak (kurang 1 muka untuk tutup!).',
+            'Langkah 3: Semak R (ada segi empat tepat → kuboid) dan S (ada segi tiga → piramid).',
+            'Langkah 4: Hanya Bentangan Q mempunyai 6 segi empat sama yang membentuk kubus.'
+          ],
+          m2: [
+            'Langkah 1: Singkirkan R dan S dahulu kerana ada bentuk selain segi empat sama.',
+            'Langkah 2: Tinggal P dan Q. Kira bilangan petak pada kedua-duanya.',
+            'Langkah 3: P = 5 petak (tidak cukup); Q = 6 petak (cukup!).',
+            'Langkah 4: Jawapannya ialah Bentangan Q.'
+          ]
+        },
+        en: {
+          catName: 'Identifying Valid Nets',
+          prompt: 'Among nets P, Q, R, and S, which one is a valid net for a CUBE?',
+          correctMsg: 'Spot on! Net Q has 6 equal squares arranged properly.',
+          m1: [
+            'Step 1: Remember the cube net rule — it must have exactly 6 equal squares.',
+            'Step 2: Check P: it only has 5 squares (missing 1 face to close!).',
+            'Step 3: Check R (has rectangles → cuboid) and S (has triangles → pyramid).',
+            'Step 4: Only Net Q has 6 equal squares that fold into a cube.'
+          ],
+          m2: [
+            'Step 1: Eliminate R and S first because they contain non-square faces.',
+            'Step 2: Left with P and Q. Count the squares in both.',
+            'Step 3: P = 5 squares (incomplete); Q = 6 squares (complete!).',
+            'Step 4: The answer is Net Q.'
+          ]
+        },
+        ansBM: 'Bentangan Q', ansEN: 'Net Q',
+        distractorsBM: ['Bentangan P', 'Bentangan R', 'Bentangan S'],
+        distractorsEN: ['Net P', 'Net R', 'Net S'],
+        renderQ: (lang) => renderFourNetsGridSVG(['cube_bad5', 'cube', 'cuboid_net', 'pyramid'], lang, -1),
+        renderStepM1: (step, lang) => renderFourNetsGridSVG(['cube_bad5', 'cube', 'cuboid_net', 'pyramid'], lang, step >= 3 ? 1 : -1),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'P: 5 segi empat sama', en: 'P: 5 squares', valBM: 'Salah (kurang 1)', valEN: 'Wrong (missing 1)' },
+          { bm: 'Q: 6 segi empat sama', en: 'Q: 6 squares', valBM: 'Betul (Kubus) ✓', valEN: 'Correct (Cube) ✓' },
+          { bm: 'R & S', en: 'R & S', valBM: 'Bukan muka kubus', valEN: 'Not cube faces' }
+        ], 'Semakan 4 Bentangan', 'Checking 4 Nets', lang)
+      },
+      {
+        id: 'net6', cat: 'net', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'net' },
+        bm: {
+          catName: 'Pilih Bentangan Sah',
+          prompt: 'Bentangan manakah yang BOLEH membentuk sebuah SILINDER apabila dilipat?',
+          correctMsg: 'Syabas! Bentangan R ada 1 segi empat tepat dengan 2 bulatan pada sisi bertentangan.',
+          m1: [
+            'Langkah 1: Bentangan silinder perlukan 1 segi empat tepat dan 2 bulatan penutup.',
+            'Langkah 2: Semak P: 2 bulatannya terletak di sisi yang SAMA (hujung sebelah lagi kekal terbuka!).',
+            'Langkah 3: Semak Q (hanya 1 bulatan) dan S (bentangan kon).',
+            'Langkah 4: Bentangan R meletakkan 2 bulatan di sisi atas dan bawah (bertentangan) — itulah Silinder!'
+          ],
+          m2: [
+            'Langkah 1: Syarat 1: Mesti ada 2 bulatan dan 1 segi empat tepat → tinggal P dan R.',
+            'Langkah 2: Syarat 2: 2 bulatan mesti berada di sebelah bertentangan (atas & bawah) supaya kedua-dua hujung tertutup.',
+            'Langkah 3: P bertindih di sisi sama; R berada di sisi bertentangan.',
+            'Langkah 4: Jawapannya ialah Bentangan R.'
+          ]
+        },
+        en: {
+          catName: 'Identifying Valid Nets',
+          prompt: 'Which net CAN be folded to form a CYLINDER?',
+          correctMsg: 'Well done! Net R has 1 rectangle with 2 circles on opposite sides.',
+          m1: [
+            'Step 1: A cylinder net needs 1 rectangle and 2 circular end caps.',
+            'Step 2: Check P: both circles are on the SAME side (the other end stays open!).',
+            'Step 3: Check Q (only 1 circle) and S (a cone net).',
+            'Step 4: Net R puts the 2 circles on opposite sides (top & bottom) — that makes a Cylinder!'
+          ],
+          m2: [
+            'Step 1: Rule 1: Must have 2 circles and 1 rectangle → only P and R.',
+            'Step 2: Rule 2: The 2 circles must be on opposite sides to close both ends.',
+            'Step 3: P has both on one side; R has them opposite.',
+            'Step 4: The answer is Net R.'
+          ]
+        },
+        ansBM: 'Bentangan R', ansEN: 'Net R',
+        distractorsBM: ['Bentangan P', 'Bentangan Q', 'Bentangan S'],
+        distractorsEN: ['Net P', 'Net Q', 'Net S'],
+        renderQ: (lang) => renderFourNetsGridSVG(['cylinder_bad_same', 'cylinder_bad_one', 'cylinder', 'cone'], lang, -1),
+        renderStepM1: (step, lang) => renderFourNetsGridSVG(['cylinder_bad_same', 'cylinder_bad_one', 'cylinder', 'cone'], lang, step >= 3 ? 2 : -1),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'P: 2 bulatan sebelah sama', en: 'P: 2 circles same side', valBM: 'Salah (tak tertutup)', valEN: 'Wrong (stays open)' },
+          { bm: 'Q: 1 bulatan sahaja', en: 'Q: 1 circle only', valBM: 'Salah (kurang 1)', valEN: 'Wrong (missing 1)' },
+          { bm: 'R: 2 bulatan bertentangan', en: 'R: 2 opposite circles', valBM: 'Betul (Silinder) ✓', valEN: 'Correct (Cylinder) ✓' }
+        ], 'Semakan Bentangan Silinder', 'Cylinder Net Check', lang)
+      },
+
+      // --- C. BENTUK 2D & CIRI-CIRI (8 Cards) ---
+      {
+        id: 's2d1', cat: '2d', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: '2d_count' },
+        bm: {
+          catName: 'Mengenal Bentuk 2D',
+          prompt: 'Namakan bentuk 2D yang ditunjukkan di atas.',
+          correctMsg: 'Betul! Ia ialah segi empat tepat kerana sisi bertentangan sama panjang.',
+          m1: [
+            'Langkah 1: Kira bilangan sisi lurus bentuk 2D ini: ada 4 sisi lurus.',
+            'Langkah 2: Perhatikan panjang sisinya — sisi atas dan bawah lebih panjang daripada sisi kiri dan kanan.',
+            'Langkah 3: Sisi yang bertentangan mempunyai panjang yang sama.',
+            'Langkah 4: Bentuk ini dinamakan Segi empat tepat.'
+          ],
+          m2: [
+            'Langkah 1: Bezakan Segi empat sama vs Segi empat tepat.',
+            'Langkah 2: Segi empat sama ada 4 sisi sama panjang; segi empat tepat ada sepasang sisi panjang dan sepasang sisi pendek.',
+            'Langkah 3: Bentuk di atas jelas lebih lebar mendatar.',
+            'Langkah 4: Jawapannya ialah Segi empat tepat.'
+          ]
+        },
+        en: {
+          catName: 'Identifying 2D Shapes',
+          prompt: 'Name the 2D shape shown above.',
+          correctMsg: 'Correct! It is a rectangle because opposite sides have equal length.',
+          m1: [
+            'Step 1: Count the straight sides of this 2D shape: there are 4 straight sides.',
+            'Step 2: Compare side lengths — top and bottom are longer than left and right.',
+            'Step 3: Opposite sides are equal in length.',
+            'Step 4: This shape is called a Rectangle.'
+          ],
+          m2: [
+            'Step 1: Compare Square vs Rectangle.',
+            'Step 2: A square has 4 equal sides; a rectangle has 2 long and 2 short opposite sides.',
+            'Step 3: The shape above is clearly wider horizontally.',
+            'Step 4: The answer is Rectangle.'
+          ]
+        },
+        ansBM: 'Segi empat tepat', ansEN: 'Rectangle',
+        distractorsBM: ['Segi empat sama', 'Segi tiga', 'Bulatan'],
+        distractorsEN: ['Square', 'Triangle', 'Circle'],
+        renderQ: (lang) => render2DQuestionSVG('rectangle', lang, 0),
+        renderStepM1: (step, lang) => render2DQuestionSVG('rectangle', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Sisi lurus', en: 'Straight sides', valBM: '4 (bertentangan sama)', valEN: '4 (opposite equal)' },
+          { bm: 'Bucu', en: 'Vertices', val: '4' },
+          { bm: 'Nama bentuk', en: 'Shape name', valBM: 'Segi empat tepat', valEN: 'Rectangle' }
+        ], 'Ciri Segi Empat Tepat', 'Rectangle Properties', lang)
+      },
+      {
+        id: 's2d2', cat: '2d', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: '2d_count' },
+        bm: {
+          catName: 'Ciri Bentuk 2D',
+          prompt: 'Berapakah bilangan sisi lurus dan bucu bagi bentuk 2D di atas?',
+          correctMsg: 'Tepat! Segi tiga mempunyai 3 sisi lurus dan 3 bucu.',
+          m1: [
+            'Langkah 1: Bentuk ini ialah segi tiga.',
+            'Langkah 2: Kira garisan lurus di sekelilingnya: kiri, kanan, dan bawah = 3 sisi lurus.',
+            'Langkah 3: Kira titik penjuru tajam tempat garisan bertemu: 1 di atas, 2 di bawah = 3 bucu.',
+            'Langkah 4: Jawapannya ialah 3 sisi lurus, 3 bucu.'
+          ],
+          m2: [
+            'Langkah 1: Ingat perkataan "Segi Tiga" → Tiga bermaksud 3.',
+            'Langkah 2: Semua bentuk poligon ada bilangan sisi sama dengan bilangan bucu.',
+            'Langkah 3: Jadi 3 sisi lurus dan 3 bucu.',
+            'Langkah 4: Pilih 3 sisi lurus, 3 bucu.'
+          ]
+        },
+        en: {
+          catName: '2D Shape Properties',
+          prompt: 'How many straight sides and vertices does the 2D shape above have?',
+          correctMsg: 'Spot on! A triangle has 3 straight sides and 3 vertices.',
+          m1: [
+            'Step 1: This shape is a triangle.',
+            'Step 2: Count the straight lines around it: left, right, and bottom = 3 straight sides.',
+            'Step 3: Count the sharp corners where lines meet: 1 at the top, 2 at the bottom = 3 vertices.',
+            'Step 4: The answer is 3 straight sides, 3 vertices.'
+          ],
+          m2: [
+            'Step 1: Remember "Tri" in Triangle means 3.',
+            'Step 2: Polygons have the same number of sides and vertices.',
+            'Step 3: So 3 straight sides and 3 vertices.',
+            'Step 4: Choose 3 straight sides, 3 vertices.'
+          ]
+        },
+        ansBM: '3 sisi lurus, 3 bucu', ansEN: '3 straight sides, 3 vertices',
+        distractorsBM: ['4 sisi lurus, 4 bucu', '3 sisi lurus, 4 bucu', '2 sisi lurus, 3 bucu'],
+        distractorsEN: ['4 straight sides, 4 vertices', '3 straight sides, 4 vertices', '2 straight sides, 3 vertices'],
+        renderQ: (lang) => render2DQuestionSVG('triangle', lang, 0),
+        renderStepM1: (step, lang) => render2DQuestionSVG('triangle', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Sisi lurus', en: 'Straight sides', val: '3' },
+          { bm: 'Sisi melengkung', en: 'Curved sides', val: '0' },
+          { bm: 'Bucu', en: 'Vertices', val: '3' }
+        ], 'Jadual Ciri Segi Tiga', 'Triangle Properties', lang)
+      },
+      {
+        id: 's2d3', cat: '2d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '2d_count' },
+        bm: {
+          catName: 'Ciri Bentuk 2D',
+          prompt: 'Pernyataan manakah yang benar tentang bentuk 2D di atas?',
+          correctMsg: 'Syabas! Bulatan mempunyai 1 sisi melengkung dan 0 bucu.',
+          m1: [
+            'Langkah 1: Bentuk di atas ialah bulatan.',
+            'Langkah 2: Garisan luar bulatan sentiasa membulat licin — ia ada 1 sisi melengkung dan tiada sisi lurus.',
+            'Langkah 3: Oleh kerana tiada dua garisan lurus yang bertemu di penjuru, bulatan ada 0 bucu.',
+            'Langkah 4: Pernyataan tepat ialah 1 sisi melengkung dan 0 bucu.'
+          ],
+          m2: [
+            'Langkah 1: Semak sama ada bulatan ada penjuru tajam → tiada (0 bucu).',
+            'Langkah 2: Semak garis luarnya → satu gelung melengkung berterusan (1 sisi melengkung).',
+            'Langkah 3: Singkirkan pilihan yang menyebut "sisi lurus" atau "2 sisi melengkung".',
+            'Langkah 4: Jawapannya ialah 1 sisi melengkung dan 0 bucu.'
+          ]
+        },
+        en: {
+          catName: '2D Shape Properties',
+          prompt: 'Which statement is true about the 2D shape above?',
+          correctMsg: 'Well done! A circle has 1 curved side and 0 vertices.',
+          m1: [
+            'Step 1: The shape above is a circle.',
+            'Step 2: Its outer boundary is one smooth loop — 1 curved side and 0 straight sides.',
+            'Step 3: Since no straight lines meet at a corner, it has 0 vertices.',
+            'Step 4: The true statement is 1 curved side and 0 vertices.'
+          ],
+          m2: [
+            'Step 1: Check for sharp corners → none (0 vertices).',
+            'Step 2: Check its outer boundary → one continuous curve (1 curved side).',
+            'Step 3: Eliminate options mentioning "straight side" or "2 curved sides".',
+            'Step 4: The answer is 1 curved side and 0 vertices.'
+          ]
+        },
+        ansBM: '1 sisi melengkung dan 0 bucu', ansEN: '1 curved side and 0 vertices',
+        distractorsBM: ['1 sisi lurus dan 1 bucu', '0 sisi melengkung dan 0 bucu', '2 sisi melengkung dan 2 bucu'],
+        distractorsEN: ['1 straight side and 1 vertex', '0 curved sides and 0 vertices', '2 curved sides and 2 vertices'],
+        renderQ: (lang) => render2DQuestionSVG('circle', lang, 0),
+        renderStepM1: (step, lang) => render2DQuestionSVG('circle', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Sisi melengkung', en: 'Curved sides', val: '1' },
+          { bm: 'Sisi lurus', en: 'Straight sides', val: '0' },
+          { bm: 'Bucu', en: 'Vertices', val: '0' }
+        ], 'Jadual Ciri Bulatan', 'Circle Properties', lang)
+      },
+      {
+        id: 's2d4', cat: '2d', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: '2d_count' },
+        bm: {
+          catName: 'Teka Bentuk 2D',
+          prompt: 'Saya ialah bentuk 2D yang mempunyai 4 sisi lurus yang SAMA panjang dan 4 bucu. Apakah saya?',
+          correctMsg: 'Tepat! 4 sisi lurus yang sama panjang dan 4 bucu ialah Segi empat sama.',
+          m1: [
+            'Langkah 1: Petunjuk "4 sisi lurus dan 4 bucu" menyingkirkan Segi tiga (3 sisi) dan Bulatan (0 bucu).',
+            'Langkah 2: Tinggal dua pilihan berempat sisi: Segi empat sama dan Segi empat tepat.',
+            'Langkah 3: Baca kata kunci penting: "SAMA panjang" pada keempat-empat sisi.',
+            'Langkah 4: Maka jawapannya ialah Segi empat sama.'
+          ],
+          m2: [
+            'Langkah 1: Lakar bentuk 4 sisi sama panjang di atas grid petak Kertas Conteng.',
+            'Langkah 2: Contohnya, setiap sisi panjangnya 4 petak.',
+            'Langkah 3: Bentuk itu ialah segi empat sama.',
+            'Langkah 4: Pilih Segi empat sama.'
+          ]
+        },
+        en: {
+          catName: '2D Shape Riddle',
+          prompt: 'I am a 2D shape with 4 EQUAL straight sides and 4 vertices. What am I?',
+          correctMsg: 'Spot on! 4 equal straight sides and 4 vertices make a Square.',
+          m1: [
+            'Step 1: The clue "4 straight sides and 4 vertices" rules out Triangle (3) and Circle (0).',
+            'Step 2: Left with Square and Rectangle.',
+            'Step 3: Read the key words: "EQUAL straight sides" on all four sides.',
+            'Step 4: Therefore, the answer is Square.'
+          ],
+          m2: [
+            'Step 1: Sketch a 4-sided shape with equal sides on the grid scratchpad.',
+            'Step 2: For example, 4 grid squares on every side.',
+            'Step 3: That shape is a square.',
+            'Step 4: Choose Square.'
+          ]
+        },
+        ansBM: 'Segi empat sama', ansEN: 'Square',
+        distractorsBM: ['Segi empat tepat', 'Segi tiga', 'Bulatan'],
+        distractorsEN: ['Rectangle', 'Triangle', 'Circle'],
+        renderQ: (lang) => render2DQuestionSVG('square', lang, 0),
+        renderStepM1: (step, lang) => render2DQuestionSVG('square', lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Segi empat sama ✓', en: 'Square ✓', valBM: '4 sisi SAMA panjang', valEN: '4 EQUAL sides' },
+          { bm: 'Segi empat tepat', en: 'Rectangle', valBM: 'Sisi bertentangan sama', valEN: 'Opposite sides equal' },
+          { bm: 'Segi tiga', en: 'Triangle', valBM: '3 sisi lurus', valEN: '3 straight sides' }
+        ], 'Bandingkan Bentuk 2D', 'Compare 2D Shapes', lang)
+      },
+      {
+        id: 's2d5', cat: '2d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '2d_count' },
+        bm: {
+          catName: 'Surihan Bentuk 3D ke 2D',
+          prompt: 'Jika Ali menyurih tapak silinder di atas kertas, apakah bentuk 2D yang terhasil?',
+          correctMsg: 'Betul! Tapak silinder berbentuk rata bulatan, jadi hasil surihannya ialah Bulatan.',
+          m1: [
+            'Langkah 1: Letakkan silinder secara menegak di atas sehelai kertas.',
+            'Langkah 2: Perhatikan bentuk muka rata di bahagian bawah (tapak) silinder.',
+            'Langkah 3: Tapak silinder berbentuk bulat tanpa sebarang penjuru.',
+            'Langkah 4: Apabila disurih dengan pensel, terhasillah bentuk Bulatan.'
+          ],
+          m2: [
+            'Langkah 1: Rujuk bentangan silinder: ia terdiri daripada 2 bulatan dan 1 segi empat tepat.',
+            'Langkah 2: Bahagian tapak yang menyentuh meja ialah bulatan.',
+            'Langkah 3: Jadi surihan tapak menghasilkan bulatan.',
+            'Langkah 4: Jawapannya ialah Bulatan.'
+          ]
+        },
+        en: {
+          catName: 'Tracing 3D to 2D',
+          prompt: 'If Ali traces the bottom base of this cylinder on paper, which 2D shape will he get?',
+          correctMsg: 'Correct! The base of a cylinder is a flat circle, so tracing it gives a Circle.',
+          m1: [
+            'Step 1: Stand the cylinder upright on a sheet of paper.',
+            'Step 2: Look at the flat face at the bottom (base) of the cylinder.',
+            'Step 3: The base is round with no corners.',
+            'Step 4: Tracing around it with a pencil produces a Circle.'
+          ],
+          m2: [
+            'Step 1: Think of a cylinder net: 2 circles and 1 rectangle.',
+            'Step 2: The flat base touching the table is a circle.',
+            'Step 3: Tracing the base gives a circle.',
+            'Step 4: The answer is Circle.'
+          ]
+        },
+        ansBM: 'Bulatan', ansEN: 'Circle',
+        distractorsBM: ['Segi empat tepat', 'Segi empat sama', 'Segi tiga'],
+        distractorsEN: ['Rectangle', 'Square', 'Triangle'],
+        renderQ: (lang) => renderTrace3DTo2DSVG('cylinder', 'base', lang, 0),
+        renderStepM1: (step, lang) => renderTrace3DTo2DSVG('cylinder', 'base', lang, step),
+        renderStepM2: (step, lang) => renderSingleNetSVG('cylinder', lang, 2)
+      },
+      {
+        id: 's2d6', cat: '2d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '2d_count' },
+        bm: {
+          catName: 'Surihan Bentuk 3D ke 2D',
+          prompt: 'Jika kita menyurih satu permukaan sisi condong piramid ini di atas kertas, apakah bentuk 2D yang terhasil?',
+          correctMsg: 'Hebat! Muka sisi condong piramid berbentuk Segi tiga.',
+          m1: [
+            'Langkah 1: Perhatikan dua jenis muka rata pada piramid: 1 tapak di bawah dan 4 muka sisi condong.',
+            'Langkah 2: Tapaknya berbentuk segi empat sama.',
+            'Langkah 3: Tetapi soalan meminta permukaan SISI CONDONG yang bertemu di puncak — ia ada 3 sisi lurus.',
+            'Langkah 4: Maka bentuk 2D yang terhasil ialah Segi tiga.'
+          ],
+          m2: [
+            'Langkah 1: Rujuk bentangan piramid: 1 segi empat sama di tengah dikelilingi 4 muka sisi.',
+            'Langkah 2: Keempat-empat muka sisi itu ialah segi tiga.',
+            'Langkah 3: Jadi menyurih muka sisi piramid menghasilkan segi tiga.',
+            'Langkah 4: Jawapannya ialah Segi tiga.'
+          ]
+        },
+        en: {
+          catName: 'Tracing 3D to 2D',
+          prompt: 'If we trace one slanted side face of this pyramid on paper, which 2D shape will we get?',
+          correctMsg: 'Awesome! A slanted side face of a pyramid is a Triangle.',
+          m1: [
+            'Step 1: Look at the two kinds of flat faces on a pyramid: 1 bottom base and 4 slanted side faces.',
+            'Step 2: The bottom base is a square.',
+            'Step 3: However, the question asks for a SLANTED SIDE face meeting at the apex — it has 3 straight sides.',
+            'Step 4: Therefore, tracing it produces a Triangle.'
+          ],
+          m2: [
+            'Step 1: Picture a pyramid net: 1 square in the middle surrounded by 4 side faces.',
+            'Step 2: All 4 side faces are triangles.',
+            'Step 3: So tracing a side face gives a triangle.',
+            'Step 4: The answer is Triangle.'
+          ]
+        },
+        ansBM: 'Segi tiga', ansEN: 'Triangle',
+        distractorsBM: ['Segi empat sama', 'Bulatan', 'Segi empat tepat'],
+        distractorsEN: ['Square', 'Circle', 'Rectangle'],
+        renderQ: (lang) => renderTrace3DTo2DSVG('pyramid', 'side', lang, 0),
+        renderStepM1: (step, lang) => renderTrace3DTo2DSVG('pyramid', 'side', lang, step),
+        renderStepM2: (step, lang) => renderSingleNetSVG('pyramid', lang, 2)
+      },
+      {
+        id: 's2d7', cat: '2d', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: '2d_count' },
+        bm: {
+          catName: 'Banding Bentuk 2D',
+          prompt: 'Bentuk manakah yang mempunyai 4 sisi lurus tetapi sisi bertentangan sahaja yang sama panjang?',
+          correctMsg: 'Syabas! Bentuk S ialah segi empat tepat dengan sisi bertentangan sama panjang.',
+          m1: [
+            'Langkah 1: Singkirkan Bentuk P (bulatan — 0 sisi lurus) dan Bentuk Q (segi tiga — 3 sisi lurus).',
+            'Langkah 2: Tinggal Bentuk R dan Bentuk S yang kedua-duanya mempunyai 4 sisi lurus.',
+            'Langkah 3: Bentuk R mempunyai keempat-empat sisi sama panjang; Bentuk S mempunyai dua sisi panjang dan dua sisi pendek.',
+            'Langkah 4: Maka jawapannya ialah Bentuk S.'
+          ],
+          m2: [
+            'Langkah 1: Kenal pasti setiap bentuk: P = bulatan, Q = segi tiga, R = segi empat sama, S = segi empat tepat.',
+            'Langkah 2: Ciri "sisi bertentangan sahaja sama panjang" merujuk kepada segi empat tepat.',
+            'Langkah 3: Padankan segi empat tepat dengan label hurufnya.',
+            'Langkah 4: Jawapan tepat ialah Bentuk S.'
+          ]
+        },
+        en: {
+          catName: 'Comparing 2D Shapes',
+          prompt: 'Which shape has 4 straight sides where only opposite sides are equal in length?',
+          correctMsg: 'Well done! Shape S is a rectangle with equal opposite sides.',
+          m1: [
+            'Step 1: Rule out Shape P (circle — 0 straight sides) and Shape Q (triangle — 3 straight sides).',
+            'Step 2: Both Shape R and Shape S have 4 straight sides.',
+            'Step 3: Shape R has all 4 sides equal; Shape S has 2 long and 2 short opposite sides.',
+            'Step 4: Therefore, the answer is Shape S.'
+          ],
+          m2: [
+            'Step 1: Name each shape: P = circle, Q = triangle, R = square, S = rectangle.',
+            'Step 2: "Only opposite sides equal" describes a rectangle.',
+            'Step 3: Match rectangle to its letter label.',
+            'Step 4: The correct answer is Shape S.'
+          ]
+        },
+        ansBM: 'Bentuk S', ansEN: 'Shape S',
+        distractorsBM: ['Bentuk P', 'Bentuk Q', 'Bentuk R'],
+        distractorsEN: ['Shape P', 'Shape Q', 'Shape R'],
+        renderQ: (lang) => renderFour2DGridSVG(lang, -1),
+        renderStepM1: (step, lang) => renderFour2DGridSVG(lang, step >= 3 ? 3 : -1),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'P & Q', en: 'P & Q', valBM: '0 & 3 sisi lurus', valEN: '0 & 3 straight sides' },
+          { bm: 'R (Segi empat sama)', en: 'R (Square)', valBM: '4 sisi semua sama', valEN: 'All 4 sides equal' },
+          { bm: 'S (Segi empat tepat) ✓', en: 'S (Rectangle) ✓', valBM: 'Bertentangan sama', valEN: 'Opposite sides equal' }
+        ], 'Bandingkan P, Q, R dan S', 'Compare P, Q, R, and S', lang)
+      },
+      {
+        id: 's2d8', cat: '2d', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: '2d_count' },
+        bm: {
+          catName: 'Bentuk 2D dalam Gambar',
+          prompt: 'Kira bilangan bentuk SEGI TIGA dalam gambar roket di atas.',
+          correctMsg: 'Tepat! Ada 3 segi tiga (1 di muncung atas + 2 sayap kiri dan kanan).',
+          m1: [
+            'Langkah 1: Cari bentuk yang mempunyai 3 sisi lurus dan 3 bucu pada gambar roket.',
+            'Langkah 2: Di bahagian paling atas (muncung roket) ada 1 segi tiga.',
+            'Langkah 3: Di bahagian bawah kiri dan kanan (sayap roket) ada 2 segi tiga lagi.',
+            'Langkah 4: Jumlah segi tiga = 1 + 2 = 3.'
+          ],
+          m2: [
+            'Langkah 1: Senaraikan semua bentuk pada roket: 1 segi empat tepat (badan), 1 bulatan (tingkap).',
+            'Langkah 2: Baki bahagian berwarna merah jambu ialah segi tiga.',
+            'Langkah 3: Kira semua bahagian merah jambu: atas (1), kiri (2), kanan (3).',
+            'Langkah 4: Jawapannya ialah 3.'
+          ]
+        },
+        en: {
+          catName: '2D Shapes in Pictures',
+          prompt: 'Count the number of TRIANGLES in the rocket picture above.',
+          correctMsg: 'Spot on! There are 3 triangles (1 nose cone + 2 side fins).',
+          m1: [
+            'Step 1: Look for shapes with 3 straight sides and 3 vertices on the rocket.',
+            'Step 2: At the very top (nose cone) there is 1 triangle.',
+            'Step 3: At the bottom left and right (fins) there are 2 more triangles.',
+            'Step 4: Total triangles = 1 + 2 = 3.'
+          ],
+          m2: [
+            'Step 1: List the other shapes: 1 rectangle (body), 1 circle (window).',
+            'Step 2: The remaining pink shapes are all triangles.',
+            'Step 3: Count the pink pieces: top (1), left (2), right (3).',
+            'Step 4: The answer is 3.'
+          ]
+        },
+        ans: '3', distractors: ['2', '4', '5'],
+        renderQ: (lang) => renderCompositeRocketSVG(lang, 0),
+        renderStepM1: (step, lang) => renderCompositeRocketSVG(lang, step),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Segi tiga (muncung + sayap)', en: 'Triangles (nose + fins)', val: '1 + 2 = 3' },
+          { bm: 'Segi empat tepat (badan)', en: 'Rectangle (body)', val: '1' },
+          { bm: 'Bulatan (tingkap)', en: 'Circle (window)', val: '1' }
+        ], 'Senarai Bentuk Roket', 'Rocket Shapes Breakdown', lang)
+      },
+
+      // --- D. POLA BENTUK 2D & 3D (6 Cards) ---
+      {
+        id: 'pat1', cat: 'pattern', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'pattern' },
+        bm: {
+          catName: 'Pola Bentuk 2D',
+          prompt: 'Apakah bentuk yang sepatutnya berada di dalam petak [ ? ]?',
+          correctMsg: 'Betul! Polanya berulang dua-dua: Bulatan, Segi tiga, Bulatan, Segi tiga...',
+          m1: [
+            'Langkah 1: Baca urutan bentuk dari kiri ke kanan: Bulatan, Segi tiga, Bulatan, Segi tiga, Bulatan, [ ? ].',
+            'Langkah 2: Kumpulkan dalam pasangan 2 bentuk: [Bulatan, Segi tiga].',
+            'Langkah 3: Pasangan ketiga bermula dengan Bulatan, jadi bentuk seterusnya mestilah pasangan kedua.',
+            'Langkah 4: Bentuk di dalam [ ? ] ialah Segi tiga.'
+          ],
+          m2: [
+            'Langkah 1: Tandakan pola A-B-A-B-A-?.',
+            'Langkah 2: A = Bulatan, B = Segi tiga.',
+            'Langkah 3: Selepas A (Bulatan) mestilah B.',
+            'Langkah 4: Maka [ ? ] = Segi tiga.'
+          ]
+        },
+        en: {
+          catName: '2D Shape Patterns',
+          prompt: 'Which shape should go inside the [ ? ] box?',
+          correctMsg: 'Correct! The pattern repeats in pairs: Circle, Triangle, Circle, Triangle...',
+          m1: [
+            'Step 1: Read the shapes from left to right: Circle, Triangle, Circle, Triangle, Circle, [ ? ].',
+            'Step 2: Group them in pairs of 2: [Circle, Triangle].',
+            'Step 3: The third pair starts with Circle, so the next shape completes the pair.',
+            'Step 4: The shape in [ ? ] is Triangle.'
+          ],
+          m2: [
+            'Step 1: Label the pattern A-B-A-B-A-?.',
+            'Step 2: A = Circle, B = Triangle.',
+            'Step 3: After A (Circle) must come B.',
+            'Step 4: So [ ? ] = Triangle.'
+          ]
+        },
+        ansBM: 'Segi tiga', ansEN: 'Triangle',
+        distractorsBM: ['Bulatan', 'Segi empat sama', 'Segi empat tepat'],
+        distractorsEN: ['Circle', 'Square', 'Rectangle'],
+        renderQ: (lang) => renderPatternSVG(['circle','triangle','circle','triangle','circle','?'], false, lang, 0, 2),
+        renderStepM1: (step, lang) => renderPatternSVG(['circle','triangle','circle','triangle','circle','?'], false, lang, step, 2),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Kumpulan 1', en: 'Group 1', valBM: 'Bulatan, Segi tiga', valEN: 'Circle, Triangle' },
+          { bm: 'Kumpulan 2', en: 'Group 2', valBM: 'Bulatan, Segi tiga', valEN: 'Circle, Triangle' },
+          { bm: 'Kumpulan 3', en: 'Group 3', valBM: 'Bulatan, [Segi tiga]', valEN: 'Circle, [Triangle]' }
+        ], 'Kumpulan Pola Berulang', 'Repeating Pattern Groups', lang)
+      },
+      {
+        id: 'pat2', cat: 'pattern', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pattern' },
+        bm: {
+          catName: 'Pola Bentuk 2D',
+          prompt: 'Lengkapkan pola bentuk di atas dengan mencari bentuk yang hilang di [ ? ].',
+          correctMsg: 'Syabas! Polanya berulang setiap 3 bentuk: Segi empat sama, Segi tiga, Bulatan.',
+          m1: [
+            'Langkah 1: Lihat tiga bentuk pertama: Segi empat sama, Segi tiga, Bulatan.',
+            'Langkah 2: Semak kumpulan kedua: bermula dengan Segi empat sama, diikuti [ ? ], kemudian Bulatan.',
+            'Langkah 3: Bandingkan kedudukan tengah kumpulan pertama — ia ialah Segi tiga.',
+            'Langkah 4: Jadi bentuk yang hilang di [ ? ] ialah Segi tiga.'
+          ],
+          m2: [
+            'Langkah 1: Guna kod huruf A-B-C | A-?-C.',
+            'Langkah 2: A = Segi empat sama, B = Segi tiga, C = Bulatan.',
+            'Langkah 3: Huruf yang hilang antara A dan C ialah B.',
+            'Langkah 4: Jawapannya ialah Segi tiga.'
+          ]
+        },
+        en: {
+          catName: '2D Shape Patterns',
+          prompt: 'Complete the pattern above by finding the missing shape at [ ? ].',
+          correctMsg: 'Well done! The pattern repeats every 3 shapes: Square, Triangle, Circle.',
+          m1: [
+            'Step 1: Look at the first three shapes: Square, Triangle, Circle.',
+            'Step 2: Check the second group: it starts with Square, followed by [ ? ], then Circle.',
+            'Step 3: Match the middle position of the first group — it is Triangle.',
+            'Step 4: So the missing shape at [ ? ] is Triangle.'
+          ],
+          m2: [
+            'Step 1: Use letter codes A-B-C | A-?-C.',
+            'Step 2: A = Square, B = Triangle, C = Circle.',
+            'Step 3: The missing letter between A and C is B.',
+            'Step 4: The answer is Triangle.'
+          ]
+        },
+        ansBM: 'Segi tiga', ansEN: 'Triangle',
+        distractorsBM: ['Segi empat sama', 'Bulatan', 'Segi empat tepat'],
+        distractorsEN: ['Square', 'Circle', 'Rectangle'],
+        renderQ: (lang) => renderPatternSVG(['square','triangle','circle','square','?','circle'], false, lang, 0, 3),
+        renderStepM1: (step, lang) => renderPatternSVG(['square','triangle','circle','square','?','circle'], false, lang, step, 3),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Kumpulan 1 (A-B-C)', en: 'Group 1 (A-B-C)', valBM: 'Segi 4 sama, Segi 3, Bulatan', valEN: 'Square, Triangle, Circle' },
+          { bm: 'Kumpulan 2 (A-?-C)', en: 'Group 2 (A-?-C)', valBM: 'Segi 4 sama, [Segi 3], Bulatan', valEN: 'Square, [Triangle], Circle' }
+        ], 'Pola 3 Unsur (A-B-C)', '3-Item Pattern (A-B-C)', lang)
+      },
+      {
+        id: 'pat3', cat: 'pattern', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pattern' },
+        bm: {
+          catName: 'Pola Saiz & Bentuk',
+          prompt: 'Apakah bentuk seterusnya untuk melengkapkan pola di atas?',
+          correctMsg: 'Tepat! Pola berulang 3 unsur: Bulatan besar, Bulatan kecil, Segi empat sama.',
+          m1: [
+            'Langkah 1: Perhatikan saiz dan bentuk — ada bulatan besar, bulatan kecil, dan segi empat sama.',
+            'Langkah 2: Kumpulan pertama: [Bulatan besar, Bulatan kecil, Segi empat sama].',
+            'Langkah 3: Kumpulan kedua: Bulatan besar, Bulatan kecil, [ ? ].',
+            'Langkah 4: Bentuk ketiga untuk melengkapkan kumpulan ialah Segi empat sama.'
+          ],
+          m2: [
+            'Langkah 1: Jangan keliru antara bulatan besar dengan bulatan kecil — perhatikan dua saiz berbeza.',
+            'Langkah 2: Urutan 1-2-3 ialah Besar → Kecil → Segi empat sama.',
+            'Langkah 3: Selepas Bulatan kecil mestilah Segi empat sama.',
+            'Langkah 4: Jawapannya ialah Segi empat sama.'
+          ]
+        },
+        en: {
+          catName: 'Size & Shape Patterns',
+          prompt: 'Which shape comes next to complete the pattern above?',
+          correctMsg: 'Spot on! The 3-item pattern repeats: Big circle, Small circle, Square.',
+          m1: [
+            'Step 1: Look closely at both size and shape — big circle, small circle, and square.',
+            'Step 2: First group: [Big circle, Small circle, Square].',
+            'Step 3: Second group: Big circle, Small circle, [ ? ].',
+            'Step 4: The third item completing the group is Square.'
+          ],
+          m2: [
+            'Step 1: Watch the sizes — there are two different circle sizes.',
+            'Step 2: The 1-2-3 rule is Big → Small → Square.',
+            'Step 3: After Small circle comes Square.',
+            'Step 4: The answer is Square.'
+          ]
+        },
+        ansBM: 'Segi empat sama', ansEN: 'Square',
+        distractorsBM: ['Bulatan besar', 'Bulatan kecil', 'Segi tiga'],
+        distractorsEN: ['Big circle', 'Small circle', 'Triangle'],
+        renderQ: (lang) => renderPatternSVG(['circle','small_circle','square','circle','small_circle','?'], false, lang, 0, 3),
+        renderStepM1: (step, lang) => renderPatternSVG(['circle','small_circle','square','circle','small_circle','?'], false, lang, step, 3),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Kumpulan 1', en: 'Group 1', valBM: 'Besar, Kecil, Segi 4 sama', valEN: 'Big, Small, Square' },
+          { bm: 'Kumpulan 2', en: 'Group 2', valBM: 'Besar, Kecil, [Segi 4 sama]', valEN: 'Big, Small, [Square]' }
+        ], 'Pola Saiz & Bentuk', 'Size & Shape Pattern', lang)
+      },
+      {
+        id: 'pat4', cat: 'pattern', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pattern' },
+        bm: {
+          catName: 'Pola Bentuk 3D',
+          prompt: 'Kenal pasti pola bentuk 3D di atas dan nyatakan bentuk di tempat [ ? ].',
+          correctMsg: 'Hebat! Polanya ialah Kubus, Silinder, Kon yang berulang.',
+          m1: [
+            'Langkah 1: Kenal pasti tiga bentuk 3D pertama dari kiri: Kubus, Silinder, Kon.',
+            'Langkah 2: Kumpulan ulangan bermula semula: Kubus, Silinder, [ ? ].',
+            'Langkah 3: Bentuk ketiga dalam kumpulan ialah Kon.',
+            'Langkah 4: Maka [ ? ] ialah Kon.'
+          ],
+          m2: [
+            'Langkah 1: Guna kod 1-2-3: Kubus (1), Silinder (2), Kon (3).',
+            'Langkah 2: Selepas 1 dan 2 mestilah nombor 3.',
+            'Langkah 3: Nombor 3 mewakili bentuk Kon.',
+            'Langkah 4: Jawapannya ialah Kon.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Patterns',
+          prompt: 'Identify the 3D shape pattern above and state which shape belongs at [ ? ].',
+          correctMsg: 'Awesome! The repeating pattern is Cube, Cylinder, Cone.',
+          m1: [
+            'Step 1: Name the first three 3D shapes from left: Cube, Cylinder, Cone.',
+            'Step 2: The repeating group starts again: Cube, Cylinder, [ ? ].',
+            'Step 3: The third shape in the group is Cone.',
+            'Step 4: Therefore, [ ? ] is Cone.'
+          ],
+          m2: [
+            'Step 1: Use code 1-2-3: Cube (1), Cylinder (2), Cone (3).',
+            'Step 2: After 1 and 2 must come 3.',
+            'Step 3: Number 3 stands for Cone.',
+            'Step 4: The answer is Cone.'
+          ]
+        },
+        ansBM: 'Kon', ansEN: 'Cone',
+        distractorsBM: ['Kubus', 'Silinder', 'Piramid'],
+        distractorsEN: ['Cube', 'Cylinder', 'Pyramid'],
+        renderQ: (lang) => renderPatternSVG(['cube','cylinder','cone','cube','cylinder','?'], true, lang, 0, 3),
+        renderStepM1: (step, lang) => renderPatternSVG(['cube','cylinder','cone','cube','cylinder','?'], true, lang, step, 3),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Kumpulan 1', en: 'Group 1', valBM: 'Kubus, Silinder, Kon', valEN: 'Cube, Cylinder, Cone' },
+          { bm: 'Kumpulan 2', en: 'Group 2', valBM: 'Kubus, Silinder, [Kon]', valEN: 'Cube, Cylinder, [Cone]' }
+        ], 'Pola Bentuk 3D', '3D Shape Pattern', lang)
+      },
+      {
+        id: 'pat5', cat: 'pattern', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pattern' },
+        bm: {
+          catName: 'Pola Bentuk 2D',
+          prompt: 'Bentuk apakah yang tertinggal di kedudukan [ ? ] dalam pola 4-unsur di atas?',
+          correctMsg: 'Syabas! Polanya ialah Segi tiga, Segi tiga, Bulatan, Segi empat tepat.',
+          m1: [
+            'Langkah 1: Perhatikan ada dua segi tiga berturut-turut di permulaan!',
+            'Langkah 2: Kumpulan lengkap 4 unsur ialah: [Segi tiga, Segi tiga, Bulatan, Segi empat tepat].',
+            'Langkah 3: Semak kumpulan kedua: Segi tiga, Segi tiga, [ ? ], Segi empat tepat.',
+            'Langkah 4: Unsur ke-3 yang hilang sebelum Segi empat tepat ialah Bulatan.'
+          ],
+          m2: [
+            'Langkah 1: Tandakan pola A-A-B-C | A-A-?-C.',
+            'Langkah 2: A = Segi tiga, B = Bulatan, C = Segi empat tepat.',
+            'Langkah 3: Huruf yang hilang antara A dan C ialah B.',
+            'Langkah 4: Jawapannya ialah Bulatan.'
+          ]
+        },
+        en: {
+          catName: '2D Shape Patterns',
+          prompt: 'Which shape is missing at [ ? ] in the 4-item pattern above?',
+          correctMsg: 'Well done! The pattern is Triangle, Triangle, Circle, Rectangle.',
+          m1: [
+            'Step 1: Notice there are two triangles in a row at the start!',
+            'Step 2: The full 4-item group is: [Triangle, Triangle, Circle, Rectangle].',
+            'Step 3: Check the second group: Triangle, Triangle, [ ? ], Rectangle.',
+            'Step 4: The missing 3rd item before Rectangle is Circle.'
+          ],
+          m2: [
+            'Step 1: Label the pattern A-A-B-C | A-A-?-C.',
+            'Step 2: A = Triangle, B = Circle, C = Rectangle.',
+            'Step 3: The missing letter between A and C is B.',
+            'Step 4: The answer is Circle.'
+          ]
+        },
+        ansBM: 'Bulatan', ansEN: 'Circle',
+        distractorsBM: ['Segi tiga', 'Segi empat tepat', 'Segi empat sama'],
+        distractorsEN: ['Triangle', 'Rectangle', 'Square'],
+        renderQ: (lang) => renderPatternSVG(['triangle','triangle','circle','rectangle','triangle','triangle','?','rectangle'], false, lang, 0, 4),
+        renderStepM1: (step, lang) => renderPatternSVG(['triangle','triangle','circle','rectangle','triangle','triangle','?','rectangle'], false, lang, step, 4),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Kumpulan 1 (A-A-B-C)', en: 'Group 1 (A-A-B-C)', valBM: 'Segi 3, Segi 3, Bulatan, S. Tepat', valEN: 'Tri, Tri, Circle, Rect' },
+          { bm: 'Kumpulan 2 (A-A-?-C)', en: 'Group 2 (A-A-?-C)', valBM: 'Segi 3, Segi 3, [Bulatan], S. Tepat', valEN: 'Tri, Tri, [Circle], Rect' }
+        ], 'Pola 4 Unsur (A-A-B-C)', '4-Item Pattern (A-A-B-C)', lang)
+      },
+      {
+        id: 'pat6', cat: 'pattern', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'pattern' },
+        bm: {
+          catName: 'Pola Bentuk 3D',
+          prompt: 'Apakah bentuk 3D yang perlu diisi di petak [ ? ]?',
+          correctMsg: 'Tepat! Polanya berselang-seli: Piramid, Kuboid, Piramid, Kuboid...',
+          m1: [
+            'Langkah 1: Lihat dua bentuk pertama di kiri: Piramid, diikuti Kuboid.',
+            'Langkah 2: Di hujung kanan juga berakhir dengan Piramid, Kuboid.',
+            'Langkah 3: Jadi di tengah-tengah [Piramid, ?] mesti melengkapkan pasangan yang sama.',
+            'Langkah 4: Bentuk di dalam [ ? ] ialah Kuboid.'
+          ],
+          m2: [
+            'Langkah 1: Guna kod berselang-seli A-B | A-? | A-B.',
+            'Langkah 2: A = Piramid, B = Kuboid.',
+            'Langkah 3: Pasangan tengah perlukan huruf B selepas A.',
+            'Langkah 4: Jawapannya ialah Kuboid.'
+          ]
+        },
+        en: {
+          catName: '3D Shape Patterns',
+          prompt: 'Which 3D shape should fill the [ ? ] box?',
+          correctMsg: 'Spot on! The alternating pattern is Pyramid, Cuboid, Pyramid, Cuboid...',
+          m1: [
+            'Step 1: Look at the first two shapes on the left: Pyramid, followed by Cuboid.',
+            'Step 2: At the far right it also ends with Pyramid, Cuboid.',
+            'Step 3: So the middle pair [Pyramid, ?] must complete the same pair.',
+            'Step 4: The shape in [ ? ] is Cuboid.'
+          ],
+          m2: [
+            'Step 1: Use alternating code A-B | A-? | A-B.',
+            'Step 2: A = Pyramid, B = Cuboid.',
+            'Step 3: The middle pair needs letter B after A.',
+            'Step 4: The answer is Cuboid.'
+          ]
+        },
+        ansBM: 'Kuboid', ansEN: 'Cuboid',
+        distractorsBM: ['Piramid', 'Kubus', 'Kon'],
+        distractorsEN: ['Pyramid', 'Cube', 'Cone'],
+        renderQ: (lang) => renderPatternSVG(['pyramid','cuboid','pyramid','?','pyramid','cuboid'], true, lang, 0, 2),
+        renderStepM1: (step, lang) => renderPatternSVG(['pyramid','cuboid','pyramid','?','pyramid','cuboid'], true, lang, step, 2),
+        renderStepM2: (step, lang) => renderMethod2TableSVG([
+          { bm: 'Pasangan 1', en: 'Pair 1', valBM: 'Piramid, Kuboid', valEN: 'Pyramid, Cuboid' },
+          { bm: 'Pasangan 2', en: 'Pair 2', valBM: 'Piramid, [Kuboid]', valEN: 'Pyramid, [Cuboid]' },
+          { bm: 'Pasangan 3', en: 'Pair 3', valBM: 'Piramid, Kuboid', valEN: 'Pyramid, Cuboid' }
+        ], 'Pola Berselang-seli 3D', 'Alternating 3D Pattern', lang)
+      }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES SHUFFLE, SET() UNIQUENESS & A/B/C/D POSITION BALANCER
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildUniqueOptions(card) {
+      const correctBM = card.ansBM || card.ans;
+      const correctEN = card.ansEN || card.ans;
+      const distBM = card.distractorsBM || card.distractors || [];
+      const distEN = card.distractorsEN || card.distractors || [];
+
+      const seenBM = new Set([correctBM]);
+      const seenEN = new Set([correctEN]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+
+      for (let i = 0; i < distBM.length; i++) {
+        const bmVal = distBM[i];
+        const enVal = distEN[i] || bmVal;
+        if (!seenBM.has(bmVal) && !seenEN.has(enVal) && pool.length < 4) {
+          seenBM.add(bmVal);
+          seenEN.add(enVal);
+          pool.push({ bm: bmVal, en: enVal, isCorrect: false });
+        }
+      }
+
+      let shuffled = fisherYatesShuffle(pool);
+
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currIdx = shuffled.findIndex(o => o.isCorrect);
+        if (currIdx === forbiddenIdx && shuffled.length > 1) {
+          const swapIdx = safeIndex(currIdx + 1, shuffled.length);
+          [shuffled[currIdx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currIdx]];
+        }
+      }
+
+      const finalCorrectIdx = shuffled.findIndex(o => o.isCorrect);
+      prevCorrectPositions.push(finalCorrectIdx);
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ INITIALIZATION & RENDERING
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+
+      score = 0;
+      currentIdx = 0;
+      answersHistory = [];
+      prevCorrectPositions = [];
+      sessionStartTime = Date.now();
+
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority));
+        orderedPool = [...hardCards, ...normCards].slice(0, 20);
+        orderedPool = fisherYatesShuffle(orderedPool);
+      } else {
+        orderedPool = fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      }
+
+      sessionDeck = orderedPool.map(card => ({
+        ...card,
+        options: buildUniqueOptions(card)
+      }));
+
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.remove('hidden');
+      if (resSec) resSec.classList.add('hidden');
+
+      updateStaticUIText();
+      renderProgressStrip();
+      renderQuestion();
+    }
+
+    function switchMode(mode) {
+      if (currentMode === mode) return;
+      clearChallengeTimer();
+      clearAllModalTimers();
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm';
+      localStorage.setItem('ds_lang', currentLang);
+      updateStaticUIText();
+
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec && !quizSec.classList.contains('hidden')) {
+        renderQuestion(true);
+      } else {
+        renderResultScreen();
+      }
+      const notesModal = document.getElementById('notesModal');
+      if (notesModal && !notesModal.classList.contains('hidden')) {
+        renderNotesContent();
+      }
+      const corrModal = document.getElementById('correctionModal');
+      if (corrModal && !corrModal.classList.contains('hidden')) {
+        renderModalStep(true);
+      }
+      if (scratchOpen) {
+        drawScratchTemplateLayer();
+      }
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      const btnBM = document.getElementById('btnLangBM');
+      const btnEN = document.getElementById('btnLangEN');
+      if (btnBM) {
+        btnBM.className = isBM
+          ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+      }
+      if (btnEN) {
+        btnEN.className = !isBM
+          ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+      }
+
+      setText('hdrTitle', isBM
+        ? 'Kuiz Matematik Tahun 2: Ruang (Bentuk 3D & 2D)'
+        : 'Year 2 Maths Quiz: Space (3D & 2D Shapes)');
+      setText('hdrSub', isBM
+        ? 'KSSR Semakan Tahun 2 • Bab 9: Bentuk 3D, Bentangan, Bentuk 2D & Pola'
+        : 'KSSR Revised Year 2 • Chapter 9: 3D Shapes, Nets, 2D Shapes & Patterns');
+
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 2 • KSSR SEMAKAN' : 'YEAR 2 MATHEMATICS • KSSR REVISED');
+      setText('heroHeading', isBM
+        ? 'Jom Belajar Ruang: Bentuk 3D & Bentuk 2D!'
+        : "Let's Learn Space: 3D & 2D Shapes!");
+      setText('heroDesc', isBM
+        ? 'Kenali ciri-ciri bentuk 3D (muka rata, permukaan melengkung, bucu, sisi lurus), bentangan asas, bentuk 2D, dan lengkapkan pola bentuk!'
+        : 'Identify 3D shape properties (flat faces, curved faces, vertices, straight edges), basic nets, 2D shapes, and shape patterns!');
+
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const btnNotes = document.getElementById('btnNotes');
+      const timerBadge = document.getElementById('challengeTimerBadge');
+      const btnP = document.getElementById('btnModePractice');
+      const btnC = document.getElementById('btnModeChallenge');
+
+      if (currentMode === 'practice') {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        if (btnNotes) {
+          btnNotes.disabled = false;
+          btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm';
+          btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes';
+        }
+        if (timerBadge) timerBadge.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (btnNotes) {
+          btnNotes.disabled = true;
+          btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed';
+          btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked';
+        }
+        if (timerBadge) timerBadge.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM
+        ? `⭐ Skor: ${score} / 20 • Soalan ${Math.min(currentIdx + 1, 20)}`
+        : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+
+      setText('scratchTitle', isBM
+        ? '✏️ Kertas Conteng (Lakar & Kira Ciri Bentuk)'
+        : '✏️ Scratchpad (Sketch & Count Shape Features)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen
+        ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad')
+        : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        let cls = 'h-2.5 rounded-full transition-all ';
+        if (ansObj) {
+          cls += ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500';
+        } else if (i === currentIdx) {
+          cls += 'bg-amber-400 ring-2 ring-amber-500';
+        } else {
+          cls += 'bg-emerald-100';
+        }
+        dot.className = cls;
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText();
+      renderProgressStrip();
+
+      setText('qCategoryBadge', content.catName);
+      setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const visBox = document.getElementById('visualContainer');
+      if (visBox) {
+        if (currentMode === 'practice' || card.requiresDiagram) {
+          visBox.innerHTML = card.renderQ(currentLang);
+        } else {
+          visBox.innerHTML = `
+            <div class="py-4 px-5 text-center space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+                🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}
+              </span>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600">
+                ${isBM ? 'Gunakan kertas conteng petak kosong jika perlu.' : 'Use the blank grid scratchpad if needed.'}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">
+            ${letters[idx]}
+          </span>
+          <span>${isBM ? opt.bm : opt.en}</span>
+        `;
+
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!existingAns) {
+          fb.classList.add('hidden');
+          questionStartTime = Date.now();
+          if (currentMode === 'challenge') startChallengeTimer();
+        } else if (preserveAnsweredState) {
+          showFeedbackBanner(existingAns.isCorrect);
+        }
+      }
+
+      if (scratchOpen) {
+        setupTwoLayerScratchpad(!preserveAnsweredState);
+      }
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer();
+      challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge');
+      const txt = document.getElementById('timerText');
+      if (badge) badge.classList.remove('timer-danger');
+      if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && badge) {
+          badge.classList.add('timer-danger');
+        }
+        if (challengeSecondsLeft <= 0) {
+          clearChallengeTimer();
+          handleAnswer(-1);
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      clearChallengeTimer();
+
+      const card = sessionDeck[currentIdx];
+      if (!card) return;
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timeTaken });
+
+      const btns = document.querySelectorAll('#optionsGrid .option-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+
+      updateStaticUIText();
+      renderProgressStrip();
+
+      showFeedbackBanner(isCorrect);
+      if (currentMode === 'practice' && !isCorrect) {
+        openCorrectionModal(currentIdx);
+      }
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[currentIdx];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner');
+      const fbText = document.getElementById('feedbackText');
+      const btnSteps = document.getElementById('btnOpenSteps');
+      const btnNext = document.getElementById('btnNextQ');
+      if (!fb || !fbText || !btnSteps || !btnNext) return;
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbText.textContent = `✅ ${content.correctMsg}`;
+        btnSteps.classList.add('hidden');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? (card.ansBM || card.ans) : (card.ansEN || card.ans);
+        fbText.textContent = isBM
+          ? `❌ Jawapan tepat ialah ${ansStr}.`
+          : `❌ The correct answer is ${ansStr}.`;
+
+        if (currentMode === 'practice') {
+          btnSteps.classList.remove('hidden');
+          btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution';
+        } else {
+          btnSteps.classList.add('hidden');
+        }
+      }
+
+      btnNext.textContent = currentIdx === 19
+        ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆')
+        : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      if (currentIdx < 19) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishSession();
+      }
+    }
+
+    // =========================================================================
+    // 6. FINAL SUMMARY & LOCALSTORAGE TELEMETRY (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: 'bentuk-tahun-2',
+          grade_level: 'Tahun 2',
+          mode: currentMode,
+          score: score,
+          total: 20,
+          duration_seconds: totalSeconds,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {
+        console.warn('Could not save ds_attempts:', e);
+      }
+
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.add('hidden');
+      if (resSec) resSec.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(totalSeconds = 120) {
+      const isBM = currentLang === 'bm';
+      const avgSec = totalSeconds / 20;
+      const isHigh = score >= 16;
+
+      const trophyBox = document.getElementById('trophyContainer');
+      if (trophyBox) {
+        trophyBox.classList.remove('spring-pop');
+        void trophyBox.offsetWidth;
+        trophyBox.classList.add('spring-pop');
+      }
+
+      setText('trophyEmoji', currentMode === 'challenge'
+        ? (isHigh ? '🏆' : '🎖️')
+        : (isHigh ? '🌟' : '👏'));
+
+      const speedBadge = document.getElementById('speedBadge');
+      if (speedBadge) {
+        if (currentMode === 'challenge' && isHigh && avgSec < 15) {
+          speedBadge.classList.remove('hidden');
+          speedBadge.textContent = isBM
+            ? '⚡ Lencana Bonus Laju (< 15s / soalan)'
+            : '⚡ Speed Bonus Badge (< 15s / question)';
+        } else {
+          speedBadge.classList.add('hidden');
+        }
+      }
+
+      setText('resTitle', isBM
+        ? (isHigh ? 'Cemerlang! Anda Pakar Ruang Tahun 2!' : 'Tahniah! Sesi Latihan Selesai!')
+        : (isHigh ? 'Excellent! Year 2 Space & Shapes Master!' : 'Well Done! Practice Session Complete!'));
+
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM
+        ? `Anda menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.`
+        : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect);
+      const revBox = document.getElementById('reviewMistakesBox');
+      const revList = document.getElementById('reviewMistakesList');
+
+      if (revBox && revList) {
+        if (currentMode === 'challenge' && mistakes.length > 0) {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM
+            ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)`
+            : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`);
+          revList.innerHTML = '';
+          mistakes.forEach(m => {
+            const c = sessionDeck[m.qIndex];
+            if (!c) return;
+            const txt = isBM ? c.bm.prompt : c.en.prompt;
+            const ans = isBM ? (c.ansBM || c.ans) : (c.ansEN || c.ans);
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            itemBtn.innerHTML = `
+              <span class="truncate">${isBM ? 'Soalan' : 'Question'} ${m.qIndex + 1}: ${txt}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold shrink-0">${ans} →</span>
+            `;
+            itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+            revList.appendChild(itemBtn);
+          });
+        } else {
+          revBox.classList.add('hidden');
+        }
+      }
+
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share to WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnBackDashEnd', isBM ? '🏫 Kembali ke Lobi Sekolah' : '🏫 Back to School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 2 (Ruang: Bentuk 3D & 2D) di DigiSchool.my dengan skor ${score}/20!`
+        : `Mom/Dad, I just completed Year 2 Maths Quiz (Space: 3D & 2D Shapes) on DigiSchool.my with a score of ${score}/20!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. ZERO-TO-MASTERY 2-METHOD CORRECTION MODAL ENGINE
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalCardObj = sessionDeck[safeIndex(qIdx, sessionDeck.length)];
+      if (!modalCardObj) return;
+      modalMethod = 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+
+      const modal = document.getElementById('correctionModal');
+      if (modal) modal.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const modal = document.getElementById('correctionModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function selectModalMethod(m) {
+      clearAllModalTimers();
+      modalMethod = m;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayAllSteps() {
+      clearAllModalTimers();
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayCurrentStep() {
+      clearAllModalTimers();
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused
+        ? (isBM ? '▶ Sambung' : '▶ Resume')
+        : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      if (!isTypewriterPaused && !typewriterTimer && !autoAdvanceStepTimer) {
+        scheduleAutoNextStep();
+      }
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      const out = document.getElementById('typewriterOutput');
+      if (out) out.textContent = currentFullStepText;
+      scheduleAutoNextStep();
+    }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? modalCardObj.bm : modalCardObj.en;
+      const stepsArr = modalMethod === 1 ? content.m1 : content.m2;
+      if (!stepsArr || stepsArr.length === 0) return;
+
+      if (modalStepIdx >= stepsArr.length) modalStepIdx = stepsArr.length - 1;
+      if (modalStepIdx < 0) modalStepIdx = 0;
+
+      setText('modalErrBadge', isBM
+        ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah'
+        : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused
+        ? (isBM ? '▶ Sambung' : '▶ Resume')
+        : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Teruskan →' : 'Got It, Continue →');
+
+      const t1 = document.getElementById('tabMethod1');
+      const t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        t1.textContent = isBM
+          ? '🎨 Kaedah 1: Sorotan Rajah & Kiraan Ciri'
+          : '🎨 Method 1: Diagram Highlight & Feature Count';
+        t2.textContent = isBM
+          ? '⚡ Kaedah 2: Jadual Ciri / Lipatan & Pola'
+          : '⚡ Method 2: Property Table / Folding & Pattern';
+
+        if (modalMethod === 1) {
+          t1.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition';
+          t2.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+        } else {
+          t1.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+          t2.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition';
+        }
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${
+            idx === modalStepIdx
+              ? 'active'
+              : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
+          }`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.onclick = () => {
+            clearAllModalTimers();
+            modalStepIdx = idx;
+            isTypewriterPaused = false;
+            renderModalStep(false);
+          };
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stage = document.getElementById('modalSvgStage');
+      if (stage) {
+        stage.innerHTML = modalMethod === 1
+          ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang)
+          : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      }
+
+      setText('activeStepTitle', isBM
+        ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}`
+        : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+
+      currentFullStepText = stepsArr[modalStepIdx];
+      const out = document.getElementById('typewriterOutput');
+      if (!out) return;
+
+      if (instantText) {
+        out.textContent = currentFullStepText;
+        return;
+      }
+
+      currentTypedCharIdx = 0;
+      out.innerHTML = `<span class="cursor-blink"></span>`;
+
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          const slice = currentFullStepText.slice(0, currentTypedCharIdx);
+          out.innerHTML = `${slice}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.textContent = currentFullStepText;
+          scheduleAutoNextStep();
+        }
+      }, 24);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? modalCardObj.bm : modalCardObj.en;
+      const stepsArr = modalMethod === 1 ? content.m1 : content.m2;
+      if (stepsArr && modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2500);
+      }
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER RESPONSIVE SCRATCHPAD ENGINE (TEMPLATE + DRAWING CANVAS)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const drawer = document.getElementById('scratchpadDrawer');
+      if (!drawer) return;
+      if (scratchOpen) {
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => setupTwoLayerScratchpad(true));
+      } else {
+        drawer.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+
+    function setPenColor(color, eraser = false) {
+      penColor = color;
+      isEraser = eraser;
+
+      const btnRed = document.getElementById('btnPenRed');
+      const btnBlue = document.getElementById('btnPenBlue');
+      const btnBlack = document.getElementById('btnPenBlack');
+      const btnEr = document.getElementById('btnEraser');
+
+      [btnRed, btnBlue, btnBlack].forEach(b => {
+        if (b) b.classList.remove('ring-2', 'ring-offset-1', 'ring-red-600', 'ring-blue-600', 'ring-slate-900', 'scale-110');
+      });
+      if (btnEr) btnEr.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+
+      if (eraser && btnEr) {
+        btnEr.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      } else if (color === '#dc2626' && btnRed) {
+        btnRed.classList.add('ring-2', 'ring-offset-1', 'ring-red-600', 'scale-110');
+      } else if (color === '#2563eb' && btnBlue) {
+        btnBlue.classList.add('ring-2', 'ring-offset-1', 'ring-blue-600', 'scale-110');
+      } else if (btnBlack) {
+        btnBlack.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+      }
+    }
+
+    function clearScratchpad() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.save();
+      dCtx.setTransform(1, 0, 0, 1, 0, 0);
+      dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      dCtx.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const stage = document.getElementById('scratchStage');
+      const tplCanvas = document.getElementById('templateCanvas');
+      const drawCanvas = document.getElementById('drawCanvas');
+      const drawer = document.getElementById('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+
+      const stageHeight = 300;
+      stage.style.height = `${stageHeight}px`;
+
+      const rect = stage.getBoundingClientRect();
+      const cssW = Math.max(300, Math.floor(rect.width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr;
+      tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr;
+      drawCanvas.height = cssH * dpr;
+
+      const tCtx = tplCanvas.getContext('2d');
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (savedInk) {
+        dCtx.drawImage(savedInk, 0, 0, cssW, cssH);
+      }
+
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const {
+        fill = '#ffffff',
+        stroke = '#64748b',
+        lineWidth = 1.8,
+        dashed = false,
+        text = '',
+        textColor = '#0f172a',
+        font = '800 16px "Quicksand", sans-serif'
+      } = options;
+
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, w, h, 8);
+      } else {
+        ctx.rect(x, y, w, h);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      if (text !== '') {
+        ctx.setLineDash([]);
+        ctx.fillStyle = textColor;
+        ctx.font = font;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(text), x + w / 2, y + h / 2 + 1, Math.max(20, w - 8));
+      }
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas');
+      const stage = document.getElementById('scratchStage');
+      if (!tplCanvas || !stage) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(300, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '300', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Subtle graph background
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, cssH);
+        ctx.stroke();
+      }
+      for (let y = 24; y < cssH; y += 24) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(cssW, y);
+        ctx.stroke();
+      }
+
+      const card = sessionDeck[currentIdx];
+      const isBM = currentLang === 'bm';
+      const hintEl = document.getElementById('scratchHint');
+
+      // CHALLENGE MODE: Blank grid paper only
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate) {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Mod Cabaran: Petak grid kosong sahaja — lakar bentuk atau catat kiraan anda sendiri.'
+            : 'Challenge Mode: Blank grid paper only — sketch shapes or write your own counts neatly.';
+        }
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+      const maxTextW = cssW - 32;
+
+      // TEMPLATE 1: 3D FEATURE TALLY BOXES (ZERO LEAK)
+      if (tpl.type === '3d_count') {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Templat Ciri 3D: Catat atau kira muka rata, permukaan melengkung, bucu dan sisi lurus dalam kotak kosong.'
+            : '3D Features Template: Tally flat faces, curved faces, vertices, and straight edges in the empty boxes.';
+        }
+        const cols = 4;
+        const gap = 8;
+        const boxW = Math.floor((cssW - 40 - (cols - 1) * gap) / cols);
+        const labels = isBM
+          ? ['Muka Rata', 'Melengkung', 'Bucu', 'Sisi Lurus']
+          : ['Flat Faces', 'Curved', 'Vertices', 'Edges'];
+
+        for (let i = 0; i < cols; i++) {
+          const bx = 20 + i * (boxW + gap);
+          ctx.save();
+          ctx.fillStyle = '#065f46';
+          ctx.font = '800 11px "Quicksand", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(labels[i], bx + boxW / 2, 26, boxW);
+          ctx.restore();
+          drawBoxCell(ctx, bx, 36, boxW, 56, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 1.8 });
+        }
+
+        drawBoxCell(ctx, 20, 112, cssW - 40, 162, { fill: '#ffffff', stroke: '#94a3b8', dashed: true });
+        ctx.save();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 11.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBM ? 'Ruang Lakar Bentuk 3D' : '3D Shape Sketch Space', cssW / 2, 134, maxTextW);
+        ctx.restore();
+        return;
+      }
+
+      // TEMPLATE 2: NET ANALYSIS CHECKLIST (ZERO LEAK)
+      if (tpl.type === 'net') {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Templat Bentangan: Semak bilangan muka dan bentuk setiap muka di bawah sebelum memilih bentuk 3D.'
+            : 'Net Template: Note the number of faces and the shape of each face below before choosing the 3D shape.';
+        }
+        const halfW = Math.floor((cssW - 52) / 2);
+        ctx.save();
+        ctx.fillStyle = '#065f46';
+        ctx.font = '800 11.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isBM ? 'Bilangan Muka:' : 'Number of Faces:', 20, 26, halfW);
+        ctx.fillText(isBM ? 'Bentuk Muka (Bulatan / Segi 3 / Segi 4):' : 'Face Shapes (Circle / Tri / Rect):', 32 + halfW, 26, halfW);
+        ctx.restore();
+
+        drawBoxCell(ctx, 20, 36, halfW, 52, { fill: '#ffffff', stroke: '#475569' });
+        drawBoxCell(ctx, 32 + halfW, 36, halfW, 52, { fill: '#ffffff', stroke: '#475569' });
+
+        drawBoxCell(ctx, 20, 108, cssW - 40, 166, { fill: '#f8fafc', stroke: '#6ee7b7', dashed: true });
+        ctx.save();
+        ctx.fillStyle = '#047857';
+        ctx.font = '700 11.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBM ? 'Ruang Lakar Lipatan Bentangan' : 'Net Folding Sketch Space', cssW / 2, 130, maxTextW);
+        ctx.restore();
+        return;
+      }
+
+      // TEMPLATE 3: 2D SHAPE COUNT & DOT GRID
+      if (tpl.type === '2d_count') {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Templat Bentuk 2D: Kira sisi lurus, sisi melengkung dan bucu, atau lakar bentuk di atas grid bertitik.'
+            : '2D Shapes Template: Count straight sides, curved sides, and vertices, or sketch on the dot grid.';
+        }
+        const cols = 3;
+        const gap = 10;
+        const boxW = Math.floor((cssW - 40 - (cols - 1) * gap) / cols);
+        const labels = isBM ? ['Sisi Lurus', 'Melengkung', 'Bucu'] : ['Straight Sides', 'Curved', 'Vertices'];
+        for (let i = 0; i < cols; i++) {
+          const bx = 20 + i * (boxW + gap);
+          ctx.save();
+          ctx.fillStyle = '#065f46';
+          ctx.font = '800 11.5px "Quicksand", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(labels[i], bx + boxW / 2, 26, boxW);
+          ctx.restore();
+          drawBoxCell(ctx, bx, 36, boxW, 52, { fill: '#ecfdf5', stroke: '#059669' });
+        }
+
+        drawBoxCell(ctx, 20, 106, cssW - 40, 170, { fill: '#ffffff', stroke: '#94a3b8' });
+        ctx.save();
+        ctx.fillStyle = '#94a3b8';
+        for (let gx = 40; gx < cssW - 30; gx += 22) {
+          for (let gy = 124; gy < 266; gy += 22) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+        return;
+      }
+
+      // TEMPLATE 4: PATTERN GROUPING BOXES (ZERO LEAK)
+      if (hintEl) {
+        hintEl.textContent = isBM
+          ? 'Templat Pola: Tulis kod huruf (A, B, C...) dalam kotak di bawah untuk mencari kumpulan yang berulang.'
+          : 'Pattern Template: Write letter codes (A, B, C...) in the boxes below to find the repeating group.';
+      }
+      const slots = 6;
+      const gap = 8;
+      const slotW = Math.floor((cssW - 40 - (slots - 1) * gap) / slots);
+      for (let i = 0; i < slots; i++) {
+        drawBoxCell(ctx, 20 + i * (slotW + gap), 32, slotW, 60, { fill: '#fffbeb', stroke: '#f59e0b', dashed: true });
+      }
+      drawBoxCell(ctx, 20, 112, cssW - 40, 162, { fill: '#ffffff', stroke: '#6ee7b7', dashed: true });
+      ctx.save();
+      ctx.fillStyle = '#047857';
+      ctx.font = '700 11.5px "Quicksand", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(isBM ? 'Ruang Lakar Kumpulan Pola Berulang' : 'Repeating Pattern Sketch Space', cssW / 2, 134, maxTextW);
+      ctx.restore();
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+
+      function getCoords(e) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const touch = e.touches && e.touches[0] ? e.touches[0] : null;
+        const clientX = touch ? touch.clientX : e.clientX;
+        const clientY = touch ? touch.clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startPos(e) {
+        isDrawing = true;
+        const pos = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function movePos(e) {
+        if (!isDrawing) return;
+        const pos = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = penColor;
+        }
+
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function endPos() {
+        isDrawing = false;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      drawCanvas.addEventListener('mousedown', startPos);
+      drawCanvas.addEventListener('mousemove', movePos);
+      window.addEventListener('mouseup', endPos);
+
+      drawCanvas.addEventListener('touchstart', startPos, { passive: false });
+      drawCanvas.addEventListener('touchmove', movePos, { passive: false });
+      drawCanvas.addEventListener('touchend', endPos);
+
+      window.addEventListener('resize', () => {
+        if (scratchOpen) {
+          setupTwoLayerScratchpad(false);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL (3D, NETS, 2D & PATTERNS)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentMode === 'challenge') return;
+      renderNotesContent();
+      const modal = document.getElementById('notesModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const modal = document.getElementById('notesModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesHeaderBadge', isBM
+        ? '📖 Nota Konsep Bergambar: Ruang (Bentuk 3D & 2D)'
+        : '📖 Illustrated Concept Notes: Space (3D & 2D Shapes)');
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+
+      const body = document.getElementById('notesCardsBody');
+      if (!body) return;
+
+      body.innerHTML = `
+        <!-- YEAR 2 GEOMETRY WARNING & SUMMARY BANNER -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">
+            ${isBM ? '📌 Ringkasan Pantas Ciri Bentuk 3D (Silibus Tahun 2)' : '📌 Year 2 Quick Summary of 3D Shape Properties'}
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <div class="bg-white border border-emerald-200 rounded-xl p-2.5">
+              <p class="font-extrabold text-emerald-900">${isBM ? 'Kubus / Kuboid' : 'Cube / Cuboid'}</p>
+              <p class="font-semibold text-slate-700">${isBM ? '6 rata • 8 bucu • 12 sisi lurus' : '6 flat • 8 vert. • 12 edges'}</p>
+            </div>
+            <div class="bg-white border border-sky-200 rounded-xl p-2.5">
+              <p class="font-extrabold text-sky-900">${isBM ? 'Piramid' : 'Pyramid'}</p>
+              <p class="font-semibold text-slate-700">${isBM ? '5 rata • 5 bucu • 8 sisi lurus' : '5 flat • 5 vert. • 8 edges'}</p>
+            </div>
+            <div class="bg-white border border-amber-200 rounded-xl p-2.5 col-span-2 sm:col-span-1">
+              <p class="font-extrabold text-amber-900">${isBM ? 'Kon & Silinder' : 'Cone & Cylinder'}</p>
+              <p class="font-semibold text-slate-700">${isBM ? 'Kon: 1 rata, 1 lengkung, 1 bucu • Silinder: 2 rata, 1 lengkung' : 'Cone: 1 flat, 1 curved, 1 vert. • Cyl: 2 flat, 1 curved'}</p>
+            </div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            ⚠️ <strong>${isBM ? 'AMARAN PENTING:' : 'IMPORTANT WARNING:'}</strong>
+            <strong>${isBM
+              ? 'Dalam silibus Tahun 2, Kon dan Silinder mempunyai 0 sisi lurus (tepinya melengkung, bukan garis lurus)!'
+              : 'In Year 2 syllabus, Cones and Cylinders have 0 straight edges (their rims are curved, not straight)!'}</strong>
+          </div>
+        </div>
+
+        <!-- CARD 1: 3D SHAPES & WORKED COUNTING EXAMPLE -->
+        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-emerald-950">
+            ${isBM ? '1. Mengira Ciri Bentuk 3D (Muka, Bucu & Sisi Lurus)' : '1. Counting 3D Shape Features (Faces, Vertices & Edges)'}
+          </h3>
+          <svg viewBox="0 0 440 155" class="w-full max-w-lg mx-auto">
+            <rect x="12" y="6" width="416" height="142" rx="14" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5" />
+            ${svg3DShapeArtwork('cube', 85, 62, 0.9, 'faces')}
+            <text x="85" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${isBM ? 'Kubus' : 'Cube'}</text>
+            ${svg3DShapeArtwork('pyramid', 220, 62, 0.9, 'vertices')}
+            <text x="220" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">${isBM ? 'Piramid' : 'Pyramid'}</text>
+            ${svg3DShapeArtwork('cylinder', 355, 62, 0.9, 'curved')}
+            <text x="355" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? 'Silinder' : 'Cylinder'}</text>
+            <rect x="28" y="118" width="384" height="22" rx="11" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.2" />
+            <text x="220" y="133" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">
+              ${isBM ? 'Contoh Piramid: 1 tapak + 4 muka segi tiga = 5 muka rata  •  4 + 4 = 8 sisi lurus' : 'Pyramid Example: 1 base + 4 triangles = 5 flat faces  •  4 + 4 = 8 straight edges'}
+            </text>
+          </svg>
+          <div class="bg-white border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 space-y-1.5 leading-relaxed">
+            <p class="font-extrabold text-emerald-900">
+              ${isBM ? '📝 Contoh Kiraan Langkah Demi Langkah (Piramid):' : '📝 Step-by-Step Counting Example (Pyramid):'}
+            </p>
+            <p>${isBM
+              ? '<strong>Langkah 1 (Muka Rata):</strong> 1 tapak segi empat sama + 4 sisi segi tiga = <strong>5 muka rata</strong>.<br><strong>Langkah 2 (Bucu):</strong> 4 penjuru di tapak + 1 puncak di atas = <strong>5 bucu</strong>.<br><strong>Langkah 3 (Sisi Lurus):</strong> 4 garisan tapak + 4 garisan ke puncak = <strong>8 sisi lurus</strong>.'
+              : '<strong>Step 1 (Flat Faces):</strong> 1 square base + 4 triangular sides = <strong>5 flat faces</strong>.<br><strong>Step 2 (Vertices):</strong> 4 base corners + 1 top apex = <strong>5 vertices</strong>.<br><strong>Step 3 (Straight Edges):</strong> 4 base lines + 4 slanted lines = <strong>8 straight edges</strong>.'}</p>
+          </div>
+        </div>
+
+        <!-- CARD 2: NETS OF 3D SHAPES -->
+        <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-sky-950">
+            ${isBM ? '2. Bentangan Asas Bentuk 3D (Nets)' : '2. Basic Nets of 3D Shapes'}
+          </h3>
+          <svg viewBox="0 0 440 155" class="w-full max-w-lg mx-auto">
+            <rect x="12" y="6" width="416" height="142" rx="14" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5" />
+            ${svgNetArtwork('cube', 90, 62, 0.72, '#a7f3d0')}
+            <text x="90" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${isBM ? 'Kubus (6 petak)' : 'Cube (6 squares)'}</text>
+            ${svgNetArtwork('pyramid', 220, 62, 0.72, '#fde68a')}
+            <text x="220" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">${isBM ? 'Piramid (1+4)' : 'Pyramid (1+4)'}</text>
+            ${svgNetArtwork('cylinder', 350, 62, 0.68, '#a5f3fc')}
+            <text x="350" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? 'Silinder (2 bulatan)' : 'Cylinder (2 circles)'}</text>
+            <rect x="28" y="118" width="384" height="22" rx="11" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2" />
+            <text x="220" y="133" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">
+              ${isBM ? 'Bentangan Silinder: 2 bulatan mesti di sisi BERTENTANGAN (atas & bawah)!' : 'Cylinder Net: 2 circles MUST be on OPPOSITE sides (top & bottom)!'}
+            </text>
+          </svg>
+          <p class="bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-amber-950 font-bold leading-relaxed">
+            ⚠️ ${isBM
+              ? '<strong>Tip Semak Bentangan:</strong> Sentiasa <strong>kira bilangan muka</strong> dahulu (contoh: Kubus mesti cukup 6 segi empat sama, bukan 5!) dan pastikan penutup berada di sisi bertentangan.'
+              : '<strong>Net Checking Tip:</strong> Always <strong>count the faces</strong> first (e.g., a Cube must have 6 squares, not 5!) and verify end caps sit on opposite sides.'}
+          </p>
+        </div>
+
+        <!-- CARD 3: 2D SHAPES & PATTERNS -->
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-amber-950">
+            ${isBM ? '3. Bentuk 2D & Pola Bentuk Berulang' : '3. 2D Shapes & Repeating Shape Patterns'}
+          </h3>
+          <svg viewBox="0 0 440 155" class="w-full max-w-lg mx-auto">
+            <rect x="12" y="6" width="416" height="142" rx="14" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5" />
+            ${svg2DShapeArtwork('square', 72, 54, 0.72, 'none')}
+            <text x="72" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">${isBM ? '4 sisi sama' : '4 equal sides'}</text>
+            ${svg2DShapeArtwork('rectangle', 176, 54, 0.68, 'none')}
+            <text x="176" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">${isBM ? 'Bertentangan sama' : 'Opposite equal'}</text>
+            ${svg2DShapeArtwork('triangle', 278, 54, 0.72, 'none')}
+            <text x="278" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be185d">${isBM ? '3 sisi, 3 bucu' : '3 sides, 3 vert.'}</text>
+            ${svg2DShapeArtwork('circle', 372, 54, 0.72, 'none')}
+            <text x="372" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">${isBM ? '1 lengkung, 0 bucu' : '1 curve, 0 vert.'}</text>
+            <rect x="28" y="114" width="384" height="24" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+            <text x="220" y="130" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">
+              ${isBM ? 'Pola Bentuk: Kumpulkan mengikut unit berulang (A-B atau A-B-C) sebelum mengisi [ ? ]' : 'Shape Pattern: Group into repeating units (A-B or A-B-C) before filling [ ? ]'}
+            </text>
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+            ${isBM
+              ? '• <strong>Surihan 3D → 2D:</strong> Tapak silinder menghasilkan <strong>Bulatan</strong>; muka kubus menghasilkan <strong>Segi empat sama</strong>; muka sisi piramid menghasilkan <strong>Segi tiga</strong>.<br>• <strong>Amaran Pola:</strong> Perhatikan kedua-dua <strong>bentuk dan saiz</strong> (contoh: bulatan besar vs bulatan kecil) sebelum memilih jawapan.'
+              : '• <strong>Tracing 3D → 2D:</strong> A cylinder base traces a <strong>Circle</strong>; a cube face traces a <strong>Square</strong>; a pyramid side face traces a <strong>Triangle</strong>.<br>• <strong>Pattern Warning:</strong> Check both <strong>shape and size</strong> (e.g. big vs small circle) before choosing.'}
+          </p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. SAFE DOMCONTENTLOADED BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindCanvasEvents();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

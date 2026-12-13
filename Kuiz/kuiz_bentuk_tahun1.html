@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 1: Bentuk 3D &amp; 2D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #f0f9ff; background-image: radial-gradient(#7dd3fc 2.2px, transparent 2.2px); background-size: 24px 24px; color: #0f172a; min-height: 100vh; }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 3px solid #bae6fd; }
+    .gold-pill { background: #fef9c3; border: 2px solid #f59e0b; color: #854d0e; font-weight: 800; border-radius: 9999px; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25); }
+    .hero-card { background: #e0f2fe; border: 2px solid #7dd3fc; border-radius: 24px; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08); }
+    .quiz-card { background: #ffffff; border: 2px solid #bae6fd; border-radius: 24px; box-shadow: 0 10px 28px rgba(12, 74, 110, 0.08); }
+    .option-btn { transition: all 0.16s ease; border: 2.5px solid #e2e8f0; background: #ffffff; border-radius: 18px; }
+    .option-btn:hover:not(:disabled) { border-color: #0284c7; background: #f0f9ff; transform: translateY(-2px); }
+    .option-btn.correct { border-color: #059669 !important; background: #d1fae5 !important; color: #064e3b !important; }
+    .option-btn.wrong { border-color: #e11d48 !important; background: #ffe4e6 !important; color: #881337 !important; }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active { background: #0284c7; color: #ffffff; border-color: #0369a1; transform: scale(1.04); box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3); }
+    .cursor-blink { display: inline-block; width: 2.5px; height: 1.1em; background-color: #0284c7; margin-left: 3px; vertical-align: middle; animation: blink 0.85s infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 80% { transform: scale(0.95); } 100% { transform: scale(1); opacity: 1; } }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed { 0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; } 50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; } }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); } }
+    .scratch-stage { position: relative; width: 100%; height: 295px; background: #ffffff; border-radius: 18px; border: 2px dashed #38bdf8; overflow: hidden; }
+    .scratch-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold flex items-center justify-center text-lg border border-sky-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <polyline points="4 7.5 12 12 20 7.5" />
+            <line x1="12" y1="12" x2="12" y2="21" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-sky-950 leading-tight">Kuiz Matematik Tahun 1: Ruang (3D &amp; 2D)</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-sky-700 leading-snug">KSSR Semakan Tahun 1 • Bab 7: Bentuk 3D, Bentuk 2D &amp; Pola Bentuk</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-sky-100 p-1 border border-sky-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-sky-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 1 • KSSR SEMAKAN</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-sky-950 mb-1">Jom Teroka Bentuk 3D, 2D &amp; Pola!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-sky-900/90 font-medium leading-relaxed mb-4">
+        Kenali bentuk 3D (kubus, kuboid, piramid, kon, silinder, sfera), bentuk 2D (segi empat sama, segi empat tepat, segi tiga, bulatan) dan pola bentuk!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-sky-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-sky-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-sky-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-sky-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">Bentuk 3D &amp; 2D</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-sky-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+
+      <h3 id="qPromptText" class="font-kids text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Memuatkan soalan...</h3>
+
+      <div id="visualContainer" class="bg-sky-50/70 border-2 border-sky-100 rounded-2xl p-3 sm:p-4 flex items-center justify-center min-h-[155px]"></div>
+
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="fbIcon" class="text-2xl">🎉</span>
+          <div>
+            <p id="fbTitle" class="font-extrabold text-sm sm:text-base"></p>
+            <p id="fbSub" class="text-xs sm:text-sm font-medium"></p>
+          </div>
+        </div>
+        <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-sm transition ml-auto">Seterusnya →</button>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-sky-950">✏️ Kertas Conteng (Lakar Bentuk &amp; Pola)</span>
+            <span id="scratchModeHint" class="scratch-hint-wrap text-[11px] font-bold text-sky-700 bg-white px-2.5 py-0.5 rounded-full border border-sky-200">Templat Bentuk</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="penBlue" onclick="setScratchTool('pen', '#0284c7')" class="w-7 h-7 rounded-full bg-sky-600 border-2 border-slate-900 shadow-sm" title="Biru"></button>
+            <button type="button" id="penRed" onclick="setScratchTool('pen', '#e11d48')" class="w-7 h-7 rounded-full bg-rose-600 border-2 border-white shadow-sm" title="Merah"></button>
+            <button type="button" id="penDark" onclick="setScratchTool('pen', '#0f172a')" class="w-7 h-7 rounded-full bg-slate-900 border-2 border-white shadow-sm" title="Hitam"></button>
+            <button type="button" id="btnEraser" onclick="setScratchTool('eraser')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearDrawCanvas()" class="px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-xs font-bold text-rose-800 hover:bg-rose-200">Padam Contengan</button>
+          </div>
+        </div>
+        <div id="scratchStage" class="scratch-stage">
+          <canvas id="templateCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-6">
+      <div id="trophyPop" class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-amber-100 border-4 border-amber-400 text-5xl shadow-md">🏆</div>
+      <div>
+        <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-sky-950">Tahniah! Sesi Tamat!</h2>
+        <p id="resSub" class="text-sm sm:text-base text-slate-600 font-semibold mt-1"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+          <p id="lblResScore" class="text-xs font-bold text-sky-700 uppercase">Skor Akhir</p>
+          <p id="resScoreVal" class="font-kids text-3xl font-bold text-sky-950 mt-1">0 / 20</p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+          <p id="lblResTime" class="text-xs font-bold text-amber-700 uppercase">Masa Diambil</p>
+          <p id="resTimeVal" class="font-kids text-3xl font-bold text-amber-900 mt-1">0s</p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+          <p id="lblResBonus" class="text-xs font-bold text-emerald-700 uppercase">Status Lencana</p>
+          <p id="resBonusVal" class="font-kids text-base sm:text-lg font-bold text-emerald-900 mt-2">🌟 Hebat!</p>
+        </div>
+      </div>
+
+      <div id="mistakesReviewBox" class="hidden text-left max-w-2xl mx-auto bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 id="lblMistakesTitle" class="font-kids text-base sm:text-lg font-bold text-rose-900">📋 Semak Kesilapan</h3>
+        <div id="mistakesList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-md transition">↻ Main Semula</button>
+        <button type="button" id="btnSwitchOtherMode" onclick="switchMode(currentMode === 'practice' ? 'challenge' : 'practice')" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-md transition">🔥 Cuba Mod Cabaran</button>
+        <a href="../dashboard.html" id="btnBackDash" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm border border-slate-300 transition">🏠 Lobi Utama</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl border-4 border-sky-300 shadow-2xl max-w-2xl w-full p-4 sm:p-6 my-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold mb-1">💡 Mari Betulkan Bersama</span>
+          <h3 id="modalTitle" class="font-kids text-lg sm:text-xl font-bold text-sky-950">Panduan 2 Kaedah</h3>
+        </div>
+        <button type="button" onclick="closeCorrectionModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(0)" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white border-sky-700">Kaedah 1: Ciri Bentuk</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(1)" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-50 text-sky-900 border-sky-200">Kaedah 2: Objek / Pola</button>
+      </div>
+
+      <div id="modalSvgBox" class="bg-sky-50 border-2 border-sky-100 rounded-2xl p-3 flex items-center justify-center min-h-[160px]"></div>
+
+      <div class="grid grid-cols-4 gap-1.5" id="modalStepPills">
+        <button type="button" onclick="jumpToModalStep(0)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 1</button>
+        <button type="button" onclick="jumpToModalStep(1)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 2</button>
+        <button type="button" onclick="jumpToModalStep(2)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 3</button>
+        <button type="button" onclick="jumpToModalStep(3)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 4</button>
+      </div>
+
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 sm:p-4 min-h-[78px]">
+        <p id="modalTypewriterText" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="btnPauseResume" onclick="togglePauseModal()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-xs">⏸ Jeda</button>
+          <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 font-extrabold text-xs">↻ Ulang Langkah</button>
+          <button type="button" id="btnSkipText" onclick="skipCurrentStepText()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-extrabold text-xs">⏭ Langkau Teks</button>
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-900 font-extrabold text-xs">↻ Ulang Animasi</button>
+        </div>
+        <button type="button" id="btnModalNext" onclick="closeAndNext()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-sm ml-auto">Faham &amp; Teruskan →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl border-4 border-amber-300 shadow-2xl max-w-3xl w-full p-4 sm:p-6 my-auto space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="notesTitle" class="font-kids text-lg sm:text-2xl font-bold text-sky-950">📖 Nota Konsep: Ruang (3D &amp; 2D) Tahun 1</h3>
+        <button type="button" onclick="closeNotesModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center">✕</button>
+      </div>
+      <div id="notesBody" class="space-y-4 max-h-[72vh] overflow-y-auto pr-1"></div>
+      <div class="text-right">
+        <button type="button" id="btnCloseNotes" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm">Tutup Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let sessionStartTime = Date.now();
+    let questionStartTime = Date.now();
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+
+    let scratchOpen = false;
+    let scratchTool = 'pen';
+    let scratchColor = '#0284c7';
+    let isDrawing = false;
+
+    let activeWrongCard = null;
+    let modalMethodIdx = 0;
+    let modalStepIdx = 0;
+    let modalPaused = false;
+    let typewriterTimer = null;
+    let autoAdvanceTimer = null;
+    let charIndex = 0;
+    let currentStepFullText = '';
+
+    function setText(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+    function safeIndex(i, len) { return len > 0 ? ((i % len) + len) % len : 0; }
+    function fisherYatesShuffle(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
+    }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+    function clearAllModalTimers() {
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+    }
+
+    function shapeGlyph(type, cx, cy, col = '#0284c7', hiCorners = false) {
+      if (type === 'kubus') {
+        return `<g>
+          <rect x="${cx - 28}" y="${cy - 18}" width="42" height="42" fill="#bae6fd" stroke="#0369a1" stroke-width="2" />
+          <polygon points="${cx - 28},${cy - 18} ${cx - 12},${cy - 34} ${cx + 30},${cy - 34} ${cx + 14},${cy - 18}" fill="#7dd3fc" stroke="#0369a1" stroke-width="2" />
+          <polygon points="${cx + 14},${cy - 18} ${cx + 30},${cy - 34} ${cx + 30},${cy + 8} ${cx + 14},${cy + 24}" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />
+        </g>`;
+      }
+      if (type === 'kuboid') {
+        return `<g>
+          <rect x="${cx - 44}" y="${cy - 16}" width="68" height="36" fill="#bae6fd" stroke="#0369a1" stroke-width="2" />
+          <polygon points="${cx - 44},${cy - 16} ${cx - 28},${cy - 32} ${cx + 40},${cy - 32} ${cx + 24},${cy - 16}" fill="#7dd3fc" stroke="#0369a1" stroke-width="2" />
+          <polygon points="${cx + 24},${cy - 16} ${cx + 40},${cy - 32} ${cx + 40},${cy + 4} ${cx + 24},${cy + 20}" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />
+        </g>`;
+      }
+      if (type === 'piramid') {
+        return `<g>
+          <polygon points="${cx},${cy - 36} ${cx - 32},${cy + 22} ${cx + 12},${cy + 26}" fill="#fde047" stroke="#b45309" stroke-width="2" />
+          <polygon points="${cx},${cy - 36} ${cx + 12},${cy + 26} ${cx + 36},${cy + 8}" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+        </g>`;
+      }
+      if (type === 'kon') {
+        return `<g>
+          <polygon points="${cx},${cy - 36} ${cx - 28},${cy + 16} ${cx + 28},${cy + 16}" fill="#fca5a5" stroke="#b91c1c" stroke-width="2" />
+          <ellipse cx="${cx}" cy="${cy + 16}" rx="28" ry="10" fill="#ef4444" stroke="#b91c1c" stroke-width="2" />
+        </g>`;
+      }
+      if (type === 'silinder') {
+        return `<g>
+          <rect x="${cx - 26}" y="${cy - 22}" width="52" height="44" fill="#86efac" stroke="#15803d" stroke-width="2" />
+          <ellipse cx="${cx}" cy="${cy + 22}" rx="26" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2" />
+          <ellipse cx="${cx}" cy="${cy - 22}" rx="26" ry="9" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+        </g>`;
+      }
+      if (type === 'sfera') {
+        return `<g>
+          <circle cx="${cx}" cy="${cy}" r="32" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2.2" />
+          <ellipse cx="${cx}" cy="${cy}" rx="32" ry="10" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="4,3" />
+          <circle cx="${cx - 10}" cy="${cy - 10}" r="6" fill="#ede9fe" opacity="0.7" />
+        </g>`;
+      }
+      if (type === 'square') {
+        const pts = [[cx - 28, cy - 28], [cx + 28, cy - 28], [cx + 28, cy + 28], [cx - 28, cy + 28]];
+        return `<g><rect x="${cx - 28}" y="${cy - 28}" width="56" height="56" fill="${col}" stroke="#0f172a" stroke-width="2.4" />
+          ${hiCorners ? pts.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="5" fill="#f59e0b" />`).join('') : ''}</g>`;
+      }
+      if (type === 'rect') {
+        const pts = [[cx - 42, cy - 22], [cx + 42, cy - 22], [cx + 42, cy + 22], [cx - 42, cy + 22]];
+        return `<g><rect x="${cx - 42}" y="${cy - 22}" width="84" height="44" fill="${col}" stroke="#0f172a" stroke-width="2.4" />
+          ${hiCorners ? pts.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="5" fill="#f59e0b" />`).join('') : ''}</g>`;
+      }
+      if (type === 'tri') {
+        const pts = [[cx, cy - 30], [cx - 32, cy + 26], [cx + 32, cy + 26]];
+        return `<g><polygon points="${cx},${cy - 30} ${cx - 32},${cy + 26} ${cx + 32},${cy + 26}" fill="${col}" stroke="#0f172a" stroke-width="2.4" />
+          ${hiCorners ? pts.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="5" fill="#f59e0b" />`).join('') : ''}</g>`;
+      }
+      return `<g><circle cx="${cx}" cy="${cy}" r="30" fill="${col}" stroke="#0f172a" stroke-width="2.4" /></g>`;
+    }
+
+    function svgSingleShape(type, lang, hi = false, capOverride = '') {
+      const isBM = lang === 'bm';
+      const cap = capOverride || (isBM ? 'Perhatikan muka, sisi dan bucu bentuk ini' : 'Observe the faces, sides and corners of this shape');
+      return `<svg viewBox="0 0 440 150" class="w-full max-w-md h-auto">
+        <rect x="130" y="14" width="180" height="102" rx="18" fill="#ffffff" stroke="#7dd3fc" stroke-width="2" />
+        ${shapeGlyph(type, 220, 66, '#38bdf8', hi)}
+        <text x="220" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${cap}</text>
+      </svg>`;
+    }
+
+    function svgPatternRow(seq, lang, revealAnswer = '', step = -1) {
+      const isBM = lang === 'bm';
+      const total = seq.length + 1;
+      const spacing = Math.min(72, 390 / total);
+      const startX = 220 - ((total - 1) * spacing) / 2;
+      let items = '';
+      seq.forEach((s, idx) => {
+        const cx = startX + idx * spacing;
+        const smallTransform = `translate(${cx}, 64) scale(0.55) translate(${-cx}, -64)`;
+        items += `<g transform="${smallTransform}">${shapeGlyph(s.t, cx, 64, s.c || '#38bdf8', false)}</g>`;
+      });
+      const qx = startX + seq.length * spacing;
+      items += `<rect x="${qx - 22}" y="42" width="44" height="44" rx="10" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3" />
+        <text x="${qx}" y="71" text-anchor="middle" font-size="${step >= 3 && revealAnswer ? 12 : 20}" font-weight="800" fill="#b45309">${step >= 3 && revealAnswer ? revealAnswer : '?'}</text>`;
+      return `<svg viewBox="0 0 440 140" class="w-full max-w-md h-auto">
+        ${items}
+        <text x="220" y="124" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">${isBM ? 'Perhatikan urutan bentuk yang berulang' : 'Look at the repeating shape sequence'}</text>
+      </svg>`;
+    }
+
+    function createCardDeck() {
+      const cards = [];
+
+      // 1-6: Identify 6 Year 1 3D shapes
+      const shapes3D = [
+        { t: 'kubus', bm: 'Kubus', en: 'Cube', descBM: '6 muka rata berbentuk segi empat sama.', descEN: '6 flat square faces.', objBM: 'dadu atau kotak hadiah sama sisi', objEN: 'a dice or square box' },
+        { t: 'kuboid', bm: 'Kuboid', en: 'Cuboid', descBM: '6 muka rata dengan sisi segi empat tepat.', descEN: '6 flat faces with rectangular sides.', objBM: 'kotak tisu atau pemadam papan hitam', objEN: 'a tissue box or chalkboard eraser' },
+        { t: 'piramid', bm: 'Piramid', en: 'Pyramid', descBM: '4 muka segi tiga bertemu di puncak dan 1 tapak rata.', descEN: '4 triangular faces meeting at the top and 1 flat base.', objBM: 'bumbung khemah atau piramid Mesir', objEN: 'a tent roof or Egyptian pyramid' },
+        { t: 'kon', bm: 'Kon', en: 'Cone', descBM: '1 permukaan melengkung, 1 puncak tajam dan 1 muka bulatan rata.', descEN: '1 curved surface, 1 sharp point, and 1 flat circle base.', objBM: 'topi parti atau kon ais krim', objEN: 'a party hat or ice cream cone' },
+        { t: 'silinder', bm: 'Silinder', en: 'Cylinder', descBM: '1 permukaan melengkung dan 2 muka bulatan rata (atas & bawah).', descEN: '1 curved surface and 2 flat circular faces (top & bottom).', objBM: 'tin minuman atau bateri', objEN: 'a drink can or battery' },
+        { t: 'sfera', bm: 'Sfera', en: 'Sphere', descBM: '1 permukaan melengkung sahaja dan tiada bucu.', descEN: 'Only 1 curved surface and zero corners.', objBM: 'bola sepak atau guli', objEN: 'a football or marble' }
+      ];
+      shapes3D.forEach((s, i) => {
+        const wrong = shapes3D.filter(x => x.t !== s.t).slice(0, 3).map(x => ({ bm: x.bm, en: x.en }));
+        cards.push({
+          id: `3d-${i}`, challengePriority: false, requiresDiagram: true,
+          bm: { catName: 'Kenal Bentuk 3D', prompt: 'Apakah nama bentuk 3D ini?' },
+          en: { catName: 'Identify 3D Shape', prompt: 'What is the name of this 3D shape?' },
+          correct: { bm: s.bm, en: s.en },
+          distractors: wrong,
+          renderQ: (lang) => svgSingleShape(s.t, lang, false),
+          methods: [
+            { bmName: 'Kaedah 1: Ciri Permukaan', enName: 'Method 1: Surface Features', stepsBM: ['Langkah 1: Perhati sama ada permukaannya rata atau melengkung.', `Langkah 2: Bentuk ini mempunyai ${s.descBM}`, `Langkah 3: Ciri ini ialah ciri khas bagi ${s.bm}.`, `Langkah 4: Jawapannya ialah ${s.bm}.`], stepsEN: ['Step 1: Check if its surfaces are flat or curved.', `Step 2: This shape has ${s.descEN}`, `Step 3: This matches the properties of a ${s.en}.`, `Step 4: The answer is ${s.en}.`], renderSVG: (step, lang) => svgSingleShape(s.t, lang, true, step >= 3 ? (lang === 'bm' ? s.bm : s.en) : '') },
+            { bmName: 'Kaedah 2: Objek Harian', enName: 'Method 2: Everyday Object', stepsBM: ['Langkah 1: Bayangkan objek sebenar yang kelihatan sama.', `Langkah 2: Bentuk ini sama seperti ${s.objBM}.`, `Langkah 3: Nama matematiknya ialah ${s.bm}.`, `Langkah 4: Pilihan tepat ialah ${s.bm}.`], stepsEN: ['Step 1: Think of a real object with this exact shape.', `Step 2: This looks just like ${s.objEN}.`, `Step 3: Its maths name is ${s.en}.`, `Step 4: Exact choice is ${s.en}.`], renderSVG: (step, lang) => svgSingleShape(s.t, lang, true) }
+          ]
+        });
+      });
+
+      // 7-10: Everyday objects & rolling property (Year 1)
+      const obj3D = [
+        { t: 'sfera', bmQ: 'Sebiji bola sepak berbentuk seperti bentuk 3D apa?', enQ: 'A football has the shape of which 3D shape?', ansBM: 'Sfera', ansEN: 'Sphere', wrong: [['Kubus', 'Cube'], ['Kon', 'Cone'], ['Silinder', 'Cylinder']] },
+        { t: 'silinder', bmQ: 'Tin minuman dan bateri adalah contoh bagi bentuk 3D...', enQ: 'A drink can and a battery are examples of a...', ansBM: 'Silinder', ansEN: 'Cylinder', wrong: [['Kuboid', 'Cuboid'], ['Piramid', 'Pyramid'], ['Sfera', 'Sphere']] },
+        { t: 'kon', bmQ: 'Bentuk 3D manakah mempunyai 1 puncak tajam dan 1 tapak bulat rata seperti topi parti?', enQ: 'Which 3D shape has 1 sharp tip and 1 flat circular base like a party hat?', ansBM: 'Kon', ansEN: 'Cone', wrong: [['Piramid', 'Pyramid'], ['Kubus', 'Cube'], ['Sfera', 'Sphere']] },
+        { t: 'kubus', bmQ: 'Bentuk 3D manakah TIDAK boleh bergolek kerana semua mukanya rata?', enQ: 'Which 3D shape CANNOT roll because all its faces are flat?', ansBM: 'Kubus', ansEN: 'Cube', wrong: [['Sfera', 'Sphere'], ['Silinder', 'Cylinder'], ['Kon', 'Cone']] }
+      ];
+      obj3D.forEach((o, i) => {
+        cards.push({
+          id: `obj-${i}`, challengePriority: i >= 2, requiresDiagram: false,
+          bm: { catName: 'Objek & Sifat 3D', prompt: o.bmQ },
+          en: { catName: '3D Objects & Properties', prompt: o.enQ },
+          correct: { bm: o.ansBM, en: o.ansEN },
+          distractors: o.wrong.map(([bm, en]) => ({ bm, en })),
+          renderQ: (lang) => svgSingleShape(o.t, lang, false),
+          methods: [
+            { bmName: 'Kaedah 1: Ciri Permukaan', enName: 'Method 1: Check Surfaces', stepsBM: ['Langkah 1: Bentuk dengan permukaan melengkung boleh bergolek (sfera, silinder, kon).', 'Langkah 2: Bentuk dengan semua muka rata tidak bergolek (kubus, kuboid, piramid).', `Langkah 3: Mengikut petunjuk soalan, jawapannya ialah ${o.ansBM}.`, `Langkah 4: Tepat! ${o.ansBM}.`], stepsEN: ['Step 1: Shapes with curved surfaces can roll (sphere, cylinder, cone).', 'Step 2: Shapes with all flat faces do not roll (cube, cuboid, pyramid).', `Step 3: Matching the clue gives ${o.ansEN}.`, `Step 4: Exact! ${o.ansEN}.`], renderSVG: (step, lang) => svgSingleShape(o.t, lang, true) },
+            { bmName: 'Kaedah 2: Contoh Nyata', enName: 'Method 2: Real Example', stepsBM: ['Langkah 1: Bayangkan objek harian yang disebut.', 'Langkah 2: Bandingkan bentuknya dengan 6 bentuk asas 3D Tahun 1.', `Langkah 3: Padanan tepat ialah ${o.ansBM}.`, `Langkah 4: Jawapan: ${o.ansBM}.`], stepsEN: ['Step 1: Picture the everyday object mentioned.', 'Step 2: Match it to one of the 6 Year 1 3D shapes.', `Step 3: The matching shape is ${o.ansEN}.`, `Step 4: Answer: ${o.ansEN}.`], renderSVG: (step, lang) => svgSingleShape(o.t, lang, true) }
+          ]
+        });
+      });
+
+      // 11-16: 2D Shapes (Square, Rectangle, Triangle, Circle)
+      const shapes2D = [
+        { t: 'square', bm: 'Segi empat sama', en: 'Square', sides: 4, corners: 4, bmQ: 'Apakah nama bentuk 2D yang mempunyai 4 sisi sama panjang ini?', enQ: 'What is the name of this 2D shape with 4 equal sides?', wrong: [['Segi empat tepat', 'Rectangle'], ['Segi tiga', 'Triangle'], ['Bulatan', 'Circle']] },
+        { t: 'rect', bm: 'Segi empat tepat', en: 'Rectangle', sides: 4, corners: 4, bmQ: 'Apakah nama bentuk 2D yang mempunyai sisi bertentangan sama panjang ini?', enQ: 'What is the name of this 2D shape with opposite sides equal?', wrong: [['Segi empat sama', 'Square'], ['Segi tiga', 'Triangle'], ['Bulatan', 'Circle']] },
+        { t: 'tri', bm: 'Segi tiga', en: 'Triangle', sides: 3, corners: 3, bmQ: 'Apakah nama bentuk 2D yang mempunyai 3 sisi lurus ini?', enQ: 'What is the name of this 2D shape with 3 straight sides?', wrong: [['Segi empat sama', 'Square'], ['Segi empat tepat', 'Rectangle'], ['Bulatan', 'Circle']] },
+        { t: 'circle', bm: 'Bulatan', en: 'Circle', sides: 1, corners: 0, bmQ: 'Apakah nama bentuk 2D yang mempunyai 1 sisi melengkung ini?', enQ: 'What is the name of this 2D shape with 1 curved side?', wrong: [['Segi tiga', 'Triangle'], ['Segi empat sama', 'Square'], ['Segi empat tepat', 'Rectangle']] }
+      ];
+      shapes2D.forEach((s, i) => {
+        cards.push({
+          id: `2d-${i}`, challengePriority: false, requiresDiagram: true,
+          bm: { catName: 'Kenal Bentuk 2D', prompt: s.bmQ },
+          en: { catName: 'Identify 2D Shape', prompt: s.enQ },
+          correct: { bm: s.bm, en: s.en },
+          distractors: s.wrong.map(([bm, en]) => ({ bm, en })),
+          renderQ: (lang) => svgSingleShape(s.t, lang, false),
+          methods: [
+            { bmName: 'Kaedah 1: Kira Sisi & Bucu', enName: 'Method 1: Count Sides & Corners', stepsBM: ['Langkah 1: Perhatikan jenis sisi (lurus atau melengkung).', `Langkah 2: Bentuk ini ada ${s.sides} sisi dan ${s.corners} bucu.`, `Langkah 3: Sifat ini ialah milik ${s.bm}.`, `Langkah 4: Jawapannya ialah ${s.bm}.`], stepsEN: ['Step 1: Look at the sides (straight or curved).', `Step 2: This shape has ${s.sides} side(s) and ${s.corners} corner(s).`, `Step 3: That describes a ${s.en}.`, `Step 4: The answer is ${s.en}.`], renderSVG: (step, lang) => svgSingleShape(s.t, lang, true) },
+            { bmName: 'Kaedah 2: Banding Panjang Sisi', enName: 'Method 2: Side Lengths', stepsBM: ['Langkah 1: Bezakan segi empat sama (semua sisi sama) dengan segi empat tepat (memanjang).', 'Langkah 2: Segi tiga ada 3 sisi; bulatan tiada bucu.', `Langkah 3: Bentuk pada gambar ialah ${s.bm}.`, `Langkah 4: Jawapan tepat ialah ${s.bm}.`], stepsEN: ['Step 1: Tell squares (all sides equal) apart from rectangles (longer sides).', 'Step 2: Triangles have 3 sides; circles have 0 corners.', `Step 3: The pictured shape is ${s.en}.`, `Step 4: Exact answer is ${s.en}.`], renderSVG: (step, lang) => svgSingleShape(s.t, lang, true) }
+          ]
+        });
+      });
+
+      // 2 extra 2D property questions (count corners / sides)
+      cards.push({
+        id: '2d-prop1', challengePriority: true, requiresDiagram: true,
+        bm: { catName: 'Ciri Bentuk 2D', prompt: 'Berapakah bilangan BUCU pada bentuk segi tiga ini?' },
+        en: { catName: '2D Properties', prompt: 'How many CORNERS does this triangle have?' },
+        correct: { bm: '3 bucu', en: '3 corners' },
+        distractors: [{ bm: '4 bucu', en: '4 corners' }, { bm: '2 bucu', en: '2 corners' }, { bm: '0 bucu', en: '0 corners' }],
+        renderQ: (lang) => svgSingleShape('tri', lang, false),
+        methods: [
+          { bmName: 'Kaedah 1: Tandakan Bucu', enName: 'Method 1: Mark Corners', stepsBM: ['Langkah 1: Bucu ialah penjuru tajam tempat dua sisi lurus bertemu.', 'Langkah 2: Tandakan bulatan oren pada setiap penjuru segi tiga.', 'Langkah 3: Bilang: 1, 2, 3 bucu.', 'Langkah 4: Segi tiga ada 3 bucu.'], stepsEN: ['Step 1: A corner is a sharp point where two straight sides meet.', 'Step 2: Mark orange dots on each corner of the triangle.', 'Step 3: Count: 1, 2, 3 corners.', 'Step 4: A triangle has 3 corners.'], renderSVG: (step, lang) => svgSingleShape('tri', lang, true) },
+          { bmName: 'Kaedah 2: Sisi = Bucu', enName: 'Method 2: Sides = Corners', stepsBM: ['Langkah 1: Untuk bentuk bersisi lurus, bilangan bucu sama dengan bilangan sisi.', 'Langkah 2: Segi tiga ada 3 sisi lurus.', 'Langkah 3: Jadi ia juga ada 3 bucu.', 'Langkah 4: Jawapannya ialah 3 bucu.'], stepsEN: ['Step 1: For straight-sided shapes, corners equal sides.', 'Step 2: A triangle has 3 straight sides.', 'Step 3: So it also has 3 corners.', 'Step 4: The answer is 3 corners.'], renderSVG: (step, lang) => svgSingleShape('tri', lang, true) }
+        ]
+      });
+      cards.push({
+        id: '2d-prop2', challengePriority: true, requiresDiagram: true,
+        bm: { catName: 'Ciri Bentuk 2D', prompt: 'Berapakah bilangan BUCU pada bentuk bulatan ini?' },
+        en: { catName: '2D Properties', prompt: 'How many CORNERS does this circle have?' },
+        correct: { bm: '0 bucu', en: '0 corners' },
+        distractors: [{ bm: '1 bucu', en: '1 corner' }, { bm: '2 bucu', en: '2 corners' }, { bm: '4 bucu', en: '4 corners' }],
+        renderQ: (lang) => svgSingleShape('circle', lang, false),
+        methods: [
+          { bmName: 'Kaedah 1: Periksa Penjuru', enName: 'Method 1: Check Points', stepsBM: ['Langkah 1: Bucu hanya terbentuk apabila dua sisi bertemu di penjuru tajam.', 'Langkah 2: Bulatan mempunyai 1 sisi melengkung yang licin.', 'Langkah 3: Tiada penjuru tajam langsung pada bulatan.', 'Langkah 4: Bulatan ada 0 bucu.'], stepsEN: ['Step 1: Corners form where sides meet at a point.', 'Step 2: A circle has 1 smooth curved side.', 'Step 3: There are no sharp points on a circle.', 'Step 4: A circle has 0 corners.'], renderSVG: (step, lang) => svgSingleShape('circle', lang, true) },
+          { bmName: 'Kaedah 2: Banding Bentuk Lain', enName: 'Method 2: Compare Shapes', stepsBM: ['Langkah 1: Segi tiga = 3 bucu, Segi empat = 4 bucu.', 'Langkah 2: Bulatan tidak bersisi lurus.', 'Langkah 3: Maka bilangan bucunya ialah sifar (0).', 'Langkah 4: Jawapan: 0 bucu.'], stepsEN: ['Step 1: Triangle = 3 corners, Square/Rectangle = 4 corners.', 'Step 2: A circle has no straight sides.', 'Step 3: So its corner count is zero (0).', 'Step 4: Answer: 0 corners.'], renderSVG: (step, lang) => svgSingleShape('circle', lang, true) }
+        ]
+      });
+
+      // 17-20: Comparing 2D & 3D properties (HOTS)
+      const cmpSpecs = [
+        { t: 'square', bmQ: 'Bentuk 2D manakah mempunyai 4 sisi lurus dan 4 bucu, serta SEMUA sisinya sama panjang?', enQ: 'Which 2D shape has 4 straight equal sides and 4 corners?', ansBM: 'Segi empat sama', ansEN: 'Square', wrong: [['Segi empat tepat', 'Rectangle'], ['Segi tiga', 'Triangle'], ['Bulatan', 'Circle']] },
+        { t: 'kuboid', bmQ: 'Apakah perbezaan utama antara Kubus dan Kuboid?', enQ: 'What is the main difference between a Cube and a Cuboid?', ansBM: 'Kubus semua muka segi empat sama; Kuboid ada muka segi empat tepat', ansEN: 'Cube has all square faces; Cuboid has rectangular faces', wrong: [['Kubus boleh bergolek; Kuboid tidak', 'Cube can roll; Cuboid cannot'], ['Kuboid tiada bucu langsung', 'Cuboid has zero corners'], ['Kubus berbentuk bulat', 'Cube is round']] },
+        { t: 'sfera', bmQ: 'Bentuk 3D manakah mempunyai 1 permukaan melengkung SAHAJA dan tiada muka rata?', enQ: 'Which 3D shape has ONLY 1 curved surface and NO flat faces?', ansBM: 'Sfera', ansEN: 'Sphere', wrong: [['Silinder', 'Cylinder'], ['Kon', 'Cone'], ['Piramid', 'Pyramid']] },
+        { t: 'rect', bmQ: 'Permukaan sebuah pintu bilik darjah biasanya berbentuk 2D apa?', enQ: 'The flat surface of a classroom door usually has which 2D shape?', ansBM: 'Segi empat tepat', ansEN: 'Rectangle', wrong: [['Segi empat sama', 'Square'], ['Segi tiga', 'Triangle'], ['Bulatan', 'Circle']] }
+      ];
+      cmpSpecs.forEach((c, i) => {
+        cards.push({
+          id: `cmp-${i}`, challengePriority: true, requiresDiagram: false,
+          bm: { catName: 'KBAT Ruang', prompt: c.bmQ },
+          en: { catName: 'Spatial HOTS', prompt: c.enQ },
+          correct: { bm: c.ansBM, en: c.ansEN },
+          distractors: c.wrong.map(([bm, en]) => ({ bm, en })),
+          renderQ: (lang) => svgSingleShape(c.t, lang, false),
+          methods: [
+            { bmName: 'Kaedah 1: Semak Sifat Bentuk', enName: 'Method 1: Check Features', stepsBM: ['Langkah 1: Baca syarat soalan tentang muka rata, sisi, atau bentuk muka.', 'Langkah 2: Bayangkan bentuk 2D/3D yang memenuhi syarat tersebut.', `Langkah 3: Padanan tepat ialah: ${c.ansBM}.`, `Langkah 4: Jawapannya ialah ${c.ansBM}.`], stepsEN: ['Step 1: Read the clue about flat faces, sides, or shape.', 'Step 2: Picture the 2D/3D shape that matches every clue.', `Step 3: Exact match: ${c.ansEN}.`, `Step 4: Answer is ${c.ansEN}.`], renderSVG: (step, lang) => svgSingleShape(c.t, lang, true) },
+            { bmName: 'Kaedah 2: Singkir Pilihan Salah', enName: 'Method 2: Eliminate', stepsBM: ['Langkah 1: Singkirkan bentuk yang jelas bercanggah dengan ciri soalan.', 'Langkah 2: Semak sekali lagi ciri muka dan bucu.', `Langkah 3: Pilihan yang tinggal ialah ${c.ansBM}.`, `Langkah 4: Jawapan tepat ialah ${c.ansBM}.`], stepsEN: ['Step 1: Cross out choices that do not fit the clue.', 'Step 2: Double-check face and corner properties.', `Step 3: The remaining choice is ${c.ansEN}.`, `Step 4: Exact answer is ${c.ansEN}.`], renderSVG: (step, lang) => svgSingleShape(c.t, lang, true) }
+          ]
+        });
+      });
+
+      // 21-26: Shape Patterns (ABAB, AAB, ABC, 3D)
+      const patSpecs = [
+        { seq: [{ t: 'circle', c: '#38bdf8' }, { t: 'tri', c: '#fbbf24' }, { t: 'circle', c: '#38bdf8' }, { t: 'tri', c: '#fbbf24' }, { t: 'circle', c: '#38bdf8' }], ansBM: 'Segi tiga', ansEN: 'Triangle', wrong: [['Bulatan', 'Circle'], ['Segi empat sama', 'Square'], ['Segi empat tepat', 'Rectangle']], unitBM: 'Bulatan → Segi tiga', unitEN: 'Circle → Triangle' },
+        { seq: [{ t: 'square', c: '#34d399' }, { t: 'rect', c: '#f87171' }, { t: 'square', c: '#34d399' }, { t: 'rect', c: '#f87171' }], ansBM: 'Segi empat sama', ansEN: 'Square', wrong: [['Segi empat tepat', 'Rectangle'], ['Segi tiga', 'Triangle'], ['Bulatan', 'Circle']], unitBM: 'Segi empat sama → Segi empat tepat', unitEN: 'Square → Rectangle' },
+        { seq: [{ t: 'tri', c: '#fbbf24' }, { t: 'tri', c: '#fbbf24' }, { t: 'circle', c: '#38bdf8' }, { t: 'tri', c: '#fbbf24' }, { t: 'tri', c: '#fbbf24' }], ansBM: 'Bulatan', ansEN: 'Circle', wrong: [['Segi tiga', 'Triangle'], ['Segi empat sama', 'Square'], ['Segi empat tepat', 'Rectangle']], unitBM: 'Segi tiga → Segi tiga → Bulatan', unitEN: 'Triangle → Triangle → Circle' },
+        { seq: [{ t: 'circle', c: '#38bdf8' }, { t: 'square', c: '#34d399' }, { t: 'tri', c: '#fbbf24' }, { t: 'circle', c: '#38bdf8' }, { t: 'square', c: '#34d399' }], ansBM: 'Segi tiga', ansEN: 'Triangle', wrong: [['Bulatan', 'Circle'], ['Segi empat sama', 'Square'], ['Segi empat tepat', 'Rectangle']], unitBM: 'Bulatan → Segi empat sama → Segi tiga', unitEN: 'Circle → Square → Triangle' },
+        { seq: [{ t: 'kubus' }, { t: 'sfera' }, { t: 'kubus' }, { t: 'sfera' }, { t: 'kubus' }], ansBM: 'Sfera', ansEN: 'Sphere', wrong: [['Kubus', 'Cube'], ['Kon', 'Cone'], ['Piramid', 'Pyramid']], unitBM: 'Kubus → Sfera', unitEN: 'Cube → Sphere' },
+        { seq: [{ t: 'kon' }, { t: 'silinder' }, { t: 'piramid' }, { t: 'kon' }, { t: 'silinder' }], ansBM: 'Piramid', ansEN: 'Pyramid', wrong: [['Kon', 'Cone'], ['Silinder', 'Cylinder'], ['Kubus', 'Cube']], unitBM: 'Kon → Silinder → Piramid', unitEN: 'Cone → Cylinder → Pyramid' }
+      ];
+      patSpecs.forEach((p, i) => {
+        cards.push({
+          id: `pat-${i}`, challengePriority: i >= 2, requiresDiagram: true,
+          bm: { catName: 'Pola Bentuk', prompt: 'Apakah bentuk yang sepatutnya mengisi petak [ ? ] dalam pola ini?' },
+          en: { catName: 'Shape Pattern', prompt: 'Which shape completes the [ ? ] box in this pattern?' },
+          correct: { bm: p.ansBM, en: p.ansEN },
+          distractors: p.wrong.map(([bm, en]) => ({ bm, en })),
+          renderQ: (lang) => svgPatternRow(p.seq, lang, '', -1),
+          methods: [
+            { bmName: 'Kaedah 1: Cari Unit Berulang', enName: 'Method 1: Find Repeating Unit', stepsBM: ['Langkah 1: Kenal pasti kumpulan bentuk yang berulang dari kiri.', `Langkah 2: Kumpulan polanya ialah: ${p.unitBM}.`, 'Langkah 3: Ikut urutan kumpulan berulang hingga petak [ ? ].', `Langkah 4: Bentuk seterusnya ialah ${p.ansBM}.`], stepsEN: ['Step 1: Find the repeating group of shapes from the left.', `Step 2: The repeating unit is: ${p.unitEN}.`, 'Step 3: Follow the repeating unit up to [ ? ].', `Step 4: The next shape is ${p.ansEN}.`], renderSVG: (step, lang) => svgPatternRow(p.seq, lang, lang === 'bm' ? p.ansBM : p.ansEN, step) },
+            { bmName: 'Kaedah 2: Sebut Dengan Kuat', enName: 'Method 2: Say It Aloud', stepsBM: ['Langkah 1: Sebut nama setiap bentuk dari kiri ke kanan mengikut irama.', 'Langkah 2: Dengar bentuk mana yang patut muncul selepas bentuk terakhir.', `Langkah 3: Urutan membawa kepada ${p.ansBM}.`, `Langkah 4: Jawapannya ialah ${p.ansBM}.`], stepsEN: ['Step 1: Say each shape name aloud from left to right.', 'Step 2: Hear which shape naturally comes next.', `Step 3: The rhythm points to ${p.ansEN}.`, `Step 4: Answer is ${p.ansEN}.`], renderSVG: (step, lang) => svgPatternRow(p.seq, lang, lang === 'bm' ? p.ansBM : p.ansEN, step) }
+          ]
+        });
+      });
+
+      return cards;
+    }
+
+    let prevCorrectPositions = [];
+    function buildUniqueOptions(card) {
+      const seen = new Set();
+      seen.add(`${card.correct.bm}|${card.correct.en}`);
+      const uniqueDistractors = [];
+      for (const d of fisherYatesShuffle(card.distractors)) {
+        const k = `${d.bm}|${d.en}`;
+        if (!seen.has(k)) { seen.add(k); uniqueDistractors.push({ bm: d.bm, en: d.en, isCorrect: false }); }
+        if (uniqueDistractors.length === 3) break;
+      }
+      const correctOpt = { bm: card.correct.bm, en: card.correct.en, isCorrect: true };
+      let combined = fisherYatesShuffle([correctOpt, ...uniqueDistractors]);
+      let correctPos = combined.findIndex(o => o.isCorrect);
+      const len = prevCorrectPositions.length;
+      if (len >= 2 && prevCorrectPositions[len - 1] === correctPos && prevCorrectPositions[len - 2] === correctPos) {
+        const alt = (correctPos + 1) % 4;
+        [combined[correctPos], combined[alt]] = [combined[alt], combined[correctPos]];
+        correctPos = alt;
+      }
+      prevCorrectPositions.push(correctPos);
+      return combined;
+    }
+
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers();
+      currentIdx = 0; score = 0; answersHistory = []; prevCorrectPositions = []; sessionStartTime = Date.now();
+      const allCards = createCardDeck();
+      let pool = currentMode === 'challenge'
+        ? [...fisherYatesShuffle(allCards.filter(c => c.challengePriority)), ...fisherYatesShuffle(allCards.filter(c => !c.challengePriority))].slice(0, 20)
+        : fisherYatesShuffle(allCards).slice(0, 20);
+      pool = fisherYatesShuffle(pool);
+      sessionDeck = pool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const qs = document.getElementById('quizSection'), rs = document.getElementById('resultSection');
+      if (qs) qs.classList.remove('hidden'); if (rs) rs.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+    function switchMode(mode) { if (currentMode === mode) return; clearChallengeTimer(); clearAllModalTimers(); currentMode = mode; initQuiz(); }
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm'; localStorage.setItem('ds_lang', currentLang); updateStaticUIText();
+      const qs = document.getElementById('quizSection');
+      if (qs && !qs.classList.contains('hidden')) renderQuestion(true); else renderResultScreen();
+      const nm = document.getElementById('notesModal'); if (nm && !nm.classList.contains('hidden')) renderNotesContent();
+      const cm = document.getElementById('correctionModal'); if (cm && !cm.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      const bBM = document.getElementById('btnLangBM'), bEN = document.getElementById('btnLangEN');
+      if (bBM) bBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200';
+      if (bEN) bEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-sky-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-sky-800 hover:bg-sky-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 1: Ruang (3D & 2D)' : 'Year 1 Maths Quiz: Shapes (3D & 2D)');
+      setText('hdrSub', isBM ? 'KSSR Semakan Tahun 1 • Bab 7: Bentuk 3D, Bentuk 2D & Pola Bentuk' : 'KSSR Revised Year 1 • Chapter 7: 3D Shapes, 2D Shapes & Shape Patterns');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 1 • KSSR SEMAKAN' : 'YEAR 1 MATHEMATICS • KSSR REVISED');
+      setText('heroHeading', isBM ? 'Jom Teroka Bentuk 3D, 2D & Pola!' : "Let's Explore 3D, 2D Shapes & Patterns!");
+      setText('heroDesc', isBM ? 'Kenali bentuk 3D (kubus, kuboid, piramid, kon, silinder, sfera), bentuk 2D (segi empat sama, segi empat tepat, segi tiga, bulatan) dan pola bentuk!' : 'Identify 3D shapes (cube, cuboid, pyramid, cone, cylinder, sphere), 2D shapes (square, rectangle, triangle, circle), and patterns!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const bn = document.getElementById('btnNotes'), tb = document.getElementById('challengeTimerBadge'), bp = document.getElementById('btnModePractice'), bc = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (bp) bp.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white';
+        if (bc) bc.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50';
+        if (bn) { bn.disabled = false; bn.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; bn.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (tb) tb.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (bp) bp.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-900 hover:bg-sky-50';
+        if (bc) bc.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (bn) { bn.disabled = true; bn.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; bn.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (tb) tb.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Lakar Bentuk & Pola)' : '✏️ Scratchpad (Sketch Shapes & Patterns)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+    }
+
+    function renderProgressStrip() {
+      const s = document.getElementById('progressStrip'); if (!s) return; s.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const d = document.createElement('div'), a = answersHistory.find(x => x.qIndex === i);
+        d.className = 'h-2.5 rounded-full transition-all ' + (a ? (a.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-sky-100'));
+        s.appendChild(d);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)]; if (!card) return;
+      const isBM = currentLang === 'bm', content = isBM ? card.bm : card.en, ex = answersHistory.find(a => a.qIndex === currentIdx);
+      updateStaticUIText(); renderProgressStrip();
+      setText('qCategoryBadge', content.catName); setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+      const vb = document.getElementById('visualContainer');
+      if (vb) {
+        if (currentMode === 'practice' || card.requiresDiagram) vb.innerHTML = card.renderQ(currentLang);
+        else vb.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong untuk melakar bentuk.' : 'Use the blank grid scratchpad to sketch shapes.'}</p></div>`;
+      }
+      const grid = document.getElementById('optionsGrid'); if (!grid) return; grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${isBM ? opt.bm : opt.en}</span>`;
+        if (ex) { btn.disabled = true; if (opt.isCorrect) btn.classList.add('correct'); else if (idx === ex.selectedIdx) btn.classList.add('wrong'); }
+        else btn.onclick = () => handleAnswer(idx);
+        grid.appendChild(btn);
+      });
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!ex) { fb.classList.add('hidden'); questionStartTime = Date.now(); if (currentMode === 'challenge') startChallengeTimer(); }
+        else if (preserveAnsweredState) showFeedbackBanner(ex.isCorrect);
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const b = document.getElementById('challengeTimerBadge'), t = document.getElementById('timerText');
+      if (b) b.classList.remove('timer-danger'); if (t) t.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--; if (t) t.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && b) b.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card || answersHistory.some(a => a.qIndex === currentIdx)) return;
+      const isCorrect = selectedIdx >= 0 && card.options[selectedIdx] && card.options[selectedIdx].isCorrect;
+      const timeSpent = Math.round((Date.now() - questionStartTime) / 1000);
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, isCorrect, timedOut: selectedIdx === -1, timeSpent, card });
+      document.querySelectorAll('#optionsGrid button').forEach((btn, idx) => {
+        btn.disabled = true; if (card.options[idx].isCorrect) btn.classList.add('correct'); else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (!isCorrect && currentMode === 'practice') openCorrectionModal(card);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const fb = document.getElementById('feedbackBanner'); if (!fb) return;
+      const isBM = currentLang === 'bm';
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300');
+        setText('fbIcon', '🎉'); setText('fbTitle', isBM ? 'Syabas! Jawapan Tepat!' : 'Well Done! Exact Answer!');
+        setText('fbSub', isBM ? 'Kamu hebat mengenal bentuk 3D, 2D dan pola!' : 'Great job identifying 3D, 2D shapes and patterns!');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300');
+        setText('fbIcon', '💡'); setText('fbTitle', isBM ? 'Hampir tepat! Semak ciri bentuk.' : 'Almost there! Check shape features.');
+        setText('fbSub', currentMode === 'practice' ? (isBM ? 'Lihat panduan 2 kaedah langkah demi langkah.' : 'View the step-by-step 2-method guide.') : (isBM ? 'Teruskan usaha! Semak kesilapan di skrin akhir.' : 'Keep going! Review mistakes on the final screen.'));
+      }
+      setText('btnNextQ', currentIdx >= 19 ? (isBM ? 'Lihat Keputusan →' : 'See Results →') : (isBM ? 'Seterusnya →' : 'Next →'));
+    }
+
+    function nextQuestion() { clearChallengeTimer(); clearAllModalTimers(); if (currentIdx < 19) { currentIdx++; renderQuestion(); } else finishSession(); }
+
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({ topic_slug: 'bentuk-t1', grade_level: 'Tahun 1', mode: currentMode, score: score, total: 20, duration_seconds: totalSeconds, completed_at: new Date().toISOString() });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {}
+      const qs = document.getElementById('quizSection'), rs = document.getElementById('resultSection');
+      if (qs) qs.classList.add('hidden'); if (rs) rs.classList.remove('hidden');
+      const tp = document.getElementById('trophyPop');
+      if (tp) { tp.classList.remove('spring-pop'); void tp.offsetWidth; tp.classList.add('spring-pop'); }
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(forcedSec) {
+      const isBM = currentLang === 'bm';
+      const totalSec = forcedSec || Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+      const hasSpeedBonus = score >= 16 && (totalSec / 20) < 15;
+
+      setText('resTitle', score >= 16 ? (isBM ? 'Cemerlang! Juara Bentuk & Ruang!' : 'Excellent! Shapes Champion!') : (score >= 10 ? (isBM ? 'Bagus! Teruskan Usaha!' : 'Good Job! Keep Going!') : (isBM ? 'Syabas Mencuba! Cuba Lagi!' : 'Nice Try! Practice Again!')));
+      setText('resSub', currentMode === 'challenge' ? (isBM ? 'Mod Cabaran selesai direkodkan!' : 'Challenge Mode session recorded!') : (isBM ? 'Mod Latihan selesai direkodkan!' : 'Practice Mode session recorded!'));
+      setText('lblResScore', isBM ? 'Skor Akhir' : 'Final Score');
+      setText('lblResTime', isBM ? 'Masa Diambil' : 'Time Taken');
+      setText('lblResBonus', isBM ? 'Status Lencana' : 'Badge Status');
+      setText('resScoreVal', `${score} / 20`); setText('resTimeVal', `${totalSec}s`);
+      setText('resBonusVal', hasSpeedBonus ? (isBM ? '⚡ Bonus Pantas!' : '⚡ Speed Bonus!') : (score >= 16 ? (isBM ? '🏅 Bintang Emas' : '🏅 Gold Star') : (isBM ? '🌱 Pelajar Gigih' : '🌱 Steady Learner')));
+      setText('btnPlayAgain', isBM ? '↻ Main Semula' : '↻ Play Again');
+      setText('btnSwitchOtherMode', currentMode === 'practice' ? (isBM ? '🔥 Cuba Mod Cabaran' : '🔥 Try Challenge Mode') : (isBM ? '🌱 Cuba Mod Latihan' : '🌱 Try Practice Mode'));
+      setText('btnBackDash', isBM ? '🏠 Lobi Utama' : '🏠 Dashboard');
+
+      const wrongs = answersHistory.filter(a => !a.isCorrect);
+      const mb = document.getElementById('mistakesReviewBox'), ml = document.getElementById('mistakesList');
+      if (mb && ml) {
+        if (wrongs.length > 0) {
+          mb.classList.remove('hidden');
+          setText('lblMistakesTitle', isBM ? `📋 Semak Kesilapan (${wrongs.length})` : `📋 Review Mistakes (${wrongs.length})`);
+          ml.innerHTML = '';
+          wrongs.forEach(w => {
+            const c = w.card, prompt = isBM ? c.bm.prompt : c.en.prompt, ansText = isBM ? c.correct.bm : c.correct.en;
+            const userAns = w.selectedIdx >= 0 ? (isBM ? c.options[w.selectedIdx].bm : c.options[w.selectedIdx].en) : (isBM ? 'Masa Tamat' : 'Time Out');
+            const item = document.createElement('div');
+            item.className = 'bg-white border border-rose-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2';
+            item.innerHTML = `<div class="space-y-0.5"><p class="text-xs sm:text-sm font-extrabold text-slate-800">${w.qIndex + 1}. ${prompt}</p><p class="text-xs font-semibold text-rose-700">${isBM ? 'Jawapan kamu' : 'Your answer'}: ${userAns} • <span class="text-emerald-700 font-extrabold">${isBM ? 'Tepat' : 'Correct'}: ${ansText}</span></p></div><button type="button" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-xs">💡 ${isBM ? 'Lihat 2 Kaedah' : 'View 2 Methods'}</button>`;
+            item.querySelector('button').onclick = () => openCorrectionModal(c);
+            ml.appendChild(item);
+          });
+        } else mb.classList.add('hidden');
+      }
+    }
+
+    function openCorrectionModal(card) { activeWrongCard = card; modalMethodIdx = 0; modalStepIdx = 0; modalPaused = false; const cm = document.getElementById('correctionModal'); if (cm) cm.classList.remove('hidden'); renderModalStep(false); }
+    function closeCorrectionModal() { clearAllModalTimers(); const cm = document.getElementById('correctionModal'); if (cm) cm.classList.add('hidden'); }
+    function closeAndNext() { closeCorrectionModal(); if (document.getElementById('resultSection').classList.contains('hidden')) nextQuestion(); }
+    function selectModalMethod(idx) { modalMethodIdx = safeIndex(idx, 2); modalStepIdx = 0; modalPaused = false; renderModalStep(false); }
+    function jumpToModalStep(stepIdx) { modalStepIdx = safeIndex(stepIdx, 4); modalPaused = false; renderModalStep(false); }
+    function replayCurrentStep() { modalPaused = false; renderModalStep(false); }
+    function replayAllSteps() { modalStepIdx = 0; modalPaused = false; renderModalStep(false); }
+    function togglePauseModal() {
+      modalPaused = !modalPaused;
+      setText('btnPauseResume', modalPaused ? (currentLang === 'bm' ? '▶ Sambung' : '▶ Resume') : (currentLang === 'bm' ? '⏸ Jeda' : '⏸ Pause'));
+      if (modalPaused) clearAllModalTimers();
+      else {
+        if (charIndex < currentStepFullText.length) startTypewriterInterval();
+        else if (modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1100);
+      }
+    }
+    function skipCurrentStepText() {
+      clearAllModalTimers(); charIndex = currentStepFullText.length;
+      const box = document.getElementById('modalTypewriterText'); if (box) box.textContent = currentStepFullText;
+      if (!modalPaused && modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1100);
+    }
+
+    function renderModalStep(instant) {
+      clearAllModalTimers(); if (!activeWrongCard) return;
+      const isBM = currentLang === 'bm';
+      const method = activeWrongCard.methods[safeIndex(modalMethodIdx, activeWrongCard.methods.length)];
+      const steps = isBM ? method.stepsBM : method.stepsEN;
+      modalStepIdx = safeIndex(modalStepIdx, steps.length);
+
+      setText('modalBadge', isBM ? '💡 Mari Betulkan Bersama' : "💡 Let's Fix It Together");
+      setText('modalTitle', isBM ? 'Panduan 2 Kaedah Langkah Demi Langkah' : 'Step-by-Step 2-Method Guide');
+      setText('tabMethod1', activeWrongCard.methods[0][isBM ? 'bmName' : 'enName']);
+      setText('tabMethod2', activeWrongCard.methods[1][isBM ? 'bmName' : 'enName']);
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1) t1.className = modalMethodIdx === 0 ? 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white border-sky-700' : 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-50 text-sky-900 border-sky-200';
+      if (t2) t2.className = modalMethodIdx === 1 ? 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-600 text-white border-sky-700' : 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-sky-50 text-sky-900 border-sky-200';
+
+      setText('btnPauseResume', modalPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay All');
+      setText('btnModalNext', document.getElementById('resultSection').classList.contains('hidden') ? (isBM ? 'Faham & Teruskan →' : 'Got It & Next →') : (isBM ? 'Tutup →' : 'Close →'));
+
+      document.querySelectorAll('#modalStepPills button').forEach((p, idx) => { p.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`; p.className = idx === modalStepIdx ? 'step-pill active py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold' : 'step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700'; });
+      const svgBox = document.getElementById('modalSvgBox'); if (svgBox) svgBox.innerHTML = method.renderSVG(modalStepIdx, currentLang);
+
+      currentStepFullText = steps[modalStepIdx] || '';
+      const txtEl = document.getElementById('modalTypewriterText');
+      if (instant) { charIndex = currentStepFullText.length; if (txtEl) txtEl.textContent = currentStepFullText; return; }
+      charIndex = 0; if (txtEl) txtEl.innerHTML = '<span class="cursor-blink"></span>';
+      if (!modalPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        const txtEl = document.getElementById('modalTypewriterText'); if (!txtEl) return;
+        if (charIndex < currentStepFullText.length) {
+          charIndex++; txtEl.innerHTML = `${currentStepFullText.slice(0, charIndex)}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer); typewriterTimer = null; txtEl.textContent = currentStepFullText;
+          if (!modalPaused && modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1800);
+        }
+      }, 24);
+    }
+
+    function openNotesModal() { if (currentMode === 'challenge') return; const nm = document.getElementById('notesModal'); if (nm) nm.classList.remove('hidden'); renderNotesContent(); }
+    function closeNotesModal() { const nm = document.getElementById('notesModal'); if (nm) nm.classList.add('hidden'); }
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesTitle', isBM ? '📖 Nota Konsep: Ruang (Bentuk 3D & 2D) Tahun 1' : '📖 Concept Notes: Year 1 Shapes (3D & 2D)');
+      setText('btnCloseNotes', isBM ? 'Tutup Nota' : 'Close Notes');
+      const body = document.getElementById('notesBody'); if (!body) return;
+
+      body.innerHTML = `
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 space-y-2">
+          <h4 class="font-kids text-base font-bold text-sky-950">${isBM ? '📐 Senarai Bentuk Khusus Silibus Tahun 1' : '📐 Year 1 Syllabus Shapes List'}</h4>
+          <p class="text-xs sm:text-sm font-bold text-sky-900">• <strong>${isBM ? '6 Bentuk 3D:' : '6 3D Shapes:'}</strong> ${isBM ? 'Kubus, Kuboid, Piramid, Kon, Silinder, Sfera' : 'Cube, Cuboid, Pyramid, Cone, Cylinder, Sphere'}</p>
+          <p class="text-xs sm:text-sm font-bold text-sky-900">• <strong>${isBM ? '4 Bentuk 2D:' : '4 2D Shapes:'}</strong> ${isBM ? 'Segi empat sama (4 sisi sama), Segi empat tepat (4 sisi), Segi tiga (3 sisi, 3 bucu), Bulatan (1 sisi melengkung, 0 bucu)' : 'Square (4 equal sides), Rectangle (4 sides), Triangle (3 sides, 3 corners), Circle (1 curved side, 0 corners)'}</p>
+          <div class="bg-amber-100 border-2 border-amber-400 rounded-xl p-3 text-xs sm:text-sm font-extrabold text-amber-950">
+            ⚠️ ${isBM ? 'AMARAN PENTING: Beza Kubus & Kuboid — semua muka Kubus berbentuk segi empat SAMA, manakala Kuboid ada muka segi empat TEPAT! Bulatan ada 0 bucu dan 1 sisi melengkung!' : 'IMPORTANT WARNING: Cube vs Cuboid — a Cube has ALL SQUARE faces, while a Cuboid has RECTANGULAR faces! A Circle has 0 corners and 1 curved side!'}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white border-2 border-sky-200 rounded-2xl p-4 space-y-2">
+            <h4 class="font-kids text-base font-bold text-sky-950">${isBM ? '1. Bentuk 3D (Contoh: Kubus & Sfera)' : '1. 3D Shapes (Example: Cube & Sphere)'}</h4>
+            <svg viewBox="0 0 360 110" class="w-full h-auto">
+              ${shapeGlyph('kubus', 95, 52, '#38bdf8', false)}
+              <text x="95" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">${isBM ? 'Kubus (Muka Rata)' : 'Cube (Flat Faces)'}</text>
+              ${shapeGlyph('sfera', 265, 50, '#c4b5fd', false)}
+              <text x="265" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">${isBM ? 'Sfera (Bergolek)' : 'Sphere (Rolls)'}</text>
+            </svg>
+          </div>
+          <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 space-y-2">
+            <h4 class="font-kids text-base font-bold text-emerald-950">${isBM ? '2. Bentuk 2D (Contoh: Segi Tiga & Bulatan)' : '2. 2D Shapes (Example: Triangle & Circle)'}</h4>
+            <svg viewBox="0 0 360 110" class="w-full h-auto">
+              ${shapeGlyph('tri', 95, 48, '#fde047', true)}
+              <text x="95" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${isBM ? '3 Sisi, 3 Bucu' : '3 Sides, 3 Corners'}</text>
+              ${shapeGlyph('circle', 265, 48, '#86efac', false)}
+              <text x="265" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${isBM ? '1 Sisi Melengkung, 0 Bucu' : '1 Curved Side, 0 Corners'}</text>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const d = document.getElementById('scratchpadDrawer');
+      if (d) { if (scratchOpen) { d.classList.remove('hidden'); setupTwoLayerScratchpad(true); } else d.classList.add('hidden'); }
+      updateStaticUIText();
+    }
+    function setScratchTool(tool, color) {
+      scratchTool = tool; if (color) scratchColor = color;
+      const bBlue = document.getElementById('penBlue'), bRed = document.getElementById('penRed'), bDark = document.getElementById('penDark'), bEr = document.getElementById('btnEraser');
+      [bBlue, bRed, bDark].forEach(b => { if (b) b.classList.replace('border-slate-900', 'border-white'); });
+      if (bEr) bEr.className = 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100';
+      if (tool === 'eraser' && bEr) bEr.className = 'px-2.5 py-1 rounded-lg bg-amber-200 border-2 border-amber-500 text-xs font-extrabold text-amber-950';
+      else if (color === '#0284c7' && bBlue) bBlue.classList.replace('border-white', 'border-slate-900');
+      else if (color === '#e11d48' && bRed) bRed.classList.replace('border-white', 'border-slate-900');
+      else if (color === '#0f172a' && bDark) bDark.classList.replace('border-white', 'border-slate-900');
+    }
+    function setupTwoLayerScratchpad(resetInk = false) {
+      const st = document.getElementById('scratchStage'), tc = document.getElementById('templateCanvas'), dc = document.getElementById('drawCanvas');
+      if (!st || !tc || !dc) return;
+      const w = Math.max(300, st.clientWidth), h = st.clientHeight || 295;
+      let snap = null;
+      if (!resetInk && dc.width > 0 && dc.height > 0) { snap = document.createElement('canvas'); snap.width = dc.width; snap.height = dc.height; snap.getContext('2d').drawImage(dc, 0, 0); }
+      tc.width = w; tc.height = h; dc.width = w; dc.height = h;
+      drawScratchTemplateLayer();
+      if (snap) dc.getContext('2d').drawImage(snap, 0, 0, w, h);
+    }
+    function drawScratchTemplateLayer() {
+      const tc = document.getElementById('templateCanvas'); if (!tc) return;
+      const ctx = tc.getContext('2d'), w = tc.width, h = tc.height, isBM = currentLang === 'bm';
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1;
+      for (let x = 24; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 24; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      if (currentMode === 'challenge') { setText('scratchModeHint', isBM ? 'Grid Kosong (Cabaran)' : 'Blank Grid (Challenge)'); return; }
+      setText('scratchModeHint', isBM ? 'Templat Kotak Bentuk & Pola' : 'Shape & Pattern Box Template');
+
+      const boxW = Math.min(64, (w - 80) / 5);
+      const startX = (w - boxW * 4 - 30) / 2;
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) ctx.strokeRect(startX + i * (boxW + 10), 80, boxW, boxW);
+      ctx.fillStyle = '#0369a1'; ctx.font = 'bold 12px Quicksand, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isBM ? 'Lakar bentuk, bucu, atau sambung pola dalam petak' : 'Sketch shapes, corners, or continue patterns in the boxes', w / 2, 235, w - 36);
+    }
+    function clearDrawCanvas() { const dc = document.getElementById('drawCanvas'); if (dc) dc.getContext('2d').clearRect(0, 0, dc.width, dc.height); }
+    function getCanvasPoint(e, canvas) { const r = canvas.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height }; }
+    function bindScratchpadEvents() {
+      const dc = document.getElementById('drawCanvas'); if (!dc) return;
+      dc.addEventListener('pointerdown', (e) => { isDrawing = true; dc.setPointerCapture(e.pointerId); const ctx = dc.getContext('2d'), pt = getCanvasPoint(e, dc); ctx.beginPath(); ctx.moveTo(pt.x, pt.y); });
+      dc.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const ctx = dc.getContext('2d'), pt = getCanvasPoint(e, dc);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (scratchTool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 18; }
+        else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = scratchColor; ctx.lineWidth = 3.2; }
+        ctx.lineTo(pt.x, pt.y); ctx.stroke();
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        dc.addEventListener(ev, () => { isDrawing = false; const ctx = dc.getContext('2d'); if (ctx) ctx.globalCompositeOperation = 'source-over'; });
+      });
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bindScratchpadEvents(); setScratchTool('pen', '#0284c7'); initQuiz();
+    });
+  </script>
+</body>
+</html>

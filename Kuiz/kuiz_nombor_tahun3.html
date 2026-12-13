@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 3: Nombor Bulat hingga 10 000</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #f5f3ff; background-image: radial-gradient(#c4b5fd 2.2px, transparent 2.2px); background-size: 24px 24px; color: #0f172a; min-height: 100vh; }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 3px solid #ddd6fe; }
+    .gold-pill { background: #fef9c3; border: 2px solid #f59e0b; color: #854d0e; font-weight: 800; border-radius: 9999px; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25); }
+    .hero-card { background: #ede9fe; border: 2px solid #c4b5fd; border-radius: 24px; box-shadow: 0 8px 24px rgba(124, 58, 237, 0.08); }
+    .quiz-card { background: #ffffff; border: 2px solid #ddd6fe; border-radius: 24px; box-shadow: 0 10px 28px rgba(76, 29, 149, 0.08); }
+    .option-btn { transition: all 0.16s ease; border: 2.5px solid #e2e8f0; background: #ffffff; border-radius: 18px; }
+    .option-btn:hover:not(:disabled) { border-color: #7c3aed; background: #f5f3ff; transform: translateY(-2px); }
+    .option-btn.correct { border-color: #059669 !important; background: #d1fae5 !important; color: #064e3b !important; }
+    .option-btn.wrong { border-color: #e11d48 !important; background: #ffe4e6 !important; color: #881337 !important; }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active { background: #7c3aed; color: #ffffff; border-color: #6d28d9; transform: scale(1.04); box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3); }
+    .cursor-blink { display: inline-block; width: 2.5px; height: 1.1em; background-color: #7c3aed; margin-left: 3px; vertical-align: middle; animation: blink 0.85s infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 80% { transform: scale(0.95); } 100% { transform: scale(1); opacity: 1; } }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed { 0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; } 50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; } }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); } }
+    .scratch-stage { position: relative; width: 100%; height: 300px; background: #ffffff; border-radius: 18px; border: 2px dashed #a78bfa; overflow: hidden; }
+    .scratch-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-extrabold flex items-center justify-center text-lg border border-violet-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="7" height="7" rx="1.5" />
+            <rect x="14" y="4" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-violet-950 leading-tight">Kuiz Matematik Tahun 3: Nombor Bulat hingga 10 000</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-violet-700 leading-snug">KSSR Semakan Tahun 3 • Bab 1: Nilai Tempat, Cerakinan, Tertib, Pola &amp; Bundar</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-violet-100 p-1 border border-violet-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-violet-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 3 • KSSR SEMAKAN</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-violet-950 mb-1">Jom Kuasai Nombor Bulat hingga 10 000!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-violet-900/90 font-medium leading-relaxed mb-4">
+        Kuasai nilai tempat hingga puluh ribu/ribu, cerakin nombor, tertib menaik dan menurun, pola nombor serta pembundaran hingga ribu terdekat!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-violet-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-violet-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-violet-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-violet-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-extrabold">Nombor hingga 10 000</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 border-2 border-violet-300 text-violet-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+
+      <h3 id="qPromptText" class="font-kids text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Memuatkan soalan...</h3>
+
+      <!-- Canonical DOM Order: #visualContainer -> #optionsGrid -> #feedbackBanner -> #scratchpadDrawer -->
+      <div id="visualContainer" class="w-full bg-violet-50/70 border-2 border-violet-100 rounded-2xl p-3 sm:p-4 flex items-center justify-center min-h-[145px] overflow-x-auto"></div>
+
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="fbIcon" class="text-2xl">🎉</span>
+          <div>
+            <p id="fbTitle" class="font-extrabold text-sm sm:text-base"></p>
+            <p id="fbSub" class="text-xs sm:text-sm font-medium"></p>
+          </div>
+        </div>
+        <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-sm shadow-sm transition ml-auto">Seterusnya →</button>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-violet-50/95 border-2 border-violet-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-violet-950">✏️ Kertas Conteng (Puluh Ribu – Sa &amp; Garis Nombor)</span>
+            <span id="scratchModeHint" class="scratch-hint-wrap text-[11px] font-bold text-violet-700 bg-white px-2.5 py-0.5 rounded-full border border-violet-200">Templat Nilai Tempat</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="penBlue" onclick="setScratchTool('pen', '#7c3aed')" class="w-7 h-7 rounded-full bg-violet-600 border-2 border-slate-900 shadow-sm" title="Ungu"></button>
+            <button type="button" id="penRed" onclick="setScratchTool('pen', '#e11d48')" class="w-7 h-7 rounded-full bg-rose-600 border-2 border-white shadow-sm" title="Merah"></button>
+            <button type="button" id="penDark" onclick="setScratchTool('pen', '#0f172a')" class="w-7 h-7 rounded-full bg-slate-900 border-2 border-white shadow-sm" title="Hitam"></button>
+            <button type="button" id="btnEraser" onclick="setScratchTool('eraser')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearDrawCanvas()" class="px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-xs font-bold text-rose-800 hover:bg-rose-200">Padam Contengan</button>
+          </div>
+        </div>
+        <div id="scratchStage" class="scratch-stage shadow-inner">
+          <canvas id="templateCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-6">
+      <div id="trophyPop" class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-amber-100 border-4 border-amber-400 text-5xl shadow-md">🏆</div>
+      <div>
+        <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-violet-950">Tahniah! Sesi Tamat!</h2>
+        <p id="resSub" class="text-sm sm:text-base text-slate-600 font-semibold mt-1"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+        <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-4">
+          <p id="lblResScore" class="text-xs font-bold text-violet-700 uppercase">Skor Akhir</p>
+          <p id="resScoreVal" class="font-kids text-3xl font-bold text-violet-950 mt-1">0 / 20</p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+          <p id="lblResTime" class="text-xs font-bold text-amber-700 uppercase">Masa Diambil</p>
+          <p id="resTimeVal" class="font-kids text-3xl font-bold text-amber-900 mt-1">0s</p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+          <p id="lblResBonus" class="text-xs font-bold text-emerald-700 uppercase">Status Lencana</p>
+          <p id="resBonusVal" class="font-kids text-base sm:text-lg font-bold text-emerald-900 mt-2">🌟 Hebat!</p>
+        </div>
+      </div>
+
+      <div id="mistakesReviewBox" class="hidden text-left max-w-2xl mx-auto bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 id="lblMistakesTitle" class="font-kids text-base sm:text-lg font-bold text-rose-900">📋 Semak Kesilapan</h3>
+        <div id="mistakesList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-6 py-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-sm shadow-md transition">↻ Main Semula</button>
+        <button type="button" id="btnSwitchOtherMode" onclick="switchMode(currentMode === 'practice' ? 'challenge' : 'practice')" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-md transition">🔥 Cuba Mod Cabaran</button>
+        <a href="../dashboard.html" id="btnBackDash" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm border border-slate-300 transition">🏠 Lobi Utama</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl border-4 border-violet-300 shadow-2xl max-w-2xl w-full p-4 sm:p-6 my-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold mb-1">💡 Mari Betulkan Bersama</span>
+          <h3 id="modalTitle" class="font-kids text-lg sm:text-xl font-bold text-violet-950">Panduan 2 Kaedah</h3>
+        </div>
+        <button type="button" onclick="closeCorrectionModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(0)" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white border-violet-700">Kaedah 1: Jadual Nilai Tempat</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(1)" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-violet-50 text-violet-900 border-violet-200">Kaedah 2: Garis / Cerakin</button>
+      </div>
+
+      <div id="modalSvgBox" class="bg-violet-50 border-2 border-violet-100 rounded-2xl p-3 flex items-center justify-center min-h-[165px]"></div>
+
+      <div class="grid grid-cols-4 gap-1.5" id="modalStepPills">
+        <button type="button" onclick="jumpToModalStep(0)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 1</button>
+        <button type="button" onclick="jumpToModalStep(1)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 2</button>
+        <button type="button" onclick="jumpToModalStep(2)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 3</button>
+        <button type="button" onclick="jumpToModalStep(3)" class="step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700">Langkah 4</button>
+      </div>
+
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 sm:p-4 min-h-[78px]">
+        <p id="modalTypewriterText" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="btnPauseResume" onclick="togglePauseModal()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-xs">⏸ Jeda</button>
+          <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-3 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 border border-violet-300 text-violet-900 font-extrabold text-xs">↻ Ulang Langkah</button>
+          <button type="button" id="btnSkipText" onclick="skipCurrentStepText()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-extrabold text-xs">⏭ Langkau Teks</button>
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-900 font-extrabold text-xs">↻ Ulang Animasi</button>
+        </div>
+        <button type="button" id="btnModalNext" onclick="closeAndNext()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-sm shadow-sm ml-auto">Faham &amp; Teruskan →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl border-4 border-amber-300 shadow-2xl max-w-3xl w-full p-4 sm:p-6 my-auto space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="notesTitle" class="font-kids text-lg sm:text-2xl font-bold text-violet-950">📖 Nota Konsep: Nombor Bulat hingga 10 000</h3>
+        <button type="button" onclick="closeNotesModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center">✕</button>
+      </div>
+      <div id="notesBody" class="space-y-4 max-h-[72vh] overflow-y-auto pr-1"></div>
+      <div class="text-right">
+        <button type="button" id="btnCloseNotes" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-sm">Tutup Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let sessionStartTime = Date.now();
+    let questionStartTime = Date.now();
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+
+    let scratchOpen = false;
+    let scratchTool = 'pen';
+    let scratchColor = '#7c3aed';
+    let isDrawing = false;
+
+    let activeWrongCard = null;
+    let modalMethodIdx = 0;
+    let modalStepIdx = 0;
+    let modalPaused = false;
+    let typewriterTimer = null;
+    let autoAdvanceTimer = null;
+    let charIndex = 0;
+    let currentStepFullText = '';
+
+    function setText(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+    function safeIndex(i, len) { return len > 0 ? ((i % len) + len) % len : 0; }
+    function fisherYatesShuffle(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
+    }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+    function clearAllModalTimers() {
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+    }
+    function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+    // SVG Generators (Zero Answer-Leak + Anti-Clip Centered Captions)
+    function svgBase10BlocksT3(th, h, t, o, lang, hiStep = -1) {
+      const isBM = lang === 'bm';
+      const cols = [
+        { lbl: isBM ? 'Ribu (1000)' : 'Th (1000)', cnt: th, bg: '#ede9fe', bd: '#7c3aed', box: '3D' },
+        { lbl: isBM ? 'Ratus (100)' : 'Hun (100)', cnt: h, bg: '#dbeafe', bd: '#2563eb', box: '2D' },
+        { lbl: isBM ? 'Puluh (10)' : 'Ten (10)', cnt: t, bg: '#d1fae5', bd: '#059669', box: 'rod' },
+        { lbl: isBM ? 'Sa (1)' : 'One (1)', cnt: o, bg: '#fef3c7', bd: '#d97706', box: 'dot' }
+      ];
+      let out = '';
+      cols.forEach((c, idx) => {
+        const x = 18 + idx * 102;
+        const active = hiStep >= idx;
+        out += `<rect x="${x}" y="14" width="94" height="108" rx="12" fill="${active ? c.bg : '#ffffff'}" stroke="${active ? c.bd : '#cbd5e1'}" stroke-width="${active ? 2.5 : 1.8}" />
+          <text x="${x + 47}" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="${c.bd}">${c.lbl}</text>`;
+        for (let k = 0; k < c.cnt; k++) {
+          const gx = x + 12 + (k % 3) * 25;
+          const gy = 42 + Math.floor(k / 3) * 23;
+          if (c.box === '3D') {
+            out += `<rect x="${gx}" y="${gy}" width="18" height="18" rx="3" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.3" />
+              <line x1="${gx + 4}" y1="${gy - 3}" x2="${gx + 21}" y2="${gy - 3}" stroke="#4c1d95" stroke-width="1.2" />`;
+          } else if (c.box === '2D') {
+            out += `<rect x="${gx}" y="${gy}" width="18" height="18" rx="2" fill="#60a5fa" stroke="#1e40af" stroke-width="1.3" />
+              <line x1="${gx + 9}" y1="${gy}" x2="${gx + 9}" y2="${gy + 18}" stroke="#dbeafe" stroke-width="1" />`;
+          } else if (c.box === 'rod') {
+            out += `<rect x="${x + 12 + k * 8.5}" y="44" width="6" height="58" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1" />`;
+          } else {
+            out += `<circle cx="${gx + 8}" cy="${gy + 8}" r="6.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />`;
+          }
+        }
+        if (hiStep >= idx) {
+          out += `<text x="${x + 47}" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${c.cnt}</text>`;
+        }
+      });
+      const cap = hiStep >= 3
+        ? `${fmtNum(th * 1000 + h * 100 + t * 10 + o)}`
+        : (isBM ? 'Bilang blok Ribu, Ratus, Puluh dan Sa' : 'Count Thousands, Hundreds, Tens and Ones blocks');
+      return `<svg viewBox="0 0 440 150" class="w-full max-w-md h-auto">
+        ${out}
+        <text x="220" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${cap}</text>
+      </svg>`;
+    }
+
+    function svgPlaceValueHouse(num, highlightIdx, lang, showValueHint = false, showHeaders = true) {
+      const isBM = lang === 'bm';
+      const str = String(num).padStart(5, ' ');
+      const digits = str.split('');
+      const labelsBM = ['Pu.Ribu', 'Ribu', 'Ratus', 'Puluh', 'Sa'];
+      const labelsEN = ['T.Th', 'Th', 'Hun', 'Ten', 'One'];
+      const startCol = num >= 10000 ? 0 : 1;
+      const visibleCount = 5 - startCol;
+      const boxW = 72, gap = 8;
+      const startX = 220 - (visibleCount * boxW + (visibleCount - 1) * gap) / 2;
+
+      let out = '';
+      for (let i = startCol; i < 5; i++) {
+        const bx = startX + (i - startCol) * (boxW + gap);
+        const isHi = i === highlightIdx;
+        const headerTxt = showHeaders ? (isBM ? labelsBM[i] : labelsEN[i]) : '?';
+        out += `<rect x="${bx}" y="20" width="${boxW}" height="88" rx="12" fill="${isHi ? '#fef3c7' : '#ffffff'}" stroke="${isHi ? '#d97706' : '#a78bfa'}" stroke-width="${isHi ? 3 : 2}" />
+          <text x="${bx + boxW / 2}" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="${isHi ? '#b45309' : '#6d28d9'}">${headerTxt}</text>
+          <text x="${bx + boxW / 2}" y="86" text-anchor="middle" font-size="32" font-weight="800" fill="${isHi ? '#b45309' : '#0f172a'}">${digits[i].trim()}</text>`;
+      }
+      const cap = showValueHint
+        ? (isBM ? `Nombor ${fmtNum(num)} dalam rumah nilai tempat` : `Number ${fmtNum(num)} in place-value columns`)
+        : (isBM ? 'Perhatikan kedudukan digit yang disorot kuning' : 'Check the position of the highlighted yellow digit');
+      return `<svg viewBox="0 0 440 138" class="w-full max-w-md h-auto">
+        ${out}
+        <text x="220" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${cap}</text>
+      </svg>`;
+    }
+
+    function svgSeqLineT3(nums, jumpTxt, lang, stepState = -1) {
+      const isBM = lang === 'bm';
+      const span = 310 / Math.max(1, nums.length - 1);
+      let out = `<line x1="42" y1="76" x2="398" y2="76" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" />`;
+      nums.forEach((v, i) => {
+        const cx = 65 + i * span;
+        if (i < nums.length - 1 && stepState >= 1) {
+          const nx = 65 + (i + 1) * span;
+          out += `<path d="M ${cx} 70 Q ${(cx + nx) / 2} 22 ${nx} 70" fill="none" stroke="#059669" stroke-width="2.3" stroke-dasharray="4,3" />
+            <rect x="${(cx + nx) / 2 - 22}" y="22" width="44" height="20" rx="8" fill="#d1fae5" stroke="#059669" />
+            <text x="${(cx + nx) / 2}" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">${jumpTxt}</text>`;
+        }
+        const isQ = v === '?';
+        out += `<circle cx="${cx}" cy="76" r="${isQ ? 8 : 6}" fill="${isQ ? '#dc2626' : '#7c3aed'}" stroke="#ffffff" stroke-width="2" />
+          <text x="${cx}" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="${isQ ? '#dc2626' : '#0f172a'}">${isQ ? '?' : fmtNum(v)}</text>`;
+      });
+      return `<svg viewBox="0 0 440 142" class="w-full max-w-md h-auto">
+        ${out}
+        <text x="220" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${isBM ? 'Cari pola menaik atau menurun antara nombor' : 'Find the increasing or decreasing pattern step'}</text>
+      </svg>`;
+    }
+
+    function svgRoundLineT3(n, unitStep, lang, stepState = -1, isExample = false) {
+      const isBM = lang === 'bm';
+      const low = Math.floor(n / unitStep) * unitStep;
+      const mid = low + unitStep / 2;
+      const high = low + unitStep;
+      const ans = Math.round(n / unitStep) * unitStep;
+      const mapX = (v) => 55 + ((v - low) / unitStep) * 330;
+      const nx = mapX(n);
+      const tx = mapX(ans);
+      const showGuide = isExample && stepState >= 2;
+      return `<svg viewBox="0 0 440 158" class="w-full max-w-md h-auto">
+        <line x1="45" y1="82" x2="395" y2="82" stroke="#7c3aed" stroke-width="3.2" />
+        <circle cx="55" cy="82" r="6" fill="${showGuide && ans === low ? '#059669' : '#7c3aed'}" />
+        <text x="55" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="${showGuide && ans === low ? '#059669' : '#0f172a'}">${fmtNum(low)}</text>
+        <circle cx="220" cy="82" r="5" fill="#f59e0b" />
+        <text x="220" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">${fmtNum(mid)}</text>
+        <circle cx="385" cy="82" r="6" fill="${showGuide && ans === high ? '#059669' : '#7c3aed'}" />
+        <text x="385" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="${showGuide && ans === high ? '#059669' : '#0f172a'}">${fmtNum(high)}</text>
+        ${showGuide ? `<path d="M ${nx} 56 Q ${(nx + tx) / 2} 18 ${tx} 56" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="5,3" />` : ''}
+        <circle cx="${nx}" cy="82" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+        <rect x="${nx - 27}" y="30" width="54" height="22" rx="8" fill="#7c3aed" />
+        <text x="${nx}" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${fmtNum(n)}</text>
+        <text x="220" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${isBM ? `Garis nombor antara ${fmtNum(low)} dengan ${fmtNum(high)}` : `Number line between ${fmtNum(low)} and ${fmtNum(high)}`}</text>
+      </svg>`;
+    }
+
+    function svgBannerCard(txt, capBM, capEN, lang) {
+      return `<svg viewBox="0 0 440 124" class="w-full max-w-md h-auto">
+        <rect x="24" y="16" width="392" height="68" rx="16" fill="#ffffff" stroke="#a78bfa" stroke-width="2.2" />
+        <text x="220" y="58" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">${txt}</text>
+        <text x="220" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${lang === 'bm' ? capBM : capEN}</text>
+      </svg>`;
+    }
+
+    function createCardDeck() {
+      const cards = [];
+
+      // 1-4: Base-10 Blocks up to 10 000
+      [
+        { th: 2, h: 3, t: 4, o: 5, wrong: [2435, 3245, 2354], pri: false },
+        { th: 4, h: 0, t: 6, o: 2, wrong: [462, 4602, 4026], pri: true },
+        { th: 5, h: 4, t: 0, o: 8, wrong: [548, 5048, 5480], pri: true },
+        { th: 3, h: 7, t: 2, o: 0, wrong: [372, 3702, 3270], pri: true }
+      ].forEach((b, i) => {
+        const val = b.th * 1000 + b.h * 100 + b.t * 10 + b.o;
+        cards.push({
+          id: `blk-${i}`, challengePriority: b.pri, requiresDiagram: true,
+          bm: { catName: 'Blok Asas 10', prompt: 'Nyatakan nombor yang diwakili oleh blok asas 10 di atas.' },
+          en: { catName: 'Base-10 Blocks', prompt: 'State the number represented by the base-10 blocks above.' },
+          correct: { bm: fmtNum(val), en: fmtNum(val) },
+          distractors: b.wrong.map(w => ({ bm: fmtNum(w), en: fmtNum(w) })),
+          renderQ: (lang) => svgBase10BlocksT3(b.th, b.h, b.t, b.o, lang, -1),
+          methods: [
+            {
+              bmName: 'Kaedah 1: Kira Ikut Rumah', enName: 'Method 1: Count Each Column',
+              stepsBM: [`Langkah 1: Bilang blok Ribu = ${b.th} (${fmtNum(b.th * 1000)}).`, `Langkah 2: Bilang petak Ratus = ${b.h} (${b.h * 100}), Puluh = ${b.t} (${b.t * 10}), Sa = ${b.o}.`, `Langkah 3: Gunakan 0 bagi rumah yang kosong supaya nilai tempat kekal tepat.`, `Langkah 4: Gabungan angka ialah ${fmtNum(val)}.`],
+              stepsEN: [`Step 1: Count Thousands blocks = ${b.th} (${fmtNum(b.th * 1000)}).`, `Step 2: Count Hundreds = ${b.h} (${b.h * 100}), Tens = ${b.t} (${b.t * 10}), Ones = ${b.o}.`, `Step 3: Keep 0 as a placeholder for any empty column.`, `Step 4: The combined number is ${fmtNum(val)}.`],
+              renderSVG: (step, lang) => svgBase10BlocksT3(b.th, b.h, b.t, b.o, lang, step)
+            },
+            {
+              bmName: 'Kaedah 2: Carta Nilai Tempat', enName: 'Method 2: Place Value Chart',
+              stepsBM: [`Langkah 1: Sediakan 4 lajur: Ribu | Ratus | Puluh | Sa.`, `Langkah 2: Isi angka ${b.th} | ${b.h} | ${b.t} | ${b.o}.`, `Langkah 3: Semak jumlah ${fmtNum(b.th * 1000)} + ${b.h * 100} + ${b.t * 10} + ${b.o}.`, `Langkah 4: Jawapannya ialah ${fmtNum(val)}.`],
+              stepsEN: [`Step 1: Prepare 4 columns: Th | Hun | Ten | One.`, `Step 2: Fill in digits ${b.th} | ${b.h} | ${b.t} | ${b.o}.`, `Step 3: Check sum ${fmtNum(b.th * 1000)} + ${b.h * 100} + ${b.t * 10} + ${b.o}.`, `Step 4: The answer is ${fmtNum(val)}.`],
+              renderSVG: (step, lang) => svgPlaceValueHouse(val, step + 1, lang, true)
+            }
+          ]
+        });
+      });
+
+      // 5-7: Read & Write Numerals up to 10 000
+      [
+        { n: 7408, bmQ: 'Tulis dalam angka: "Tujuh ribu empat ratus lapan".', enQ: 'Write in numerals: "Seven thousand four hundred and eight".', wrong: [7480, 7048, 748] },
+        { n: 9065, bmQ: 'Tulis dalam angka: "Sembilan ribu enam puluh lima".', enQ: 'Write in numerals: "Nine thousand and sixty-five".', wrong: [9650, 9605, 965] },
+        { n: 10000, bmQ: 'Apakah perkataan bagi nombor 10 000?', enQ: 'What is 10 000 in words?', ansBM: 'Sepuluh ribu', ansEN: 'Ten thousand', wrongW: [['Seribu', 'One thousand'], ['Seratus ribu', 'One hundred thousand'], ['Sembilan ribu sembilan ratus', 'Nine thousand nine hundred']] }
+      ].forEach((rw, i) => {
+        if (rw.ansBM) {
+          cards.push({
+            id: `rw-${i}`, challengePriority: false, requiresDiagram: false,
+            bm: { catName: 'Sebut & Tulis Nombor', prompt: rw.bmQ },
+            en: { catName: 'Read & Write Numbers', prompt: rw.enQ },
+            correct: { bm: rw.ansBM, en: rw.ansEN },
+            distractors: rw.wrongW.map(([bm, en]) => ({ bm, en })),
+            renderQ: (lang) => svgBannerCard('10 000', 'Tulis nombor ini dalam perkataan', 'Write this number in words', lang),
+            methods: [
+              { bmName: 'Kaedah 1: Kira Bilangan Sifar', enName: 'Method 1: Count Zeros', stepsBM: ['Langkah 1: 10 000 mempunyai angka 1 diikuti 4 digit sifar.', 'Langkah 2: Nilai tempat bagi digit 1 ialah Puluh Ribu.', 'Langkah 3: 10 kumpulan seribu = sepuluh ribu.', 'Langkah 4: Jawapannya ialah Sepuluh ribu.'], stepsEN: ['Step 1: 10 000 has digit 1 followed by 4 zeros.', 'Step 2: Digit 1 sits in the Ten Thousands place.', 'Step 3: 10 groups of a thousand = ten thousand.', 'Step 4: The answer is Ten thousand.'], renderSVG: (step, lang) => svgPlaceValueHouse(10000, 0, lang, true) },
+              { bmName: 'Kaedah 2: Banding Digit', enName: 'Method 2: Compare Digits', stepsBM: ['Langkah 1: 1 000 (3 sifar) = Seribu; 10 000 (4 sifar) = Sepuluh ribu.', 'Langkah 2: 100 000 ada 5 sifar (Seratus ribu).', 'Langkah 3: Jadi 10 000 ialah Sepuluh ribu.', 'Langkah 4: Pilih Sepuluh ribu.'], stepsEN: ['Step 1: 1 000 (3 zeros) = One thousand; 10 000 (4 zeros) = Ten thousand.', 'Step 2: 100 000 has 5 zeros.', 'Step 3: Thus 10 000 is Ten thousand.', 'Step 4: Choose Ten thousand.'], renderSVG: (step, lang) => svgBannerCard('10 000 = 10 × 1 000', '10 ribu bersamaan sepuluh ribu', '10 thousands equal ten thousand', lang) }
+            ]
+          });
+        } else {
+          cards.push({
+            id: `rw-${i}`, challengePriority: true, requiresDiagram: false,
+            bm: { catName: 'Sebut & Tulis Nombor', prompt: rw.bmQ },
+            en: { catName: 'Read & Write Numbers', prompt: rw.enQ },
+            correct: { bm: fmtNum(rw.n), en: fmtNum(rw.n) },
+            distractors: rw.wrong.map(w => ({ bm: fmtNum(w), en: fmtNum(w) })),
+            renderQ: (lang) => svgBannerCard(lang === 'bm' ? 'Ribu | Ratus | Puluh | Sa' : 'Th | Hun | Ten | One', 'Isi sifar pada rumah yang tiada nilai', 'Put 0 for any missing place value', lang),
+            methods: [
+              { bmName: 'Kaedah 1: Petak 4 Rumah', enName: 'Method 1: 4-Column Grid', stepsBM: [`Langkah 1: Lukis 4 petak: Ribu | Ratus | Puluh | Sa.`, `Langkah 2: Masukkan setiap digit mengikut bunyi perkataan.`, `Langkah 3: Letak 0 di rumah yang tidak disebut.`, `Langkah 4: Angkanya ialah ${fmtNum(rw.n)}.`], stepsEN: [`Step 1: Draw 4 boxes: Th | Hun | Ten | One.`, `Step 2: Fill each digit heard in the words.`, `Step 3: Place 0 in any unmentioned place.`, `Step 4: The numeral is ${fmtNum(rw.n)}.`], renderSVG: (step, lang) => svgPlaceValueHouse(rw.n, step + 1, lang, true) },
+              { bmName: 'Kaedah 2: Cerakin Nilai', enName: 'Method 2: Add Expanded Values', stepsBM: [`Langkah 1: Tulis nilai Ribu dahulu.`, `Langkah 2: Tambah Ratus, Puluh, dan Sa.`, `Langkah 3: Jumlah semua bahagian memberi nombor penuh.`, `Langkah 4: Jawapannya ialah ${fmtNum(rw.n)}.`], stepsEN: [`Step 1: Write the Thousands value first.`, `Step 2: Add Hundreds, Tens, and Ones.`, `Step 3: Summing all parts gives the numeral.`, `Step 4: Answer is ${fmtNum(rw.n)}.`], renderSVG: (step, lang) => svgPlaceValueHouse(rw.n, step + 1, lang, true) }
+            ]
+          });
+        }
+      });
+
+      // 8-12: Place Value & Digit Value up to Puluh Ribu / Ribu
+      [
+        { n: 6482, col: 1, askType: 'place', ansBM: 'Ribu', ansEN: 'Thousands', wrong: [['Ratus', 'Hundreds'], ['Puluh ribu', 'Ten thousands'], ['6 000', '6 000']], pri: false },
+        { n: 10000, col: 0, askType: 'place', ansBM: 'Puluh ribu', ansEN: 'Ten thousands', wrong: [['Ribu', 'Thousands'], ['Ratus', 'Hundreds'], ['10 000', '10 000']], pri: true },
+        { n: 8509, col: 2, askType: 'digit', ansBM: '500', ansEN: '500', wrong: [['5', '5'], ['5 000', '5 000'], ['Ratus', 'Hundreds']], pri: false },
+        { n: 4072, col: 2, askType: 'digit', ansBM: '0', ansEN: '0', wrong: [['100', '100'], ['4 000', '4 000'], ['Ratus', 'Hundreds']], pri: true },
+        { n: 9341, col: 1, askType: 'digit', ansBM: '9 000', ansEN: '9 000', wrong: [['9', '9'], ['900', '900'], ['Ribu', 'Thousands']], pri: true }
+      ].forEach((pv, i) => {
+        const d = String(pv.n).padStart(5, ' ')[pv.col].trim();
+        const isPlace = pv.askType === 'place';
+        const bmQ = isPlace ? `Apakah NILAI TEMPAT bagi digit ${d} dalam nombor ${fmtNum(pv.n)}?` : `Apakah NILAI DIGIT bagi digit ${d} dalam nombor ${fmtNum(pv.n)}?`;
+        const enQ = isPlace ? `What is the PLACE VALUE of digit ${d} in ${fmtNum(pv.n)}?` : `What is the DIGIT VALUE of digit ${d} in ${fmtNum(pv.n)}?`;
+        cards.push({
+          id: `pv-${i}`, challengePriority: pv.pri, requiresDiagram: true,
+          bm: { catName: isPlace ? 'Nilai Tempat' : 'Nilai Digit', prompt: bmQ },
+          en: { catName: isPlace ? 'Place Value' : 'Digit Value', prompt: enQ },
+          correct: { bm: pv.ansBM, en: pv.ansEN },
+          distractors: pv.wrong.map(([bm, en]) => ({ bm, en })),
+          renderQ: (lang) => svgPlaceValueHouse(pv.n, pv.col, lang, false, false),
+          methods: [
+            {
+              bmName: 'Kaedah 1: Baca Tajuk Lajur', enName: 'Method 1: Check Column Header',
+              stepsBM: [`Langkah 1: Kenal pasti digit ${d} yang disorot kuning.`, `Langkah 2: Ingat Nilai Tempat = PERKATAAN (Puluh ribu, Ribu, Ratus, Puluh, Sa).`, `Langkah 3: Ingat Nilai Digit = ANGKA dengan nilai sifar di belakang.`, `Langkah 4: Jawapan tepat ialah ${pv.ansBM}.`],
+              stepsEN: [`Step 1: Locate the yellow-highlighted digit ${d}.`, `Step 2: Place Value = WORD (Ten thousands, Thousands, Hundreds, Tens, Ones).`, `Step 3: Digit Value = NUMBER with trailing zeros.`, `Step 4: Exact answer is ${pv.ansEN}.`],
+              renderSVG: (step, lang) => svgPlaceValueHouse(pv.n, pv.col, lang, true)
+            },
+            {
+              bmName: 'Kaedah 2: Bilang dari Kanan', enName: 'Method 2: Count from Right',
+              stepsBM: [`Langkah 1: Mula dari kanan: Sa (1), Puluh (2), Ratus (3), Ribu (4), Puluh Ribu (5).`, `Langkah 2: Digit ${d} berada pada kedudukan yang disorot.`, `Langkah 3: Jika digit ialah 0, nilai digitnya sentiasa 0.`, `Langkah 4: Pilihan tepat ialah ${pv.ansBM}.`],
+              stepsEN: [`Step 1: From right: Ones (1), Tens (2), Hundreds (3), Thousands (4), Ten Thousands (5).`, `Step 2: Digit ${d} sits at the highlighted column.`, `Step 3: If a digit is 0, its digit value is always 0.`, `Step 4: Exact choice is ${pv.ansEN}.`],
+              renderSVG: (step, lang) => svgPlaceValueHouse(pv.n, pv.col, lang, true)
+            }
+          ]
+        });
+      });
+
+      // 13-16: Partitioning (Cerakinan Nilai Tempat & Nilai Digit)
+      [
+        { expr: '5 349 = 5 000 + [ ? ] + 40 + 9', ans: '300', wrong: ['3', '30', '3 000'], bmQ: 'Lengkapkan cerakinan nilai digit: 5 349 = 5 000 + [ ? ] + 40 + 9', enQ: 'Complete the digit-value partition: 5 349 = 5 000 + [ ? ] + 40 + 9', n: 5349, col: 2 },
+        { expr: '60 + 4 000 + 5 = [ ? ]', ans: '4 065', wrong: ['4 650', '6 405', '465'], bmQ: 'Apakah nombor apabila digabungkan: 60 + 4 000 + 5?', enQ: 'What number is formed by: 60 + 4 000 + 5?', n: 4065, col: 1 },
+        { expr: '8 026 = 8 ribu + [ ? ] + 6 sa', ansBM: '2 puluh', ansEN: '2 tens', wrongW: [['2 ratus', '2 hundreds'], ['20 puluh', '20 tens'], ['0 puluh', '0 tens']], bmQ: 'Lengkapkan cerakinan nilai tempat: 8 026 = 8 ribu + [ ? ] + 6 sa', enQ: 'Complete the place-value partition: 8 026 = 8 thousands + [ ? ] + 6 ones', n: 8026, col: 3 },
+        { expr: '3 ribu + 9 ratus + 7 sa = [ ? ]', ans: '3 907', wrong: ['3 970', '397', '3 097'], bmQ: 'Gabungkan nilai tempat ini: 3 ribu + 9 ratus + 7 sa', enQ: 'Combine these place values: 3 thousands + 9 hundreds + 7 ones', n: 3907, col: 4 }
+      ].forEach((pt, i) => {
+        const aBM = pt.ansBM || pt.ans, aEN = pt.ansEN || pt.ans;
+        const dist = pt.wrongW ? pt.wrongW.map(([bm, en]) => ({ bm, en })) : pt.wrong.map(w => ({ bm: w, en: w }));
+        cards.push({
+          id: `pt-${i}`, challengePriority: true, requiresDiagram: false,
+          bm: { catName: 'Cerakinan Nombor', prompt: pt.bmQ },
+          en: { catName: 'Partition Numbers', prompt: pt.enQ },
+          correct: { bm: aBM, en: aEN },
+          distractors: dist,
+          renderQ: (lang) => svgBannerCard(pt.expr, 'Susun ikut Ribu, Ratus, Puluh, Sa', 'Align by Thousands, Hundreds, Tens, Ones', lang),
+          methods: [
+            { bmName: 'Kaedah 1: Petak Nilai Tempat', enName: 'Method 1: Place Value Boxes', stepsBM: [`Langkah 1: Bina 4 petak: Ribu | Ratus | Puluh | Sa.`, `Langkah 2: Masukkan setiap nilai walaupun susunan cerakinan bercampur.`, `Langkah 3: Rumah yang tiada nilai diisi dengan 0.`, `Langkah 4: Jawapannya ialah ${aBM}.`], stepsEN: [`Step 1: Draw 4 boxes: Th | Hun | Ten | One.`, `Step 2: Put each part into its true column even if mixed.`, `Step 3: Put 0 in any empty column.`, `Step 4: The answer is ${aEN}.`], renderSVG: (step, lang) => svgPlaceValueHouse(pt.n, pt.col, lang, true) },
+            { bmName: 'Kaedah 2: Tambah Tegak', enName: 'Method 2: Vertical Addition', stepsBM: ['Langkah 1: Susun nombor paling besar di atas.', 'Langkah 2: Tambah lajur demi lajur dari kanan ke kiri.', 'Langkah 3: Semak kedudukan sifar.', `Langkah 4: Hasilnya ialah ${aBM}.`], stepsEN: ['Step 1: Place the largest value on top.', 'Step 2: Add column by column from right to left.', 'Step 3: Double-check zero positions.', `Step 4: Result is ${aEN}.`], renderSVG: (step, lang) => svgPlaceValueHouse(pt.n, pt.col, lang, true) }
+          ]
+        });
+      });
+
+      // 17-20: Comparing & Ordering (Tertib Menaik/Menurun & Digit Formation HOTS)
+      const cmpSpecs = [
+        { txt: '3 890  •  3 980  •  3 098  •  3 809', bmQ: 'Nombor manakah yang PALING BESAR?', enQ: 'Which number is the LARGEST?', ans: '3 980', wrong: ['3 890', '3 809', '3 098'], n: 3980 },
+        { txt: '5 412  •  5 142  •  5 241  •  5 124', bmQ: 'Susun dalam tertib MENAIK (kecil ke besar).', enQ: 'Arrange in ASCENDING order (smallest to largest).', ans: '5 124, 5 142, 5 241, 5 412', wrong: ['5 412, 5 241, 5 142, 5 124', '5 142, 5 124, 5 241, 5 412', '5 124, 5 241, 5 142, 5 412'], n: 5124 },
+        { txt: '8 205  •  8 520  •  8 052  •  8 250', bmQ: 'Susun dalam tertib MENURUN (besar ke kecil).', enQ: 'Arrange in DESCENDING order (largest to smallest).', ans: '8 520, 8 250, 8 205, 8 052', wrong: ['8 052, 8 205, 8 250, 8 520', '8 520, 8 205, 8 250, 8 052', '8 250, 8 520, 8 205, 8 052'], n: 8520 },
+        { txt: 'Kad Digit:  [ 3 ]  [ 0 ]  [ 8 ]  [ 5 ]', bmQ: 'Bentuk satu nombor 4-digit PALING KECIL menggunakan semua kad digit di atas.', enQ: 'Form the SMALLEST 4-digit number using all the digit cards above.', ans: '3 058', wrong: ['0 358', '3 508', '8 530'], n: 3058 }
+      ];
+      cmpSpecs.forEach((c, i) => {
+        const isZeroForm = i === 3;
+        const cardMethods = isZeroForm ? [
+          {
+            bmName: 'Kaedah 1: Petak Nilai Tempat',
+            enName: 'Method 1: Place-Value Boxes',
+            stepsBM: [
+              'Langkah 1: Mengapa 0 358 BUKAN jawapannya? Meletakkan 0 di tempat pertama (Ribu) tidak membentuk nombor 4-digit, sebaliknya hanya membentuk 3 angka (nombor 3-digit, iaitu 358)!',
+              'Langkah 2: Untuk membentuk nombor 4-digit terkecil yang sah, pilih digit bukan sifar terkecil (3) di rumah Ribu terlebih dahulu.',
+              'Langkah 3: Kemudian letakkan 0 di rumah Ratus, diikuti digit kecil seterusnya di Puluh (5) dan Sa (8).',
+              'Langkah 4: Gabungkan keempat-empat digit: 3 di Ribu, 0 di Ratus, 5 di Puluh, 8 di Sa. Jawapan yang tepat ialah 3 058.'
+            ],
+            stepsEN: [
+              'Step 1: Why is 0 358 NOT the answer? Putting 0 in the first place (Thousands) does not form a 4-digit number — it only forms 3 digits (a 3-digit number, 358)!',
+              'Step 2: To form the smallest valid 4-digit number, choose the smallest non-zero digit (3) for the Thousands place first.',
+              'Step 3: Then place 0 in the Hundreds place, followed by the next smallest digits in Tens (5) and Ones (8).',
+              'Step 4: Combine all four digits: 3 Thousands, 0 Hundreds, 5 Tens, 8 Ones. The exact answer is 3 058.'
+            ],
+            renderSVG: (step, lang) => svgPlaceValueHouse(c.n, step + 1, lang, true)
+          },
+          {
+            bmName: 'Kaedah 2: Banding Susunan Terkecil',
+            enName: 'Method 2: Smallest Order Check',
+            stepsBM: [
+              'Langkah 1: Semak pilihan 0 358: sifar di hadapan tidak bernilai, jadi 0 358 hanyalah nombor 3-digit (358), bukan nombor 4-digit.',
+              'Langkah 2: Susun kad [ 3 ] [ 0 ] [ 8 ] [ 5 ] dari kecil ke besar (0, 3, 5, 8), lalu tukar kedudukan 0 dan digit bukan sifar terkecil (3) → 3, 0, 5, 8.',
+              'Langkah 3: Bandingkan calon 4-digit yang sah: 3 058 < 3 508 < 8 530.',
+              'Langkah 4: Maka, nombor 4-digit terkecil yang sah ialah 3 058.'
+            ],
+            stepsEN: [
+              'Step 1: Check option 0 358: a leading zero has no value, so 0 358 is only a 3-digit number (358), not a 4-digit number.',
+              'Step 2: Order cards [ 3 ] [ 0 ] [ 8 ] [ 5 ] from smallest to largest (0, 3, 5, 8), then swap 0 with the smallest non-zero digit (3) → 3, 0, 5, 8.',
+              'Step 3: Compare the valid 4-digit candidates: 3 058 < 3 508 < 8 530.',
+              'Step 4: Therefore, the smallest valid 4-digit number is 3 058.'
+            ],
+            renderSVG: (step, lang) => {
+              if (step === 0) return svgBannerCard('0 358 = 358 (3-digit!)', '0 di rumah Ribu hanya membentuk nombor 3-digit', '0 in Thousands only forms a 3-digit number', lang);
+              if (step === 1) return svgBannerCard('[ 3 ]  [ 0 ]  [ 5 ]  [ 8 ]', 'Letak 3 (bukan sifar terkecil) di Ribu, diikuti 0, 5, 8', 'Put 3 (smallest non-zero) in Thousands, then 0, 5, 8', lang);
+              if (step === 2) return svgBannerCard('3 058  <  3 508  <  8 530', 'Bandingkan calon nombor 4-digit yang sah', 'Compare valid 4-digit candidates', lang);
+              return svgBannerCard('3 058', 'Nombor 4-digit terkecil yang sah', 'Smallest valid 4-digit number', lang);
+            }
+          }
+        ] : [
+          { bmName: 'Kaedah 1: Banding dari Kiri', enName: 'Method 1: Compare Left to Right', stepsBM: ['Langkah 1: Bandingkan digit Ribu dahulu. Jika sama, tengok digit Ratus.', 'Langkah 2: Seterusnya bandingkan Puluh dan Sa.', 'Langkah 3: Susun ikut arah yang diminta (menaik/menurun).', `Langkah 4: Jawapannya ialah ${c.ans}.`], stepsEN: ['Step 1: Compare Thousands first. If equal, check Hundreds.', 'Step 2: Next compare Tens and Ones.', 'Step 3: Order in the direction asked (ascending/descending).', `Step 4: The answer is ${c.ans}.`], renderSVG: (step, lang) => svgPlaceValueHouse(c.n, 1, lang, true) },
+          { bmName: 'Kaedah 2: Garis Susunan', enName: 'Method 2: Order Check', stepsBM: ['Langkah 1: Tandakan nilai paling besar dan paling kecil.', 'Langkah 2: Banding dua nombor di tengah.', 'Langkah 3: Semak setiap kedudukan nombor.', `Langkah 4: Pilihan tepat ialah ${c.ans}.`], stepsEN: ['Step 1: Identify the largest and smallest values.', 'Step 2: Compare the middle two numbers.', 'Step 3: Verify every position.', `Step 4: Exact choice is ${c.ans}.`], renderSVG: (step, lang) => svgBannerCard(c.ans, 'Susunan yang disahkan', 'Verified arrangement', lang) }
+        ];
+        cards.push({
+          id: `cmp-${i}`, challengePriority: true, requiresDiagram: isZeroForm,
+          bm: { catName: 'Banding & Susun Nombor', prompt: c.bmQ },
+          en: { catName: 'Compare & Order', prompt: c.enQ },
+          correct: { bm: c.ans, en: c.ans },
+          distractors: c.wrong.map(w => ({ bm: w, en: w })),
+          renderQ: (lang) => svgBannerCard(c.txt, 'Bandingkan digit dari kiri (Ribu) ke kanan (Sa)', 'Compare digits from left (Thousands) to right (Ones)', lang),
+          methods: cardMethods
+        });
+      });
+
+      // 21-24: Number Patterns (+100, -100, +1 000, -1 000 / +50)
+      [
+        { seq: [2300, 2400, '?', 2600], jump: '+100', ans: 2500, wrong: [2450, 2700, 3400], bmQ: 'Lengkapkan pola nombor: 2 300, 2 400, [ ? ], 2 600', enQ: 'Complete the pattern: 2 300, 2 400, [ ? ], 2 600', pri: false },
+        { seq: [7850, 7750, 7650, '?'], jump: '−100', ans: 7550, wrong: [7600, 7450, 7750], bmQ: 'Apakah nombor seterusnya: 7 850, 7 750, 7 650, [ ? ]?', enQ: 'What comes next: 7 850, 7 750, 7 650, [ ? ]?', pri: true },
+        { seq: [3420, 4420, '?', 6420], jump: '+1000', ans: 5420, wrong: [4520, 5400, 7420], bmQ: 'Lengkapkan pola seribu-seribu: 3 420, 4 420, [ ? ], 6 420', enQ: 'Complete the thousands pattern: 3 420, 4 420, [ ? ], 6 420', pri: true },
+        { seq: [9150, 8150, 7150, '?'], jump: '−1000', ans: 6150, wrong: [7050, 5150, 6250], bmQ: 'Bilang menurun seribu-seribu: 9 150, 8 150, 7 150, [ ? ]', enQ: 'Count back in thousands: 9 150, 8 150, 7 150, [ ? ]', pri: true }
+      ].forEach((p, i) => {
+        cards.push({
+          id: `pat-${i}`, challengePriority: p.pri, requiresDiagram: true,
+          bm: { catName: 'Pola Nombor', prompt: p.bmQ },
+          en: { catName: 'Number Patterns', prompt: p.enQ },
+          correct: { bm: fmtNum(p.ans), en: fmtNum(p.ans) },
+          distractors: p.wrong.map(w => ({ bm: fmtNum(w), en: fmtNum(w) })),
+          renderQ: (lang) => svgSeqLineT3(p.seq, p.jump, lang, -1),
+          methods: [
+            { bmName: 'Kaedah 1: Cari Beza Langkah', enName: 'Method 1: Find Step Jump', stepsBM: [`Langkah 1: Bandingkan dua nombor bersebelahan untuk mencari pola (${p.jump}).`, `Langkah 2: Semak digit mana yang berubah (Ratus atau Ribu).`, `Langkah 3: Laksanakan ${p.jump} ke atas nombor sebelumnya.`, `Langkah 4: Jawapannya ialah ${fmtNum(p.ans)}.`], stepsEN: [`Step 1: Compare two adjacent numbers to find the rule (${p.jump}).`, `Step 2: Check which digit changes (Hundreds or Thousands).`, `Step 3: Apply ${p.jump} to the previous number.`, `Step 4: The answer is ${fmtNum(p.ans)}.`], renderSVG: (step, lang) => svgSeqLineT3(p.seq.map(x => (step >= 3 && x === '?' ? p.ans : x)), p.jump, lang, step) },
+            { bmName: 'Kaedah 2: Jejak Digit Berubah', enName: 'Method 2: Track Changing Digit', stepsBM: ['Langkah 1: Perhatikan hanya digit di rumah Ratus atau Ribu.', 'Langkah 2: Digit lain kekal sama.', 'Langkah 3: Semak urutan penuh selepas mengisi nilai.', `Langkah 4: Tepat! ${fmtNum(p.ans)}.`], stepsEN: ['Step 1: Watch only the Hundreds or Thousands digit.', 'Step 2: The other digits remain unchanged.', 'Step 3: Check the full sequence after filling in.', `Step 4: Exact! ${fmtNum(p.ans)}.`], renderSVG: (step, lang) => svgSeqLineT3(p.seq.map(x => (step >= 3 && x === '?' ? p.ans : x)), p.jump, lang, step) }
+          ]
+        });
+      });
+
+      // 25-28: Rounding to Nearest Thousand & Hundred (and Reverse HOTS up to 10 000)
+      [
+        { n: 3740, unit: 1000, bmQ: 'Bundarkan 3 740 kepada RIBU terdekat.', enQ: 'Round 3 740 to the nearest THOUSAND.', ans: 4000, wrong: [3000, 3700, 3800], pri: false },
+        { n: 6490, unit: 1000, bmQ: 'Bundarkan 6 490 kepada RIBU terdekat.', enQ: 'Round 6 490 to the nearest THOUSAND.', ans: 6000, wrong: [7000, 6500, 6400], pri: true },
+        { n: 9620, unit: 1000, bmQ: 'Bundarkan 9 620 kepada RIBU terdekat.', enQ: 'Round 9 620 to the nearest THOUSAND.', ans: 10000, wrong: [9000, 9600, 9700], pri: true },
+        { n: 5500, unit: 1000, bmQ: 'Nombor manakah menjadi 6 000 apabila dibundarkan kepada RIBU terdekat?', enQ: 'Which number becomes 6 000 when rounded to the nearest THOUSAND?', ans: 5500, wrong: [5499, 6500, 6720], isReverse: true, pri: true }
+      ].forEach((r, i) => {
+        const unitBM = 'Ribu terdekat', unitEN = 'Nearest Thousand';
+        const hunD = Math.floor((r.n % 1000) / 100);
+        const thD = Math.floor(r.n / 1000);
+        cards.push({
+          id: `rnd-${i}`, challengePriority: r.pri, requiresDiagram: false,
+          bm: { catName: 'Bundar Nombor', prompt: r.bmQ },
+          en: { catName: 'Rounding Numbers', prompt: r.enQ },
+          correct: { bm: fmtNum(r.ans), en: fmtNum(r.ans) },
+          distractors: r.wrong.map(w => ({ bm: fmtNum(w), en: fmtNum(w) })),
+          renderQ: (lang) => r.isReverse ? svgBannerCard('Sasaran / Target: 6 000', 'Semak setiap pilihan pada garis 5 000 – 7 000', 'Check each option on 5 000 – 7 000', lang) : svgRoundLineT3(r.n, r.unit, lang, 0, false),
+          methods: [
+            {
+              bmName: 'Kaedah 1: Tengok Digit Ratus', enName: 'Method 1: Check Hundreds Digit',
+              stepsBM: [
+                `Langkah 1: Untuk ${unitBM}, gariskan digit Ribu dan tengok digit di kanannya (RATUS).`,
+                `Langkah 2: Bagi ${fmtNum(r.n)}, digit Ratus ialah ${hunD}.`,
+                `Langkah 3: Peraturan: 0–4 kekal (${thD} 000), 5–9 naik +1 (${thD + 1} 000).`,
+                `Langkah 4: Jawapan tepat ialah ${fmtNum(r.ans)}.`
+              ],
+              stepsEN: [
+                `Step 1: For ${unitEN}, underline Thousands and check the digit to its right (HUNDREDS).`,
+                `Step 2: In ${fmtNum(r.n)}, the Hundreds digit is ${hunD}.`,
+                `Step 3: Rule: 0–4 stays (${thD} 000), 5–9 rounds up +1 (${thD + 1} 000).`,
+                `Step 4: The exact answer is ${fmtNum(r.ans)}.`
+              ],
+              renderSVG: (step, lang) => svgPlaceValueHouse(r.n, 2, lang, true)
+            },
+            {
+              bmName: 'Kaedah 2: Garis Nombor Ribu', enName: 'Method 2: Thousands Number Line',
+              stepsBM: [
+                `Langkah 1: Letakkan ${fmtNum(r.n)} di antara ${fmtNum(thD * 1000)} dengan ${fmtNum((thD + 1) * 1000)}.`,
+                `Langkah 2: Titik tengah ialah ${fmtNum(thD * 1000 + 500)}.`,
+                `Langkah 3: ${r.n >= thD * 1000 + 500 ? 'Ia berada di titik tengah atau lebih, jadi bergerak ke atas.' : 'Ia kurang daripada titik tengah, jadi lebih dekat ke bawah.'}`,
+                `Langkah 4: Dibundarkan menjadi ${fmtNum(r.ans)}.`
+              ],
+              stepsEN: [
+                `Step 1: Place ${fmtNum(r.n)} between ${fmtNum(thD * 1000)} and ${fmtNum((thD + 1) * 1000)}.`,
+                `Step 2: The midpoint is ${fmtNum(thD * 1000 + 500)}.`,
+                `Step 3: ${r.n >= thD * 1000 + 500 ? 'It is at or past the midpoint, so it rounds up.' : 'It is before the midpoint, so it rounds down.'}`,
+                `Step 4: It rounds to ${fmtNum(r.ans)}.`
+              ],
+              renderSVG: (step, lang) => svgRoundLineT3(r.n, r.unit, lang, step, true)
+            }
+          ]
+        });
+      });
+
+      return cards;
+    }
+
+    let prevCorrectPositions = [];
+    function buildUniqueOptions(card) {
+      const seen = new Set();
+      seen.add(`${card.correct.bm}|${card.correct.en}`);
+      const uniqueDistractors = [];
+      for (const d of fisherYatesShuffle(card.distractors)) {
+        const k = `${d.bm}|${d.en}`;
+        if (!seen.has(k)) { seen.add(k); uniqueDistractors.push({ bm: d.bm, en: d.en, isCorrect: false }); }
+        if (uniqueDistractors.length === 3) break;
+      }
+      const correctOpt = { bm: card.correct.bm, en: card.correct.en, isCorrect: true };
+      let combined = fisherYatesShuffle([correctOpt, ...uniqueDistractors]);
+      let correctPos = combined.findIndex(o => o.isCorrect);
+      const len = prevCorrectPositions.length;
+      if (len >= 2 && prevCorrectPositions[len - 1] === correctPos && prevCorrectPositions[len - 2] === correctPos) {
+        const alt = (correctPos + 1) % 4;
+        [combined[correctPos], combined[alt]] = [combined[alt], combined[correctPos]];
+        correctPos = alt;
+      }
+      prevCorrectPositions.push(correctPos);
+      return combined;
+    }
+
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers();
+      currentIdx = 0; score = 0; answersHistory = []; prevCorrectPositions = []; sessionStartTime = Date.now();
+      const allCards = createCardDeck();
+      let pool = currentMode === 'challenge'
+        ? [...fisherYatesShuffle(allCards.filter(c => c.challengePriority)), ...fisherYatesShuffle(allCards.filter(c => !c.challengePriority))].slice(0, 20)
+        : fisherYatesShuffle(allCards).slice(0, 20);
+      pool = fisherYatesShuffle(pool);
+      sessionDeck = pool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const qs = document.getElementById('quizSection'), rs = document.getElementById('resultSection');
+      if (qs) qs.classList.remove('hidden'); if (rs) rs.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+    function switchMode(mode) { if (currentMode === mode) return; clearChallengeTimer(); clearAllModalTimers(); currentMode = mode; initQuiz(); }
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm'; localStorage.setItem('ds_lang', currentLang); updateStaticUIText();
+      const qs = document.getElementById('quizSection');
+      if (qs && !qs.classList.contains('hidden')) renderQuestion(true); else renderResultScreen();
+      const nm = document.getElementById('notesModal'); if (nm && !nm.classList.contains('hidden')) renderNotesContent();
+      const cm = document.getElementById('correctionModal'); if (cm && !cm.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      const bBM = document.getElementById('btnLangBM'), bEN = document.getElementById('btnLangEN');
+      if (bBM) bBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+      if (bEN) bEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 3: Nombor Bulat hingga 10 000' : 'Year 3 Maths Quiz: Whole Numbers up to 10 000');
+      setText('hdrSub', isBM ? 'KSSR Semakan Tahun 3 • Bab 1: Nilai Tempat, Cerakinan, Tertib, Pola & Bundar' : 'KSSR Revised Year 3 • Chapter 1: Place Value, Partition, Order, Patterns & Rounding');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 3 • KSSR SEMAKAN' : 'YEAR 3 MATHEMATICS • KSSR REVISED');
+      setText('heroHeading', isBM ? 'Jom Kuasai Nombor Bulat hingga 10 000!' : "Let's Master Whole Numbers up to 10 000!");
+      setText('heroDesc', isBM ? 'Kuasai nilai tempat hingga puluh ribu/ribu, cerakin nombor, tertib menaik dan menurun, pola nombor serta pembundaran hingga ribu terdekat!' : 'Master place value up to ten thousands, number partitioning, ascending/descending order, patterns, and rounding to the nearest thousand!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const bn = document.getElementById('btnNotes'), tb = document.getElementById('challengeTimerBadge'), bp = document.getElementById('btnModePractice'), bc = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (bp) bp.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white';
+        if (bc) bc.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (bn) { bn.disabled = false; bn.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; bn.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (tb) tb.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (bp) bp.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (bc) bc.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (bn) { bn.disabled = true; bn.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; bn.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (tb) tb.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Puluh Ribu – Sa & Garis Nombor)' : '✏️ Scratchpad (Ten Thousands – Ones & Number Line)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+    }
+
+    function renderProgressStrip() {
+      const s = document.getElementById('progressStrip'); if (!s) return; s.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const d = document.createElement('div'), a = answersHistory.find(x => x.qIndex === i);
+        d.className = 'h-2.5 rounded-full transition-all ' + (a ? (a.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-violet-100'));
+        s.appendChild(d);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)]; if (!card) return;
+      const isBM = currentLang === 'bm', content = isBM ? card.bm : card.en, ex = answersHistory.find(a => a.qIndex === currentIdx);
+      updateStaticUIText(); renderProgressStrip();
+      setText('qCategoryBadge', content.catName); setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+      const vb = document.getElementById('visualContainer');
+      if (vb) {
+        if (currentMode === 'practice' || card.requiresDiagram) vb.innerHTML = card.renderQ(currentLang);
+        else vb.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong jika perlu.' : 'Use the blank grid scratchpad if needed.'}</p></div>`;
+      }
+      const grid = document.getElementById('optionsGrid'); if (!grid) return; grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-violet-100 text-violet-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${isBM ? opt.bm : opt.en}</span>`;
+        if (ex) { btn.disabled = true; if (opt.isCorrect) btn.classList.add('correct'); else if (idx === ex.selectedIdx) btn.classList.add('wrong'); }
+        else btn.onclick = () => handleAnswer(idx);
+        grid.appendChild(btn);
+      });
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!ex) { fb.classList.add('hidden'); questionStartTime = Date.now(); if (currentMode === 'challenge') startChallengeTimer(); }
+        else if (preserveAnsweredState) showFeedbackBanner(ex.isCorrect);
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const b = document.getElementById('challengeTimerBadge'), t = document.getElementById('timerText');
+      if (b) b.classList.remove('timer-danger'); if (t) t.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--; if (t) t.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && b) b.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card || answersHistory.some(a => a.qIndex === currentIdx)) return;
+      const isCorrect = selectedIdx >= 0 && card.options[selectedIdx] && card.options[selectedIdx].isCorrect;
+      const timeSpent = Math.round((Date.now() - questionStartTime) / 1000);
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, isCorrect, timedOut: selectedIdx === -1, timeSpent, card });
+      document.querySelectorAll('#optionsGrid button').forEach((btn, idx) => {
+        btn.disabled = true; if (card.options[idx].isCorrect) btn.classList.add('correct'); else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (!isCorrect && currentMode === 'practice') openCorrectionModal(card);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const fb = document.getElementById('feedbackBanner'); if (!fb) return;
+      const isBM = currentLang === 'bm';
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300');
+        setText('fbIcon', '🎉'); setText('fbTitle', isBM ? 'Syabas! Jawapan Tepat!' : 'Well Done! Exact Answer!');
+        setText('fbSub', isBM ? 'Kamu cekap menguasai nombor hingga 10 000!' : 'Great mastery of numbers up to 10 000!');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300');
+        setText('fbIcon', '💡'); setText('fbTitle', isBM ? 'Hampir tepat! Semak nilai tempat & sifar.' : 'Almost there! Check place values & zeros.');
+        setText('fbSub', currentMode === 'practice' ? (isBM ? 'Lihat panduan 2 kaedah langkah demi langkah.' : 'View the step-by-step 2-method guide.') : (isBM ? 'Teruskan usaha! Semak kesilapan di skrin akhir.' : 'Keep going! Review mistakes on the final screen.'));
+      }
+      setText('btnNextQ', currentIdx >= 19 ? (isBM ? 'Lihat Keputusan →' : 'See Results →') : (isBM ? 'Seterusnya →' : 'Next →'));
+    }
+
+    function nextQuestion() { clearChallengeTimer(); clearAllModalTimers(); if (currentIdx < 19) { currentIdx++; renderQuestion(); } else finishSession(); }
+
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({ topic_slug: 'nombor-bulat-t3', grade_level: 'Tahun 3', mode: currentMode, score: score, total: 20, duration_seconds: totalSeconds, completed_at: new Date().toISOString() });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {}
+      const qs = document.getElementById('quizSection'), rs = document.getElementById('resultSection');
+      if (qs) qs.classList.add('hidden'); if (rs) rs.classList.remove('hidden');
+      const tp = document.getElementById('trophyPop');
+      if (tp) { tp.classList.remove('spring-pop'); void tp.offsetWidth; tp.classList.add('spring-pop'); }
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(forcedSec) {
+      const isBM = currentLang === 'bm';
+      const totalSec = forcedSec || Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+      const hasSpeedBonus = score >= 16 && (totalSec / 20) < 15;
+
+      setText('resTitle', score >= 16 ? (isBM ? 'Cemerlang! Juara Nombor 10 000!' : 'Excellent! 10 000 Number Champion!') : (score >= 10 ? (isBM ? 'Bagus! Teruskan Usaha!' : 'Good Job! Keep Going!') : (isBM ? 'Syabas Mencuba! Cuba Lagi!' : 'Nice Try! Practice Again!')));
+      setText('resSub', currentMode === 'challenge' ? (isBM ? 'Mod Cabaran selesai direkodkan!' : 'Challenge Mode session recorded!') : (isBM ? 'Mod Latihan selesai direkodkan!' : 'Practice Mode session recorded!'));
+      setText('lblResScore', isBM ? 'Skor Akhir' : 'Final Score');
+      setText('lblResTime', isBM ? 'Masa Diambil' : 'Time Taken');
+      setText('lblResBonus', isBM ? 'Status Lencana' : 'Badge Status');
+      setText('resScoreVal', `${score} / 20`); setText('resTimeVal', `${totalSec}s`);
+      setText('resBonusVal', hasSpeedBonus ? (isBM ? '⚡ Bonus Pantas!' : '⚡ Speed Bonus!') : (score >= 16 ? (isBM ? '🏅 Bintang Emas' : '🏅 Gold Star') : (isBM ? '🌱 Pelajar Gigih' : '🌱 Steady Learner')));
+      setText('btnPlayAgain', isBM ? '↻ Main Semula' : '↻ Play Again');
+      setText('btnSwitchOtherMode', currentMode === 'practice' ? (isBM ? '🔥 Cuba Mod Cabaran' : '🔥 Try Challenge Mode') : (isBM ? '🌱 Cuba Mod Latihan' : '🌱 Try Practice Mode'));
+      setText('btnBackDash', isBM ? '🏠 Lobi Utama' : '🏠 Dashboard');
+
+      const wrongs = answersHistory.filter(a => !a.isCorrect);
+      const mb = document.getElementById('mistakesReviewBox'), ml = document.getElementById('mistakesList');
+      if (mb && ml) {
+        if (wrongs.length > 0) {
+          mb.classList.remove('hidden');
+          setText('lblMistakesTitle', isBM ? `📋 Semak Kesilapan (${wrongs.length})` : `📋 Review Mistakes (${wrongs.length})`);
+          ml.innerHTML = '';
+          wrongs.forEach(w => {
+            const c = w.card, prompt = isBM ? c.bm.prompt : c.en.prompt, ansText = isBM ? c.correct.bm : c.correct.en;
+            const userAns = w.selectedIdx >= 0 ? (isBM ? c.options[w.selectedIdx].bm : c.options[w.selectedIdx].en) : (isBM ? 'Masa Tamat' : 'Time Out');
+            const item = document.createElement('div');
+            item.className = 'bg-white border border-rose-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2';
+            item.innerHTML = `<div class="space-y-0.5"><p class="text-xs sm:text-sm font-extrabold text-slate-800">${w.qIndex + 1}. ${prompt}</p><p class="text-xs font-semibold text-rose-700">${isBM ? 'Jawapan kamu' : 'Your answer'}: ${userAns} • <span class="text-emerald-700 font-extrabold">${isBM ? 'Tepat' : 'Correct'}: ${ansText}</span></p></div><button type="button" class="px-3 py-1.5 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-900 font-extrabold text-xs">💡 ${isBM ? 'Lihat 2 Kaedah' : 'View 2 Methods'}</button>`;
+            item.querySelector('button').onclick = () => openCorrectionModal(c);
+            ml.appendChild(item);
+          });
+        } else mb.classList.add('hidden');
+      }
+    }
+
+    function openCorrectionModal(card) { activeWrongCard = card; modalMethodIdx = 0; modalStepIdx = 0; modalPaused = false; const cm = document.getElementById('correctionModal'); if (cm) cm.classList.remove('hidden'); renderModalStep(false); }
+    function closeCorrectionModal() { clearAllModalTimers(); const cm = document.getElementById('correctionModal'); if (cm) cm.classList.add('hidden'); }
+    function closeAndNext() { closeCorrectionModal(); if (document.getElementById('resultSection').classList.contains('hidden')) nextQuestion(); }
+    function selectModalMethod(idx) { modalMethodIdx = safeIndex(idx, 2); modalStepIdx = 0; modalPaused = false; renderModalStep(false); }
+    function jumpToModalStep(stepIdx) { modalStepIdx = safeIndex(stepIdx, 4); modalPaused = false; renderModalStep(false); }
+    function replayCurrentStep() { modalPaused = false; renderModalStep(false); }
+    function replayAllSteps() { modalStepIdx = 0; modalPaused = false; renderModalStep(false); }
+    function togglePauseModal() {
+      modalPaused = !modalPaused;
+      setText('btnPauseResume', modalPaused ? (currentLang === 'bm' ? '▶ Sambung' : '▶ Resume') : (currentLang === 'bm' ? '⏸ Jeda' : '⏸ Pause'));
+      if (modalPaused) clearAllModalTimers();
+      else {
+        if (charIndex < currentStepFullText.length) startTypewriterInterval();
+        else if (modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1100);
+      }
+    }
+    function skipCurrentStepText() {
+      clearAllModalTimers(); charIndex = currentStepFullText.length;
+      const box = document.getElementById('modalTypewriterText'); if (box) box.textContent = currentStepFullText;
+      if (!modalPaused && modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1100);
+    }
+
+    function renderModalStep(instant) {
+      clearAllModalTimers(); if (!activeWrongCard) return;
+      const isBM = currentLang === 'bm';
+      const method = activeWrongCard.methods[safeIndex(modalMethodIdx, activeWrongCard.methods.length)];
+      const steps = isBM ? method.stepsBM : method.stepsEN;
+      modalStepIdx = safeIndex(modalStepIdx, steps.length);
+
+      setText('modalBadge', isBM ? '💡 Mari Betulkan Bersama' : "💡 Let's Fix It Together");
+      setText('modalTitle', isBM ? 'Panduan 2 Kaedah Langkah Demi Langkah' : 'Step-by-Step 2-Method Guide');
+      setText('tabMethod1', activeWrongCard.methods[0][isBM ? 'bmName' : 'enName']);
+      setText('tabMethod2', activeWrongCard.methods[1][isBM ? 'bmName' : 'enName']);
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1) t1.className = modalMethodIdx === 0 ? 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white border-violet-700' : 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-violet-50 text-violet-900 border-violet-200';
+      if (t2) t2.className = modalMethodIdx === 1 ? 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white border-violet-700' : 'flex-1 min-w-[140px] py-2 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition bg-violet-50 text-violet-900 border-violet-200';
+
+      setText('btnPauseResume', modalPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay All');
+      setText('btnModalNext', document.getElementById('resultSection').classList.contains('hidden') ? (isBM ? 'Faham & Teruskan →' : 'Got It & Next →') : (isBM ? 'Tutup →' : 'Close →'));
+
+      document.querySelectorAll('#modalStepPills button').forEach((p, idx) => { p.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`; p.className = idx === modalStepIdx ? 'step-pill active py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold' : 'step-pill py-1.5 px-2 rounded-xl border text-[11px] sm:text-xs font-extrabold bg-slate-100 border-slate-200 text-slate-700'; });
+      const svgBox = document.getElementById('modalSvgBox'); if (svgBox) svgBox.innerHTML = method.renderSVG(modalStepIdx, currentLang);
+
+      currentStepFullText = steps[modalStepIdx] || '';
+      const txtEl = document.getElementById('modalTypewriterText');
+      if (instant) { charIndex = currentStepFullText.length; if (txtEl) txtEl.textContent = currentStepFullText; return; }
+      charIndex = 0; if (txtEl) txtEl.innerHTML = '<span class="cursor-blink"></span>';
+      if (!modalPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        const txtEl = document.getElementById('modalTypewriterText'); if (!txtEl) return;
+        if (charIndex < currentStepFullText.length) {
+          charIndex++; txtEl.innerHTML = `${currentStepFullText.slice(0, charIndex)}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer); typewriterTimer = null; txtEl.textContent = currentStepFullText;
+          if (!modalPaused && modalStepIdx < 3) autoAdvanceTimer = setTimeout(() => { modalStepIdx++; renderModalStep(false); }, 1800);
+        }
+      }, 24);
+    }
+
+    function openNotesModal() { if (currentMode === 'challenge') return; const nm = document.getElementById('notesModal'); if (nm) nm.classList.remove('hidden'); renderNotesContent(); }
+    function closeNotesModal() { const nm = document.getElementById('notesModal'); if (nm) nm.classList.add('hidden'); }
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesTitle', isBM ? '📖 Nota Konsep: Nombor Bulat hingga 10 000 (Tahun 3)' : '📖 Concept Notes: Whole Numbers up to 10 000 (Year 3)');
+      setText('btnCloseNotes', isBM ? 'Tutup Nota' : 'Close Notes');
+      const body = document.getElementById('notesBody'); if (!body) return;
+
+      body.innerHTML = `
+        <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-4 space-y-2">
+          <h4 class="font-kids text-base font-bold text-violet-950">${isBM ? '📐 Perkaitan Nilai Tempat & Peraturan Bundar Tahun 3' : '📐 Year 3 Place Value & Rounding Rules'}</h4>
+          <p class="text-xs sm:text-sm font-bold text-violet-900">• <strong>10 000</strong> = 10 × 1 000 (${isBM ? 'Puluh ribu / Sepuluh ribu' : 'Ten thousands'})</p>
+          <p class="text-xs sm:text-sm font-bold text-violet-900">• <strong>${isBM ? 'Nilai Tempat' : 'Place Value'}</strong> = ${isBM ? 'Perkataan (Puluh ribu, Ribu, Ratus, Puluh, Sa)' : 'Word (Ten thousands, Thousands, Hundreds, Tens, Ones)'} • <strong>${isBM ? 'Nilai Digit' : 'Digit Value'}</strong> = ${isBM ? 'Angka (contoh 6 000, 400, 20, 5)' : 'Number (e.g. 6 000, 400, 20, 5)'}</p>
+          <p class="text-xs sm:text-sm font-bold text-violet-900">• <strong>${isBM ? 'Bundar ke Ribu Terdekat:' : 'Round to Nearest Thousand:'}</strong> ${isBM ? 'Tengok digit Ratus (0–4 → kekal, 5–9 → +1 pada Ribu).' : 'Check Hundreds digit (0–4 → stays, 5–9 → +1 to Thousands).'}</p>
+          <div class="bg-amber-100 border-2 border-amber-400 rounded-xl p-3 text-xs sm:text-sm font-extrabold text-amber-950">
+            ⚠️ ${isBM ? 'AMARAN PENTING: Jangan keliru antara Nilai Tempat (PERKATAAN) dan Nilai Digit (ANGKA)! Bagi digit 0, nilai digitnya sentiasa 0, dan nombor 4-digit tidak boleh bermula dengan sifar!' : 'IMPORTANT WARNING: Never confuse Place Value (WORDS) with Digit Value (NUMBERS)! Digit 0 always has digit value 0, and a 4-digit number cannot start with 0!'}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-white border-2 border-violet-200 rounded-2xl p-4 space-y-2">
+            <h4 class="font-kids text-base font-bold text-violet-950">${isBM ? '1. Rumah Nilai Tempat (10 000)' : '1. Place Value Columns (10 000)'}</h4>
+            ${svgPlaceValueHouse(10000, 0, currentLang, true)}
+            <p class="text-xs font-semibold text-slate-700">${isBM ? '<strong>Contoh Cerakin:</strong> 4 708 = 4 000 + 700 + 8 = 4 ribu + 7 ratus + 8 sa.' : '<strong>Partition Example:</strong> 4 708 = 4 000 + 700 + 8 = 4 thousands + 7 hundreds + 8 ones.'}</p>
+          </div>
+          <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 space-y-2">
+            <h4 class="font-kids text-base font-bold text-emerald-950">${isBM ? '2. Bundar hingga Ribu Terdekat (3 740)' : '2. Nearest Thousand (3 740)'}</h4>
+            ${svgRoundLineT3(3740, 1000, currentLang, 3, true)}
+            <p class="text-xs font-semibold text-slate-700">${isBM ? '<strong>Langkah Kira:</strong> Digit Ratus ialah <strong>7</strong> (5–9) → Ribu 3 + 1 = 4 → Jawapan: <strong>4 000</strong>.' : '<strong>Step-by-Step:</strong> Hundreds digit is <strong>7</strong> (5–9) → Thousands 3 + 1 = 4 → Answer: <strong>4 000</strong>.'}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const d = document.getElementById('scratchpadDrawer');
+      if (d) { if (scratchOpen) { d.classList.remove('hidden'); setupTwoLayerScratchpad(true); } else d.classList.add('hidden'); }
+      updateStaticUIText();
+    }
+    function setScratchTool(tool, color) {
+      scratchTool = tool; if (color) scratchColor = color;
+      const bBlue = document.getElementById('penBlue'), bRed = document.getElementById('penRed'), bDark = document.getElementById('penDark'), bEr = document.getElementById('btnEraser');
+      [bBlue, bRed, bDark].forEach(b => { if (b) b.classList.replace('border-slate-900', 'border-white'); });
+      if (bEr) bEr.className = 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100';
+      if (tool === 'eraser' && bEr) bEr.className = 'px-2.5 py-1 rounded-lg bg-amber-200 border-2 border-amber-500 text-xs font-extrabold text-amber-950';
+      else if (color === '#7c3aed' && bBlue) bBlue.classList.replace('border-white', 'border-slate-900');
+      else if (color === '#e11d48' && bRed) bRed.classList.replace('border-white', 'border-slate-900');
+      else if (color === '#0f172a' && bDark) bDark.classList.replace('border-white', 'border-slate-900');
+    }
+    function setupTwoLayerScratchpad(resetInk = false) {
+      const st = document.getElementById('scratchStage'), tc = document.getElementById('templateCanvas'), dc = document.getElementById('drawCanvas');
+      if (!st || !tc || !dc) return;
+      const w = Math.max(300, st.clientWidth), h = st.clientHeight || 300;
+      let snap = null;
+      if (!resetInk && dc.width > 0 && dc.height > 0) { snap = document.createElement('canvas'); snap.width = dc.width; snap.height = dc.height; snap.getContext('2d').drawImage(dc, 0, 0); }
+      tc.width = w; tc.height = h; dc.width = w; dc.height = h;
+      drawScratchTemplateLayer();
+      if (snap) dc.getContext('2d').drawImage(snap, 0, 0, w, h);
+    }
+    function drawScratchTemplateLayer() {
+      const tc = document.getElementById('templateCanvas'); if (!tc) return;
+      const ctx = tc.getContext('2d'), w = tc.width, h = tc.height, isBM = currentLang === 'bm';
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#ede9fe'; ctx.lineWidth = 1;
+      for (let x = 24; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 24; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      if (currentMode === 'challenge') { setText('scratchModeHint', isBM ? 'Grid Kosong (Cabaran)' : 'Blank Grid (Challenge)'); return; }
+      setText('scratchModeHint', isBM ? 'Templat Puluh Ribu – Sa' : 'Ten Thousands – Ones Template');
+
+      const pad = 24, bw = w - pad * 2, colW = bw / 5;
+      const headers = isBM ? ['Pu.Ribu', 'Ribu', 'Ratus', 'Puluh', 'Sa'] : ['T.Th', 'Th', 'Hun', 'Ten', 'One'];
+      ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2;
+      ctx.strokeRect(pad, 20, bw, 170);
+      ctx.beginPath(); ctx.moveTo(pad, 52); ctx.lineTo(pad + bw, 52); ctx.stroke();
+      ctx.fillStyle = '#5b21b6'; ctx.font = 'bold 12px Quicksand, sans-serif'; ctx.textAlign = 'center';
+      for (let i = 0; i < 5; i++) {
+        if (i > 0) { ctx.beginPath(); ctx.moveTo(pad + i * colW, 20); ctx.lineTo(pad + i * colW, 190); ctx.stroke(); }
+        ctx.fillText(headers[i], pad + i * colW + colW / 2, 41, colW - 8);
+      }
+
+      // Blank number line below for rounding/patterns
+      ctx.strokeStyle = '#8b5cf6'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(36, 240); ctx.lineTo(w - 36, 240); ctx.stroke();
+      [36, w / 2, w - 36].forEach(tx => { ctx.beginPath(); ctx.moveTo(tx, 226); ctx.lineTo(tx, 254); ctx.stroke(); });
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11.5px Quicksand, sans-serif';
+      ctx.fillText(isBM ? 'Garis Nombor (Bundar / Pola)' : 'Number Line (Rounding / Patterns)', w / 2, 278, w - 40);
+    }
+    function clearDrawCanvas() { const dc = document.getElementById('drawCanvas'); if (dc) dc.getContext('2d').clearRect(0, 0, dc.width, dc.height); }
+    function getCanvasPoint(e, canvas) { const r = canvas.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height }; }
+    function bindScratchpadEvents() {
+      const dc = document.getElementById('drawCanvas'); if (!dc) return;
+      dc.addEventListener('pointerdown', (e) => { isDrawing = true; dc.setPointerCapture(e.pointerId); const ctx = dc.getContext('2d'), pt = getCanvasPoint(e, dc); ctx.beginPath(); ctx.moveTo(pt.x, pt.y); });
+      dc.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const ctx = dc.getContext('2d'), pt = getCanvasPoint(e, dc);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (scratchTool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 18; }
+        else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = scratchColor; ctx.lineWidth = 3.2; }
+        ctx.lineTo(pt.x, pt.y); ctx.stroke();
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        dc.addEventListener(ev, () => { isDrawing = false; const ctx = dc.getContext('2d'); if (ctx) ctx.globalCompositeOperation = 'source-over'; });
+      });
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bindScratchpadEvents(); setScratchTool('pen', '#7c3aed'); initQuiz();
+    });
+  </script>
+</body>
+</html>

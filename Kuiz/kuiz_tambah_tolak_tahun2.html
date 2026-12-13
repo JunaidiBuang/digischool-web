@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 2: Tambah &amp; Tolak hingga 1 000</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #ecfdf5; background-image: radial-gradient(#6ee7b7 2.2px, transparent 2.2px); background-size: 24px 24px; color: #0f172a; min-height: 100vh; }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 3px solid #a7f3d0; }
+    .gold-pill { background: #fef9c3; border: 2px solid #f59e0b; color: #854d0e; font-weight: 800; border-radius: 9999px; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25); }
+    .hero-card { background: #d1fae5; border: 2px solid #6ee7b7; border-radius: 24px; box-shadow: 0 8px 24px rgba(5, 150, 105, 0.08); }
+    .quiz-card { background: #ffffff; border: 2px solid #a7f3d0; border-radius: 24px; box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08); }
+    .option-btn { transition: all 0.16s ease; border: 2.5px solid #e2e8f0; background: #ffffff; border-radius: 18px; }
+    .option-btn:hover:not(:disabled) { border-color: #10b981; background: #ecfdf5; transform: translateY(-2px); }
+    .option-btn.correct { border-color: #059669 !important; background: #d1fae5 !important; color: #064e3b !important; }
+    .option-btn.wrong { border-color: #e11d48 !important; background: #ffe4e6 !important; color: #881337 !important; }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active { background: #059669; color: #ffffff; border-color: #047857; transform: scale(1.04); box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3); }
+    .cursor-blink { display: inline-block; width: 2.5px; height: 1.1em; background-color: #059669; margin-left: 3px; vertical-align: middle; animation: blink 0.85s infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 80% { transform: scale(0.95); } 100% { transform: scale(1); opacity: 1; } }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed { 0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; } 50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; } }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); } }
+    .scratch-stage { position: relative; width: 100%; height: 310px; background: #ffffff; border-radius: 18px; border: 2px dashed #34d399; overflow: hidden; }
+    .scratch-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold flex items-center justify-center text-lg border border-emerald-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-emerald-950 leading-tight">Kuiz Matematik Tahun 2: Tambah &amp; Tolak hingga 1 000</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-emerald-700 leading-snug">KSSR Semakan Tahun 2 • Bab 2: Bentuk Lazim, Kumpul Semula &amp; Pinjam</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-emerald-100 p-1 border border-emerald-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-emerald-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 2 • KSSR SEMAKAN</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-emerald-950 mb-1">Jom Belajar Tambah &amp; Tolak hingga 1 000!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-emerald-900/90 font-medium leading-relaxed mb-4">
+        Kira operasi tambah dan tolak termasuk kumpul semula dan pinjam merentas sifar, serta guna Kertas Conteng bentuk lazim Ratus | Puluh | Sa!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-emerald-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-emerald-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-emerald-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-emerald-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Tambah &amp; Tolak</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+      <div id="visualContainer" class="w-full bg-emerald-50/60 border-2 border-emerald-200/80 rounded-2xl p-3 sm:p-4 flex items-center justify-center overflow-x-auto"></div>
+      <div class="space-y-1"><p id="qPromptText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug"></p></div>
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">🔍 Lihat Jalan Kira 2 Kaedah</button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">Soalan Seterusnya →</button>
+        </div>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-emerald-50/95 border-2 border-emerald-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-emerald-950">✏️ Kertas Conteng (Bentuk Lazim Ratus | Puluh | Sa)</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenRed" onclick="setPenColor('#dc2626', false)" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white ring-2 ring-red-600 shadow transition"></button>
+            <button type="button" id="btnPenBlue" onclick="setPenColor('#2563eb', false)" class="w-8 h-8 rounded-full bg-blue-600 border-2 border-white shadow transition"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()" class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">Padam Contengan</button>
+          </div>
+        </div>
+        <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-emerald-900 leading-relaxed"></p>
+        <div id="scratchStage" class="scratch-stage shadow-inner">
+          <canvas id="templateCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">⚡ Lencana Bonus Laju (&lt; 15s / soalan)</span>
+      </div>
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-emerald-950">Tahniah! Latihan Selesai!</h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-emerald-600">18 / 20</p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">📋 Semak Kesilapan</h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">📲 Kongsi ke WhatsApp</button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">↻ Main Semula (20 Soalan Baharu)</button>
+        <a href="../dashboard.html" id="btnBackDashEnd" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">🏫 Kembali ke Lobi Sekolah</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-emerald-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold transition">↻ Ulang Animasi</button>
+          <button type="button" onclick="closeCorrectionModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)" class="px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition">🎨 Kaedah 1: Bentuk Lazim</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)" class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition">⚡ Kaedah 2: Cerakinan / Garis Nombor</button>
+      </div>
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+      <div id="modalSvgStage" class="w-full bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto"></div>
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-emerald-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">⏸ Jeda</button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">↻ Ulang Langkah</button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">⏭ Langkau Teks</button>
+          </div>
+        </div>
+        <p id="typewriterOutput" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[76px]"></p>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Teruskan →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">📖 Nota Konsep Bergambar: Tambah &amp; Tolak</span>
+        <button type="button" onclick="closeNotesModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+      </div>
+      <div id="notesCardsBody" class="space-y-4"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Mula Latihan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE, DOM HELPERS & TIMER MANAGEMENT
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    let scratchOpen = false;
+    let isDrawing = false;
+    let penColor = '#dc2626';
+    let isEraser = false;
+
+    function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+    function safeIndex(idx, len) { return (!len || len <= 0) ? 0 : ((idx % len) + len) % len; }
+    function clearAllModalTimers() {
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceStepTimer) { clearTimeout(autoAdvanceStepTimer); autoAdvanceStepTimer = null; }
+    }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+
+    // =========================================================================
+    // 2. SVG VERTICAL COLUMN ENGINE & NUMBER JUMP ENGINE
+    // =========================================================================
+    function renderVerticalCalcSVG(op, topVal, botVal, lang, stepState = 0) {
+      const w = 440;
+      const h = 218;
+      const isBM = lang === 'bm';
+      const ansVal = op === 'add' ? (topVal + botVal) : (topVal - botVal);
+      const tStr = String(topVal).padStart(3, ' ');
+      const bStr = String(botVal).padStart(3, ' ');
+      const aStr = String(ansVal).padStart(3, ' ');
+
+      const tH = Math.floor(topVal / 100), tT = Math.floor((topVal % 100) / 10), tO = topVal % 10;
+      const bH = Math.floor(botVal / 100), bT = Math.floor((botVal % 100) / 10), bO = botVal % 10;
+
+      // Regrouping / Borrowing logic
+      const carryT = op === 'add' && (tO + bO >= 10) ? 1 : 0;
+      const carryH = op === 'add' && (carryT + tT + bT >= 10) ? 1 : 0;
+      const borT = op === 'sub' && tO < bO ? 1 : 0;
+      const borH = op === 'sub' && ((tT - borT) < bT) ? 1 : 0;
+
+      const colsX = [165, 225, 285];
+      const headers = isBM ? ['Ratus', 'Puluh', 'Sa'] : ['H', 'T', 'O'];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="44" y="6" width="352" height="${h - 12}" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+
+      colsX.forEach((cx, i) => {
+        svg += `<text x="${cx}" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">${headers[i]}</text>`;
+      });
+
+      // Column highlights
+      if (stepState === 2) svg += `<rect x="258" y="34" width="54" height="132" rx="10" fill="#fef9c3" fill-opacity="0.75" />`;
+      else if (stepState === 3) svg += `<rect x="198" y="34" width="54" height="132" rx="10" fill="#d1fae5" fill-opacity="0.75" />`;
+      else if (stepState === 4) svg += `<rect x="138" y="34" width="54" height="132" rx="10" fill="#e0f2fe" fill-opacity="0.75" />`;
+
+      // Carry / Borrow hints on stepState >= 2
+      if (stepState >= 2 && carryT === 1) svg += `<circle cx="${colsX[1]}" cy="50" r="11" fill="#dc2626" /><text x="${colsX[1]}" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">+1</text>`;
+      if (stepState >= 3 && carryH === 1) svg += `<circle cx="${colsX[0]}" cy="50" r="11" fill="#dc2626" /><text x="${colsX[0]}" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">+1</text>`;
+
+      if (stepState >= 2 && borT === 1) {
+        const newT = (tT === 0 && borH === 1) ? 9 : (tT - 1);
+        svg += `<text x="${colsX[2]}" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">${tO + 10}</text>`;
+        svg += `<text x="${colsX[1]}" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">${newT}</text>`;
+      }
+      if (stepState >= 3 && borH === 1) {
+        svg += `<text x="${colsX[0]}" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">${tH - 1}</text>`;
+        if (borT === 0) svg += `<text x="${colsX[1]}" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">${tT + 10}</text>`;
+      }
+
+      // Top & bottom digits
+      for (let i = 0; i < 3; i++) {
+        svg += `<text x="${colsX[i]}" y="86" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">${tStr[i].trim()}</text>`;
+        svg += `<text x="${colsX[i]}" y="122" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">${bStr[i].trim()}</text>`;
+      }
+
+      svg += `<text x="112" y="122" text-anchor="middle" font-size="24" font-weight="800" fill="${op === 'add' ? '#059669' : '#dc2626'}">${op === 'add' ? '+' : '−'}</text>`;
+      svg += `<line x1="98" y1="132" x2="318" y2="132" stroke="#0f172a" stroke-width="2.5" />`;
+      svg += `<line x1="98" y1="170" x2="318" y2="170" stroke="#0f172a" stroke-width="2.5" />`;
+
+      if (stepState <= 1) {
+        svg += `<text x="225" y="158" text-anchor="middle" font-size="18" font-weight="800" fill="#94a3b8">?</text>`;
+      } else {
+        if (stepState >= 2) svg += `<text x="${colsX[2]}" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#047857">${aStr[2]}</text>`;
+        if (stepState >= 3) svg += `<text x="${colsX[1]}" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#047857">${aStr[1].trim()}</text>`;
+        if (stepState >= 4) svg += `<text x="${colsX[0]}" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#047857">${aStr[0].trim()}</text>`;
+      }
+
+      svg += `<text x="220" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${isBM ? 'Kira dari kanan ke kiri: Sa → Puluh → Ratus' : 'Calculate right to left: Ones → Tens → Hundreds'}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderJumpLineM2SVG(startVal, jumpVal, op, lang) {
+      const w = 440;
+      const h = 145;
+      const isBM = lang === 'bm';
+      const endVal = op === 'add' ? (startVal + jumpVal) : (startVal - jumpVal);
+      const jH = Math.floor(jumpVal / 100) * 100;
+      const jRest = jumpVal - jH;
+      const midVal = op === 'add' ? (startVal + jH) : (startVal - jH);
+      const sym = op === 'add' ? '+' : '−';
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="16" y="8" width="408" height="128" rx="16" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" />
+          <line x1="65" y1="86" x2="375" y2="86" stroke="#0f172a" stroke-width="2.5" />
+          <path d="M 80 83 Q 150 28 220 83" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,3" />
+          <path d="M 220 83 Q 290 28 360 83" fill="none" stroke="#0284c7" stroke-width="2.5" />
+          <text x="150" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">${sym}${jH}</text>
+          <text x="290" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0284c7">${sym}${jRest}</text>
+          <circle cx="80" cy="86" r="6" fill="#0f172a" />
+          <circle cx="220" cy="86" r="6" fill="#059669" />
+          <circle cx="360" cy="86" r="7" fill="#dc2626" />
+          <text x="80" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${startVal}</text>
+          <text x="220" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">${midVal}</text>
+          <text x="360" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">${endVal}</text>
+          <text x="220" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${isBM ? 'Kaedah Lompatan Ratus & Baki' : 'Hundreds & Remainder Jump Method'}</text>
+        </svg>
+      `;
+    }
+
+    function renderEquationBoxSVG(eqText, lang) {
+      const w = 440;
+      const h = 125;
+      const isBM = lang === 'bm';
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="16" y="8" width="408" height="108" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+          <rect x="40" y="24" width="360" height="52" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" />
+          <text x="220" y="56" text-anchor="middle" font-size="18" font-weight="800" fill="#064e3b">${eqText}</text>
+          <text x="220" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${isBM ? 'Gunakan Kertas Conteng bentuk lazim jika perlu' : 'Use the vertical Scratchpad template if needed'}</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. BANK OF 26 UNIQUE SCENARIOS (ADDITION & SUBTRACTION UP TO 1 000)
+    // =========================================================================
+    function makeVerticalCard(id, op, topVal, botVal, distractors, priority, promptBM, promptEN, catBM, catEN) {
+      const ansVal = op === 'add' ? (topVal + botVal) : (topVal - botVal);
+      const tH = Math.floor(topVal / 100), tT = Math.floor((topVal % 100) / 10), tO = topVal % 10;
+      const bH = Math.floor(botVal / 100), bT = Math.floor((botVal % 100) / 10), bO = botVal % 10;
+      const aH = Math.floor(ansVal / 100), aT = Math.floor((ansVal % 100) / 10), aO = ansVal % 10;
+
+      let m1BM = [], m1EN = [];
+      if (op === 'add') {
+        const sumO = tO + bO;
+        const cT = sumO >= 10 ? 1 : 0;
+        const sumT = cT + tT + bT;
+        const cH = sumT >= 10 ? 1 : 0;
+        m1BM = [
+          `Langkah 1: Susun ${topVal} dan ${botVal} dalam bentuk lazim Ratus | Puluh | Sa.`,
+          `Langkah 2: Kira rumah Sa dahulu: ${tO} + ${bO} = ${sumO}.${cT ? ` Tulis ${sumO % 10} dan bawa +1 ke Puluh.` : ''}`,
+          `Langkah 3: Kira rumah Puluh: ${cT ? '1 + ' : ''}${tT} + ${bT} = ${sumT}.${cH ? ` Tulis ${sumT % 10} dan bawa +1 ke Ratus.` : ''}`,
+          `Langkah 4: Kira rumah Ratus: ${cH ? '1 + ' : ''}${tH} + ${bH} = ${aH}. Jawapan = ${ansVal}.`
+        ];
+        m1EN = [
+          `Step 1: Align ${topVal} and ${botVal} vertically in Hundreds | Tens | Ones.`,
+          `Step 2: Add Ones first: ${tO} + ${bO} = ${sumO}.${cT ? ` Write ${sumO % 10} and carry +1 to Tens.` : ''}`,
+          `Step 3: Add Tens: ${cT ? '1 + ' : ''}${tT} + ${bT} = ${sumT}.${cH ? ` Write ${sumT % 10} and carry +1 to Hundreds.` : ''}`,
+          `Step 4: Add Hundreds: ${cH ? '1 + ' : ''}${tH} + ${bH} = ${aH}. Answer = ${ansVal}.`
+        ];
+      } else {
+        const borT = tO < bO ? 1 : 0;
+        const effO = tO + (borT ? 10 : 0);
+        const midT = tT - borT;
+        const borH = midT < bT ? 1 : 0;
+        const effT = midT + (borH ? 10 : 0);
+        m1BM = [
+          `Langkah 1: Susun ${topVal} di atas dan ${botVal} di bawah dalam bentuk lazim.`,
+          borT ? `Langkah 2: Sa: ${tO} < ${bO}, pinjam 1 puluh → ${effO} − ${bO} = ${aO}.` : `Langkah 2: Kira rumah Sa: ${tO} − ${bO} = ${aO}.`,
+          borH ? `Langkah 3: Puluh pinjam 1 ratus → ${effT} − ${bT} = ${aT}.` : `Langkah 3: Kira rumah Puluh: ${effT} − ${bT} = ${aT}.`,
+          `Langkah 4: Kira rumah Ratus: ${tH - borH} − ${bH} = ${aH}. Jawapan = ${ansVal}.`
+        ];
+        m1EN = [
+          `Step 1: Set up ${topVal} on top and ${botVal} below vertically.`,
+          borT ? `Step 2: Ones: ${tO} < ${bO}, borrow 1 ten → ${effO} − ${bO} = ${aO}.` : `Step 2: Subtract Ones: ${tO} − ${bO} = ${aO}.`,
+          borH ? `Step 3: Tens borrows 1 hundred → ${effT} − ${bT} = ${aT}.` : `Step 3: Subtract Tens: ${effT} − ${bT} = ${aT}.`,
+          `Step 4: Subtract Hundreds: ${tH - borH} − ${bH} = ${aH}. Answer = ${ansVal}.`
+        ];
+      }
+
+      const jH = Math.floor(botVal / 100) * 100;
+      const jR = botVal - jH;
+      const midV = op === 'add' ? (topVal + jH) : (topVal - jH);
+      const sym = op === 'add' ? '+' : '−';
+
+      return {
+        id, cat: op, requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'vertical', op, topVal, botVal },
+        bm: {
+          catName: catBM, prompt: promptBM,
+          correctMsg: `Tepat! ${topVal} ${sym} ${botVal} = ${ansVal}.`,
+          m1: m1BM,
+          m2: [
+            `Langkah 1: Cerakinkan ${botVal} kepada ratusan (${jH}) dan baki (${jR}).`,
+            `Langkah 2: Mula dari ${topVal}, kira ${sym}${jH} = ${midV}.`,
+            `Langkah 3: Seterusnya kira ${midV} ${sym} ${jR}.`,
+            `Langkah 4: Jawapan akhir ialah ${ansVal}.`
+          ]
+        },
+        en: {
+          catName: catEN, prompt: promptEN,
+          correctMsg: `Spot on! ${topVal} ${sym} ${botVal} = ${ansVal}.`,
+          m1: m1EN,
+          m2: [
+            `Step 1: Split ${botVal} into hundreds (${jH}) and remainder (${jR}).`,
+            `Step 2: Start from ${topVal}, compute ${sym}${jH} = ${midV}.`,
+            `Step 3: Next compute ${midV} ${sym} ${jR}.`,
+            `Step 4: The final answer is ${ansVal}.`
+          ]
+        },
+        ans: String(ansVal), distractors: distractors.map(String),
+        renderQ: (lang) => renderVerticalCalcSVG(op, topVal, botVal, lang, 0),
+        renderStepM1: (step, lang) => renderVerticalCalcSVG(op, topVal, botVal, lang, step),
+        renderStepM2: (step, lang) => renderJumpLineM2SVG(topVal, botVal, op, lang)
+      };
+    }
+
+    const FULL_DECK = [
+      // --- A. TAMBAH TANPA & DENGAN MENGUMPUL SEMULA (10 Cards) ---
+      makeVerticalCard('add1', 'add', 234, 152, [376, 396, 286], false, 'Hitung: 234 + 152 = ?', 'Calculate: 234 + 152 = ?', 'Tambah Tanpa Kumpul Semula', 'Addition Without Regrouping'),
+      makeVerticalCard('add2', 'add', 415, 263, [668, 688, 578], false, 'Kira: 415 + 263 = ?', 'Calculate: 415 + 263 = ?', 'Tambah Tanpa Kumpul Semula', 'Addition Without Regrouping'),
+      makeVerticalCard('add3', 'add', 620, 178, [788, 898, 790], false, 'Berapakah hasil tambah 620 dan 178?', 'What is the sum of 620 and 178?', 'Tambah Tanpa Kumpul Semula', 'Addition Without Regrouping'),
+      makeVerticalCard('add4', 'add', 368, 257, [525, 615, 624], true, 'Hitung: 368 + 257 = ?', 'Calculate: 368 + 257 = ?', 'Tambah Mengumpul Semula', 'Addition With Regrouping'),
+      makeVerticalCard('add5', 'add', 485, 196, [581, 671, 691], true, 'Kira: 485 + 196 = ?', 'Calculate: 485 + 196 = ?', 'Tambah Mengumpul Semula', 'Addition With Regrouping'),
+      makeVerticalCard('add6', 'add', 547, 285, [732, 822, 833], true, 'Di sebuah sekolah ada 547 murid lelaki dan 285 murid perempuan. Berapakah jumlah murid?', 'A school has 547 boys and 285 girls. What is the total number of pupils?', 'Masalah Tambah', 'Addition Word Problem'),
+      makeVerticalCard('add7', 'add', 279, 348, [527, 617, 628], true, 'Hitung: 279 + 348 = ?', 'Calculate: 279 + 348 = ?', 'Tambah Mengumpul Semula', 'Addition With Regrouping'),
+      makeVerticalCard('add8', 'add', 654, 189, [743, 833, 844], true, 'Kedai Buku menjual 654 buah buku pada Januari dan 189 pada Februari. Berapakah jumlahnya?', 'A bookstore sold 654 books in January and 189 in February. Find the total.', 'Masalah Tambah', 'Addition Word Problem'),
+      makeVerticalCard('add9', 'add', 395, 425, [720, 810, 830], true, 'Kira: 395 + 425 = ?', 'Calculate: 395 + 425 = ?', 'Tambah Mengumpul Semula', 'Addition With Regrouping'),
+      makeVerticalCard('add10', 'add', 460, 275, [635, 725, 745], true, 'Ali ada 180 setem, Abu ada 280 setem (jumlah 460) dan Siti ada 275 setem. Berapakah jumlah semua setem?', 'Ali and Abu have 460 stamps together, and Siti has 275 stamps. What is the total?', 'Tambah Tiga Nombor', 'Adding Three Numbers'),
+
+      // --- B. TOLAK TANPA & DENGAN MENGUMPUL SEMULA (10 Cards) ---
+      makeVerticalCard('sub1', 'sub', 586, 243, [333, 353, 443], false, 'Hitung: 586 − 243 = ?', 'Calculate: 586 − 243 = ?', 'Tolak Tanpa Pinjam', 'Subtraction Without Regrouping'),
+      makeVerticalCard('sub2', 'sub', 769, 315, [444, 464, 554], false, 'Kira: 769 − 315 = ?', 'Calculate: 769 − 315 = ?', 'Tolak Tanpa Pinjam', 'Subtraction Without Regrouping'),
+      makeVerticalCard('sub3', 'sub', 642, 278, [464, 374, 366], true, 'Hitung: 642 − 278 = ?', 'Calculate: 642 − 278 = ?', 'Tolak Mengumpul Semula', 'Subtraction With Regrouping'),
+      makeVerticalCard('sub4', 'sub', 534, 169, [465, 375, 364], true, 'Kira: 534 − 169 = ?', 'Calculate: 534 − 169 = ?', 'Tolak Mengumpul Semula', 'Subtraction With Regrouping'),
+      makeVerticalCard('sub5', 'sub', 500, 236, [364, 274, 266], true, 'Hitung: 500 − 236 = ?', 'Calculate: 500 − 236 = ?', 'Tolak Merentas Sifar', 'Subtraction Across Zero'),
+      makeVerticalCard('sub6', 'sub', 704, 258, [546, 456, 448], true, 'Kira: 704 − 258 = ?', 'Calculate: 704 − 258 = ?', 'Tolak Merentas Sifar', 'Subtraction Across Zero'),
+      makeVerticalCard('sub7', 'sub', 800, 345, [555, 465, 445], true, 'Sebuah dewan ada 800 kerusi. 345 kerusi telah diduduki. Berapa kerusi yang masih kosong?', 'A hall has 800 seats. 345 seats are taken. How many seats are still empty?', 'Masalah Tolak', 'Subtraction Word Problem'),
+      makeVerticalCard('sub8', 'sub', 912, 467, [545, 455, 444], true, 'Hitung: 912 − 467 = ?', 'Calculate: 912 − 467 = ?', 'Tolak Mengumpul Semula', 'Subtraction With Regrouping'),
+      makeVerticalCard('sub9', 'sub', 603, 185, [518, 428, 419], true, 'Kira: 603 − 185 = ?', 'Calculate: 603 − 185 = ?', 'Tolak Merentas Sifar', 'Subtraction Across Zero'),
+      makeVerticalCard('sub10', 'sub', 1000, 365, [735, 645, 634], true, 'Hitung: 1 000 − 365 = ?', 'Calculate: 1 000 − 365 = ?', 'Tolak daripada 1 000', 'Subtracting from 1 000'),
+
+      // --- C. ANU & MASALAH HARIAN (6 Cards) ---
+      {
+        id: 'anu1', cat: 'unknown', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'blank_vertical', op: 'sub' },
+        bm: {
+          catName: 'Cari Nilai Anu',
+          prompt: '[ ? ] + 240 = 600. Apakah nombor yang hilang di dalam petak [ ? ]?',
+          correctMsg: 'Tepat! 600 − 240 = 360.',
+          m1: [
+            'Langkah 1: Untuk mencari nombor yang hilang dalam operasi tambah, guna operasi songsangan iaitu tolak: 600 − 240.',
+            'Langkah 2: Sa: 0 − 0 = 0.',
+            'Langkah 3: Puluh: 0 < 4, pinjam 1 ratus daripada 6 (jadi 5) → 10 − 4 = 6.',
+            'Langkah 4: Ratus: 5 − 2 = 3. Jawapan = 360.'
+          ],
+          m2: [
+            'Langkah 1: Bilang menaik daripada 240 hingga 600.',
+            'Langkah 2: 240 ke 300 = +60.',
+            'Langkah 3: 300 ke 600 = +300.',
+            'Langkah 4: 60 + 300 = 360.'
+          ]
+        },
+        en: {
+          catName: 'Find the Unknown',
+          prompt: '[ ? ] + 240 = 600. What is the missing number in [ ? ]?',
+          correctMsg: 'Spot on! 600 − 240 = 360.',
+          m1: [
+            'Step 1: To find a missing addend, use subtraction: 600 − 240.',
+            'Step 2: Ones: 0 − 0 = 0.',
+            'Step 3: Tens: 0 < 4, borrow 1 hundred from 6 (becomes 5) → 10 − 4 = 6.',
+            'Step 4: Hundreds: 5 − 2 = 3. Answer = 360.'
+          ],
+          m2: [
+            'Step 1: Count up from 240 to 600.',
+            'Step 2: 240 to 300 = +60.',
+            'Step 3: 300 to 600 = +300.',
+            'Step 4: 60 + 300 = 360.'
+          ]
+        },
+        ans: '360', distractors: ['460', '840', '340'],
+        renderQ: (lang) => renderEquationBoxSVG('[ ? ] + 240 = 600', lang),
+        renderStepM1: (step, lang) => renderVerticalCalcSVG('sub', 600, 240, lang, step),
+        renderStepM2: (step, lang) => renderJumpLineM2SVG(240, 360, 'add', lang)
+      },
+      {
+        id: 'anu2', cat: 'unknown', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'blank_vertical', op: 'sub' },
+        bm: {
+          catName: 'Cari Nilai Anu',
+          prompt: '450 − [ ? ] = 180. Apakah nilai di dalam [ ? ]?',
+          correctMsg: 'Syabas! 450 − 180 = 270.',
+          m1: [
+            'Langkah 1: Untuk mencari nombor yang ditolak di tengah, tolakkan jawapan (180) daripada nombor asal (450): 450 − 180.',
+            'Langkah 2: Sa: 0 − 0 = 0.',
+            'Langkah 3: Puluh: 5 < 8, pinjam 1 ratus daripada 4 (jadi 3) → 15 − 8 = 7.',
+            'Langkah 4: Ratus: 3 − 1 = 2. Jawapan = 270.'
+          ],
+          m2: [
+            'Langkah 1: Bilang menaik daripada 180 ke 450.',
+            'Langkah 2: 180 ke 200 = +20; 200 ke 450 = +250.',
+            'Langkah 3: 20 + 250 = 270.',
+            'Langkah 4: Semak: 450 − 270 = 180 (Betul!).'
+          ]
+        },
+        en: {
+          catName: 'Find the Unknown',
+          prompt: '450 − [ ? ] = 180. What value goes in [ ? ]?',
+          correctMsg: 'Well done! 450 − 180 = 270.',
+          m1: [
+            'Step 1: To find the middle subtracted number, compute 450 − 180.',
+            'Step 2: Ones: 0 − 0 = 0.',
+            'Step 3: Tens: 5 < 8, borrow 1 hundred from 4 (becomes 3) → 15 − 8 = 7.',
+            'Step 4: Hundreds: 3 − 1 = 2. Answer = 270.'
+          ],
+          m2: [
+            'Step 1: Count up from 180 to 450.',
+            'Step 2: 180 to 200 = +20; 200 to 450 = +250.',
+            'Step 3: 20 + 250 = 270.',
+            'Step 4: Check: 450 − 270 = 180 (Matches!).'
+          ]
+        },
+        ans: '270', distractors: ['370', '630', '230'],
+        renderQ: (lang) => renderEquationBoxSVG('450 − [ ? ] = 180', lang),
+        renderStepM1: (step, lang) => renderVerticalCalcSVG('sub', 450, 180, lang, step),
+        renderStepM2: (step, lang) => renderJumpLineM2SVG(180, 270, 'add', lang)
+      },
+      {
+        id: 'anu3', cat: 'unknown', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'blank_vertical', op: 'add' },
+        bm: {
+          catName: 'Cari Nilai Anu',
+          prompt: '[ ? ] − 175 = 325. Apakah nombor di petak hadapan?',
+          correctMsg: 'Hebat! Untuk mencari nombor paling besar di depan tolak, tambah: 325 + 175 = 500.',
+          m1: [
+            'Langkah 1: Nombor di depan tanda tolak ialah jumlah asal yang paling besar, jadi kita guna TAMBAH: 325 + 175.',
+            'Langkah 2: Sa: 5 + 5 = 10 (tulis 0, bawa +1 ke Puluh).',
+            'Langkah 3: Puluh: 1 + 2 + 7 = 10 (tulis 0, bawa +1 ke Ratus).',
+            'Langkah 4: Ratus: 1 + 3 + 1 = 5. Jawapan = 500.'
+          ],
+          m2: [
+            'Langkah 1: Tambah ratusan: 300 + 100 = 400.',
+            'Langkah 2: Tambah puluh dan sa: 25 + 75 = 100.',
+            'Langkah 3: 400 + 100 = 500.',
+            'Langkah 4: Semak: 500 − 175 = 325 ✓.'
+          ]
+        },
+        en: {
+          catName: 'Find the Unknown',
+          prompt: '[ ? ] − 175 = 325. What is the starting number in [ ? ]?',
+          correctMsg: 'Awesome! To find the larger starting number, add: 325 + 175 = 500.',
+          m1: [
+            'Step 1: The number before the minus sign is the largest original total, so ADD: 325 + 175.',
+            'Step 2: Ones: 5 + 5 = 10 (write 0, carry +1 to Tens).',
+            'Step 3: Tens: 1 + 2 + 7 = 10 (write 0, carry +1 to Hundreds).',
+            'Step 4: Hundreds: 1 + 3 + 1 = 5. Answer = 500.'
+          ],
+          m2: [
+            'Step 1: Add hundreds: 300 + 100 = 400.',
+            'Step 2: Add tens and ones: 25 + 75 = 100.',
+            'Step 3: 400 + 100 = 500.',
+            'Step 4: Check: 500 − 175 = 325 ✓.'
+          ]
+        },
+        ans: '500', distractors: ['150', '490', '400'],
+        renderQ: (lang) => renderEquationBoxSVG('[ ? ] − 175 = 325', lang),
+        renderStepM1: (step, lang) => renderVerticalCalcSVG('add', 325, 175, lang, step),
+        renderStepM2: (step, lang) => renderJumpLineM2SVG(325, 175, 'add', lang)
+      },
+      {
+        id: 'anu4', cat: 'unknown', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'blank_vertical', op: 'sub' },
+        bm: {
+          catName: 'Masalah Perbezaan',
+          prompt: 'Pak Mat memetik 420 biji mangga dan 285 biji rambutan. Berapakah lebih banyak mangga berbanding rambutan?',
+          correctMsg: 'Betul! 420 − 285 = 135 biji.',
+          m1: [
+            'Langkah 1: "Lebih banyak" bermaksud mencari beza melalui operasi tolak: 420 − 285.',
+            'Langkah 2: Sa: 0 < 5, pinjam 1 puluh daripada 2 (jadi 1) → 10 − 5 = 5.',
+            'Langkah 3: Puluh: 1 < 8, pinjam 1 ratus daripada 4 (jadi 3) → 11 − 8 = 3.',
+            'Langkah 4: Ratus: 3 − 2 = 1. Jawapan = 135.'
+          ],
+          m2: [
+            'Langkah 1: Bilang menaik daripada 285 ke 420.',
+            'Langkah 2: 285 ke 300 = +15.',
+            'Langkah 3: 300 ke 420 = +120.',
+            'Langkah 4: 15 + 120 = 135.'
+          ]
+        },
+        en: {
+          catName: 'Difference Word Problem',
+          prompt: 'Pak Mat picked 420 mangoes and 285 rambutans. How many more mangoes than rambutans did he pick?',
+          correctMsg: 'Correct! 420 − 285 = 135 fruits.',
+          m1: [
+            'Step 1: "How many more" means finding the difference by subtracting: 420 − 285.',
+            'Step 2: Ones: 0 < 5, borrow 1 ten from 2 (becomes 1) → 10 − 5 = 5.',
+            'Step 3: Tens: 1 < 8, borrow 1 hundred from 4 (becomes 3) → 11 − 8 = 3.',
+            'Step 4: Hundreds: 3 − 2 = 1. Answer = 135.'
+          ],
+          m2: [
+            'Step 1: Count up from 285 to 420.',
+            'Step 2: 285 to 300 = +15.',
+            'Step 3: 300 to 420 = +120.',
+            'Step 4: 15 + 120 = 135.'
+          ]
+        },
+        ans: '135', distractors: ['235', '145', '705'],
+        renderQ: (lang) => renderEquationBoxSVG('420 − 285 = ?', lang),
+        renderStepM1: (step, lang) => renderVerticalCalcSVG('sub', 420, 285, lang, step),
+        renderStepM2: (step, lang) => renderJumpLineM2SVG(420, 285, 'sub', lang)
+      },
+      {
+        id: 'anu5', cat: 'unknown', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'blank_vertical', op: 'add' },
+        bm: {
+          catName: 'Masalah Harian',
+          prompt: 'Di dalam kotak ada 365 biji guli merah dan 278 biji guli biru. Hitung jumlah semua guli.',
+          correctMsg: 'Syabas! 365 + 278 = 643 biji guli.',
+          m1: [
+            'Langkah 1: "Jumlah semua" bermaksud operasi tambah: 365 + 278.',
+            'Langkah 2: Sa: 5 + 8 = 13 (tulis 3, bawa +1 ke Puluh).',
+            'Langkah 3: Puluh: 1 + 6 + 7 = 14 (tulis 4, bawa +1 ke Ratus).',
+            'Langkah 4: Ratus: 1 + 3 + 2 = 6. Jawapan = 643.'
+          ],
+          m2: [
+            'Langkah 1: Tambah ratusan: 300 + 200 = 500.',
+            'Langkah 2: Tambah puluh: 60 + 70 = 130.',
+            'Langkah 3: Tambah sa: 5 + 8 = 13.',
+            'Langkah 4: 500 + 130 + 13 = 643.'
+          ]
+        },
+        en: {
+          catName: 'Daily Word Problem',
+          prompt: 'A box has 365 red marbles and 278 blue marbles. Find the total number of marbles.',
+          correctMsg: 'Well done! 365 + 278 = 643 marbles.',
+          m1: [
+            'Step 1: "Total" means addition: 365 + 278.',
+            'Step 2: Ones: 5 + 8 = 13 (write 3, carry +1 to Tens).',
+            'Step 3: Tens: 1 + 6 + 7 = 14 (write 4, carry +1 to Hundreds).',
+            'Step 4: Hundreds: 1 + 3 + 2 = 6. Answer = 643.'
+          ],
+          m2: [
+            'Step 1: Add hundreds: 300 + 200 = 500.',
+            'Step 2: Add tens: 60 + 70 = 130.',
+            'Step 3: Add ones: 5 + 8 = 13.',
+            'Step 4: 500 + 130 + 13 = 643.'
+          ]
+        },
+        ans: '643', distractors: ['543', '633', '533'],
+        renderQ: (lang) => renderEquationBoxSVG('365 + 278 = ?', lang),
+        renderStepM1: (step, lang) => renderVerticalCalcSVG('add', 365, 278, lang, step),
+        renderStepM2: (step, lang) => renderJumpLineM2SVG(365, 278, 'add', lang)
+      },
+      {
+        id: 'anu6', cat: 'unknown', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'blank_vertical', op: 'add' },
+        bm: {
+          catName: 'Cari Nilai Anu',
+          prompt: '190 + [ ? ] = 500. Berapakah nilai di dalam petak kosong?',
+          correctMsg: 'Tepat! 500 − 190 = 310.',
+          m1: [
+            'Langkah 1: Guna operasi tolak: 500 − 190.',
+            'Langkah 2: Sa: 0 − 0 = 0.',
+            'Langkah 3: Puluh: 0 < 9, pinjam 1 ratus daripada 5 (jadi 4) → 10 − 9 = 1.',
+            'Langkah 4: Ratus: 4 − 1 = 3. Jawapan = 310.'
+          ],
+          m2: [
+            'Langkah 1: Tambah 10 kepada 190 → menjadi 200.',
+            'Langkah 2: Tambah 300 daripada 200 → menjadi 500.',
+            'Langkah 3: 10 + 300 = 310.',
+            'Langkah 4: Jawapannya ialah 310.'
+          ]
+        },
+        en: {
+          catName: 'Find the Unknown',
+          prompt: '190 + [ ? ] = 500. What number belongs in the empty box?',
+          correctMsg: 'Spot on! 500 − 190 = 310.',
+          m1: [
+            'Step 1: Use subtraction: 500 − 190.',
+            'Step 2: Ones: 0 − 0 = 0.',
+            'Step 3: Tens: 0 < 9, borrow 1 hundred from 5 (becomes 4) → 10 − 9 = 1.',
+            'Step 4: Hundreds: 4 − 1 = 3. Answer = 310.'
+          ],
+          m2: [
+            'Step 1: Add 10 to 190 → reaches 200.',
+            'Step 2: Add 300 from 200 → reaches 500.',
+            'Step 3: 10 + 300 = 310.',
+            'Step 4: The answer is 310.'
+          ]
+        },
+        ans: '310', distractors: ['410', '390', '210'],
+        renderQ: (lang) => renderEquationBoxSVG('190 + [ ? ] = 500', lang),
+        renderStepM1: (step, lang) => renderVerticalCalcSVG('sub', 500, 190, lang, step),
+        renderStepM2: (step, lang) => renderJumpLineM2SVG(190, 310, 'add', lang)
+      }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES, SET() & A/B/C/D BALANCER
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+      return copy;
+    }
+
+    function buildUniqueOptions(card) {
+      const correctBM = card.ansBM || card.ans;
+      const correctEN = card.ansEN || card.ans;
+      const distBM = card.distractorsBM || card.distractors || [];
+      const distEN = card.distractorsEN || card.distractors || [];
+      const seenBM = new Set([correctBM]);
+      const seenEN = new Set([correctEN]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+      for (let i = 0; i < distBM.length; i++) {
+        const bmVal = distBM[i], enVal = distEN[i] || bmVal;
+        if (!seenBM.has(bmVal) && !seenEN.has(enVal) && pool.length < 4) { seenBM.add(bmVal); seenEN.add(enVal); pool.push({ bm: bmVal, en: enVal, isCorrect: false }); }
+      }
+      let shuffled = fisherYatesShuffle(pool);
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currIdx = shuffled.findIndex(o => o.isCorrect);
+        if (currIdx === forbiddenIdx && shuffled.length > 1) {
+          const swapIdx = safeIndex(currIdx + 1, shuffled.length);
+          [shuffled[currIdx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currIdx]];
+        }
+      }
+      prevCorrectPositions.push(shuffled.findIndex(o => o.isCorrect));
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ ENGINE
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers(); closeCorrectionModal(); closeNotesModal();
+      score = 0; currentIdx = 0; answersHistory = []; prevCorrectPositions = []; sessionStartTime = Date.now();
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority));
+        orderedPool = fisherYatesShuffle([...hardCards, ...normCards].slice(0, 20));
+      } else {
+        orderedPool = fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      }
+      sessionDeck = orderedPool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.remove('hidden');
+      if (resSec) resSec.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+
+    function switchMode(mode) { if (currentMode === mode) return; clearChallengeTimer(); clearAllModalTimers(); currentMode = mode; initQuiz(); }
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm'; localStorage.setItem('ds_lang', currentLang); updateStaticUIText();
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec && !quizSec.classList.contains('hidden')) renderQuestion(true); else renderResultScreen();
+      const notesModal = document.getElementById('notesModal'); if (notesModal && !notesModal.classList.contains('hidden')) renderNotesContent();
+      const corrModal = document.getElementById('correctionModal'); if (corrModal && !corrModal.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      const btnBM = document.getElementById('btnLangBM'), btnEN = document.getElementById('btnLangEN');
+      if (btnBM) btnBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+      if (btnEN) btnEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 2: Tambah & Tolak hingga 1 000' : 'Year 2 Maths Quiz: Addition & Subtraction up to 1 000');
+      setText('hdrSub', isBM ? 'KSSR Semakan Tahun 2 • Bab 2: Bentuk Lazim, Kumpul Semula & Pinjam' : 'KSSR Revised Year 2 • Chapter 2: Vertical Method, Regrouping & Borrowing');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 2 • KSSR SEMAKAN' : 'YEAR 2 MATHEMATICS • KSSR REVISED');
+      setText('heroHeading', isBM ? 'Jom Belajar Tambah & Tolak hingga 1 000!' : "Let's Learn Addition & Subtraction up to 1 000!");
+      setText('heroDesc', isBM ? 'Kira operasi tambah dan tolak termasuk kumpul semula dan pinjam merentas sifar, serta guna Kertas Conteng bentuk lazim Ratus | Puluh | Sa!' : 'Solve addition and subtraction with regrouping and borrowing across zero, and use the vertical Ratus | Puluh | Sa Scratchpad!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const btnNotes = document.getElementById('btnNotes'), timerBadge = document.getElementById('challengeTimerBadge'), btnP = document.getElementById('btnModePractice'), btnC = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        if (btnNotes) { btnNotes.disabled = false; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (timerBadge) timerBadge.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (btnNotes) { btnNotes.disabled = true; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (timerBadge) timerBadge.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Bentuk Lazim Ratus | Puluh | Sa)' : '✏️ Scratchpad (Vertical H | T | O Columns)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        dot.className = 'h-2.5 rounded-full transition-all ' + (ansObj ? (ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-emerald-100'));
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText(); renderProgressStrip();
+      setText('qCategoryBadge', content.catName);
+      setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const visBox = document.getElementById('visualContainer');
+      if (visBox) {
+        if (currentMode === 'practice' || card.requiresDiagram) visBox.innerHTML = card.renderQ(currentLang);
+        else visBox.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong jika perlu.' : 'Use the blank grid scratchpad if needed.'}</p></div>`;
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${isBM ? opt.bm : opt.en}</span>`;
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else btn.onclick = () => handleAnswer(idx);
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!existingAns) { fb.classList.add('hidden'); questionStartTime = Date.now(); if (currentMode === 'challenge') startChallengeTimer(); }
+        else if (preserveAnsweredState) showFeedbackBanner(existingAns.isCorrect);
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge'), txt = document.getElementById('timerText');
+      if (badge) badge.classList.remove('timer-danger');
+      if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && badge) badge.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      clearChallengeTimer();
+      const card = sessionDeck[currentIdx]; if (!card) return;
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timeTaken });
+      document.querySelectorAll('#optionsGrid .option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (currentMode === 'practice' && !isCorrect) openCorrectionModal(currentIdx);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[currentIdx]; if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner'), fbText = document.getElementById('feedbackText'), btnSteps = document.getElementById('btnOpenSteps'), btnNext = document.getElementById('btnNextQ');
+      if (!fb || !fbText || !btnSteps || !btnNext) return;
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+      if (isCorrect) { fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950'); fbText.textContent = `✅ ${content.correctMsg}`; btnSteps.classList.add('hidden'); }
+      else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? (card.ansBM || card.ans) : (card.ansEN || card.ans);
+        fbText.textContent = isBM ? `❌ Jawapan tepat ialah ${ansStr}.` : `❌ The correct answer is ${ansStr}.`;
+        if (currentMode === 'practice') { btnSteps.classList.remove('hidden'); btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution'; }
+        else btnSteps.classList.add('hidden');
+      }
+      btnNext.textContent = currentIdx === 19 ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆') : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() { clearChallengeTimer(); clearAllModalTimers(); if (currentIdx < 19) { currentIdx++; renderQuestion(); } else finishSession(); }
+
+    // =========================================================================
+    // 6. RESULT SCREEN & LOCALSTORAGE (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({ topic_slug: 'tambah-tolak-t2', grade_level: 'Tahun 2', mode: currentMode, score, total: 20, duration_seconds: totalSeconds, completed_at: new Date().toISOString() });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) { console.warn('Could not save ds_attempts:', e); }
+      const quizSec = document.getElementById('quizSection'), resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.add('hidden');
+      if (resSec) resSec.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(totalSeconds = 120) {
+      const isBM = currentLang === 'bm', avgSec = totalSeconds / 20, isHigh = score >= 16;
+      const trophyBox = document.getElementById('trophyContainer');
+      if (trophyBox) { trophyBox.classList.remove('spring-pop'); void trophyBox.offsetWidth; trophyBox.classList.add('spring-pop'); }
+      setText('trophyEmoji', currentMode === 'challenge' ? (isHigh ? '🏆' : '🎖️') : (isHigh ? '🌟' : '👏'));
+      const speedBadge = document.getElementById('speedBadge');
+      if (speedBadge) {
+        if (currentMode === 'challenge' && isHigh && avgSec < 15) { speedBadge.classList.remove('hidden'); speedBadge.textContent = isBM ? '⚡ Lencana Bonus Laju (< 15s / soalan)' : '⚡ Speed Bonus Badge (< 15s / question)'; }
+        else speedBadge.classList.add('hidden');
+      }
+      setText('resTitle', isBM ? (isHigh ? 'Cemerlang! Anda Pakar Tambah & Tolak!' : 'Tahniah! Sesi Latihan Selesai!') : (isHigh ? 'Excellent! Addition & Subtraction Master!' : 'Well Done! Practice Session Complete!'));
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM ? `Anda menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.` : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect), revBox = document.getElementById('reviewMistakesBox'), revList = document.getElementById('reviewMistakesList');
+      if (revBox && revList) {
+        if (currentMode === 'challenge' && mistakes.length > 0) {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)` : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`);
+          revList.innerHTML = '';
+          mistakes.forEach(m => {
+            const c = sessionDeck[m.qIndex]; if (!c) return;
+            const txt = isBM ? c.bm.prompt : c.en.prompt, ans = isBM ? (c.ansBM || c.ans) : (c.ansEN || c.ans);
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            itemBtn.innerHTML = `<span class="truncate">${isBM ? 'Soalan' : 'Question'} ${m.qIndex + 1}: ${txt}</span><span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold shrink-0">${ans} →</span>`;
+            itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+            revList.appendChild(itemBtn);
+          });
+        } else revBox.classList.add('hidden');
+      }
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share to WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnBackDashEnd', isBM ? '🏫 Kembali ke Lobi Sekolah' : '🏫 Back to School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const msg = isBM ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 2 (Tambah & Tolak hingga 1 000) di DigiSchool.my dengan skor ${score}/20!` : `Mom/Dad, I just completed Year 2 Maths Quiz (Addition & Subtraction up to 1 000) on DigiSchool.my with a score of ${score}/20!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. 2-METHOD CORRECTION MODAL ENGINE
+    // =========================================================================
+    function openCorrectionModal(qIdx) { clearAllModalTimers(); modalCardObj = sessionDeck[safeIndex(qIdx, sessionDeck.length)]; if (!modalCardObj) return; modalMethod = 1; modalStepIdx = 0; isTypewriterPaused = false; const m = document.getElementById('correctionModal'); if (m) m.classList.remove('hidden'); renderModalStep(false); }
+    function closeCorrectionModal() { clearAllModalTimers(); const m = document.getElementById('correctionModal'); if (m) m.classList.add('hidden'); }
+    function selectModalMethod(m) { clearAllModalTimers(); modalMethod = m; modalStepIdx = 0; isTypewriterPaused = false; renderModalStep(false); }
+    function replayAllSteps() { clearAllModalTimers(); modalStepIdx = 0; isTypewriterPaused = false; renderModalStep(false); }
+    function replayCurrentStep() { clearAllModalTimers(); isTypewriterPaused = false; renderModalStep(false); }
+    function togglePauseTypewriter() { isTypewriterPaused = !isTypewriterPaused; const isBM = currentLang === 'bm'; setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause')); if (!isTypewriterPaused && !typewriterTimer && !autoAdvanceStepTimer) scheduleAutoNextStep(); }
+    function skipTypewriter() { clearAllModalTimers(); const out = document.getElementById('typewriterOutput'); if (out) out.textContent = currentFullStepText; scheduleAutoNextStep(); }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (!stepsArr || stepsArr.length === 0) return;
+      if (modalStepIdx >= stepsArr.length) modalStepIdx = stepsArr.length - 1;
+      if (modalStepIdx < 0) modalStepIdx = 0;
+
+      setText('modalErrBadge', isBM ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah' : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Teruskan →' : 'Got It, Continue →');
+
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        t1.textContent = isBM ? '🎨 Kaedah 1: Bentuk Lazim' : '🎨 Method 1: Vertical Columns';
+        t2.textContent = isBM ? '⚡ Kaedah 2: Cerakinan / Lompatan' : '⚡ Method 2: Partition / Jump Line';
+        t1.className = modalMethod === 1 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+        t2.className = modalMethod === 2 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${idx === modalStepIdx ? 'active' : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'}`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.onclick = () => { clearAllModalTimers(); modalStepIdx = idx; isTypewriterPaused = false; renderModalStep(false); };
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stage = document.getElementById('modalSvgStage');
+      if (stage) stage.innerHTML = modalMethod === 1 ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang) : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      setText('activeStepTitle', isBM ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}` : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+      currentFullStepText = stepsArr[modalStepIdx];
+      const out = document.getElementById('typewriterOutput');
+      if (!out) return;
+      if (instantText) { out.textContent = currentFullStepText; return; }
+      currentTypedCharIdx = 0; out.innerHTML = `<span class="cursor-blink"></span>`;
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        if (currentTypedCharIdx < currentFullStepText.length) { currentTypedCharIdx++; out.innerHTML = `${currentFullStepText.slice(0, currentTypedCharIdx)}<span class="cursor-blink"></span>`; }
+        else { clearInterval(typewriterTimer); typewriterTimer = null; out.textContent = currentFullStepText; scheduleAutoNextStep(); }
+      }, 24);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers(); if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (stepsArr && modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => { if (!isTypewriterPaused) { modalStepIdx++; renderModalStep(false); } }, 2500);
+      }
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER SCRATCHPAD ENGINE
+    // =========================================================================
+    function toggleScratchpad() { scratchOpen = !scratchOpen; const d = document.getElementById('scratchpadDrawer'); if (!d) return; if (scratchOpen) { d.classList.remove('hidden'); requestAnimationFrame(() => setupTwoLayerScratchpad(true)); } else d.classList.add('hidden'); updateStaticUIText(); }
+    function setPenColor(color, eraser = false) {
+      penColor = color; isEraser = eraser;
+      const r = document.getElementById('btnPenRed'), b = document.getElementById('btnPenBlue'), k = document.getElementById('btnPenBlack'), er = document.getElementById('btnEraser');
+      [r, b, k].forEach(el => { if (el) el.classList.remove('ring-2', 'ring-offset-1', 'ring-red-600', 'ring-blue-600', 'ring-slate-900', 'scale-110'); });
+      if (er) er.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      if (eraser && er) er.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      else if (color === '#dc2626' && r) r.classList.add('ring-2', 'ring-offset-1', 'ring-red-600', 'scale-110');
+      else if (color === '#2563eb' && b) b.classList.add('ring-2', 'ring-offset-1', 'ring-blue-600', 'scale-110');
+      else if (k) k.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+    }
+    function clearScratchpad() { const d = document.getElementById('drawCanvas'); if (!d) return; const c = d.getContext('2d'); c.save(); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,d.width,d.height); c.restore(); }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const stage = document.getElementById('scratchStage'), tplCanvas = document.getElementById('templateCanvas'), drawCanvas = document.getElementById('drawCanvas'), drawer = document.getElementById('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+      const stageHeight = 310; stage.style.height = `${stageHeight}px`;
+      const cssW = Math.max(300, Math.floor(stage.getBoundingClientRect().width)), cssH = stageHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let savedInk = null;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) { savedInk = document.createElement('canvas'); savedInk.width = drawCanvas.width; savedInk.height = drawCanvas.height; savedInk.getContext('2d').drawImage(drawCanvas, 0, 0); }
+      tplCanvas.width = cssW * dpr; tplCanvas.height = cssH * dpr; drawCanvas.width = cssW * dpr; drawCanvas.height = cssH * dpr;
+      const tCtx = tplCanvas.getContext('2d'); tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dCtx = drawCanvas.getContext('2d'); dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (savedInk) dCtx.drawImage(savedInk, 0, 0, cssW, cssH);
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const { fill = '#ffffff', stroke = '#64748b', lineWidth = 1.8, dashed = false, text = '', textColor = '#0f172a', font = '800 22px "Quicksand", sans-serif' } = options;
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 8); else ctx.rect(x, y, w, h);
+      ctx.fill(); ctx.stroke();
+      if (text !== '') { ctx.setLineDash([]); ctx.fillStyle = textColor; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(text), x + w / 2, y + h / 2 + 1, Math.max(20, w - 8)); }
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas'), stage = document.getElementById('scratchStage');
+      if (!tplCanvas || !stage) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), cssW = cssWArg || Math.max(300, Math.floor(stage.getBoundingClientRect().width)), cssH = cssHArg || parseInt(stage.style.height || '310', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d'); if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke(); }
+      for (let y = 24; y < cssH; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke(); }
+
+      const card = sessionDeck[currentIdx], isBM = currentLang === 'bm', hintEl = document.getElementById('scratchHint');
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate) {
+        if (hintEl) hintEl.textContent = isBM ? 'Mod Cabaran: Petak grid kosong sahaja — susun lajur Ratus, Puluh, Sa sendiri dengan kemas.' : 'Challenge Mode: Blank grid paper only — align your own Hundreds, Tens, Ones columns neatly.';
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+      const isBlankOperands = tpl.type === 'blank_vertical';
+      if (hintEl) hintEl.textContent = isBM ? 'Templat Bentuk Lazim Berpetak: Tulis angka kumpul semula / pinjam di kotak kuning atas dan kira dari kanan ke kiri.' : 'Boxed Vertical Template: Write carried / borrowed digits in the top amber boxes and calculate right to left.';
+
+      const colsCount = (tpl.topVal >= 1000) ? 4 : 3;
+      const colW = Math.max(46, Math.min(60, Math.floor((cssW - 110) / colsCount)));
+      const gap = 10;
+      const startX = Math.max(52, Math.floor((cssW - (colsCount * colW + (colsCount - 1) * gap)) / 2));
+      const headers = colsCount === 4 ? (isBM ? ['Ribu', 'Ratus', 'Puluh', 'Sa'] : ['Th', 'H', 'T', 'O']) : (isBM ? ['Ratus', 'Puluh', 'Sa'] : ['H', 'T', 'O']);
+      const tStr = isBlankOperands ? '   ' : String(tpl.topVal).padStart(colsCount, ' ');
+      const bStr = isBlankOperands ? '   ' : String(tpl.botVal).padStart(colsCount, ' ');
+
+      for (let i = 0; i < colsCount; i++) {
+        const cx = startX + i * (colW + gap);
+        ctx.save(); ctx.fillStyle = '#047857'; ctx.font = '800 11px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(headers[i], cx + colW / 2, 22, colW); ctx.restore();
+        drawBoxCell(ctx, cx, 32, colW, 34, { fill: '#fffbeb', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, cx, 74, colW, 46, { fill: '#ffffff', stroke: '#475569', text: isBlankOperands ? '' : tStr[i].trim() });
+        drawBoxCell(ctx, cx, 130, colW, 46, { fill: '#ffffff', stroke: '#475569', text: isBlankOperands ? '' : bStr[i].trim() });
+        drawBoxCell(ctx, cx, 194, colW, 50, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+      }
+
+      ctx.save();
+      ctx.fillStyle = tpl.op === 'add' ? '#059669' : '#dc2626';
+      ctx.font = '800 28px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(tpl.op === 'add' ? '+' : '−', startX - 24, 160, 26);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(startX - 32, 185); ctx.lineTo(startX + colsCount * (colW + gap), 185); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = '700 11px "Quicksand", sans-serif';
+      ctx.fillText(isBM ? 'Kotak kuning atas: tulis +1 atau potong & pinjam' : 'Top amber boxes: write +1 carry or slash & borrow', cssW / 2, cssH - 16, cssW - 32);
+      ctx.restore();
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas'); if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+      function getCoords(e) { const r = drawCanvas.getBoundingClientRect(), t = e.touches && e.touches[0] ? e.touches[0] : null; return { x: (t ? t.clientX : e.clientX) - r.left, y: (t ? t.clientY : e.clientY) - r.top }; }
+      function startPos(e) { isDrawing = true; const p = getCoords(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); if (e.cancelable) e.preventDefault(); }
+      function movePos(e) {
+        if (!isDrawing) return; const p = getCoords(e); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (isEraser) { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(0,0,0,1)'; }
+        else { ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 3.2; ctx.strokeStyle = penColor; }
+        ctx.lineTo(p.x, p.y); ctx.stroke(); if (e.cancelable) e.preventDefault();
+      }
+      function endPos() { isDrawing = false; ctx.globalCompositeOperation = 'source-over'; }
+      drawCanvas.addEventListener('mousedown', startPos); drawCanvas.addEventListener('mousemove', movePos); window.addEventListener('mouseup', endPos);
+      drawCanvas.addEventListener('touchstart', startPos, { passive: false }); drawCanvas.addEventListener('touchmove', movePos, { passive: false }); drawCanvas.addEventListener('touchend', endPos);
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL
+    // =========================================================================
+    function openNotesModal() { if (currentMode === 'challenge') return; renderNotesContent(); const m = document.getElementById('notesModal'); if (m) m.classList.remove('hidden'); }
+    function closeNotesModal() { const m = document.getElementById('notesModal'); if (m) m.classList.add('hidden'); }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesHeaderBadge', isBM ? '📖 Nota Konsep Bergambar: Tambah & Tolak hingga 1 000' : '📖 Illustrated Concept Notes: Addition & Subtraction up to 1 000');
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+      const body = document.getElementById('notesCardsBody'); if (!body) return;
+
+      body.innerHTML = `
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">${isBM ? '📌 Peraturan Emas Tambah & Tolak Tahun 2' : '📌 Year 2 Addition & Subtraction Golden Rules'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-center">
+            <div class="bg-white border border-emerald-200 rounded-xl px-3 py-2.5">
+              <p class="text-[11px] font-bold text-emerald-700">${isBM ? 'Tambah (Kumpul Semula)' : 'Addition (Regrouping)'}</p>
+              <p class="text-xs sm:text-sm font-extrabold text-emerald-950">${isBM ? '10 sa = 1 puluh  •  10 puluh = 1 ratus' : '10 ones = 1 ten  •  10 tens = 1 hundred'}</p>
+            </div>
+            <div class="bg-white border border-sky-200 rounded-xl px-3 py-2.5">
+              <p class="text-[11px] font-bold text-sky-700">${isBM ? 'Tolak (Pinjam)' : 'Subtraction (Borrowing)'}</p>
+              <p class="text-xs sm:text-sm font-extrabold text-sky-950">${isBM ? 'Pinjam 1 puluh = 10 sa  •  Pinjam 1 ratus = 10 puluh' : 'Borrow 1 ten = 10 ones  •  1 hundred = 10 tens'}</p>
+            </div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            ⚠️ <strong>${isBM ? 'AMARAN PENTING:' : 'IMPORTANT WARNING:'}</strong>
+            <strong>${isBM
+              ? 'Sentiasa kira dari KANAN ke KIRI (Sa → Puluh → Ratus)! Apabila meminjam merentas sifar (seperti 500), pinjam daripada Ratus dahulu!'
+              : 'Always calculate from RIGHT to LEFT (Ones → Tens → Hundreds)! When borrowing across zero (like 500), borrow from Hundreds first!'}</strong>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-emerald-950">${isBM ? '1. Tambah Mengumpul Semula (368 + 257 = 625)' : '1. Addition With Regrouping (368 + 257 = 625)'}</h3>
+          ${renderVerticalCalcSVG('add', 368, 257, currentLang, 4)}
+          <div class="bg-white border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            ${isBM
+              ? '<strong>Langkah 1 (Sa):</strong> 8 + 7 = 15 → tulis 5, bawa <strong>+1</strong> ke Puluh.<br><strong>Langkah 2 (Puluh):</strong> 1 + 6 + 5 = 12 → tulis 2, bawa <strong>+1</strong> ke Ratus.<br><strong>Langkah 3 (Ratus):</strong> 1 + 3 + 2 = 6 → <strong>625</strong>.'
+              : '<strong>Step 1 (Ones):</strong> 8 + 7 = 15 → write 5, carry <strong>+1</strong> to Tens.<br><strong>Step 2 (Tens):</strong> 1 + 6 + 5 = 12 → write 2, carry <strong>+1</strong> to Hundreds.<br><strong>Step 3 (Hundreds):</strong> 1 + 3 + 2 = 6 → <strong>625</strong>.'}
+          </div>
+        </div>
+
+        <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-sky-950">${isBM ? '2. Tolak Merentas Sifar (500 − 236 = 264)' : '2. Subtraction Across Zero (500 − 236 = 264)'}</h3>
+          ${renderVerticalCalcSVG('sub', 500, 236, currentLang, 4)}
+          <div class="bg-white border border-sky-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            ${isBM
+              ? '<strong>Langkah 1:</strong> Sa (0) mahu pinjam daripada Puluh (0), jadi Ratus (5) dipinjam dahulu menjadi <strong>4</strong> dan Puluh menjadi 10.<br><strong>Langkah 2:</strong> Sekarang Puluh (10) pinjamkan 1 kepada Sa → Puluh tinggal <strong>9</strong> dan Sa jadi <strong>10</strong>.<br><strong>Langkah 3:</strong> 10 − 6 = 4 (Sa), 9 − 3 = 6 (Puluh), 4 − 2 = 2 (Ratus) → <strong>264</strong>.'
+              : '<strong>Step 1:</strong> Ones (0) needs to borrow from Tens (0), so borrow from Hundreds (5 → <strong>4</strong>) making Tens 10.<br><strong>Step 2:</strong> Now Tens (10) lends 1 to Ones → Tens becomes <strong>9</strong> and Ones becomes <strong>10</strong>.<br><strong>Step 3:</strong> 10 − 6 = 4, 9 − 3 = 6, 4 − 2 = 2 → <strong>264</strong>.'}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. SAFE DOMCONTENTLOADED BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindCanvasEvents();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

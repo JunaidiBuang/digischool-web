@@ -1,0 +1,3298 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuiz Matematik Tahun 2: Pecahan &amp; Perpuluhan | DigiSchool.my</title>
+  <style>
+    /* =====================================================================
+       1. TEMA TAHUN 2 HIJAU ZAMRUD & PIL EMAS (SEIRAS RUPA APLIKASI TAHUN 2)
+       ===================================================================== */
+    :root {
+      --theme: #059669;
+      --theme-dark: #047857;
+      --theme-deep: #064e3b;
+      --theme-light: #d1fae5;
+      --theme-border: #a7f3d0;
+      --dot-color: #6ee7b7;
+      --gold: #f59e0b;
+      --gold-bg: #fef9c3;
+      --gold-border: #facc15;
+      --bg: #ecfdf5;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Comic Sans MS", "Chalkboard SE", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot-color) 1.7px, transparent 1.7px);
+      background-size: 22px 22px;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* =====================================================================
+       2. PENGEPALA TETAP PUTIH DENGAN IKON ZAMRUD, PIL EMAS & SUIS BM/EN
+       ===================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 2px solid var(--theme-border);
+      padding: 12px 16px;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.08);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-lobby-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--theme);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--theme-dark);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .back-lobby-icon:hover {
+      transform: translateY(-1px);
+    }
+
+    .title-group h1 {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--theme-deep);
+    }
+
+    .title-group p {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Pil Skor Emas Piawai */
+    .score-pill {
+      background: var(--gold-bg);
+      color: #854d0e;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 0 rgba(202, 138, 4, 0.25);
+    }
+
+    /* Suis Dwibahasa BM | EN */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--theme-light);
+      border: 2px solid var(--theme-border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--theme-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--theme);
+      color: #ffffff;
+      box-shadow: 0 2px 4px rgba(4, 120, 87, 0.25);
+    }
+
+    /* =====================================================================
+       3. KONTAINER UTAMA & SEPANDUK HERO HIJAU LEMBUT
+       ===================================================================== */
+    .container {
+      max-width: 820px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .kid-banner {
+      background: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 100%);
+      border: 2.5px solid var(--theme-border);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.07);
+    }
+
+    .kssr-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--theme-dark);
+      border: 2px solid var(--dot-color);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .kid-banner h2 {
+      font-size: 23px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .kid-banner p {
+      font-size: 13.5px;
+      color: #334155;
+      max-width: 620px;
+      margin: 0 auto 14px;
+      font-weight: 600;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 999px;
+      border: 2px solid var(--theme-border);
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active-latihan {
+      background: var(--theme);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--theme-dark);
+    }
+
+    .toggle-btn.active-cabaran {
+      background: var(--gold);
+      color: #ffffff;
+      box-shadow: 0 2px 0 #b45309;
+    }
+
+    .note-btn {
+      background: #ffffff;
+      color: var(--theme-dark);
+      border: 2px solid var(--dot-color);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .note-btn:hover:not(:disabled) {
+      background: var(--theme-light);
+    }
+
+    .note-btn.locked {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .theme-btn {
+      background: var(--theme);
+      color: #ffffff;
+      border: none;
+      padding: 9px 17px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--theme-dark);
+      transition: transform 0.12s ease;
+    }
+
+    .theme-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--theme-dark);
+    }
+
+    /* =====================================================================
+       4. JALUR KEMAJUAN 20 PETAK (PROGRESS STRIP)
+       ===================================================================== */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+
+    .prog-dot {
+      height: 10px;
+      border-radius: 999px;
+      background: #a7f3d0;
+      transition: all 0.2s ease;
+    }
+
+    .prog-dot.current {
+      background: var(--theme);
+      transform: scaleY(1.3);
+    }
+
+    .prog-dot.correct {
+      background: var(--green);
+    }
+
+    .prog-dot.wrong {
+      background: var(--red);
+    }
+
+    /* =====================================================================
+       5. KAD SOALAN UTAMA, PIL MODE & BUTANG KERTAS CONTENG EMAS
+       ===================================================================== */
+    .quiz-card {
+      background: var(--card);
+      border: 2.5px solid var(--theme-border);
+      border-radius: 26px;
+      padding: 20px 20px 24px;
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.08);
+    }
+
+    .card-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .top-left-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .badge-latihan {
+      background: var(--green-bg);
+      color: var(--theme-dark);
+      border: 1.5px solid var(--dot-color);
+    }
+
+    .badge-cabaran {
+      background: var(--gold-bg);
+      color: #92400e;
+      border: 1.5px solid var(--gold-border);
+    }
+
+    /* Pemasa Mod Cabaran 35s */
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 5px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .timer-pill.visible {
+      display: inline-flex;
+    }
+
+    .timer-pill.danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red);
+      animation: timerBlink 0.6s infinite alternate;
+    }
+
+    @keyframes timerBlink {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    /* Butang Buka Kertas Conteng (Gaya Pil Emas) */
+    .scratch-toggle-btn {
+      background: var(--gold-bg);
+      color: #854d0e;
+      border: 2px solid var(--gold-border);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 0 rgba(202, 138, 4, 0.25);
+      transition: all 0.15s ease;
+    }
+
+    .scratch-toggle-btn:hover {
+      background: #fef08a;
+      transform: translateY(-1px);
+    }
+
+    /* Laci Kertas Conteng (<canvas>) */
+    .scratchpad-drawer {
+      display: none;
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .scratchpad-drawer.open {
+      display: block;
+    }
+
+    .scratch-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .scratch-label {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #92400e;
+    }
+
+    .scratch-wrap {
+      width: 100%;
+      height: 205px;
+      background: #ffffff;
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas#scratchCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Pentas Visual Putus-putus Hijau Zamrud */
+    .visual-stage {
+      background: #f8fafc;
+      border: 2px dashed var(--dot-color);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 150px;
+      gap: 8px;
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--theme-light);
+      color: var(--theme-dark);
+      border: 1.5px solid var(--dot-color);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    /* Kad Mod Cabaran Tanpa Gambar Bantuan */
+    .challenge-card-stage {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .challenge-math-box {
+      display: inline-block;
+      background: #ffffff;
+      border: 3px solid #f59e0b;
+      border-radius: 16px;
+      padding: 10px 28px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #78350f;
+      margin-top: 8px;
+      box-shadow: 0 3px 0 #fde68a;
+    }
+
+    .question-text {
+      font-size: 17.5px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #e2e8f0;
+      transition: all 0.13s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--theme);
+      background: #ecfdf5;
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--theme-light);
+      color: var(--theme-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.is-correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: #14532d;
+    }
+
+    .opt-btn.is-correct .opt-letter {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .opt-btn.is-wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: #7f1d1d;
+    }
+
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.fb-ok {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      color: #166534;
+    }
+
+    .feedback-box.fb-err {
+      background: #fef2f2;
+      border: 2px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .feedback-box p {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .next-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .next-btn {
+      background: var(--theme);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--theme-dark);
+    }
+
+    .next-btn:hover {
+      background: var(--theme-dark);
+    }
+
+    /* =====================================================================
+       6. MODAL PEMBETULAN ZERO-TO-MASTERY (4-5 LANGKAH + KAWALAN INTERAKTIF)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 3px solid var(--theme-border);
+      border-radius: 26px;
+      max-width: 610px;
+      width: 100%;
+      padding: 18px 20px;
+      box-shadow: 0 22px 34px rgba(0, 0, 0, 0.28);
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-tag {
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .method-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .method-tab {
+      border: 2px solid var(--theme-border);
+      background: #f8fafc;
+      color: var(--theme-dark);
+      padding: 9px 10px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .method-tab.active {
+      background: var(--theme);
+      border-color: var(--theme-dark);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--theme-dark);
+    }
+
+    /* Pil Langkah Interaktif (Langkah 1..4/5) */
+    .step-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-pill-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-pill-btn.done {
+      background: var(--theme-light);
+      border-color: var(--dot-color);
+      color: var(--theme-deep);
+    }
+
+    .step-pill-btn.active {
+      background: var(--gold);
+      border-color: #d97706;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    .anim-board {
+      background: #ecfdf5;
+      border: 2px solid var(--dot-color);
+      border-radius: 18px;
+      padding: 12px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+      min-height: 188px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .anim-board svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .typewriter-text {
+      font-size: 14.5px;
+      color: var(--text);
+      white-space: pre-line;
+      min-height: 88px;
+      line-height: 1.6;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      font-weight: 700;
+    }
+
+    .cursor-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 16px;
+      background: var(--theme);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: caretPulse 0.7s infinite;
+    }
+
+    @keyframes caretPulse {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .playback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .ctrl-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .modal-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary-modal {
+      background: var(--theme);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--theme-dark);
+    }
+
+    /* =====================================================================
+       7. SKRIN KEPUTUSAN AKHIR & ANIMASI SPRING POP-UP TROFI / BINTANG HIJAU
+       ===================================================================== */
+    .summary-card {
+      background: var(--card);
+      border: 2.5px solid var(--theme-border);
+      border-radius: 26px;
+      padding: 28px 20px;
+      text-align: center;
+      display: none;
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.08);
+    }
+
+    .summary-card.show {
+      display: block;
+    }
+
+    .reward-pop {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+      animation: springPopUp 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes springPopUp {
+      0% { transform: scale(0.2) rotate(-12deg); opacity: 0; }
+      70% { transform: scale(1.14) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .trophy-emoji {
+      font-size: 64px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 12px rgba(5, 150, 105, 0.32));
+    }
+
+    .green-star-badge {
+      margin-top: 8px;
+      background: var(--theme-light);
+      color: var(--theme-deep);
+      border: 2px solid var(--theme);
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .speed-bonus-pill {
+      margin-top: 8px;
+      background: var(--gold-bg);
+      color: #854d0e;
+      border: 2px solid var(--gold-border);
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      animation: springPopUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .big-score {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--theme);
+      margin: 8px 0;
+    }
+
+    .mistake-box {
+      text-align: left;
+      margin-top: 18px;
+      background: #fef2f2;
+      border: 2px solid #fecaca;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .mistake-row {
+      background: #ffffff;
+      border: 1.5px solid #fca5a5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .summary-btns {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. PENGEPALA TETAP (STICKY HEADER)
+       ======================================================================= -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="title-group">
+        <a href="../dashboard.html" class="back-lobby-icon" title="Kembali ke Lobi Sekolah">🍰</a>
+        <div>
+          <h1 id="topicTitle">Kuiz Matematik Tahun 2: Pecahan &amp; Perpuluhan</h1>
+          <p id="topicSub">KSSR Semakan Tahun 2 • Pecahan Wajar, Perpuluhan &amp; Petak Seratus</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="score-pill" id="headerStatus">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="lang-switch">
+          <button id="langBM" class="lang-btn active" onclick="setLang('bm')">BM</button>
+          <button id="langEN" class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       2. RUANG UTAMA KUIZ
+       ======================================================================= -->
+  <main class="container">
+    <!-- Sepanduk Hijau Lembut Tahun 2 -->
+    <div class="kid-banner">
+      <span class="kssr-pill" id="kssrBadge">MATEMATIK TAHUN 2 • KSSR SEMAKAN</span>
+      <h2 id="heroHeading">Jom Belajar Pecahan &amp; Perpuluhan!</h2>
+      <p id="heroDesc">Buka Kertas Conteng yang sudah siap dibahagikan bahagian — lorek dan bandingkan pecahan wajar, perpuluhan 0.1–0.9, dan petak seratus!</p>
+
+      <div class="toolbar-row">
+        <div class="toggle-group">
+          <button id="btnLatihan" class="toggle-btn active-latihan" onclick="setMode('latihan')">Mod Latihan</button>
+          <button id="btnCabaran" class="toggle-btn" onclick="setMode('cabaran')">Mod Cabaran</button>
+        </div>
+        <button class="note-btn" id="btnNote" onclick="openTheoryModal()">📖 Nota Konsep</button>
+        <button class="theme-btn" id="btnRegen" onclick="initQuiz()">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </div>
+
+    <!-- Jalur Kemajuan 20 Petak -->
+    <div class="progress-strip" id="progressStrip"></div>
+
+    <!-- Kad Soalan Tunggal -->
+    <section class="quiz-card" id="quizCard">
+      <div class="card-top-bar">
+        <div class="top-left-badges">
+          <span class="mode-badge badge-latihan" id="modeBadge">Mod Latihan (Berpandu)</span>
+          <span class="timer-pill" id="timerPill">⏱️ <span id="timerSec">35s</span></span>
+        </div>
+        <button class="scratch-toggle-btn" id="btnScratchToggle" onclick="toggleScratchpad()">✏️ Buka Kertas Conteng</button>
+      </div>
+
+      <!-- Laci Kertas Conteng Interaktif -->
+      <div class="scratchpad-drawer" id="scratchDrawer">
+        <div class="scratch-controls">
+          <span class="scratch-label" id="scratchInstruction">✏️ Templat Berpandu: Lorek bahagian mengikut soalan di bawah</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-secondary" style="padding:4px 10px; font-size:11.5px;" id="btnClearScratch" onclick="clearScratchpad()">🧹 Padam Contengan</button>
+            <button class="btn-secondary" style="padding:4px 10px; font-size:11.5px;" onclick="toggleScratchpad()">✕</button>
+          </div>
+        </div>
+        <div class="scratch-wrap">
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Kawasan Visual SVG (Mod Latihan) / Kad Cabaran (Mod Cabaran) -->
+      <div id="visualStageWrap"></div>
+
+      <!-- Teks Soalan -->
+      <div class="question-text" id="questionText"></div>
+
+      <!-- 4 Pilihan Jawapan Unik -->
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <!-- Maklum Balas Serta-Merta -->
+      <div class="feedback-box" id="feedbackBox">
+        <p id="feedbackText"></p>
+        <div class="next-row">
+          <button class="next-btn" id="btnNextQ" onclick="nextQuestion()">Soalan Seterusnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skrin Keputusan Akhir -->
+    <section class="summary-card" id="summaryCard">
+      <div class="reward-pop" id="rewardPopBox"></div>
+      <span class="mode-badge badge-latihan" id="summaryBadge">Selesai Mod Latihan</span>
+      <h2 id="summaryHeading" style="margin-top:8px;">Tahniah! Sesi Latihan Selesai</h2>
+      <div class="big-score" id="finalScoreText">⭐ 0 / 20</div>
+      <p id="finalRemark" style="color: var(--muted); font-size: 14.5px; font-weight: 700;"></p>
+
+      <!-- Himpunan Semak Kesilapan (Khusus apabila ada soalan salah) -->
+      <div class="mistake-box" id="mistakeBox" style="display:none;">
+        <div style="font-size:14px; font-weight:900; color:#991b1b;" id="mistakeTitle">
+          🔍 Semak Kesilapan (Klik untuk Animasi 2 Kaedah)
+        </div>
+        <div id="mistakeList"></div>
+      </div>
+
+      <div class="summary-btns">
+        <button class="note-btn" id="btnSummaryRegen" onclick="initQuiz()">↻ Jana Semula Set Ini</button>
+        <button class="theme-btn" id="btnSwitchModeSummary" onclick="switchFromSummary()">Cuba Mod Cabaran →</button>
+        <a href="../dashboard.html" class="btn-secondary" id="btnBackLobby" style="text-decoration:none;">Kembali ke Lobi Sekolah</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       3. MODAL PEMBETULAN ZERO-TO-MASTERY (2 KAEDAH + 4-5 LANGKAH + KAWALAN)
+       ======================================================================= -->
+  <div class="modal-backdrop" id="wrongModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-tag" id="modalTag">✗ Kurang Tepat — Mari Belajar Dari Asas</span>
+        <button class="btn-secondary" id="btnReplayAll" style="padding:5px 12px; font-size:11.5px;" onclick="replayAllSteps()">↻ Ulang Semua</button>
+      </div>
+
+      <!-- 2 Tab Kaedah -->
+      <div class="method-tabs">
+        <button class="method-tab active" id="tabMethod1" onclick="selectModalMethod(1)">
+          🎨 Kaedah 1: Visual &amp; Konsep Asas
+        </button>
+        <button class="method-tab" id="tabMethod2" onclick="selectModalMethod(2)">
+          📏 Kaedah 2: Garis Nombor &amp; Pantas
+        </button>
+      </div>
+
+      <!-- Pil Langkah Interaktif (Langkah 1..4/5) -->
+      <div class="step-pills-row" id="stepPillsRow"></div>
+
+      <!-- Pentas Animasi SVG Berperingkat (Tidak Terpotong / Non-Clipping) -->
+      <div class="anim-board">
+        <div id="animSvgStage"></div>
+      </div>
+
+      <!-- Penerangan Typewriter Huruf Demi Huruf Untuk Satu Langkah Aktif -->
+      <div class="typewriter-text" id="typewriterText"></div>
+
+      <!-- Kawalan Jeda/Sambung, Ulang Langkah, Langkau Teks -->
+      <div class="playback-bar">
+        <button class="ctrl-btn" id="btnPauseResume" onclick="togglePauseModal()">⏸ Jeda</button>
+        <button class="ctrl-btn" id="btnReplayStep" onclick="replayCurrentStep()">↻ Ulang Langkah</button>
+        <button class="ctrl-btn" id="btnSkipStep" onclick="skipCurrentStepTypewriter()">⏭️ Langkau Teks</button>
+      </div>
+
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button class="btn-primary-modal" id="btnUnderstand" onclick="closeWrongModal()">Faham, Teruskan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       4. MODAL NOTA KONSEP DWIBAHASA (BM / EN)
+       ======================================================================= -->
+  <div class="modal-backdrop" id="theoryModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-tag" style="background:#d1fae5; color:#047857;" id="theoryTag">📖 Nota Konsep: Pecahan &amp; Perpuluhan</span>
+        <button class="btn-secondary" style="padding:4px 12px; font-size:11.5px;" onclick="closeTheoryModal()">✕</button>
+      </div>
+      <div id="theoryContent" style="font-size:14px; line-height:1.65; color:#1e293b;"></div>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button class="btn-primary-modal" id="btnCloseTheory" onclick="closeTheoryModal()">Faham, Teruskan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       BAHAGIAN A: PEMBOLEH UBAH KEADAAN & KAMUS DWIBAHASA (BM / EN)
+       ===================================================================== */
+    let currentLang = localStorage.getItem('ds_lang') || 'bm';
+    let currentMode = 'latihan'; // 'latihan' | 'cabaran'
+    let questionDeck = [];
+    let currentIndex = 0;
+    let score = 0;
+    let results = [];
+    let chosenAnswers = [];
+    let quizStartTime = Date.now();
+    let timerInterval = null;
+    let timeRemaining = 35;
+
+    // Kawalan Modal Pembetulan Zero-to-Mastery (4-5 Langkah)
+    let activeModalCard = null;
+    let activeModalMethod = 1;
+    let activeStepsData = [];
+    let currentStepIdx = 0;
+    let isModalPaused = false;
+    let typeWriterTimer = null;
+    let autoAdvanceTimer = null;
+    let charIndex = 0;
+
+    const UI = {
+      bm: {
+        title: 'Kuiz Matematik Tahun 2: Pecahan & Perpuluhan',
+        sub: 'KSSR Semakan Tahun 2 • Pecahan Wajar, Perpuluhan & Petak Seratus',
+        kssrBadge: 'MATEMATIK TAHUN 2 • KSSR SEMAKAN',
+        heroHeading: 'Jom Belajar Pecahan & Perpuluhan!',
+        heroDesc: 'Buka Kertas Conteng yang sudah siap dibahagikan bahagian — lorek dan bandingkan pecahan wajar, perpuluhan 0.1–0.9, dan petak seratus!',
+        btnLatihan: 'Mod Latihan',
+        btnCabaran: 'Mod Cabaran',
+        btnNote: '📖 Nota Konsep',
+        btnNoteLocked: '🔒 Nota Dikunci',
+        btnRegen: '↻ Jana 20 Soalan Baharu',
+        badgeLatihan: 'Mod Latihan (Berpandu)',
+        badgeCabaran: 'Mod Cabaran (Tahap Ujian • 35s)',
+        scoreFmt: (s, i) => `⭐ Skor: ${s} / 20 • Soalan Nombor ${i}`,
+        scratchOpen: '✏️ Buka Kertas Conteng',
+        scratchClose: '✏️ Tutup Kertas Conteng',
+        scratchHintPractice: '✏️ Templat Berpandu: Lorek bahagian mengikut soalan di bawah',
+        scratchHintChallenge: '✏️ Grid Kosong: Lukis rajah atau garis nombor sendiri',
+        clearScratch: '🧹 Padam Contengan',
+        challengeBanner: '🔥 MOD CABARAN — TANPA GAMBAR BANTUAN',
+        nextQ: 'Soalan Seterusnya →',
+        finishQ: 'Lihat Keputusan Akhir →',
+        correctMsg: '✓ Syabas! Jawapan anda tepat sekali.',
+        wrongMsgPractice: (ans) => `✗ Kurang tepat. Jawapan sebenar ialah ${ans}.`,
+        wrongMsgChallenge: (ans) => `✗ Salah. Jawapan sebenar ialah ${ans} (Semak di akhir ujian).`,
+        timeUpMsg: (ans) => `⏰ Masa tamat! Jawapan sebenar ialah ${ans}.`,
+        modalTag: '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah',
+        replayAll: '↻ Ulang Semua',
+        tab1: '🎨 Kaedah 1: Visual & Konsep Asas',
+        tab2: '📏 Kaedah 2: Garis Nombor & Pantas',
+        stepLabel: (n) => `Langkah ${n}`,
+        pauseBtn: '⏸ Jeda',
+        resumeBtn: '▶ Sambung',
+        replayStep: '↻ Ulang Langkah',
+        skipStep: '⏭️ Langkau Teks',
+        understand: 'Faham, Teruskan',
+        summaryBadgeLatihan: 'Selesai Mod Latihan',
+        summaryBadgeCabaran: 'Selesai Mod Cabaran',
+        summaryHeading: 'Tahniah! Sesi Latihan Selesai',
+        greenStarTag: '🌟 Bintang Hijau Latihan Berpandu!',
+        speedBonus: '⚡ Bonus Laju! Penyelesaian Pantas',
+        mistakeTitle: '🔍 Semak Kesilapan (Klik untuk Animasi 2 Kaedah)',
+        reviewBtn: 'Lihat Cara Kira',
+        summaryRegen: '↻ Jana Semula Set Ini',
+        switchToCabaran: 'Cuba Mod Cabaran →',
+        switchToLatihan: 'Cuba Mod Latihan →',
+        backLobby: 'Kembali ke Lobi Sekolah',
+        remHigh: 'Cemerlang! Kamu sudah menguasai pecahan wajar, perpuluhan dan petak seratus Tahun 2.',
+        remMid: 'Bagus! Cuba jana set baharu untuk capai bintang penuh 20 / 20.',
+        remLow: 'Jangan putus asa! Tekan Nota Konsep untuk mengulang kaji pecahan dan perpuluhan.'
+      },
+      en: {
+        title: 'Year 2 Maths Quiz: Fractions & Decimals',
+        sub: 'KSSR Revised Year 2 • Proper Fractions, Decimals & 100-Grid',
+        kssrBadge: 'YEAR 2 MATHEMATICS • KSSR REVISED',
+        heroHeading: 'Let’s Learn Fractions & Decimals!',
+        heroDesc: 'Open the Scratchpad with pre-divided parts — shade and compare proper fractions, decimals 0.1–0.9, and the 100-square grid!',
+        btnLatihan: 'Practice Mode',
+        btnCabaran: 'Challenge Mode',
+        btnNote: '📖 Concept Notes',
+        btnNoteLocked: '🔒 Notes Locked',
+        btnRegen: '↻ Generate 20 New Questions',
+        badgeLatihan: 'Practice Mode (Guided)',
+        badgeCabaran: 'Challenge Mode (Exam Level • 35s)',
+        scoreFmt: (s, i) => `⭐ Score: ${s} / 20 • Question ${i}`,
+        scratchOpen: '✏️ Open Scratchpad',
+        scratchClose: '✏️ Close Scratchpad',
+        scratchHintPractice: '✏️ Guided Template: Shade the parts according to the question',
+        scratchHintChallenge: '✏️ Blank Grid: Draw your own diagram or number line',
+        clearScratch: '🧹 Clear Drawing',
+        challengeBanner: '🔥 CHALLENGE MODE — NO VISUAL AID',
+        nextQ: 'Next Question →',
+        finishQ: 'View Final Result →',
+        correctMsg: '✓ Awesome! Your answer is spot on.',
+        wrongMsgPractice: (ans) => `✗ Not quite. The correct answer is ${ans}.`,
+        wrongMsgChallenge: (ans) => `✗ Incorrect. Correct answer is ${ans} (Review at the end).`,
+        timeUpMsg: (ans) => `⏰ Time is up! The correct answer is ${ans}.`,
+        modalTag: '✗ Not Quite — Learn Step-by-Step from Scratch',
+        replayAll: '↻ Replay All',
+        tab1: '🎨 Method 1: Visual & Core Concept',
+        tab2: '📏 Method 2: Number Line & Quick Rule',
+        stepLabel: (n) => `Step ${n}`,
+        pauseBtn: '⏸ Pause',
+        resumeBtn: '▶ Resume',
+        replayStep: '↻ Replay Step',
+        skipStep: '⏭️ Skip Text',
+        understand: 'Got It, Continue',
+        summaryBadgeLatihan: 'Practice Mode Completed',
+        summaryBadgeCabaran: 'Challenge Mode Completed',
+        summaryHeading: 'Congratulations! Session Completed',
+        greenStarTag: '🌟 Practice Mode Green Star Earned!',
+        speedBonus: '⚡ Speed Bonus! Fast Solver',
+        mistakeTitle: '🔍 Review Mistakes (Click for 2-Method Animation)',
+        reviewBtn: 'See Solution',
+        summaryRegen: '↻ Regenerate This Set',
+        switchToCabaran: 'Try Challenge Mode →',
+        switchToLatihan: 'Try Practice Mode →',
+        backLobby: 'Back to School Lobby',
+        remHigh: 'Excellent! You have mastered Year 2 proper fractions, decimals, and 100-grid.',
+        remMid: 'Good job! Generate a new set to achieve a full 20 / 20 score.',
+        remLow: 'Don’t give up! Tap Concept Notes to revise fractions and decimals.'
+      }
+    };
+
+    /* =====================================================================
+       BAHAGIAN B: UTILITI KOCOKAN FISHER-YATES & PENAPIS JAWAPAN UNIK
+       ===================================================================== */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildUniqueOptions(correctBM, correctEN, candidates) {
+      const seenBM = new Set([String(correctBM)]);
+      const seenEN = new Set([String(correctEN)]);
+      const uniqueWrongs = [];
+
+      for (const item of candidates) {
+        const kBM = String(item.bm);
+        const kEN = String(item.en);
+        if (!seenBM.has(kBM) && !seenEN.has(kEN)) {
+          seenBM.add(kBM);
+          seenEN.add(kEN);
+          uniqueWrongs.push({ bm: kBM, en: kEN, isCorrect: false });
+        }
+        if (uniqueWrongs.length === 3) break;
+      }
+
+      return shuffle([
+        { bm: String(correctBM), en: String(correctEN), isCorrect: true },
+        ...uniqueWrongs
+      ]);
+    }
+
+    /* =====================================================================
+       BAHAGIAN C: PENJANA VISUAL SVG (KAD SOALAN & MODAL ZERO-TO-MASTERY)
+       Semua SVG mempunyai kotak pandangan (viewBox) lebar & selamat (anti-potong)
+       ===================================================================== */
+    // Lencana SVG 2-baris selamat yang tidak pernah terpotong di tepi
+    function svgSafeBadge(line1, line2, x = 220, y = 12, width = 340, bg = '#d1fae5', border = '#059669', textCol = '#064e3b') {
+      const rx = x - width / 2;
+      return `
+        <rect x="${rx}" y="${y}" width="${width}" height="40" rx="12" fill="${bg}" stroke="${border}" stroke-width="1.8"/>
+        <text x="${x}" y="${y + 16}" text-anchor="middle" font-size="11.5" font-weight="900" fill="${textCol}">${line1}</text>
+        <text x="${x}" y="${y + 32}" text-anchor="middle" font-size="11" font-weight="800" fill="${textCol}">${line2}</text>
+      `;
+    }
+
+    // 1. Rajah Bar Pecahan (Kad Soalan Utama)
+    function svgBar(den, shaded, lang) {
+      const w = 300, h = 48, sx = 70, sy = 16;
+      const pw = w / den;
+      let svg = `<svg width="440" height="96" viewBox="0 0 440 96">`;
+      for (let i = 0; i < den; i++) {
+        const isShaded = i < shaded;
+        svg += `<rect x="${sx + i * pw}" y="${sy}" width="${pw}" height="${h}" fill="${isShaded ? '#10b981' : '#ffffff'}" stroke="#064e3b" stroke-width="2"/>`;
+        if (isShaded) {
+          svg += `<text x="${sx + i * pw + pw / 2}" y="${sy + 29}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">${i + 1}</text>`;
+        }
+      }
+      const cap = lang === 'bm'
+        ? `${shaded} bahagian berlorek daripada ${den} bahagian sama besar`
+        : `${shaded} shaded parts out of ${den} equal parts`;
+      svg += `<text x="220" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">${cap}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // 2. Rajah Bulatan Kek / Piza (Kad Soalan Utama)
+    function svgCircle(den, shaded, lang) {
+      const cx = 220, cy = 54, r = 44;
+      let svg = `<svg width="440" height="122" viewBox="0 0 440 122">`;
+      for (let i = 0; i < den; i++) {
+        const a1 = (i * 2 * Math.PI) / den - Math.PI / 2;
+        const a2 = ((i + 1) * 2 * Math.PI) / den - Math.PI / 2;
+        const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        const largeArc = (a2 - a1) > Math.PI ? 1 : 0;
+        const fill = i < shaded ? '#f59e0b' : '#fef3c7';
+        svg += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${fill}" stroke="#78350f" stroke-width="1.8"/>`;
+      }
+      const cap = lang === 'bm'
+        ? `Bulatan dibahagi ${den} bahagian sama besar (${shaded} berlorek)`
+        : `Circle divided into ${den} equal parts (${shaded} shaded)`;
+      svg += `<text x="220" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">${cap}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // 3. Rajah Kumpulan Objek (Kad Soalan Utama)
+    function svgGroup(total, shaded, lang) {
+      let svg = `<svg width="440" height="96" viewBox="0 0 440 96">`;
+      const spacing = Math.min(36, 330 / total);
+      const startX = 220 - ((total - 1) * spacing) / 2;
+      for (let i = 0; i < total; i++) {
+        const cx = startX + i * spacing;
+        const isShaded = i < shaded;
+        svg += `<circle cx="${cx}" cy="38" r="13" fill="${isShaded ? '#10b981' : '#e2e8f0'}" stroke="#064e3b" stroke-width="2"/>`;
+        svg += `<text x="${cx}" y="42" text-anchor="middle" font-size="11.5" font-weight="900" fill="${isShaded ? '#ffffff' : '#475569'}">${i + 1}</text>`;
+      }
+      const cap = lang === 'bm'
+        ? `${shaded} biji hijau daripada ${total} biji guli kesemuanya`
+        : `${shaded} green marbles out of ${total} marbles in total`;
+      svg += `<text x="220" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">${cap}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // 4. Petak Seratus (100-Grid) Kad Soalan Utama
+    function svgGrid100(tenths, lang) {
+      const shadedSquares = tenths * 10;
+      let svg = `<svg width="440" height="164" viewBox="0 0 440 164">`;
+      const sx = 158, sy = 8, cell = 12.4;
+      for (let col = 0; col < 10; col++) {
+        for (let row = 0; row < 10; row++) {
+          const idx = col * 10 + row;
+          const fill = idx < shadedSquares ? '#10b981' : '#ffffff';
+          svg += `<rect x="${sx + col * cell}" y="${sy + row * cell}" width="${cell}" height="${cell}" fill="${fill}" stroke="#334155" stroke-width="0.9"/>`;
+        }
+      }
+      const cap = lang === 'bm'
+        ? `Petak Seratus: ${shadedSquares} / 100 petak berlorek (${tenths} lajur penuh)`
+        : `100-Grid: ${shadedSquares} / 100 squares shaded (${tenths} full columns)`;
+      svg += `<text x="220" y="150" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">${cap}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // 5. Perbandingan Dua Bar (Kad Soalan Utama)
+    function svgCompareBars(barA, barB, lang) {
+      let svg = `<svg width="440" height="116" viewBox="0 0 440 116">`;
+      const drawRow = (item, y, color) => {
+        const w = 240, h = 26, sx = 128;
+        const pw = w / item.den;
+        svg += `<text x="116" y="${y + 18}" text-anchor="end" font-size="13.5" font-weight="900" fill="#0f172a">${item.label}</text>`;
+        for (let i = 0; i < item.den; i++) {
+          const fill = i < item.num ? color : '#ffffff';
+          svg += `<rect x="${sx + i * pw}" y="${y}" width="${pw}" height="${h}" fill="${fill}" stroke="#334155" stroke-width="1.6"/>`;
+        }
+      };
+      drawRow(barA, 12, '#10b981');
+      drawRow(barB, 52, '#f59e0b');
+      const cap = lang === 'bm'
+        ? 'Bandingkan panjang kawasan berlorek di atas'
+        : 'Compare the shaded length of both bars above';
+      svg += `<text x="220" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">${cap}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // =====================================================================
+    // PENJANA LANGKAH ZERO-TO-MASTERY (4-5 LANGKAH BERSINKRONISASI SVG)
+    // =====================================================================
+
+    // A. Modal 5 Langkah untuk Petak Seratus -> Perpuluhan (cth: 60/100 = 0.6)
+    function buildGrid100ModalSteps(tenths, lang) {
+      const sq = tenths * 10;
+      const decStr = `0.${tenths}`;
+      const renderStepSvg = (stepNum) => {
+        let svg = `<svg width="440" height="184" viewBox="0 0 440 184">`;
+        const sx = 44, sy = 36, cell = 12.2;
+
+        // Lukis Petak Seratus di sebelah kiri
+        for (let col = 0; col < 10; col++) {
+          const isShadedCol = col < tenths;
+          for (let row = 0; row < 10; row++) {
+            const fill = isShadedCol ? '#10b981' : '#ffffff';
+            svg += `<rect x="${sx + col * cell}" y="${sy + row * cell}" width="${cell}" height="${cell}" fill="${fill}" stroke="#334155" stroke-width="0.9"/>`;
+          }
+          // Langkah 2 & 4: Serlahkan setiap lajur sebagai 1/10 atau 0.1
+          if (isShadedCol && stepNum >= 2) {
+            svg += `<rect x="${sx + col * cell}" y="${sy}" width="${cell}" height="${cell * 10}" fill="none" stroke="#f59e0b" stroke-width="2.2"/>`;
+          }
+          if (isShadedCol && stepNum >= 4) {
+            svg += `<text x="${sx + col * cell + cell / 2}" y="${sy - 6}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#047857">0.${col + 1}</text>`;
+          }
+        }
+
+        // Panel penerangan kanan yang kemas & tidak terpotong
+        if (stepNum === 1) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `1 Kotak Besar = 100 Petak Kecil` : `1 Big Box = 100 Small Squares`,
+            lang === 'bm' ? `${sq} petak berlorek = ${sq}/100` : `${sq} shaded squares = ${sq}/100`,
+            302, 54, 240
+          );
+        } else if (stepNum === 2) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `10 Petak = 1 Lajur Penuh (1/10)` : `10 Squares = 1 Full Column (1/10)`,
+            lang === 'bm' ? `${tenths} daripada 10 lajur = ${tenths}/10` : `${tenths} out of 10 columns = ${tenths}/10`,
+            302, 54, 244, '#fef9c3', '#f59e0b', '#78350f'
+          );
+        } else if (stepNum === 3) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Mengapa ada "0." di hadapan?` : `Why is there "0." in front?`,
+            lang === 'bm' ? `Kotak belum penuh 1 (< 1) → Tulis 0.` : `Box is not 1 full whole (< 1) → Write 0.`,
+            302, 54, 248, '#fee2e2', '#dc2626', '#7f1d1d'
+          );
+        } else if (stepNum === 4) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `1 Lajur (1/10) = 0.1` : `1 Column (1/10) = 0.1`,
+            lang === 'bm' ? `Kira lajur: 0.1 hingga ${decStr}` : `Count columns: 0.1 up to ${decStr}`,
+            302, 54, 240
+          );
+        } else {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Jawapan Akhir Tepat:` : `Final Exact Answer:`,
+            `${sq}/100  =  ${tenths}/10  =  ${decStr}`,
+            302, 54, 240, '#dcfce7', '#16a34a', '#14532d'
+          );
+        }
+        svg += `</svg>`;
+        return svg;
+      };
+
+      const texts = lang === 'bm' ? [
+        `Langkah 1 (Kira Petak Kecil): Satu kotak besar ini mempunyai 100 petak kecil. Sebanyak ${sq} petak dilorek hijau, iaitu ${sq}/100.`,
+        `Langkah 2 (Kumpul 10 Petak = 1 Lajur): Setiap 10 petak menegak membentuk 1 lajur penuh. Ada ${tenths} lajur berlorek daripada 10 lajur = ${tenths}/10.`,
+        `Langkah 3 (Mengapa "0." di Depan?): Kotak 100 petak ini BELUM penuh semua (kurang daripada 1 kotak penuh). Sebab itu kita tulis "0." di hadapan!`,
+        `Langkah 4 (Kira Perpuluhan Lajur Demi Lajur): 1 lajur (1/10) = 0.1. Mari kira dari kiri: ${Array.from({ length: tenths }, (_, i) => `0.${i + 1}`).join(', ')}.`,
+        `Langkah 5 (Jawapan Akhir): ${sq}/100 bersamaan dengan ${tenths}/10, dan dalam perpuluhan jawapannya ialah ${decStr}.`
+      ] : [
+        `Step 1 (Count Small Squares): This big grid has 100 small squares. ${sq} squares are shaded green, which is ${sq}/100.`,
+        `Step 2 (Group 10 Squares = 1 Column): Every 10 vertical squares form 1 full column. There are ${tenths} shaded columns out of 10 = ${tenths}/10.`,
+        `Step 3 (Why "0." in Front?): The 100-square box is NOT completely full yet (less than 1 whole). That is why we write "0." in front!`,
+        `Step 4 (Count Columns One by One): 1 column (1/10) = 0.1. Count from left: ${Array.from({ length: tenths }, (_, i) => `0.${i + 1}`).join(', ')}.`,
+        `Step 5 (Final Answer): ${sq}/100 equals ${tenths}/10, and as a decimal the answer is ${decStr}.`
+      ];
+
+      return texts.map((txt, i) => ({
+        text: txt,
+        renderSvg: () => renderStepSvg(i + 1)
+      }));
+    }
+
+    // B. Modal 4 Langkah untuk Mengenal Pasti Pecahan Wajar (cth: 3/8, 3/4, 4/7)
+    function buildFractionIdModalSteps(den, num, wordBM, wordEN, lang) {
+      const renderStepSvg = (stepNum) => {
+        let svg = `<svg width="440" height="176" viewBox="0 0 440 176">`;
+        const w = 320, h = 46, sx = 60, sy = 70;
+        const pw = w / den;
+
+        // Lencana atas 2-baris selamat
+        if (stepNum === 1) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Konsep Asas Pecahan` : `Core Concept of a Fraction`,
+            lang === 'bm' ? `1 benda penuh dipotong kepada bahagian SAMA BESAR` : `1 whole object cut into EQUAL-SIZED parts`,
+            220, 10, 360
+          );
+        } else if (stepNum === 2) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `PENYEBUT (Nombor Bawah) = ${den}` : `DENOMINATOR (Bottom Number) = ${den}`,
+            lang === 'bm' ? `Kira SEMUA bahagian sama besar (1 hingga ${den})` : `Count ALL equal parts (1 to ${den})`,
+            220, 10, 360, '#fef9c3', '#f59e0b', '#78350f'
+          );
+        } else if (stepNum === 3) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `PENGANGKA (Nombor Atas) = ${num}` : `NUMERATOR (Top Number) = ${num}`,
+            lang === 'bm' ? `Kira bahagian BERLOREK sahaja (1 hingga ${num})` : `Count SHADED parts only (1 to ${num})`,
+            220, 10, 360, '#dcfce7', '#16a34a', '#14532d'
+          );
+        } else {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Gabungkan Atas & Bawah: ${num}/${den}` : `Combine Top & Bottom: ${num}/${den}`,
+            lang === 'bm' ? `Disebut "${wordBM}"` : `Read as "${wordEN}"`,
+            220, 10, 360, '#dcfce7', '#16a34a', '#14532d'
+          );
+        }
+
+        // Lukis bar mengikut langkah
+        for (let i = 0; i < den; i++) {
+          const isShaded = i < num;
+          let fill = '#ffffff';
+          if (stepNum === 2) fill = '#fef3c7';
+          else if (stepNum >= 3 && isShaded) fill = '#10b981';
+
+          svg += `<rect x="${sx + i * pw}" y="${sy}" width="${pw}" height="${h}" fill="${fill}" stroke="#064e3b" stroke-width="2"/>`;
+
+          if (stepNum === 2) {
+            svg += `<text x="${sx + i * pw + pw / 2}" y="${sy + 28}" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">${i + 1}</text>`;
+          } else if (stepNum >= 3 && isShaded) {
+            svg += `<text x="${sx + i * pw + pw / 2}" y="${sy + 28}" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">${i + 1}</text>`;
+          }
+        }
+
+        // Kotak pecahan besar di bawah bar pada Langkah 4
+        if (stepNum === 4) {
+          svg += `<text x="220" y="144" text-anchor="middle" font-size="15" font-weight="900" fill="#064e3b">${num} (Pengangka)  /  ${den} (Penyebut)  =  ${num}/${den}</text>`;
+        }
+        svg += `</svg>`;
+        return svg;
+      };
+
+      const texts = lang === 'bm' ? [
+        `Langkah 1 (Fahami Pecahan): Pecahan bermaksud 1 bentuk penuh dipotong kepada beberapa bahagian yang SAMA BESAR.`,
+        `Langkah 2 (Cari Penyebut di Bawah): Kira SEMUA bahagian sama besar yang ada (berlorek + tidak berlorek) = ${den} bahagian. Nombor ${den} ditulis di BAWAH.`,
+        `Langkah 3 (Cari Pengangka di Atas): Sekarang kira bahagian yang BERLOREK sahaja = ${num} bahagian. Nombor ${num} ditulis di ATAS.`,
+        `Langkah 4 (Jawapan Akhir): Letakkan ${num} di atas dan ${den} di bawah → ${num}/${den} (${wordBM}).`
+      ] : [
+        `Step 1 (Understand Fractions): A fraction means 1 whole shape cut into EQUAL-SIZED parts.`,
+        `Step 2 (Find Bottom Denominator): Count ALL equal parts (shaded + unshaded) = ${den} parts. Write ${den} at the BOTTOM.`,
+        `Step 3 (Find Top Numerator): Now count ONLY the SHADED parts = ${num} parts. Write ${num} on TOP.`,
+        `Step 4 (Final Answer): Place ${num} on top and ${den} at the bottom → ${num}/${den} (${wordEN}).`
+      ];
+
+      return texts.map((txt, i) => ({
+        text: txt,
+        renderSvg: () => renderStepSvg(i + 1)
+      }));
+    }
+
+    // C. Modal 4 Langkah untuk Perbandingan Dua Nilai (Pecahan / Perpuluhan / Campuran)
+    function buildCompareModalSteps(itemA, itemB, relationSymbol, conclusionBM, conclusionEN, reasonBM, reasonEN, lang) {
+      const renderStepSvg = (stepNum) => {
+        let svg = `<svg width="440" height="184" viewBox="0 0 440 184">`;
+        const w = 250, h = 28, sx = 126;
+
+        if (stepNum === 1) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Langkah 1: Lukis 2 Bar Sama Panjang` : `Step 1: Draw 2 Equal-Length Bars`,
+            lang === 'bm' ? `Saiz asal kedua-dua bar mestilah sama` : `Both bars must start at the exact same length`,
+            220, 8, 360
+          );
+        } else if (stepNum === 2) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Langkah 2: Potong Bahagian Sama Besar` : `Step 2: Cut into Equal Parts`,
+            lang === 'bm' ? `Lagi banyak potongan, lagi kecil setiap bahagian!` : `More cuts = smaller slice per part!`,
+            220, 8, 370, '#fef9c3', '#f59e0b', '#78350f'
+          );
+        } else if (stepNum === 3) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Langkah 3: Lorek & Banding Panjang` : `Step 3: Shade & Compare Lengths`,
+            lang === 'bm' ? `Lihat garisan putus-putus menegak di bawah` : `Compare using the vertical dashed line below`,
+            220, 8, 360
+          );
+        } else {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Langkah 4: Kesimpulan Tepat` : `Step 4: Exact Conclusion`,
+            `${itemA.label}   ${relationSymbol}   ${itemB.label}`,
+            220, 8, 340, '#dcfce7', '#16a34a', '#14532d'
+          );
+        }
+
+        const drawAnimatedBar = (item, y, color) => {
+          svg += `<text x="114" y="${y + 19}" text-anchor="end" font-size="13" font-weight="900" fill="#0f172a">${item.label}</text>`;
+          if (stepNum === 1) {
+            svg += `<rect x="${sx}" y="${y}" width="${w}" height="${h}" fill="#ffffff" stroke="#334155" stroke-width="2"/>`;
+          } else {
+            const pw = w / item.den;
+            for (let i = 0; i < item.den; i++) {
+              const isShaded = stepNum >= 3 && i < item.num;
+              svg += `<rect x="${sx + i * pw}" y="${y}" width="${pw}" height="${h}" fill="${isShaded ? color : '#ffffff'}" stroke="#334155" stroke-width="1.6"/>`;
+            }
+          }
+        };
+
+        drawAnimatedBar(itemA, 64, '#10b981');
+        drawAnimatedBar(itemB, 108, '#f59e0b');
+
+        // Garis menegak perbandingan pada Langkah 3 & 4
+        if (stepNum >= 3) {
+          const xA = sx + (itemA.num / itemA.den) * w;
+          const xB = sx + (itemB.num / itemB.den) * w;
+          const xMax = Math.max(xA, xB);
+          svg += `<line x1="${xMax}" y1="58" x2="${xMax}" y2="144" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>`;
+        }
+
+        if (stepNum === 4) {
+          svg += `<text x="220" y="168" text-anchor="middle" font-size="13" font-weight="900" fill="#064e3b">${lang === 'bm' ? conclusionBM : conclusionEN}</text>`;
+        }
+        svg += `</svg>`;
+        return svg;
+      };
+
+      const texts = lang === 'bm' ? [
+        `Langkah 1 (Sediakan 2 Bar Sama Saiz): Lukis dua bar yang sama panjang untuk ${itemA.label} dan ${itemB.label} supaya adil dibandingkan.`,
+        `Langkah 2 (Bahagikan Potongan): Bahagikan bar atas kepada ${itemA.den} bahagian dan bar bawah kepada ${itemB.den} bahagian sama besar. ${reasonBM}`,
+        `Langkah 3 (Lorek & Bandingkan): Lorek ${itemA.num} bahagian pada bar atas dan ${itemB.num} bahagian pada bar bawah. Lihat panjang kawasan berlorek!`,
+        `Langkah 4 (Kesimpulan): ${conclusionBM} (${itemA.label} ${relationSymbol} ${itemB.label}).`
+      ] : [
+        `Step 1 (Draw 2 Equal Bars): Draw two bars of the exact same length for ${itemA.label} and ${itemB.label} for a fair comparison.`,
+        `Step 2 (Divide Into Equal Parts): Divide the top bar into ${itemA.den} parts and the bottom bar into ${itemB.den} parts. ${reasonEN}`,
+        `Step 3 (Shade & Compare): Shade ${itemA.num} parts on top and ${itemB.num} parts below. Compare the shaded lengths!`,
+        `Step 4 (Conclusion): ${conclusionEN} (${itemA.label} ${relationSymbol} ${itemB.label}).`
+      ];
+
+      return texts.map((txt, i) => ({
+        text: txt,
+        renderSvg: () => renderStepSvg(i + 1)
+      }));
+    }
+
+    // D. Modal 4 Langkah untuk Penukaran Pecahan Persepuluh <-> Perpuluhan
+    function buildTenthsConvertModalSteps(tenths, direction, lang) {
+      const fracStr = `${tenths}/10`;
+      const decStr = `0.${tenths}`;
+      const renderStepSvg = (stepNum) => {
+        let svg = `<svg width="440" height="176" viewBox="0 0 440 176">`;
+        const w = 320, h = 44, sx = 60, sy = 68;
+        const pw = w / 10;
+
+        if (stepNum === 1) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Langkah 1: Kenal Pasti Persepuluh (10)` : `Step 1: Identify Tenths (10 Parts)`,
+            lang === 'bm' ? `Penyebut 10 bermaksud 10 bahagian sama besar` : `Denominator 10 means 10 equal parts`,
+            220, 10, 360
+          );
+        } else if (stepNum === 2) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Langkah 2: Lorek ${tenths} Bahagian` : `Step 2: Shade ${tenths} Parts`,
+            lang === 'bm' ? `${tenths} daripada 10 bahagian = ${fracStr}` : `${tenths} out of 10 parts = ${fracStr}`,
+            220, 10, 360, '#fef9c3', '#f59e0b', '#78350f'
+          );
+        } else if (stepNum === 3) {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Langkah 3: Tulis "0." Kerana Kurang Dari 1` : `Step 3: Write "0." Since Less Than 1`,
+            lang === 'bm' ? `Bar belum penuh 10/10 → Letak digit ${tenths} selepas titik` : `Bar is not full 10/10 → Place ${tenths} after decimal point`,
+            220, 10, 380, '#fee2e2', '#dc2626', '#7f1d1d'
+          );
+        } else {
+          svg += svgSafeBadge(
+            lang === 'bm' ? `Langkah 4: Jawapan Penukaran Tepat` : `Step 4: Exact Conversion Answer`,
+            direction === 'f2d' ? `${fracStr}   =   ${decStr}` : `${decStr}   =   ${fracStr}`,
+            220, 10, 340, '#dcfce7', '#16a34a', '#14532d'
+          );
+        }
+
+        for (let i = 0; i < 10; i++) {
+          const isShaded = stepNum >= 2 && i < tenths;
+          svg += `<rect x="${sx + i * pw}" y="${sy}" width="${pw}" height="${h}" fill="${isShaded ? '#10b981' : '#ffffff'}" stroke="#064e3b" stroke-width="2"/>`;
+          if (isShaded && stepNum >= 3) {
+            svg += `<text x="${sx + i * pw + pw / 2}" y="${sy + 27}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">0.${i + 1}</text>`;
+          }
+        }
+
+        if (stepNum === 4) {
+          const ansOut = direction === 'f2d' ? decStr : fracStr;
+          svg += `<text x="220" y="144" text-anchor="middle" font-size="15" font-weight="900" fill="#064e3b">${fracStr}  ↔  ${decStr}   (Jawapan: ${ansOut})</text>`;
+        }
+        svg += `</svg>`;
+        return svg;
+      };
+
+      const texts = lang === 'bm' ? [
+        `Langkah 1 (Bahagi 10 Bahagian): Pecahan persepuluh dan perpuluhan 1 tempat kedua-duanya menggunakan 10 bahagian sama besar.`,
+        `Langkah 2 (Lorek ${tenths} Bahagian): Lorek ${tenths} petak daripada 10 petak untuk mewakili ${fracStr} dan ${decStr}.`,
+        `Langkah 3 (Kedudukan Titik Perpuluhan): Oleh sebab bar ini belum penuh 10/10 (kurang daripada 1 penuh), kita tulis "0." diikuti angka ${tenths} → ${decStr}.`,
+        `Langkah 4 (Jawapan Akhir): ${direction === 'f2d' ? `${fracStr} ditukar kepada perpuluhan ialah ${decStr}.` : `${decStr} ditukar kepada pecahan ialah ${fracStr}.`}`
+      ] : [
+        `Step 1 (Divide Into 10 Parts): Tenths fractions and 1-decimal-place numbers both use 10 equal parts.`,
+        `Step 2 (Shade ${tenths} Parts): Shade ${tenths} squares out of 10 to represent ${fracStr} and ${decStr}.`,
+        `Step 3 (Decimal Point Placement): Because the bar is not full 10/10 (less than 1 whole), we write "0." followed by ${tenths} → ${decStr}.`,
+        `Step 4 (Final Answer): ${direction === 'f2d' ? `${fracStr} converted to a decimal is ${decStr}.` : `${decStr} converted to a fraction is ${fracStr}.`}`
+      ];
+
+      return texts.map((txt, i) => ({
+        text: txt,
+        renderSvg: () => renderStepSvg(i + 1)
+      }));
+    }
+
+    // E. Garis Nombor 0 hingga 1 untuk Kaedah 2 (Modal Pembetulan)
+    function svgNumberLine0to1(points) {
+      let svg = `<svg width="440" height="134" viewBox="0 0 440 134">`;
+      const x0 = 42, x1 = 398, y = 66;
+      svg += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`;
+      for (let t = 0; t <= 10; t++) {
+        const tx = x0 + (t / 10) * (x1 - x0);
+        const h = (t === 0 || t === 5 || t === 10) ? 10 : 6;
+        svg += `<line x1="${tx}" y1="${y - h}" x2="${tx}" y2="${y + h}" stroke="#475569" stroke-width="1.8"/>`;
+        if (t === 0 || t === 5 || t === 10) {
+          const lbl = t === 0 ? '0' : (t === 10 ? '1' : '0.5');
+          svg += `<text x="${tx}" y="${y + 24}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#475569">${lbl}</text>`;
+        }
+      }
+      points.forEach((pt, idx) => {
+        const px = x0 + pt.val * (x1 - x0);
+        const color = idx === 0 ? '#16a34a' : '#d97706';
+        const ly = idx === 0 ? y - 18 : y + 42;
+        svg += `<circle cx="${px}" cy="${y}" r="7" fill="${color}" stroke="#ffffff" stroke-width="2"/>`;
+        svg += `<text x="${px}" y="${ly}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${color}">${pt.label}</text>`;
+      });
+      svg += `</svg>`;
+      return svg;
+    }
+
+    /* =====================================================================
+       BAHAGIAN D: BANK 26 KAD UNIK KSSR TAHUN 2 (ANTI-ULANG FISHER-YATES)
+       ===================================================================== */
+    function buildQuestionDeck() {
+      const pool = [
+        // --- 1..8: Pecahan Wajar & Kumpulan (Penyebut 2 hingga 10) ---
+        {
+          id: 'c01_circle_3_4',
+          isChallengePriority: false,
+          cat: { bm: 'Pecahan Wajar', en: 'Proper Fractions' },
+          scratchTpl: { type: 'circle', den: 4 },
+          challengeText: '🍰  3 / 4',
+          renderVisual: (lang) => svgCircle(4, 3, lang),
+          bm: {
+            prompt: 'Sebiji kek dipotong kepada 4 bahagian sama besar. 3 bahagian telah dilorek. Nyatakan pecahan kawasan berlorek.',
+            correct: '3/4',
+            distractors: ['1/4', '3/3', '4/3'],
+            m2: 'Kaedah Pantas: Pengangka (berlorek = 3) di atas, Penyebut (jumlah potongan = 4) di bawah → 3/4. Pada garis nombor 0 hingga 1, 3/4 berada di 0.75.'
+          },
+          en: {
+            prompt: 'A cake is cut into 4 equal slices. 3 slices are shaded. State the fraction of the shaded area.',
+            correct: '3/4',
+            distractors: ['1/4', '3/3', '4/3'],
+            m2: 'Quick Rule: Numerator (shaded = 3) on top, Denominator (total slices = 4) at the bottom → 3/4. On the 0–1 number line, 3/4 sits at 0.75.'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(4, 3, 'tiga perempat', 'three-quarters', lang),
+          nl: [{ val: 0.75, label: '3/4' }]
+        },
+        {
+          id: 'c02_bar_5_8',
+          isChallengePriority: true,
+          cat: { bm: 'Pecahan Wajar', en: 'Proper Fractions' },
+          scratchTpl: { type: 'bar', den: 8 },
+          challengeText: '🍫  5 / 8',
+          renderVisual: (lang) => svgBar(8, 5, lang),
+          bm: {
+            prompt: 'Sekeping coklat dibahagi kepada 8 petak sama besar dan 5 petak dilorek hijau. Apakah pecahannya?',
+            correct: '5/8',
+            distractors: ['3/8', '5/3', '8/5'],
+            m2: 'Petak berlorek (5) per jumlah semua petak (8) = 5/8. Nilainya melebihi separuh (4/8 = 0.5).'
+          },
+          en: {
+            prompt: 'A chocolate bar is divided into 8 equal squares with 5 squares shaded green. What is the fraction?',
+            correct: '5/8',
+            distractors: ['3/8', '5/3', '8/5'],
+            m2: 'Shaded squares (5) over total squares (8) = 5/8. It is slightly more than halfway (4/8 = 0.5).'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(8, 5, 'lima perlapan', 'five-eighths', lang),
+          nl: [{ val: 0.625, label: '5/8' }]
+        },
+        {
+          id: 'c03_group_4_7',
+          isChallengePriority: true,
+          cat: { bm: 'Pecahan daripada Kumpulan', en: 'Fraction of a Group' },
+          scratchTpl: { type: 'bar', den: 7 },
+          challengeText: '🟢 4 / 7',
+          renderVisual: (lang) => svgGroup(7, 4, lang),
+          bm: {
+            prompt: 'Terdapat 7 biji guli kesemuanya. 4 biji berwarna hijau dan selebihnya kelabu. Nyatakan pecahan guli hijau.',
+            correct: '4/7',
+            distractors: ['3/7', '4/3', '7/4'],
+            m2: 'Bilangan guli hijau (4) di atas, jumlah semua guli (7) di bawah → 4/7.'
+          },
+          en: {
+            prompt: 'There are 7 marbles in total. 4 are green and the rest are grey. State the fraction of green marbles.',
+            correct: '4/7',
+            distractors: ['3/7', '4/3', '7/4'],
+            m2: 'Green marbles (4) on top, total marbles (7) at the bottom → 4/7.'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(7, 4, 'empat pertujuh', 'four-sevenths', lang),
+          nl: [{ val: 0.57, label: '4/7' }]
+        },
+        {
+          id: 'c04_circle_2_6',
+          isChallengePriority: true,
+          cat: { bm: 'Pecahan Wajar', en: 'Proper Fractions' },
+          scratchTpl: { type: 'circle', den: 6 },
+          challengeText: '🍕  2 / 6',
+          renderVisual: (lang) => svgCircle(6, 2, lang),
+          bm: {
+            prompt: 'Sekeping piza dipotong kepada 6 bahagian sama besar. 2 bahagian telah dilorek. Nyatakan pecahan tersebut.',
+            correct: '2/6',
+            distractors: ['4/6', '2/4', '6/2'],
+            m2: '2 bahagian daripada 6 bahagian sama besar ditulis sebagai 2/6.'
+          },
+          en: {
+            prompt: 'A pizza is cut into 6 equal slices. 2 slices are shaded. State the fraction.',
+            correct: '2/6',
+            distractors: ['4/6', '2/4', '6/2'],
+            m2: '2 slices out of 6 equal slices is written as 2/6.'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(6, 2, 'dua perenam', 'two-sixths', lang),
+          nl: [{ val: 0.33, label: '2/6' }]
+        },
+        {
+          id: 'c05_bar_7_9',
+          isChallengePriority: true,
+          cat: { bm: 'Pecahan Wajar', en: 'Proper Fractions' },
+          scratchTpl: { type: 'bar', den: 9 },
+          challengeText: '🟩  7 / 9',
+          renderVisual: (lang) => svgBar(9, 7, lang),
+          bm: {
+            prompt: 'Rajah bar di atas dibahagi kepada 9 bahagian sama besar dan 7 bahagian dilorek. Nyatakan pecahannya.',
+            correct: '7/9',
+            distractors: ['2/9', '7/2', '9/7'],
+            m2: '7 bahagian berlorek daripada 9 bahagian sama besar = 7/9.'
+          },
+          en: {
+            prompt: 'The bar diagram above is divided into 9 equal parts with 7 parts shaded. State the fraction.',
+            correct: '7/9',
+            distractors: ['2/9', '7/2', '9/7'],
+            m2: '7 shaded parts out of 9 equal parts = 7/9.'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(9, 7, 'tujuh persembilan', 'seven-ninths', lang),
+          nl: [{ val: 0.78, label: '7/9' }]
+        },
+        {
+          id: 'c06_bar_1_2',
+          isChallengePriority: false,
+          cat: { bm: 'Pecahan Wajar', en: 'Proper Fractions' },
+          scratchTpl: { type: 'bar', den: 2 },
+          challengeText: '🌓  1 / 2',
+          renderVisual: (lang) => svgBar(2, 1, lang),
+          bm: {
+            prompt: 'Sekeping kertas dilipat kepada 2 bahagian sama besar dan 1 bahagian dilorek. Apakah pecahannya?',
+            correct: '1/2',
+            distractors: ['2/1', '1/1', '2/2'],
+            m2: '1 daripada 2 bahagian sama besar ialah setengah atau 1/2 (0.5).'
+          },
+          en: {
+            prompt: 'A piece of paper is folded into 2 equal parts and 1 part is shaded. What is the fraction?',
+            correct: '1/2',
+            distractors: ['2/1', '1/1', '2/2'],
+            m2: '1 out of 2 equal parts is one-half or 1/2 (0.5).'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(2, 1, 'satu perdua', 'one-half', lang),
+          nl: [{ val: 0.5, label: '1/2' }]
+        },
+        {
+          id: 'c07_circle_3_5',
+          isChallengePriority: false,
+          cat: { bm: 'Pecahan Wajar', en: 'Proper Fractions' },
+          scratchTpl: { type: 'circle', den: 5 },
+          challengeText: '🥧  3 / 5',
+          renderVisual: (lang) => svgCircle(5, 3, lang),
+          bm: {
+            prompt: 'Sebiji pai dipotong kepada 5 bahagian sama besar. 3 bahagian dilorek. Nyatakan pecahannya.',
+            correct: '3/5',
+            distractors: ['2/5', '3/2', '5/3'],
+            m2: '3 bahagian berlorek di atas, jumlah 5 bahagian di bawah → 3/5 (0.6).'
+          },
+          en: {
+            prompt: 'A pie is cut into 5 equal slices. 3 slices are shaded. State the fraction.',
+            correct: '3/5',
+            distractors: ['2/5', '3/2', '5/3'],
+            m2: '3 shaded slices on top, 5 total slices at the bottom → 3/5 (0.6).'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(5, 3, 'tiga perlima', 'three-fifths', lang),
+          nl: [{ val: 0.6, label: '3/5' }]
+        },
+        {
+          id: 'c08_group_5_10',
+          isChallengePriority: true,
+          cat: { bm: 'Pecahan daripada Kumpulan', en: 'Fraction of a Group' },
+          scratchTpl: { type: 'bar', den: 10 },
+          challengeText: '🟢 5 / 10',
+          renderVisual: (lang) => svgGroup(10, 5, lang),
+          bm: {
+            prompt: 'Terdapat 10 biji guli dalam bekas. 5 biji berwarna hijau. Nyatakan pecahan guli hijau.',
+            correct: '5/10',
+            distractors: ['10/5', '5/5', '4/10'],
+            m2: '5 biji hijau daripada 10 biji guli kesemuanya = 5/10 (separuh = 0.5).'
+          },
+          en: {
+            prompt: 'There are 10 marbles in a jar. 5 of them are green. State the fraction of green marbles.',
+            correct: '5/10',
+            distractors: ['10/5', '5/5', '4/10'],
+            m2: '5 green marbles out of 10 marbles in total = 5/10 (half = 0.5).'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(10, 5, 'lima persepuluh', 'five-tenths', lang),
+          nl: [{ val: 0.5, label: '5/10' }]
+        },
+
+        // --- 9..11: Perkataan <-> Angka Pecahan ---
+        {
+          id: 'c09_word_3_8',
+          isChallengePriority: true,
+          cat: { bm: 'Perkataan & Angka Pecahan', en: 'Fraction Words & Numerals' },
+          scratchTpl: { type: 'bar', den: 8 },
+          challengeText: '“Tiga perlapan / Three-eighths”',
+          renderVisual: (lang) => svgBar(8, 3, lang),
+          bm: {
+            prompt: 'Tulis pecahan "tiga perlapan" dalam bentuk angka.',
+            correct: '3/8',
+            distractors: ['8/3', '1/8', '3/10'],
+            m2: 'Petua Pantas: Tiga (pengangka = 3) per Lapan (penyebut = 8) → 3/8.'
+          },
+          en: {
+            prompt: 'Write the fraction "three-eighths" in numerals.',
+            correct: '3/8',
+            distractors: ['8/3', '1/8', '3/10'],
+            m2: 'Quick Rule: Three (numerator = 3) over Eighths (denominator = 8) → 3/8.'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(8, 3, 'tiga perlapan', 'three-eighths', lang),
+          nl: [{ val: 0.375, label: '3/8' }]
+        },
+        {
+          id: 'c10_word_5_9',
+          isChallengePriority: true,
+          cat: { bm: 'Perkataan & Angka Pecahan', en: 'Fraction Words & Numerals' },
+          scratchTpl: { type: 'bar', den: 9 },
+          challengeText: '“Lima persembilan / Five-ninths”',
+          renderVisual: (lang) => svgBar(9, 5, lang),
+          bm: {
+            prompt: 'Antara berikut, yang manakah mewakili pecahan "lima persembilan"?',
+            correct: '5/9',
+            distractors: ['9/5', '4/9', '5/10'],
+            m2: 'Lima (5) di atas, persembilan (9) di bawah → 5/9.'
+          },
+          en: {
+            prompt: 'Which of the following represents the fraction "five-ninths"?',
+            correct: '5/9',
+            distractors: ['9/5', '4/9', '5/10'],
+            m2: 'Five (5) on top, ninths (9) at the bottom → 5/9.'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(9, 5, 'lima persembilan', 'five-ninths', lang),
+          nl: [{ val: 0.56, label: '5/9' }]
+        },
+        {
+          id: 'c11_num_to_word_4_6',
+          isChallengePriority: true,
+          cat: { bm: 'Perkataan & Angka Pecahan', en: 'Fraction Words & Numerals' },
+          scratchTpl: { type: 'circle', den: 6 },
+          challengeText: '4 / 6',
+          renderVisual: (lang) => svgCircle(6, 4, lang),
+          bm: {
+            prompt: 'Bagaimanakah pecahan 4/6 disebut dalam perkataan?',
+            correct: 'Empat perenam',
+            distractors: ['Enam perempat', 'Empat perlapan', 'Dua perenam'],
+            m2: 'Sebut nombor atas (Empat) + per + nombor bawah (enam) = Empat perenam.'
+          },
+          en: {
+            prompt: 'How is the fraction 4/6 written in words?',
+            correct: 'Four-sixths',
+            distractors: ['Six-fourths', 'Four-eighths', 'Two-sixths'],
+            m2: 'Read top number (Four) + bottom denominator (sixths) = Four-sixths.'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(6, 4, 'Empat perenam', 'Four-sixths', lang),
+          nl: [{ val: 0.67, label: '4/6' }]
+        },
+
+        // --- 12..15: Banding Nilai Dua Pecahan ---
+        {
+          id: 'c12_comp_1_4_vs_1_8',
+          isChallengePriority: true,
+          cat: { bm: 'Banding Nilai Pecahan', en: 'Compare Fractions' },
+          scratchTpl: { type: 'compare', den1: 4, den2: 8 },
+          challengeText: '1/4   ⚖️   1/8',
+          renderVisual: (lang) => svgCompareBars({ label: '1/4', den: 4, num: 1 }, { label: '1/8', den: 8, num: 1 }, lang),
+          bm: {
+            prompt: 'Bandingkan pecahan 1/4 dan 1/8. Pecahan manakah yang LEBIH BESAR?',
+            correct: '1/4',
+            distractors: ['1/8', 'Sama besar', 'Tidak pasti'],
+            m2: 'Petua Pengangka 1 Sama: Penyebut lebih KECIL memberi potongan lebih BESAR (4 < 8 → 1/4 > 1/8).'
+          },
+          en: {
+            prompt: 'Compare 1/4 and 1/8. Which fraction is LARGER?',
+            correct: '1/4',
+            distractors: ['1/8', 'Equal', 'Not sure'],
+            m2: 'Same Numerator 1 Rule: Smaller denominator = larger slice (4 < 8 → 1/4 > 1/8).'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: '1/4', den: 4, num: 1 }, { label: '1/8', den: 8, num: 1 }, '>',
+            '1/4 lebih besar daripada 1/8', '1/4 is larger than 1/8',
+            '4 potongan lebih besar berbanding 8 potongan halus.', '4 slices are larger than 8 small slices.', lang
+          ),
+          nl: [{ val: 0.25, label: '1/4' }, { val: 0.125, label: '1/8' }]
+        },
+        {
+          id: 'c13_comp_3_7_vs_5_7',
+          isChallengePriority: true,
+          cat: { bm: 'Banding Nilai Pecahan', en: 'Compare Fractions' },
+          scratchTpl: { type: 'compare', den1: 7, den2: 7 },
+          challengeText: '3/7   ⚖️   5/7',
+          renderVisual: (lang) => svgCompareBars({ label: '3/7', den: 7, num: 3 }, { label: '5/7', den: 7, num: 5 }, lang),
+          bm: {
+            prompt: 'Antara pecahan 3/7 dan 5/7, pecahan manakah yang LEBIH BESAR?',
+            correct: '5/7',
+            distractors: ['3/7', 'Sama nilai', '7/7'],
+            m2: 'Petua Penyebut Sama (7): Bandingkan nombor atas terus → 5 > 3, maka 5/7 > 3/7.'
+          },
+          en: {
+            prompt: 'Between 3/7 and 5/7, which fraction is LARGER?',
+            correct: '5/7',
+            distractors: ['3/7', 'Equal value', '7/7'],
+            m2: 'Same Denominator (7) Rule: Compare top numbers directly → 5 > 3, so 5/7 > 3/7.'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: '3/7', den: 7, num: 3 }, { label: '5/7', den: 7, num: 5 }, '<',
+            '5/7 lebih besar daripada 3/7', '5/7 is larger than 3/7',
+            'Kedua-duanya dipotong 7 bahagian sama saiz.', 'Both are cut into 7 equal-sized slices.', lang
+          ),
+          nl: [{ val: 0.71, label: '5/7' }, { val: 0.43, label: '3/7' }]
+        },
+        {
+          id: 'c14_comp_1_5_vs_1_9',
+          isChallengePriority: true,
+          cat: { bm: 'Banding Nilai Pecahan', en: 'Compare Fractions' },
+          scratchTpl: { type: 'compare', den1: 5, den2: 9 },
+          challengeText: '1/5   ⚖️   1/9',
+          renderVisual: (lang) => svgCompareBars({ label: '1/5', den: 5, num: 1 }, { label: '1/9', den: 9, num: 1 }, lang),
+          bm: {
+            prompt: 'Bandingkan 1/5 dan 1/9. Pecahan manakah yang LEBIH KECIL?',
+            correct: '1/9',
+            distractors: ['1/5', 'Sama besar', '1/1'],
+            m2: 'Pengangka 1 sama: Penyebut 9 lebih besar daripada 5, maka potongan 1/9 lebih kecil (1/9 < 1/5).'
+          },
+          en: {
+            prompt: 'Compare 1/5 and 1/9. Which fraction is SMALLER?',
+            correct: '1/9',
+            distractors: ['1/5', 'Equal', '1/1'],
+            m2: 'Same numerator 1: Denominator 9 > 5, so 1/9 has smaller slices (1/9 < 1/5).'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: '1/5', den: 5, num: 1 }, { label: '1/9', den: 9, num: 1 }, '>',
+            '1/9 lebih kecil daripada 1/5', '1/9 is smaller than 1/5',
+            'Potongan 1/9 lebih halus kerana dibahagi 9.', '1/9 is thinner because it is divided into 9.', lang
+          ),
+          nl: [{ val: 0.11, label: '1/9' }, { val: 0.2, label: '1/5' }]
+        },
+        {
+          id: 'c15_comp_4_10_vs_7_10',
+          isChallengePriority: true,
+          cat: { bm: 'Banding Nilai Pecahan', en: 'Compare Fractions' },
+          scratchTpl: { type: 'compare', den1: 10, den2: 10 },
+          challengeText: '4/10   ⚖️   7/10',
+          renderVisual: (lang) => svgCompareBars({ label: '4/10', den: 10, num: 4 }, { label: '7/10', den: 10, num: 7 }, lang),
+          bm: {
+            prompt: 'Bandingkan 4/10 dan 7/10. Pecahan manakah yang LEBIH KECIL?',
+            correct: '4/10',
+            distractors: ['7/10', 'Sama besar', '10/10'],
+            m2: 'Penyebut 10 sama: 4 < 7, maka 4/10 lebih kecil daripada 7/10.'
+          },
+          en: {
+            prompt: 'Compare 4/10 and 7/10. Which fraction is SMALLER?',
+            correct: '4/10',
+            distractors: ['7/10', 'Equal', '10/10'],
+            m2: 'Same denominator 10: 4 < 7, so 4/10 is smaller than 7/10.'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: '4/10', den: 10, num: 4 }, { label: '7/10', den: 10, num: 7 }, '<',
+            '4/10 lebih kecil daripada 7/10', '4/10 is smaller than 7/10',
+            '4 petak lebih pendek daripada 7 petak.', '4 parts are shorter than 7 parts.', lang
+          ),
+          nl: [{ val: 0.4, label: '4/10' }, { val: 0.7, label: '7/10' }]
+        },
+
+        // --- 16..18: Penukaran Pecahan Persepuluh <-> Perpuluhan (0.1 - 0.9) ---
+        {
+          id: 'c16_frac_to_dec_4_10',
+          isChallengePriority: true,
+          cat: { bm: 'Pecahan kepada Perpuluhan', en: 'Fraction to Decimal' },
+          scratchTpl: { type: 'bar', den: 10 },
+          challengeText: '4 / 10   =   ?',
+          renderVisual: (lang) => svgBar(10, 4, lang),
+          bm: {
+            prompt: 'Tukarkan pecahan 4/10 kepada nombor perpuluhan.',
+            correct: '0.4',
+            distractors: ['4.0', '0.04', '1.4'],
+            m2: 'Petua Persepuluh: Penyebut 10 ada 1 sifar → 1 angka selepas titik perpuluhan: 0.4.'
+          },
+          en: {
+            prompt: 'Convert the fraction 4/10 into a decimal.',
+            correct: '0.4',
+            distractors: ['4.0', '0.04', '1.4'],
+            m2: 'Quick Tenths Rule: Denominator 10 → 1 decimal place after the point: 0.4.'
+          },
+          getM1Steps: (lang) => buildTenthsConvertModalSteps(4, 'f2d', lang),
+          nl: [{ val: 0.4, label: '0.4 (4/10)' }]
+        },
+        {
+          id: 'c17_dec_to_frac_0_7',
+          isChallengePriority: true,
+          cat: { bm: 'Perpuluhan kepada Pecahan', en: 'Decimal to Fraction' },
+          scratchTpl: { type: 'bar', den: 10 },
+          challengeText: '0.7   =   ?',
+          renderVisual: (lang) => svgBar(10, 7, lang),
+          bm: {
+            prompt: 'Tukarkan nombor perpuluhan 0.7 kepada pecahan.',
+            correct: '7/10',
+            distractors: ['7/100', '1/7', '10/7'],
+            m2: 'Digit 7 di tempat persepuluh → Pengangka = 7, Penyebut = 10 → 7/10.'
+          },
+          en: {
+            prompt: 'Convert the decimal 0.7 into a fraction.',
+            correct: '7/10',
+            distractors: ['7/100', '1/7', '10/7'],
+            m2: 'Digit 7 is in the tenths place → Numerator = 7, Denominator = 10 → 7/10.'
+          },
+          getM1Steps: (lang) => buildTenthsConvertModalSteps(7, 'd2f', lang),
+          nl: [{ val: 0.7, label: '0.7 = 7/10' }]
+        },
+        {
+          id: 'c18_dec_word_0_9',
+          isChallengePriority: true,
+          cat: { bm: 'Perkataan Perpuluhan', en: 'Decimal Words' },
+          scratchTpl: { type: 'bar', den: 10 },
+          challengeText: '“Sifar perpuluhan sembilan”',
+          renderVisual: (lang) => svgBar(10, 9, lang),
+          bm: {
+            prompt: 'Tulis "sifar perpuluhan sembilan" dalam angka.',
+            correct: '0.9',
+            distractors: ['9.0', '0.09', '9.10'],
+            m2: 'Sifar (0) + titik perpuluhan (.) + sembilan (9) = 0.9 (9/10).'
+          },
+          en: {
+            prompt: 'Write "zero point nine" in numerals.',
+            correct: '0.9',
+            distractors: ['9.0', '0.09', '9.10'],
+            m2: 'Zero (0) + point (.) + nine (9) = 0.9 (9/10).'
+          },
+          getM1Steps: (lang) => buildTenthsConvertModalSteps(9, 'f2d', lang),
+          nl: [{ val: 0.9, label: '0.9' }]
+        },
+
+        // --- 19..22: Petak Seratus (100-Grid) & Banding Perpuluhan / Campuran ---
+        {
+          id: 'c19_grid100_0_6',
+          isChallengePriority: true,
+          cat: { bm: 'Petak Seratus & Perpuluhan', en: '100-Grid & Decimals' },
+          scratchTpl: { type: 'grid100' },
+          challengeText: '60 / 100   =   ?',
+          renderVisual: (lang) => svgGrid100(6, lang),
+          bm: {
+            prompt: 'Petak seratus di atas mempunyai 60 daripada 100 petak berlorek. Nyatakan nilainya dalam nombor perpuluhan.',
+            correct: '0.6',
+            distractors: ['0.06', '6.0', '0.4'],
+            m2: '60/100 = 6 lajur penuh daripada 10 lajur = 6/10 = 0.6 pada garis nombor.'
+          },
+          en: {
+            prompt: 'The 100-grid above has 60 out of 100 squares shaded. State its value as a decimal.',
+            correct: '0.6',
+            distractors: ['0.06', '6.0', '0.4'],
+            m2: '60/100 = 6 full columns out of 10 columns = 6/10 = 0.6 on the number line.'
+          },
+          getM1Steps: (lang) => buildGrid100ModalSteps(6, lang),
+          nl: [{ val: 0.6, label: '0.6' }]
+        },
+        {
+          id: 'c20_grid100_0_3',
+          isChallengePriority: true,
+          cat: { bm: 'Petak Seratus & Perpuluhan', en: '100-Grid & Decimals' },
+          scratchTpl: { type: 'grid100' },
+          challengeText: '30 / 100   =   ?',
+          renderVisual: (lang) => svgGrid100(3, lang),
+          bm: {
+            prompt: 'Sebanyak 30 daripada 100 petak telah dilorek pada petak seratus. Nyatakan nilainya dalam perpuluhan.',
+            correct: '0.3',
+            distractors: ['0.03', '3.0', '0.7'],
+            m2: '30/100 = 3 lajur penuh = 3/10 = 0.3.'
+          },
+          en: {
+            prompt: '30 out of 100 squares are shaded on the 100-grid. State its value as a decimal.',
+            correct: '0.3',
+            distractors: ['0.03', '3.0', '0.7'],
+            m2: '30/100 = 3 full columns = 3/10 = 0.3.'
+          },
+          getM1Steps: (lang) => buildGrid100ModalSteps(3, lang),
+          nl: [{ val: 0.3, label: '0.3' }]
+        },
+        {
+          id: 'c21_comp_dec_0_6_vs_0_4',
+          isChallengePriority: true,
+          cat: { bm: 'Banding Nilai Perpuluhan', en: 'Compare Decimals' },
+          scratchTpl: { type: 'compare', den1: 10, den2: 10 },
+          challengeText: '0.6   ⚖️   0.4',
+          renderVisual: (lang) => svgCompareBars({ label: '0.6', den: 10, num: 6 }, { label: '0.4', den: 10, num: 4 }, lang),
+          bm: {
+            prompt: 'Bandingkan 0.6 dan 0.4. Nombor perpuluhan manakah yang LEBIH BESAR?',
+            correct: '0.6',
+            distractors: ['0.4', 'Sama nilai', '0.06'],
+            m2: 'Bandingkan digit persepuluh selepas titik: 6 > 4, maka 0.6 > 0.4.'
+          },
+          en: {
+            prompt: 'Compare 0.6 and 0.4. Which decimal is LARGER?',
+            correct: '0.6',
+            distractors: ['0.4', 'Equal', '0.06'],
+            m2: 'Compare the tenths digit after the point: 6 > 4, so 0.6 > 0.4.'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: '0.6', den: 10, num: 6 }, { label: '0.4', den: 10, num: 4 }, '>',
+            '0.6 lebih besar daripada 0.4', '0.6 is larger than 0.4',
+            '0.6 = 6/10 manakala 0.4 = 4/10.', '0.6 = 6/10 while 0.4 = 4/10.', lang
+          ),
+          nl: [{ val: 0.6, label: '0.6' }, { val: 0.4, label: '0.4' }]
+        },
+        {
+          id: 'c22_comp_mix_0_8_vs_5_10',
+          isChallengePriority: true,
+          cat: { bm: 'Banding Pecahan & Perpuluhan', en: 'Compare Fraction & Decimal' },
+          scratchTpl: { type: 'compare', den1: 10, den2: 10 },
+          challengeText: '0.8   ⚖️   5/10',
+          renderVisual: (lang) => svgCompareBars({ label: '0.8', den: 10, num: 8 }, { label: '5/10', den: 10, num: 5 }, lang),
+          bm: {
+            prompt: 'Bandingkan perpuluhan 0.8 dan pecahan 5/10. Yang manakah LEBIH BESAR?',
+            correct: '0.8',
+            distractors: ['5/10', 'Sama besar', '0.08'],
+            m2: 'Tukarkan 5/10 = 0.5. Bandingkan 0.8 dan 0.5 → 0.8 > 0.5 (0.8 lebih besar).'
+          },
+          en: {
+            prompt: 'Compare the decimal 0.8 and fraction 5/10. Which one is LARGER?',
+            correct: '0.8',
+            distractors: ['5/10', 'Equal', '0.08'],
+            m2: 'Convert 5/10 = 0.5. Compare 0.8 and 0.5 → 0.8 > 0.5 (0.8 is larger).'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: '0.8', den: 10, num: 8 }, { label: '5/10', den: 10, num: 5 }, '>',
+            '0.8 lebih besar daripada 5/10 (0.5)', '0.8 is larger than 5/10 (0.5)',
+            '0.8 bersamaan 8 bahagian daripada 10.', '0.8 equals 8 parts out of 10.', lang
+          ),
+          nl: [{ val: 0.8, label: '0.8' }, { val: 0.5, label: '5/10' }]
+        },
+
+        // --- 23..26: Penyelesaian Masalah Harian ---
+        {
+          id: 'c23_story_rem_pizza_5_8',
+          isChallengePriority: true,
+          cat: { bm: 'Penyelesaian Masalah', en: 'Problem Solving' },
+          scratchTpl: { type: 'circle', den: 8 },
+          challengeText: '🍕 8/8 − 3/8 = ?',
+          renderVisual: (lang) => svgCircle(8, 5, lang),
+          bm: {
+            prompt: 'Sebiji piza dipotong kepada 8 bahagian sama besar. Adik makan 3 bahagian. Berapakah pecahan piza yang MASIH TINGGAL?',
+            correct: '5/8',
+            distractors: ['3/8', '5/3', '8/5'],
+            m2: 'Jumlah asal 8 bahagian tolak 3 bahagian dimakan = 5 bahagian baki → 5/8.'
+          },
+          en: {
+            prompt: 'A pizza is cut into 8 equal slices. Little brother ate 3 slices. What fraction of the pizza is LEFT?',
+            correct: '5/8',
+            distractors: ['3/8', '5/3', '8/5'],
+            m2: 'Total 8 slices minus 3 eaten slices = 5 slices remaining → 5/8.'
+          },
+          getM1Steps: (lang) => buildFractionIdModalSteps(8, 5, 'lima perlapan (baki 8 − 3 = 5)', 'five-eighths (8 − 3 = 5 left)', lang),
+          nl: [{ val: 0.625, label: '5/8' }]
+        },
+        {
+          id: 'c24_story_compare_ali_zul',
+          isChallengePriority: true,
+          cat: { bm: 'Penyelesaian Masalah', en: 'Problem Solving' },
+          scratchTpl: { type: 'compare', den1: 4, den2: 6 },
+          challengeText: 'Ali: 1/4   |   Zul: 1/6',
+          renderVisual: (lang) => svgCompareBars({ label: 'Ali 1/4', den: 4, num: 1 }, { label: 'Zul 1/6', den: 6, num: 1 }, lang),
+          bm: {
+            prompt: 'Ali makan 1/4 daripada sebiji kek, manakala Zul makan 1/6 daripada kek yang sama saiz. Siapakah yang makan lebih banyak?',
+            correct: 'Ali',
+            distractors: ['Zul', 'Sama banyak', 'Tiada siapa'],
+            m2: 'Banding 1/4 dan 1/6: Penyebut 4 < 6 → potongan 1/4 lebih besar (Ali).'
+          },
+          en: {
+            prompt: 'Ali ate 1/4 of a cake, while Zul ate 1/6 of an identical cake. Who ate more?',
+            correct: 'Ali',
+            distractors: ['Zul', 'Same amount', 'Nobody'],
+            m2: 'Compare 1/4 and 1/6: Denominator 4 < 6 → 1/4 slice is bigger (Ali).'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: 'Ali 1/4', den: 4, num: 1 }, { label: 'Zul 1/6', den: 6, num: 1 }, '>',
+            'Ali makan lebih banyak (1/4 > 1/6)', 'Ali ate more (1/4 > 1/6)',
+            'Kek Ali dipotong 4 keping besar; Zul dipotong 6 keping kecil.', 'Ali’s cake had 4 big slices; Zul’s had 6 smaller slices.', lang
+          ),
+          nl: [{ val: 0.25, label: 'Ali 1/4' }, { val: 0.17, label: 'Zul 1/6' }]
+        },
+        {
+          id: 'c25_story_ribbon_aina_sara',
+          isChallengePriority: true,
+          cat: { bm: 'Penyelesaian Masalah', en: 'Problem Solving' },
+          scratchTpl: { type: 'compare', den1: 10, den2: 10 },
+          challengeText: 'Aina: 0.8 m   |   Sara: 0.5 m',
+          renderVisual: (lang) => svgCompareBars({ label: 'Aina 0.8', den: 10, num: 8 }, { label: 'Sara 0.5', den: 10, num: 5 }, lang),
+          bm: {
+            prompt: 'Reben Aina panjangnya 0.8 m dan reben Sara panjangnya 0.5 m. Reben siapakah yang lebih panjang?',
+            correct: 'Aina',
+            distractors: ['Sara', 'Sama panjang', 'Kedua-duanya 1 m'],
+            m2: 'Banding 0.8 m dan 0.5 m: 0.8 > 0.5 → Reben Aina lebih panjang.'
+          },
+          en: {
+            prompt: 'Aina’s ribbon is 0.8 m long and Sara’s ribbon is 0.5 m long. Whose ribbon is longer?',
+            correct: 'Aina',
+            distractors: ['Sara', 'Same length', 'Both are 1 m'],
+            m2: 'Compare 0.8 m and 0.5 m: 0.8 > 0.5 → Aina’s ribbon is longer.'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: 'Aina 0.8', den: 10, num: 8 }, { label: 'Sara 0.5', den: 10, num: 5 }, '>',
+            'Reben Aina lebih panjang (0.8 m > 0.5 m)', 'Aina’s ribbon is longer (0.8 m > 0.5 m)',
+            '0.8 = 8 bahagian persepuluh; 0.5 = 5 bahagian persepuluh.', '0.8 = 8 tenths; 0.5 = 5 tenths.', lang
+          ),
+          nl: [{ val: 0.8, label: 'Aina 0.8' }, { val: 0.5, label: 'Sara 0.5' }]
+        },
+        {
+          id: 'c26_story_juice_0_2_vs_0_7',
+          isChallengePriority: true,
+          cat: { bm: 'Penyelesaian Masalah', en: 'Problem Solving' },
+          scratchTpl: { type: 'compare', den1: 10, den2: 10 },
+          challengeText: 'Cawan P: 0.2 ℓ   |   Cawan Q: 0.7 ℓ',
+          renderVisual: (lang) => svgCompareBars({ label: 'P: 0.2', den: 10, num: 2 }, { label: 'Q: 0.7', den: 10, num: 7 }, lang),
+          bm: {
+            prompt: 'Cawan P berisi 0.2 ℓ jus oren dan Cawan Q berisi 0.7 ℓ jus oren. Cawan manakah mempunyai jus LEBIH SEDIKIT?',
+            correct: 'Cawan P',
+            distractors: ['Cawan Q', 'Sama banyak', '1.0 ℓ'],
+            m2: 'Banding 0.2 dan 0.7: 0.2 < 0.7 → Cawan P mempunyai jus lebih sedikit.'
+          },
+          en: {
+            prompt: 'Cup P has 0.2 ℓ of orange juice and Cup Q has 0.7 ℓ of orange juice. Which cup has LESS juice?',
+            correct: 'Cup P',
+            distractors: ['Cup Q', 'Same amount', '1.0 ℓ'],
+            m2: 'Compare 0.2 and 0.7: 0.2 < 0.7 → Cup P has less juice.'
+          },
+          getM1Steps: (lang) => buildCompareModalSteps(
+            { label: 'P: 0.2', den: 10, num: 2 }, { label: 'Q: 0.7', den: 10, num: 7 }, '<',
+            'Cawan P lebih sedikit (0.2 ℓ < 0.7 ℓ)', 'Cup P has less (0.2 ℓ < 0.7 ℓ)',
+            '0.2 hanya 2 bahagian daripada 10.', '0.2 is only 2 parts out of 10.', lang
+          ),
+          nl: [{ val: 0.2, label: 'P: 0.2' }, { val: 0.7, label: 'Q: 0.7' }]
+        }
+      ];
+
+      // Mod Cabaran mengutamakan penyebut lebih tinggi (6-10), perbandingan, penukaran & cerita
+      let selectedPool = [...pool];
+      if (currentMode === 'cabaran') {
+        const priority = shuffle(pool.filter(c => c.isChallengePriority));
+        const others = shuffle(pool.filter(c => !c.isChallengePriority));
+        selectedPool = [...priority, ...others].slice(0, 20);
+        selectedPool = shuffle(selectedPool);
+      } else {
+        selectedPool = shuffle(pool).slice(0, 20);
+      }
+
+      // Bina 4 pilihan unik (Set deduplication + Fisher-Yates) bagi setiap kad
+      return selectedPool.map(card => {
+        const distractors = card.bm.distractors.map((dBM, idx) => ({
+          bm: dBM,
+          en: card.en.distractors[idx] || dBM
+        }));
+        return {
+          ...card,
+          options: buildUniqueOptions(card.bm.correct, card.en.correct, distractors)
+        };
+      });
+    }
+
+    /* =====================================================================
+       BAHAGIAN E: LOGIK UTAMA KUIZ, PEMASA 35S & REKOD SKOR
+       ===================================================================== */
+    function initQuiz() {
+      clearInterval(timerInterval);
+      stopModalTimers();
+
+      questionDeck = buildQuestionDeck();
+      currentIndex = 0;
+      score = 0;
+      results = new Array(20).fill(null);
+      chosenAnswers = new Array(20).fill(null);
+      quizStartTime = Date.now();
+
+      document.getElementById('summaryCard').classList.remove('show');
+      document.getElementById('quizCard').style.display = 'block';
+      document.getElementById('progressStrip').style.display = 'grid';
+
+      applyLanguageUI();
+      renderQuestion(false);
+    }
+
+    function setMode(mode) {
+      if (currentMode === mode) return;
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function switchFromSummary() {
+      setMode(currentMode === 'latihan' ? 'cabaran' : 'latihan');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('ds_lang', lang);
+      applyLanguageUI();
+
+      if (document.getElementById('summaryCard').classList.contains('show')) {
+        renderSummary();
+      } else {
+        renderQuestion(true);
+      }
+
+      if (document.getElementById('scratchDrawer').classList.contains('open')) {
+        drawScratchTemplate();
+      }
+      if (document.getElementById('theoryModal').classList.contains('show')) {
+        openTheoryModal();
+      }
+      if (document.getElementById('wrongModal').classList.contains('show') && activeModalCard) {
+        selectModalMethod(activeModalMethod);
+      }
+    }
+
+    function applyLanguageUI() {
+      const t = UI[currentLang];
+      document.getElementById('langBM').className = 'lang-btn' + (currentLang === 'bm' ? ' active' : '');
+      document.getElementById('langEN').className = 'lang-btn' + (currentLang === 'en' ? ' active' : '');
+
+      document.getElementById('topicTitle').textContent = t.title;
+      document.getElementById('topicSub').textContent = t.sub;
+      document.getElementById('kssrBadge').textContent = t.kssrBadge;
+      document.getElementById('heroHeading').textContent = t.heroHeading;
+      document.getElementById('heroDesc').textContent = t.heroDesc;
+
+      const btnLat = document.getElementById('btnLatihan');
+      const btnCab = document.getElementById('btnCabaran');
+      btnLat.textContent = t.btnLatihan;
+      btnCab.textContent = t.btnCabaran;
+      btnLat.className = 'toggle-btn' + (currentMode === 'latihan' ? ' active-latihan' : '');
+      btnCab.className = 'toggle-btn' + (currentMode === 'cabaran' ? ' active-cabaran' : '');
+
+      const btnNote = document.getElementById('btnNote');
+      if (currentMode === 'cabaran') {
+        btnNote.textContent = t.btnNoteLocked;
+        btnNote.classList.add('locked');
+        btnNote.disabled = true;
+      } else {
+        btnNote.textContent = t.btnNote;
+        btnNote.classList.remove('locked');
+        btnNote.disabled = false;
+      }
+
+      document.getElementById('btnRegen').textContent = t.btnRegen;
+      document.getElementById('btnClearScratch').textContent = t.clearScratch;
+
+      const drawerOpen = document.getElementById('scratchDrawer').classList.contains('open');
+      document.getElementById('btnScratchToggle').textContent = drawerOpen ? t.scratchClose : t.scratchOpen;
+      document.getElementById('scratchInstruction').textContent =
+        currentMode === 'latihan' ? t.scratchHintPractice : t.scratchHintChallenge;
+
+      document.getElementById('timerPill').classList.toggle('visible', currentMode === 'cabaran');
+    }
+
+    function renderProgress() {
+      const strip = document.getElementById('progressStrip');
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'prog-dot';
+        if (results[i] === 'correct') dot.classList.add('correct');
+        else if (results[i] === 'wrong') dot.classList.add('wrong');
+        else if (i === currentIndex) dot.classList.add('current');
+        strip.appendChild(dot);
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      if (currentMode !== 'cabaran' || results[currentIndex] !== null) return;
+
+      timeRemaining = 35;
+      const pill = document.getElementById('timerPill');
+      const secEl = document.getElementById('timerSec');
+      pill.classList.remove('danger');
+      secEl.textContent = `${timeRemaining}s`;
+
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        secEl.textContent = `${timeRemaining}s`;
+        if (timeRemaining < 10) {
+          pill.classList.add('danger');
+        }
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          handleAnswer(-1, true);
+        }
+      }, 1000);
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      const t = UI[currentLang];
+      const q = questionDeck[currentIndex];
+      const content = q[currentLang];
+
+      document.getElementById('headerStatus').textContent = t.scoreFmt(score, currentIndex + 1);
+
+      const badge = document.getElementById('modeBadge');
+      badge.textContent = currentMode === 'latihan' ? t.badgeLatihan : t.badgeCabaran;
+      badge.className = 'mode-badge ' + (currentMode === 'latihan' ? 'badge-latihan' : 'badge-cabaran');
+
+      // Kawalan Visual: Mod Latihan memaparkan gambar SVG; Mod Cabaran menyembunyikan gambar bantuan
+      const wrap = document.getElementById('visualStageWrap');
+      if (currentMode === 'latihan') {
+        wrap.innerHTML = `
+          <div class="visual-stage">
+            <span class="topic-chip">${q.cat[currentLang]}</span>
+            ${q.renderVisual(currentLang)}
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <div class="challenge-card-stage">
+            <div style="font-size:11.5px; font-weight:900; color:#b45309;">${t.challengeBanner}</div>
+            <div class="challenge-math-box">${q.challengeText}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('questionText').textContent = `${currentIndex + 1}. ${content.prompt}`;
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const answered = results[currentIndex] !== null;
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.disabled = answered;
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt[currentLang]}</span>`;
+
+        if (answered) {
+          if (opt.isCorrect) {
+            btn.classList.add('is-correct');
+            btn.querySelector('.opt-letter').textContent = '✓';
+          } else if (chosenAnswers[currentIndex] === idx) {
+            btn.classList.add('is-wrong');
+            btn.querySelector('.opt-letter').textContent = '✗';
+          }
+        } else {
+          btn.onclick = () => handleAnswer(idx, false);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBox');
+      const fbText = document.getElementById('feedbackText');
+      document.getElementById('btnNextQ').textContent = currentIndex === 19 ? t.finishQ : t.nextQ;
+
+      if (answered) {
+        fb.classList.add('show');
+        if (results[currentIndex] === 'correct') {
+          fb.className = 'feedback-box show fb-ok';
+          fbText.textContent = t.correctMsg;
+        } else {
+          fb.className = 'feedback-box show fb-err';
+          const ans = content.correct;
+          fbText.textContent = chosenAnswers[currentIndex] === -1
+            ? t.timeUpMsg(ans)
+            : (currentMode === 'latihan' ? t.wrongMsgPractice(ans) : t.wrongMsgChallenge(ans));
+        }
+      } else {
+        fb.className = 'feedback-box';
+        if (!preserveAnsweredState) {
+          clearScratchpad();
+          startTimer();
+        }
+      }
+
+      renderProgress();
+    }
+
+    function handleAnswer(selectedIdx, isTimeout) {
+      if (results[currentIndex] !== null) return;
+      clearInterval(timerInterval);
+
+      const q = questionDeck[currentIndex];
+      const isCorrect = !isTimeout && selectedIdx >= 0 && q.options[selectedIdx].isCorrect;
+
+      chosenAnswers[currentIndex] = selectedIdx;
+      results[currentIndex] = isCorrect ? 'correct' : 'wrong';
+      if (isCorrect) score++;
+
+      renderQuestion(true);
+
+      // Mod Latihan: Modal Pembetulan Zero-to-Mastery muncul serta-merta jika salah
+      if (!isCorrect && currentMode === 'latihan') {
+        setTimeout(() => openWrongModal(q), 280);
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < 19) {
+        currentIndex++;
+        renderQuestion(false);
+      } else {
+        finishQuiz();
+      }
+    }
+
+    let finalDurationSec = 0;
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      finalDurationSec = Math.max(2, Math.round((Date.now() - quizStartTime) / 1000));
+
+      // Rekod percubaan ke localStorage ('ds_attempts')
+      try {
+        const attempts = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        attempts.push({
+          topic_slug: 'pecahan-perpuluhan-t2',
+          grade_level: 'Tahun 2',
+          mode: currentMode,
+          score: score,
+          total: 20,
+          duration_seconds: finalDurationSec,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(attempts));
+      } catch (e) {
+        console.warn('localStorage error:', e);
+      }
+
+      document.getElementById('quizCard').style.display = 'none';
+      document.getElementById('progressStrip').style.display = 'none';
+      document.getElementById('summaryCard').classList.add('show');
+
+      renderSummary();
+    }
+
+    function renderSummary() {
+      const t = UI[currentLang];
+      document.getElementById('summaryBadge').textContent =
+        currentMode === 'latihan' ? t.summaryBadgeLatihan : t.summaryBadgeCabaran;
+      document.getElementById('summaryHeading').textContent = t.summaryHeading;
+      document.getElementById('finalScoreText').textContent = `⭐ ${score} / 20`;
+
+      let remark = score >= 16 ? t.remHigh : (score >= 10 ? t.remMid : t.remLow);
+      document.getElementById('finalRemark').textContent = remark;
+
+      // Animasi Pop-Up Spring: Bintang Hijau (Mod Latihan) / Trofi Emas + Bonus Laju (Mod Cabaran >= 16/20)
+      const popBox = document.getElementById('rewardPopBox');
+      if (currentMode === 'latihan') {
+        popBox.innerHTML = `
+          <div class="trophy-emoji">💚🌟</div>
+          <div class="green-star-badge">${t.greenStarTag}</div>
+        `;
+      } else {
+        const trophy = score >= 16 ? '🏆' : (score >= 12 ? '🥇' : '🎯');
+        const earnedSpeed = score >= 16;
+        popBox.innerHTML = `
+          <div class="trophy-emoji">${trophy}</div>
+          ${earnedSpeed ? `<div class="speed-bonus-pill">${t.speedBonus} (${finalDurationSec}s)</div>` : ''}
+        `;
+      }
+
+      // Himpunan Semak Kesilapan
+      const wrongIndices = results
+        .map((r, i) => (r === 'wrong' ? i : -1))
+        .filter(i => i !== -1);
+
+      const mBox = document.getElementById('mistakeBox');
+      const mList = document.getElementById('mistakeList');
+      if (wrongIndices.length > 0) {
+        mBox.style.display = 'block';
+        document.getElementById('mistakeTitle').textContent = t.mistakeTitle;
+        mList.innerHTML = '';
+
+        wrongIndices.forEach(idx => {
+          const q = questionDeck[idx];
+          const row = document.createElement('div');
+          row.className = 'mistake-row';
+          row.innerHTML = `
+            <div style="font-size:13px; font-weight:700; color:#0f172a; flex:1;">
+              <span style="color:#dc2626; font-weight:900;">S${idx + 1}.</span> ${q[currentLang].prompt}
+              <div style="color:#059669; font-size:12px; margin-top:2px;">✓ ${q[currentLang].correct}</div>
+            </div>
+            <button class="note-btn" style="padding:5px 12px; font-size:12px;" onclick="openWrongModal(questionDeck[${idx}])">
+              ${t.reviewBtn}
+            </button>
+          `;
+          mList.appendChild(row);
+        });
+      } else {
+        mBox.style.display = 'none';
+      }
+
+      document.getElementById('btnSummaryRegen').textContent = t.summaryRegen;
+      document.getElementById('btnSwitchModeSummary').textContent =
+        currentMode === 'latihan' ? t.switchToCabaran : t.switchToLatihan;
+      document.getElementById('btnBackLobby').textContent = t.backLobby;
+    }
+
+    /* =====================================================================
+       BAHAGIAN F: MODAL PEMBETULAN ZERO-TO-MASTERY (4-5 LANGKAH + TYPEWRITER)
+       ===================================================================== */
+    function stopModalTimers() {
+      clearInterval(typeWriterTimer);
+      clearTimeout(autoAdvanceTimer);
+    }
+
+    function openWrongModal(card) {
+      activeModalCard = card;
+      activeModalMethod = 1;
+      isModalPaused = false;
+      document.getElementById('wrongModal').classList.add('show');
+      selectModalMethod(1);
+    }
+
+    function closeWrongModal() {
+      stopModalTimers();
+      document.getElementById('wrongModal').classList.remove('show');
+    }
+
+    function replayAllSteps() {
+      if (!activeModalCard) return;
+      isModalPaused = false;
+      selectModalMethod(activeModalMethod);
+    }
+
+    function replayCurrentStep() {
+      if (!activeModalCard) return;
+      isModalPaused = false;
+      playModalStep(currentStepIdx);
+    }
+
+    function togglePauseModal() {
+      isModalPaused = !isModalPaused;
+      updateModalStaticLabels();
+      if (!isModalPaused) {
+        const stepObj = activeStepsData[currentStepIdx];
+        if (stepObj && charIndex >= stepObj.text.length) {
+          scheduleNextModalStep();
+        } else {
+          resumeTypewriterFromCurrentPos();
+        }
+      } else {
+        stopModalTimers();
+      }
+    }
+
+    function skipCurrentStepTypewriter() {
+      stopModalTimers();
+      const stepObj = activeStepsData[currentStepIdx];
+      if (!stepObj) return;
+      charIndex = stepObj.text.length;
+      document.getElementById('typewriterText').textContent = stepObj.text;
+      if (!isModalPaused) {
+        scheduleNextModalStep();
+      }
+    }
+
+    function updateModalStaticLabels() {
+      const t = UI[currentLang];
+      document.getElementById('modalTag').textContent = t.modalTag;
+      document.getElementById('btnReplayAll').textContent = t.replayAll;
+      document.getElementById('tabMethod1').textContent = t.tab1;
+      document.getElementById('tabMethod2').textContent = t.tab2;
+      document.getElementById('btnPauseResume').textContent = isModalPaused ? t.resumeBtn : t.pauseBtn;
+      document.getElementById('btnReplayStep').textContent = t.replayStep;
+      document.getElementById('btnSkipStep').textContent = t.skipStep;
+      document.getElementById('btnUnderstand').textContent = t.understand;
+    }
+
+    function selectModalMethod(methodNum) {
+      stopModalTimers();
+      activeModalMethod = methodNum;
+      isModalPaused = false;
+      updateModalStaticLabels();
+
+      document.getElementById('tabMethod1').classList.toggle('active', methodNum === 1);
+      document.getElementById('tabMethod2').classList.toggle('active', methodNum === 2);
+
+      const card = activeModalCard;
+      if (methodNum === 1) {
+        activeStepsData = card.getM1Steps(currentLang);
+      } else {
+        // Kaedah 2: Garis Nombor 0 hingga 1 & Petua Pantas
+        activeStepsData = [
+          {
+            text: card[currentLang].m2,
+            renderSvg: () => svgNumberLine0to1(card.nl)
+          }
+        ];
+      }
+
+      renderStepPills();
+      playModalStep(0);
+    }
+
+    function renderStepPills() {
+      const t = UI[currentLang];
+      const row = document.getElementById('stepPillsRow');
+      row.innerHTML = '';
+
+      if (activeStepsData.length <= 1) {
+        row.style.display = 'none';
+        return;
+      }
+      row.style.display = 'flex';
+
+      activeStepsData.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'step-pill-btn';
+        if (idx < currentStepIdx) btn.classList.add('done');
+        if (idx === currentStepIdx) btn.classList.add('active');
+        btn.textContent = t.stepLabel(idx + 1);
+        btn.onclick = () => {
+          isModalPaused = false;
+          playModalStep(idx);
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function playModalStep(stepIdx) {
+      stopModalTimers();
+      currentStepIdx = stepIdx;
+      charIndex = 0;
+      updateModalStaticLabels();
+      renderStepPills();
+
+      const stepObj = activeStepsData[stepIdx];
+      document.getElementById('animSvgStage').innerHTML = stepObj.renderSvg();
+      document.getElementById('typewriterText').innerHTML = '<span class="cursor-caret"></span>';
+
+      resumeTypewriterFromCurrentPos();
+    }
+
+    function resumeTypewriterFromCurrentPos() {
+      clearInterval(typeWriterTimer);
+      const stepObj = activeStepsData[currentStepIdx];
+      if (!stepObj) return;
+      const fullStr = stepObj.text;
+      const twEl = document.getElementById('typewriterText');
+
+      typeWriterTimer = setInterval(() => {
+        if (isModalPaused) {
+          clearInterval(typeWriterTimer);
+          return;
+        }
+        if (charIndex < fullStr.length) {
+          charIndex++;
+          twEl.innerHTML = `${fullStr.slice(0, charIndex)}<span class="cursor-caret"></span>`;
+        } else {
+          clearInterval(typeWriterTimer);
+          twEl.textContent = fullStr;
+          scheduleNextModalStep();
+        }
+      }, 22);
+    }
+
+    function scheduleNextModalStep() {
+      clearTimeout(autoAdvanceTimer);
+      if (isModalPaused) return;
+      if (currentStepIdx + 1 < activeStepsData.length) {
+        autoAdvanceTimer = setTimeout(() => {
+          if (!isModalPaused) {
+            playModalStep(currentStepIdx + 1);
+          }
+        }, 1700);
+      }
+    }
+
+    /* =====================================================================
+       BAHAGIAN G: MODAL NOTA KONSEP DWIBAHASA BERGAMBAR RAJAH SVG (BM / EN)
+       ===================================================================== */
+    function openTheoryModal() {
+      if (currentMode === 'cabaran') return;
+      const tag = document.getElementById('theoryTag');
+      const box = document.getElementById('theoryContent');
+      const btn = document.getElementById('btnCloseTheory');
+
+      // Kad 1 SVG: Pecahan 3/5 dengan anak panah Pengangka (3) & Penyebut (5)
+      const card1SvgBM = `
+        <svg width="100%" height="132" viewBox="0 0 420 132" style="max-width:420px; display:block; margin:6px auto;">
+          <!-- Bar 5 bahagian (3 hijau, 2 putih) -->
+          <rect x="30" y="14" width="44" height="38" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+          <rect x="74" y="14" width="44" height="38" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+          <rect x="118" y="14" width="44" height="38" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+          <rect x="162" y="14" width="44" height="38" fill="#ffffff" stroke="#064e3b" stroke-width="2"/>
+          <rect x="206" y="14" width="44" height="38" fill="#ffffff" stroke="#064e3b" stroke-width="2"/>
+          <text x="52" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">1</text>
+          <text x="96" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">2</text>
+          <text x="140" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">3</text>
+          <text x="184" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">4</text>
+          <text x="228" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">5</text>
+
+          <!-- Anak panah ke pecahan 3/5 -->
+          <text x="272" y="39" font-size="18" font-weight="900" fill="#059669">➔</text>
+
+          <!-- Kotak Pecahan 3/5 dengan label atas & bawah -->
+          <rect x="302" y="8" width="44" height="54" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="324" y="29" text-anchor="middle" font-size="18" font-weight="900" fill="#059669">3</text>
+          <line x1="312" y1="35" x2="336" y2="35" stroke="#064e3b" stroke-width="2.5"/>
+          <text x="324" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#b45309">5</text>
+
+          <!-- Penerangan Pengangka & Penyebut -->
+          <text x="30" y="82" font-size="11.5" font-weight="900" fill="#047857">▲ Nombor Atas (3) = PENGANGKA (bahagian berwarna hijau)</text>
+          <text x="30" y="102" font-size="11.5" font-weight="900" fill="#b45309">▼ Nombor Bawah (5) = PENYEBUT (SEMUA bahagian sama besar)</text>
+          <text x="30" y="121" font-size="11" font-weight="800" fill="#334155">Cara sebut: "Tiga perlima" (3 bahagian daripada 5 bahagian)</text>
+        </svg>
+      `;
+
+      const card1SvgEN = `
+        <svg width="100%" height="132" viewBox="0 0 420 132" style="max-width:420px; display:block; margin:6px auto;">
+          <rect x="30" y="14" width="44" height="38" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+          <rect x="74" y="14" width="44" height="38" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+          <rect x="118" y="14" width="44" height="38" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+          <rect x="162" y="14" width="44" height="38" fill="#ffffff" stroke="#064e3b" stroke-width="2"/>
+          <rect x="206" y="14" width="44" height="38" fill="#ffffff" stroke="#064e3b" stroke-width="2"/>
+          <text x="52" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">1</text>
+          <text x="96" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">2</text>
+          <text x="140" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">3</text>
+          <text x="184" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">4</text>
+          <text x="228" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">5</text>
+
+          <text x="272" y="39" font-size="18" font-weight="900" fill="#059669">➔</text>
+
+          <rect x="302" y="8" width="44" height="54" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="324" y="29" text-anchor="middle" font-size="18" font-weight="900" fill="#059669">3</text>
+          <line x1="312" y1="35" x2="336" y2="35" stroke="#064e3b" stroke-width="2.5"/>
+          <text x="324" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#b45309">5</text>
+
+          <text x="30" y="82" font-size="11.5" font-weight="900" fill="#047857">▲ Top Number (3) = NUMERATOR (green shaded parts)</text>
+          <text x="30" y="102" font-size="11.5" font-weight="900" fill="#b45309">▼ Bottom Number (5) = DENOMINATOR (ALL equal parts)</text>
+          <text x="30" y="121" font-size="11" font-weight="800" fill="#334155">Read as: "Three-fifths" (3 parts out of 5 equal parts)</text>
+        </svg>
+      `;
+
+      // Kad 2 SVG: Perbandingan Dua Pecahan (Kes A: Penyebut Sama & Kes B: Pengangka 1 Sama)
+      const card2SvgBM = `
+        <svg width="100%" height="184" viewBox="0 0 420 184" style="max-width:420px; display:block; margin:6px auto;">
+          <!-- Kes A: Penyebut Sama (3/7 vs 5/7) -->
+          <text x="16" y="16" font-size="11.5" font-weight="900" fill="#064e3b">Kes A: Nombor Bawah Sama (3/7 vs 5/7)</text>
+          <text x="54" y="38" text-anchor="end" font-size="12" font-weight="900" fill="#0f172a">3/7</text>
+          ${Array.from({ length: 7 }, (_, i) => `<rect x="${64 + i * 34}" y="24" width="34" height="20" fill="${i < 3 ? '#10b981' : '#ffffff'}" stroke="#334155" stroke-width="1.4"/>`).join('')}
+          <text x="54" y="64" text-anchor="end" font-size="12" font-weight="900" fill="#0f172a">5/7</text>
+          ${Array.from({ length: 7 }, (_, i) => `<rect x="${64 + i * 34}" y="50" width="34" height="20" fill="${i < 5 ? '#f59e0b' : '#ffffff'}" stroke="#334155" stroke-width="1.4"/>`).join('')}
+          <text x="312" y="52" font-size="12" font-weight="900" fill="#b45309">5/7 &gt; 3/7</text>
+
+          <line x1="16" y1="82" x2="404" y2="82" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Kes B: Pengangka 1 Sama (1/4 vs 1/8) -->
+          <text x="16" y="100" font-size="11.5" font-weight="900" fill="#064e3b">Kes B: Nombor Atas 1 Sama (1/4 vs 1/8)</text>
+          <text x="54" y="122" text-anchor="end" font-size="12" font-weight="900" fill="#0f172a">1/4</text>
+          ${Array.from({ length: 4 }, (_, i) => `<rect x="${64 + i * 59.5}" y="108" width="59.5" height="20" fill="${i < 1 ? '#10b981' : '#ffffff'}" stroke="#334155" stroke-width="1.4"/>`).join('')}
+          <text x="54" y="148" text-anchor="end" font-size="12" font-weight="900" fill="#0f172a">1/8</text>
+          ${Array.from({ length: 8 }, (_, i) => `<rect x="${64 + i * 29.75}" y="134" width="29.75" height="20" fill="${i < 1 ? '#f59e0b' : '#ffffff'}" stroke="#334155" stroke-width="1.4"/>`).join('')}
+          <text x="312" y="136" font-size="12" font-weight="900" fill="#047857">1/4 &gt; 1/8</text>
+          <text x="16" y="172" font-size="11" font-weight="800" fill="#475569">💡 Lagi banyak kali kek dipotong, lagi KECIL setiap keping!</text>
+        </svg>
+      `;
+
+      const card2SvgEN = `
+        <svg width="100%" height="184" viewBox="0 0 420 184" style="max-width:420px; display:block; margin:6px auto;">
+          <text x="16" y="16" font-size="11.5" font-weight="900" fill="#064e3b">Case A: Same Bottom Number (3/7 vs 5/7)</text>
+          <text x="54" y="38" text-anchor="end" font-size="12" font-weight="900" fill="#0f172a">3/7</text>
+          ${Array.from({ length: 7 }, (_, i) => `<rect x="${64 + i * 34}" y="24" width="34" height="20" fill="${i < 3 ? '#10b981' : '#ffffff'}" stroke="#334155" stroke-width="1.4"/>`).join('')}
+          <text x="54" y="64" text-anchor="end" font-size="12" font-weight="900" fill="#0f172a">5/7</text>
+          ${Array.from({ length: 7 }, (_, i) => `<rect x="${64 + i * 34}" y="50" width="34" height="20" fill="${i < 5 ? '#f59e0b' : '#ffffff'}" stroke="#334155" stroke-width="1.4"/>`).join('')}
+          <text x="312" y="52" font-size="12" font-weight="900" fill="#b45309">5/7 &gt; 3/7</text>
+
+          <line x1="16" y1="82" x2="404" y2="82" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <text x="16" y="100" font-size="11.5" font-weight="900" fill="#064e3b">Case B: Same Top Number 1 (1/4 vs 1/8)</text>
+          <text x="54" y="122" text-anchor="end" font-size="12" font-weight="900" fill="#0f172a">1/4</text>
+          ${Array.from({ length: 4 }, (_, i) => `<rect x="${64 + i * 59.5}" y="108" width="59.5" height="20" fill="${i < 1 ? '#10b981' : '#ffffff'}" stroke="#334155" stroke-width="1.4"/>`).join('')}
+          <text x="54" y="148" text-anchor="end" font-size="12" font-weight="900" fill="#0f172a">1/8</text>
+          ${Array.from({ length: 8 }, (_, i) => `<rect x="${64 + i * 29.75}" y="134" width="29.75" height="20" fill="${i < 1 ? '#f59e0b' : '#ffffff'}" stroke="#334155" stroke-width="1.4"/>`).join('')}
+          <text x="312" y="136" font-size="12" font-weight="900" fill="#047857">1/4 &gt; 1/8</text>
+          <text x="16" y="172" font-size="11" font-weight="800" fill="#475569">💡 More cuts = SMALLER slice per piece!</text>
+        </svg>
+      `;
+
+      // Kad 3 SVG: Bar 10 Bahagian (0.1..0.6) bersambung ke Petak Seratus (60/100 = 0.6)
+      const card3SvgBM = `
+        <svg width="100%" height="162" viewBox="0 0 420 162" style="max-width:420px; display:block; margin:6px auto;">
+          <!-- Bar 10 bahagian di atas -->
+          <text x="16" y="15" font-size="11" font-weight="900" fill="#064e3b">Bar Persepuluh (6 daripada 10 = 6/10 = 0.6):</text>
+          ${Array.from({ length: 10 }, (_, i) => {
+            const x = 16 + i * 38.8;
+            const sh = i < 6;
+            return `
+              <rect x="${x}" y="22" width="38.8" height="28" fill="${sh ? '#10b981' : '#ffffff'}" stroke="#064e3b" stroke-width="1.5"/>
+              ${sh ? `<text x="${x + 19.4}" y="40" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">0.${i + 1}</text>` : ''}
+            `;
+          }).join('')}
+
+          <!-- Petak Seratus 10x10 di bawah kiri -->
+          ${Array.from({ length: 10 }, (_, col) =>
+            Array.from({ length: 10 }, (_, row) => {
+              const fill = col < 6 ? '#10b981' : '#ffffff';
+              return `<rect x="${24 + col * 9.5}" y="${60 + row * 9.5}" width="9.5" height="9.5" fill="${fill}" stroke="#334155" stroke-width="0.7"/>`;
+            }).join('')
+          ).join('')}
+
+          <!-- Anak panah & Penerangan di sebelah kanan Petak Seratus -->
+          <text x="132" y="112" font-size="18" font-weight="900" fill="#059669">➔</text>
+          <rect x="158" y="62" width="246" height="90" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+          <text x="170" y="82" font-size="11.5" font-weight="900" fill="#064e3b">• 1 Lajur (10 petak) = 1/10 = 0.1</text>
+          <text x="170" y="102" font-size="11.5" font-weight="900" fill="#047857">• 6 Lajur (60 petak) = 60/100 = 6/10 = 0.6</text>
+          <text x="170" y="122" font-size="11" font-weight="800" fill="#b45309">• Kenapa ada "0." di hadapan?</text>
+          <text x="178" y="139" font-size="10.5" font-weight="800" fill="#334155">Kerana belum cukup 1 kotak penuh (&lt; 1).</text>
+        </svg>
+      `;
+
+      const card3SvgEN = `
+        <svg width="100%" height="162" viewBox="0 0 420 162" style="max-width:420px; display:block; margin:6px auto;">
+          <text x="16" y="15" font-size="11" font-weight="900" fill="#064e3b">Tenths Bar (6 out of 10 = 6/10 = 0.6):</text>
+          ${Array.from({ length: 10 }, (_, i) => {
+            const x = 16 + i * 38.8;
+            const sh = i < 6;
+            return `
+              <rect x="${x}" y="22" width="38.8" height="28" fill="${sh ? '#10b981' : '#ffffff'}" stroke="#064e3b" stroke-width="1.5"/>
+              ${sh ? `<text x="${x + 19.4}" y="40" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">0.${i + 1}</text>` : ''}
+            `;
+          }).join('')}
+
+          ${Array.from({ length: 10 }, (_, col) =>
+            Array.from({ length: 10 }, (_, row) => {
+              const fill = col < 6 ? '#10b981' : '#ffffff';
+              return `<rect x="${24 + col * 9.5}" y="${60 + row * 9.5}" width="9.5" height="9.5" fill="${fill}" stroke="#334155" stroke-width="0.7"/>`;
+            }).join('')
+          ).join('')}
+
+          <text x="132" y="112" font-size="18" font-weight="900" fill="#059669">➔</text>
+          <rect x="158" y="62" width="246" height="90" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+          <text x="170" y="82" font-size="11.5" font-weight="900" fill="#064e3b">• 1 Column (10 squares) = 1/10 = 0.1</text>
+          <text x="170" y="102" font-size="11.5" font-weight="900" fill="#047857">• 6 Columns (60 squares) = 60/100 = 6/10 = 0.6</text>
+          <text x="170" y="122" font-size="11" font-weight="800" fill="#b45309">• Why is there "0." in front?</text>
+          <text x="178" y="139" font-size="10.5" font-weight="800" fill="#334155">Because it is less than 1 full whole (&lt; 1).</text>
+        </svg>
+      `;
+
+      if (currentLang === 'bm') {
+        tag.textContent = '📖 Nota Bergambar: Pecahan & Perpuluhan Tahun 2';
+        btn.textContent = 'Faham, Teruskan';
+        box.innerHTML = `
+          <div style="background:#f8fafc; border:2px solid #a7f3d0; border-radius:16px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#064e3b; font-size:14.5px; margin-bottom:4px;">1. Apakah Pecahan Wajar? (Pengangka &amp; Penyebut)</div>
+            <p style="font-size:13px; color:#334155; margin-bottom:6px;">
+              <strong>Langkah 1:</strong> Kira <strong>SEMUA</strong> bahagian sama besar (hijau + putih = 5) → tulis di <strong>bawah</strong>.<br>
+              <strong>Langkah 2:</strong> Kira bahagian <strong>BERWARNA</strong> sahaja (hijau = 3) → tulis di <strong>atas</strong>.
+            </p>
+            ${card1SvgBM}
+            <div style="background:#fef3c7; border:1.5px solid #f59e0b; border-radius:10px; padding:8px 10px; font-size:12px; font-weight:800; color:#92400e; margin-top:4px;">
+              ⚠️ <strong>Elak Kesilapan Lazim:</strong> Jangan salah kira bahagian putih sahaja! (3 daripada 5 = <strong>3/5</strong>, BUKAN 3/2).
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:2px solid #a7f3d0; border-radius:16px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#064e3b; font-size:14.5px; margin-bottom:4px;">2. Rahsia Banding Dua Pecahan</div>
+            ${card2SvgBM}
+          </div>
+
+          <div style="background:#f8fafc; border:2px solid #a7f3d0; border-radius:16px; padding:12px;">
+            <div style="font-weight:900; color:#064e3b; font-size:14.5px; margin-bottom:4px;">3. Jambatan Persepuluh ke Perpuluhan (0.1 – 0.9) &amp; Petak Seratus</div>
+            <p style="font-size:13px; color:#334155; margin-bottom:4px;">
+              Pecahan dengan penyebut <strong>10</strong> terus boleh ditulis sebagai nombor perpuluhan: <strong>1/10 = 0.1</strong>, <strong>4/10 = 0.4</strong>, <strong>7/10 = 0.7</strong>.
+            </p>
+            ${card3SvgBM}
+          </div>
+        `;
+      } else {
+        tag.textContent = '📖 Illustrated Notes: Year 2 Fractions & Decimals';
+        btn.textContent = 'Got It, Continue';
+        box.innerHTML = `
+          <div style="background:#f8fafc; border:2px solid #a7f3d0; border-radius:16px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#064e3b; font-size:14.5px; margin-bottom:4px;">1. What Is a Proper Fraction? (Numerator &amp; Denominator)</div>
+            <p style="font-size:13px; color:#334155; margin-bottom:6px;">
+              <strong>Step 1:</strong> Count <strong>ALL</strong> equal parts (green + white = 5) → write at the <strong>bottom</strong>.<br>
+              <strong>Step 2:</strong> Count <strong>SHADED</strong> parts only (green = 3) → write on <strong>top</strong>.
+            </p>
+            ${card1SvgEN}
+            <div style="background:#fef3c7; border:1.5px solid #f59e0b; border-radius:10px; padding:8px 10px; font-size:12px; font-weight:800; color:#92400e; margin-top:4px;">
+              ⚠️ <strong>Avoid Common Mistake:</strong> Do not count only the white parts! (3 out of 5 = <strong>3/5</strong>, NOT 3/2).
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:2px solid #a7f3d0; border-radius:16px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#064e3b; font-size:14.5px; margin-bottom:4px;">2. Secret to Comparing Two Fractions</div>
+            ${card2SvgEN}
+          </div>
+
+          <div style="background:#f8fafc; border:2px solid #a7f3d0; border-radius:16px; padding:12px;">
+            <div style="font-weight:900; color:#064e3b; font-size:14.5px; margin-bottom:4px;">3. Bridge from Tenths to Decimals (0.1 – 0.9) &amp; 100-Grid</div>
+            <p style="font-size:13px; color:#334155; margin-bottom:4px;">
+              Fractions with denominator <strong>10</strong> convert directly into decimals: <strong>1/10 = 0.1</strong>, <strong>4/10 = 0.4</strong>, <strong>7/10 = 0.7</strong>.
+            </p>
+            ${card3SvgEN}
+          </div>
+        `;
+      }
+      document.getElementById('theoryModal').classList.add('show');
+    }
+
+    function closeTheoryModal() {
+      document.getElementById('theoryModal').classList.remove('show');
+    }
+
+    /* =====================================================================
+       BAHAGIAN H: KERTAS CONTENG INTERAKTIF (<CANVAS> SENTUHAN & TETIKUS)
+       ===================================================================== */
+    let scratchCanvas, scratchCtx, isDrawing = false;
+
+    function initScratchpad() {
+      scratchCanvas = document.getElementById('scratchCanvas');
+      scratchCtx = scratchCanvas.getContext('2d');
+
+      const getPos = (e) => {
+        const rect = scratchCanvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (cx - rect.left) * (scratchCanvas.width / rect.width),
+          y: (cy - rect.top) * (scratchCanvas.height / rect.height)
+        };
+      };
+
+      const startDraw = (e) => {
+        isDrawing = true;
+        const p = getPos(e);
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(p.x, p.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!isDrawing) return;
+        if (e.cancelable) e.preventDefault();
+        const p = getPos(e);
+        scratchCtx.strokeStyle = '#dc2626';
+        scratchCtx.lineWidth = 3.5;
+        scratchCtx.lineCap = 'round';
+        scratchCtx.lineTo(p.x, p.y);
+        scratchCtx.stroke();
+      };
+
+      const endDraw = () => { isDrawing = false; };
+
+      scratchCanvas.addEventListener('mousedown', startDraw);
+      scratchCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      scratchCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      scratchCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      scratchCanvas.addEventListener('touchend', endDraw);
+
+      window.addEventListener('resize', () => {
+        if (document.getElementById('scratchDrawer').classList.contains('open')) {
+          resizeAndDrawScratch();
+        }
+      });
+    }
+
+    function toggleScratchpad() {
+      const drawer = document.getElementById('scratchDrawer');
+      drawer.classList.toggle('open');
+      applyLanguageUI();
+      if (drawer.classList.contains('open')) {
+        resizeAndDrawScratch();
+      }
+    }
+
+    function resizeAndDrawScratch() {
+      if (!scratchCanvas) return;
+      const wrap = scratchCanvas.parentElement;
+      scratchCanvas.width = wrap.clientWidth || 600;
+      scratchCanvas.height = wrap.clientHeight || 205;
+      drawScratchTemplate();
+    }
+
+    function clearScratchpad() {
+      resizeAndDrawScratch();
+    }
+
+    function drawScratchTemplate() {
+      if (!scratchCtx || !questionDeck[currentIndex]) return;
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      scratchCtx.clearRect(0, 0, w, h);
+
+      // Latar grid lembut untuk kedua-dua mod
+      scratchCtx.strokeStyle = '#e2e8f0';
+      scratchCtx.lineWidth = 1;
+      for (let x = 0; x < w; x += 24) {
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(x, 0);
+        scratchCtx.lineTo(x, h);
+        scratchCtx.stroke();
+      }
+      for (let y = 0; y < h; y += 24) {
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(0, y);
+        scratchCtx.lineTo(w, y);
+        scratchCtx.stroke();
+      }
+
+      // Mod Cabaran: Grid kosong sahaja tanpa templat
+      if (currentMode === 'cabaran') return;
+
+      // Mod Latihan: Templat siap dibahagi (tanpa lorekan jawapan)
+      const tpl = questionDeck[currentIndex].scratchTpl;
+      scratchCtx.strokeStyle = '#059669';
+      scratchCtx.lineWidth = 2.2;
+
+      if (tpl.type === 'circle') {
+        const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.36;
+        scratchCtx.beginPath();
+        scratchCtx.arc(cx, cy, r, 0, Math.PI * 2);
+        scratchCtx.stroke();
+        for (let i = 0; i < tpl.den; i++) {
+          const ang = (i * 2 * Math.PI) / tpl.den - Math.PI / 2;
+          scratchCtx.beginPath();
+          scratchCtx.moveTo(cx, cy);
+          scratchCtx.lineTo(cx + r * Math.cos(ang), cy + r * Math.sin(ang));
+          scratchCtx.stroke();
+        }
+      } else if (tpl.type === 'grid100') {
+        const size = Math.min(w * 0.44, h * 0.78);
+        const sx = (w - size) / 2, sy = (h - size) / 2;
+        const step = size / 10;
+        for (let i = 0; i <= 10; i++) {
+          scratchCtx.beginPath();
+          scratchCtx.moveTo(sx + i * step, sy);
+          scratchCtx.lineTo(sx + i * step, sy + size);
+          scratchCtx.stroke();
+
+          scratchCtx.beginPath();
+          scratchCtx.moveTo(sx, sy + i * step);
+          scratchCtx.lineTo(sx + size, sy + i * step);
+          scratchCtx.stroke();
+        }
+      } else if (tpl.type === 'compare') {
+        const bw = Math.min(w * 0.72, 420), bh = 34;
+        const sx = (w - bw) / 2;
+        const drawEmptyBar = (den, y) => {
+          const pw = bw / den;
+          for (let i = 0; i < den; i++) {
+            scratchCtx.strokeRect(sx + i * pw, y, pw, bh);
+          }
+        };
+        drawEmptyBar(tpl.den1, h * 0.22);
+        drawEmptyBar(tpl.den2, h * 0.58);
+      } else {
+        const den = tpl.den || 4;
+        const bw = Math.min(w * 0.76, 440), bh = 54;
+        const sx = (w - bw) / 2, sy = (h - bh) / 2;
+        const pw = bw / den;
+        for (let i = 0; i < den; i++) {
+          scratchCtx.strokeRect(sx + i * pw, sy, pw, bh);
+        }
+      }
+    }
+
+    /* =====================================================================
+       BAHAGIAN I: MULAKAN APLIKASI APABILA HALAMAN SEDIA
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initScratchpad();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

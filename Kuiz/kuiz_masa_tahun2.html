@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 2: Masa dan Waktu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #ecfdf5;
+      background-image: radial-gradient(#6ee7b7 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #a7f3d0;
+    }
+    .gold-pill {
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      color: #854d0e;
+      font-weight: 800;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+    }
+    .hero-card {
+      background: #d1fae5;
+      border: 2px solid #6ee7b7;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.08);
+    }
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 18px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #10b981;
+      background: #ecfdf5;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      background: #ffe4e6 !important;
+      color: #881337 !important;
+    }
+    .step-pill {
+      transition: all 0.2s ease;
+    }
+    .step-pill.active {
+      background: #059669;
+      color: #ffffff;
+      border-color: #047857;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #059669;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes springPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+    }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+
+    /* Responsive 20-segment progress strip */
+    .progress-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .progress-grid-20 {
+        grid-template-columns: repeat(20, minmax(0, 1fr));
+      }
+    }
+
+    /* Animated clock hands sweep */
+    @keyframes handSweep {
+      0% { transform: rotate(-28deg); opacity: 0.55; }
+      100% { transform: rotate(0deg); opacity: 1; }
+    }
+    .clock-hand-anim {
+      animation: handSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Two-layer stacked scratchpad wrapper */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #34d399;
+      overflow: hidden;
+    }
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #templateCanvas {
+      z-index: 1;
+      pointer-events: none;
+    }
+    #drawCanvas {
+      z-index: 2;
+      touch-action: none;
+      cursor: crosshair;
+      background: transparent;
+    }
+    .scratch-hint-wrap {
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Back + Title -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah"
+           class="w-10 h-10 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold flex items-center justify-center text-lg border border-emerald-300 transition">
+          ←
+        </a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15.5 14" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-emerald-950 leading-tight">
+            Kuiz Matematik Tahun 2: Masa dan Waktu
+          </h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-emerald-700 leading-snug">
+            KSSR Semakan Tahun 2 • Muka Jam, Perkaitan Masa &amp; Masalah Harian
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Gold Score Pill + Language Switcher -->
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">
+          ⭐ Skor: 0 / 20 • Soalan Nombor 1
+        </div>
+        <div class="inline-flex rounded-full bg-emerald-100 p-1 border border-emerald-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')"
+                  class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white">
+            BM
+          </button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')"
+                  class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200">
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <!-- Hero Banner Card -->
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-emerald-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">
+          MATEMATIK TAHUN 2 • BAB 7 (KSSR SEMAKAN)
+        </span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">
+          ⏱️ <span id="timerText">35s</span>
+        </div>
+      </div>
+
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-emerald-950 mb-1">
+        Jom Belajar Masa dan Waktu!
+      </h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-emerald-900/90 font-semibold leading-relaxed mb-4">
+        Baca muka jam analog mengikut senggatan 5 minit, kuasai perkaitan hari, jam, minit dan saat, serta guna Kertas Conteng bentuk lazim Jam | Minit!
+      </p>
+
+      <!-- Action Controls Bar -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-emerald-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white">
+            🌱 Mod Latihan
+          </button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50">
+            🔥 Mod Cabaran (35s)
+          </button>
+        </div>
+
+        <!-- Concept Notes Button -->
+        <button type="button" id="btnNotes" onclick="openNotesModal()"
+                class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">
+          📖 Nota Konsep
+        </button>
+
+        <!-- Regenerate Deck Button -->
+        <button type="button" id="btnRegen" onclick="initQuiz()"
+                class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">
+          ↻ Jana 20 Soalan Baharu
+        </button>
+      </div>
+    </section>
+
+    <!-- 20-Segment Progress Strip -->
+    <section class="bg-white/90 border border-emerald-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-emerald-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-emerald-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <!-- Category & Scratchpad Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+          Muka Jam Analog
+        </span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()"
+                class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-900 font-extrabold text-xs transition">
+          ✏️ Buka Kertas Conteng
+        </button>
+      </div>
+
+      <!-- Visual Aid Container -->
+      <div id="visualContainer" class="w-full bg-emerald-50/60 border-2 border-emerald-200/80 rounded-2xl p-3 sm:p-4 flex items-center justify-center overflow-x-auto">
+      </div>
+
+      <!-- Question Prompt -->
+      <div class="space-y-1">
+        <p id="qPromptText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug"></p>
+      </div>
+
+      <!-- 4 Answer Options Grid -->
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <!-- Immediate Feedback Banner -->
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)"
+                  class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+            🔍 Lihat Jalan Kira 2 Kaedah
+          </button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">
+            Soalan Seterusnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-Docked Two-Layer Responsive Scratchpad Drawer -->
+      <div id="scratchpadDrawer" class="hidden bg-emerald-50/95 border-2 border-emerald-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-emerald-950">
+            ✏️ Kertas Conteng (Bentuk Lazim Jam | Minit)
+          </span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenRed" onclick="setPenColor('#dc2626', false)"
+                    class="w-8 h-8 rounded-full bg-red-600 border-2 border-white ring-2 ring-red-600 shadow transition" title="Pen Merah / Red Pen"></button>
+            <button type="button" id="btnPenBlue" onclick="setPenColor('#2563eb', false)"
+                    class="w-8 h-8 rounded-full bg-blue-600 border-2 border-white shadow transition" title="Pen Biru / Blue Pen"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)"
+                    class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition" title="Pen Hitam / Black Pen"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)"
+                    class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">
+              Pemadam
+            </button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()"
+                    class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">
+              Padam Contengan
+            </button>
+          </div>
+        </div>
+
+        <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-emerald-900 leading-relaxed"></p>
+
+        <!-- Two-Layer Stacked Canvas Stage -->
+        <div id="scratchStage" class="scratch-stage shadow-inner">
+          <canvas id="templateCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Result & Trophy Screen -->
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">
+          ⚡ Lencana Bonus Laju (&lt; 15s / soalan)
+        </span>
+      </div>
+
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-emerald-950">
+        Tahniah! Latihan Selesai!
+      </h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-emerald-600">
+        18 / 20
+      </p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+
+      <!-- Challenge Mode Review Mistakes List -->
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">
+          📋 Semak Kesilapan (Klik mana-mana soalan untuk belajar 2 Kaedah)
+        </h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()"
+                class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+          📲 Kongsi ke WhatsApp
+        </button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()"
+                class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+          ↻ Main Semula (20 Soalan Baharu)
+        </button>
+        <a href="../dashboard.html" id="btnBackDashEnd"
+           class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">
+          🏫 Kembali ke Lobi Sekolah
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ZERO-TO-MASTERY 2-METHOD CORRECTION MODAL -->
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-emerald-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">
+          ✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold transition">
+            ↻ Ulang Animasi
+          </button>
+          <button type="button" onclick="closeCorrectionModal()"
+                  class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 2 Method Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition">
+          🎨 Kaedah 1: Muka Jam / Bentuk Lazim Jam | Minit
+        </button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition">
+          ⚡ Kaedah 2: Sifir 5 / Garis Masa Lompatan
+        </button>
+      </div>
+
+      <!-- Step Pills Bar -->
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <!-- Animated Step SVG Stage -->
+      <div id="modalSvgStage" class="w-full bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto"></div>
+
+      <!-- Synchronized Typewriter Explanation Box -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-emerald-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
+              ⏸ Jeda
+            </button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">
+              ↻ Ulang Langkah
+            </button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+              ⏭ Langkau Teks
+            </button>
+          </div>
+        </div>
+        <p id="typewriterOutput" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[76px]"></p>
+      </div>
+
+      <!-- Modal Bottom Action -->
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+          Faham, Teruskan →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ILLUSTRATED SVG CONCEPT NOTES MODAL -->
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">
+          📖 Nota Konsep Bergambar: Masa dan Waktu
+        </span>
+        <button type="button" onclick="closeNotesModal()"
+                class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div id="notesCardsBody" class="space-y-4"></div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()"
+                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow">
+          Faham, Mula Latihan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & TIMER MANAGEMENT (BUG-FREE GUARDRAILS)
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice'; // 'practice' | 'challenge'
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    // Two-Layer Scratchpad State
+    let scratchOpen = false;
+    let isDrawing = false;
+    let penColor = '#dc2626';
+    let isEraser = false;
+
+    function clearAllModalTimers() {
+      if (typewriterTimer) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+      if (autoAdvanceStepTimer) {
+        clearTimeout(autoAdvanceStepTimer);
+        autoAdvanceStepTimer = null;
+      }
+    }
+
+    function clearChallengeTimer() {
+      if (challengeInterval) {
+        clearInterval(challengeInterval);
+        challengeInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 2. ANALOG CLOCK, UNIT BRIDGE & TIME VERTICAL SVG ENGINE (viewBox 440)
+    // =========================================================================
+    function renderClockSVG(hour, minute, lang, stepMode = 0) {
+      // stepMode:
+      // 0 = question view (clean clock + bilingual hand legend + anti-clipping caption)
+      // 1 = focus hour hand (highlight short red hour hand)
+      // 2 = focus minute hand (highlight long blue minute hand)
+      // 3 = skip count 5s arc + outer 5-min labels up to minute
+      // 4 = full reveal digital badge + quarter/half label
+      const w = 440;
+      const h = 268;
+      const cx = 220;
+      const cy = 122;
+      const r = 82;
+      const isBM = lang === 'bm';
+
+      const hourAngle = ((hour % 12) + minute / 60) * 30;
+      const minAngle = minute * 6;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+
+      // Outer subtle halo
+      svg += `<circle cx="${cx}" cy="${cy}" r="${r + 8}" fill="#d1fae5" stroke="#34d399" stroke-width="2" />`;
+      // Clock face
+      svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#059669" stroke-width="3.5" />`;
+
+      // Skip-count sector arc when stepMode >= 3 and minute > 0
+      if (stepMode >= 3 && minute > 0) {
+        const endRad = (minAngle - 90) * Math.PI / 180;
+        const startRad = -90 * Math.PI / 180;
+        const arcR = r - 12;
+        const sx = cx + arcR * Math.cos(startRad);
+        const sy = cy + arcR * Math.sin(startRad);
+        const ex = cx + arcR * Math.cos(endRad);
+        const ey = cy + arcR * Math.sin(endRad);
+        const largeArc = minute > 30 ? 1 : 0;
+        if (minute === 60) {
+          svg += `<circle cx="${cx}" cy="${cy}" r="${arcR}" fill="#fef3c7" fill-opacity="0.65" />`;
+        } else {
+          svg += `<path d="M ${cx} ${cy} L ${sx} ${sy} A ${arcR} ${arcR} 0 ${largeArc} 1 ${ex} ${ey} Z" fill="#fef3c7" fill-opacity="0.72" />`;
+        }
+      }
+
+      // 60 minute ticks
+      for (let t = 0; t < 60; t++) {
+        const ang = (t * 6 - 90) * Math.PI / 180;
+        const isFive = t % 5 === 0;
+        const rOut = r - 3;
+        const rIn = isFive ? r - 11 : r - 7;
+        const x1 = cx + rIn * Math.cos(ang);
+        const y1 = cy + rIn * Math.sin(ang);
+        const x2 = cx + rOut * Math.cos(ang);
+        const y2 = cy + rOut * Math.sin(ang);
+        svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isFive ? '#047857' : '#94a3b8'}" stroke-width="${isFive ? '2.4' : '1.1'}" stroke-linecap="round" />`;
+      }
+
+      // Hour numbers 1..12
+      for (let num = 1; num <= 12; num++) {
+        const ang = (num * 30 - 90) * Math.PI / 180;
+        const nr = r - 22;
+        const nx = cx + nr * Math.cos(ang);
+        const ny = cy + nr * Math.sin(ang) + 4.5;
+        const isTargetNum = (stepMode === 1 && num === hour) || (stepMode === 2 && minute === num * 5);
+        if (isTargetNum) {
+          svg += `<circle cx="${nx.toFixed(1)}" cy="${(ny - 4.5).toFixed(1)}" r="11" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5" />`;
+        }
+        svg += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${num}</text>`;
+      }
+
+      // Outer 5-minute labels when stepMode >= 3
+      if (stepMode >= 3) {
+        const maxSteps = minute === 0 ? 12 : Math.floor(minute / 5);
+        for (let k = 1; k <= maxSteps; k++) {
+          const val = k * 5;
+          const ang = (k * 30 - 90) * Math.PI / 180;
+          const lr = r + 18;
+          const lx = cx + lr * Math.cos(ang);
+          const ly = cy + lr * Math.sin(ang) + 3.5;
+          const isLast = val === minute;
+          svg += `<circle cx="${lx.toFixed(1)}" cy="${(ly - 3.5).toFixed(1)}" r="10" fill="${isLast ? '#0284c7' : '#e0f2fe'}" stroke="${isLast ? '#0369a1' : '#7dd3fc'}" stroke-width="1.2" />`;
+          svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isLast ? '#ffffff' : '#0369a1'}">${val}</text>`;
+        }
+      }
+
+      // Bilingual hand legend cards on left & right (safely within 440px viewBox)
+      const hLabel1 = isBM ? 'Jarum Jam' : 'Hour Hand';
+      const hLabel2 = isBM ? '(Pendek)' : '(Short)';
+      const mLabel1 = isBM ? 'Jarum Minit' : 'Minute Hand';
+      const mLabel2 = isBM ? '(Panjang)' : '(Long)';
+
+      svg += `
+        <rect x="6" y="18" width="106" height="44" rx="12" fill="${stepMode === 1 ? '#fee2e2' : '#ffffff'}" stroke="${stepMode === 1 ? '#dc2626' : '#fca5a5'}" stroke-width="1.8" />
+        <line x1="14" y1="33" x2="25" y2="33" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+        <text x="68" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">${hLabel1}</text>
+        <text x="59" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">${hLabel2}</text>
+
+        <rect x="328" y="18" width="106" height="44" rx="12" fill="${stepMode === 2 ? '#e0f2fe' : '#ffffff'}" stroke="${stepMode === 2 ? '#0284c7' : '#7dd3fc'}" stroke-width="1.8" />
+        <line x1="336" y1="33" x2="347" y2="33" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" />
+        <text x="390" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#075985">${mLabel1}</text>
+        <text x="381" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">${mLabel2}</text>
+      `;
+
+      // Animated Hour Hand (Short, Red)
+      svg += `
+        <g class="clock-hand-anim" style="transform-origin: ${cx}px ${cy}px;">
+          <g transform="rotate(${hourAngle.toFixed(1)} ${cx} ${cy})">
+            <line x1="${cx}" y1="${cy + 8}" x2="${cx}" y2="${cy - 44}" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round" />
+            <polygon points="${cx},${cy - 50} ${cx - 5},${cy - 40} ${cx + 5},${cy - 40}" fill="#dc2626" />
+          </g>
+        </g>
+      `;
+
+      // Animated Minute Hand (Long, Blue)
+      svg += `
+        <g class="clock-hand-anim" style="transform-origin: ${cx}px ${cy}px;">
+          <g transform="rotate(${minAngle.toFixed(1)} ${cx} ${cy})">
+            <line x1="${cx}" y1="${cy + 10}" x2="${cx}" y2="${cy - 64}" stroke="#0284c7" stroke-width="4.2" stroke-linecap="round" />
+            <polygon points="${cx},${cy - 71} ${cx - 4},${cy - 60} ${cx + 4},${cy - 60}" fill="#0284c7" />
+          </g>
+        </g>
+      `;
+
+      // Center pin
+      svg += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />`;
+
+      // Digital preview pill in stepMode 4
+      if (stepMode >= 4) {
+        const timeStr = `${hour}:${String(minute).padStart(2, '0')}`;
+        svg += `
+          <rect x="334" y="166" width="96" height="38" rx="12" fill="#059669" />
+          <text x="382" y="191" text-anchor="middle" font-size="18" font-weight="800" fill="#ffffff">${timeStr}</text>
+        `;
+      }
+
+      // Anti-clipping centered bottom caption pill (x=220, max width 380)
+      const capText = stepMode === 0
+        ? (isBM ? 'Setiap nombor besar di muka jam mewakili senggatan 5 minit' : 'Each number on the clock face represents 5-minute intervals')
+        : stepMode === 1
+        ? (isBM ? 'Langkah 1: Perhatikan arah Jarum Jam (pendek merah)' : 'Step 1: Check where the Hour Hand (short red) points')
+        : stepMode === 2
+        ? (isBM ? 'Langkah 2: Perhatikan angka yang ditunjuk Jarum Minit (biru)' : 'Step 2: Check which number the Minute Hand (blue) points to')
+        : stepMode === 3
+        ? (isBM ? 'Langkah 3: Bilang gandaan 5 minit mengikut arah jam dari 12' : 'Step 3: Skip-count by 5 minutes clockwise starting from 12')
+        : (isBM ? `Waktu tepat ialah ${hour}:${String(minute).padStart(2, '0')}` : `The exact time is ${hour}:${String(minute).padStart(2, '0')}`);
+
+      svg += `
+        <rect x="25" y="236" width="390" height="24" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3" />
+        <text x="220" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">${capText}</text>
+      `;
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderSkipCountTableSVG(targetMinute, lang) {
+      const w = 440;
+      const h = 158;
+      const isBM = lang === 'bm';
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="12" y="6" width="416" height="146" rx="16" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" />`;
+      svg += `<text x="220" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">${isBM ? 'Jadual Senggatan 5 Minit (Nombor × 5 = Minit)' : '5-Minute Interval Table (Number × 5 = Minutes)'}</text>`;
+
+      for (let i = 1; i <= 12; i++) {
+        const col = (i - 1) % 6;
+        const row = Math.floor((i - 1) / 6);
+        const bx = 22 + col * 66;
+        const by = 36 + row * 48;
+        const minVal = i * 5;
+        const isHit = minVal === targetMinute || (targetMinute === 0 && i === 12);
+        const isPassed = targetMinute > 0 && minVal < targetMinute;
+
+        const fill = isHit ? '#059669' : (isPassed ? '#d1fae5' : '#f8fafc');
+        const stroke = isHit ? '#047857' : (isPassed ? '#34d399' : '#cbd5e1');
+        const txtTop = isHit ? '#fef9c3' : '#475569';
+        const txtBot = isHit ? '#ffffff' : '#0f172a';
+
+        svg += `<rect x="${bx}" y="${by}" width="60" height="40" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="1.8" />`;
+        svg += `<text x="${bx + 30}" y="${by + 15}" text-anchor="middle" font-size="10" font-weight="700" fill="${txtTop}">${isBM ? 'No.' : '#'} ${i}</text>`;
+        svg += `<text x="${bx + 30}" y="${by + 32}" text-anchor="middle" font-size="12" font-weight="800" fill="${txtBot}">${minVal === 60 ? '00 / 60' : minVal}m</text>`;
+      }
+
+      svg += `<text x="220" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">${isBM ? '15 min = suku jam • 30 min = setengah jam • 45 min = tiga suku jam' : '15 min = quarter hour • 30 min = half hour • 45 min = three-quarter hour'}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderUnitRelationSVG(unitType, mainQty, subQty, lang, stepState = 0) {
+      // unitType: 'day_hr' (1 hari = 24 jam), 'hr_min' (1 jam = 60 minit), 'min_sec' (1 minit = 60 saat)
+      const w = 440;
+      const h = 195;
+      const isBM = lang === 'bm';
+      const labels = {
+        day_hr: { from: isBM ? 'Hari' : 'Day', to: isBM ? 'Jam' : 'Hours', factor: 24, eq: isBM ? '1 hari = 24 jam' : '1 day = 24 hours' },
+        hr_min: { from: isBM ? 'Jam' : 'Hour', to: isBM ? 'Minit' : 'Minutes', factor: 60, eq: isBM ? '1 jam = 60 minit' : '1 hour = 60 minutes' },
+        min_sec: { from: isBM ? 'Minit' : 'Minute', to: isBM ? 'Saat' : 'Seconds', factor: 60, eq: isBM ? '1 minit = 60 saat' : '1 minute = 60 seconds' }
+      }[unitType];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="16" y="8" width="408" height="178" rx="18" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" />`;
+
+      // Top badge: hide conversion answer during question view (stepState === 0)
+      const topBadgeText = stepState === 0
+        ? (isBM ? 'Perkaitan Unit Masa' : 'Time Unit Relationship')
+        : labels.eq;
+      svg += `<rect x="105" y="18" width="230" height="24" rx="12" fill="${stepState === 0 ? '#e0f2fe' : '#fef9c3'}" stroke="${stepState === 0 ? '#38bdf8' : '#f59e0b'}" stroke-width="1.5" />`;
+      svg += `<text x="220" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="${stepState === 0 ? '#075985' : '#854d0e'}">${topBadgeText}</text>`;
+
+      // Visual blocks representing whole units + optional fraction/extra
+      const blocks = Math.max(1, Math.ceil(mainQty));
+      const boxW = blocks === 1 ? 150 : 128;
+      const gap = 16;
+      const totalW = blocks * boxW + (blocks - 1) * gap + (subQty > 0 ? 110 : 0);
+      const startX = Math.max(26, (w - totalW) / 2);
+
+      for (let i = 0; i < blocks; i++) {
+        const bx = startX + i * (boxW + gap);
+        const isPartial = mainQty < 1;
+        const unitLabel = isPartial
+          ? (mainQty === 0.25 ? (isBM ? 'Suku Jam (1/4)' : 'Quarter Hour (1/4)')
+            : mainQty === 0.5 ? (isBM ? 'Setengah Jam (1/2)' : 'Half Hour (1/2)')
+            : (isBM ? 'Tiga Suku Jam (3/4)' : 'Three-Quarter (3/4)'))
+          : `1 ${labels.from}`;
+        const valText = isPartial ? `${Math.round(mainQty * labels.factor)} ${labels.to}` : `${labels.factor} ${labels.to}`;
+        const showVal = stepState >= i + 2;
+
+        svg += `<rect x="${bx}" y="58" width="${boxW}" height="74" rx="14" fill="${showVal ? '#ecfdf5' : '#f8fafc'}" stroke="${showVal ? '#059669' : '#94a3b8'}" stroke-width="2" />`;
+        svg += `<text x="${bx + boxW / 2}" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">${unitLabel}</text>`;
+        svg += `<text x="${bx + boxW / 2}" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="${showVal ? '#047857' : '#64748b'}">${showVal ? valText : `? ${labels.to}`}</text>`;
+      }
+
+      if (subQty > 0) {
+        const sx = startX + blocks * (boxW + gap);
+        svg += `<text x="${sx - 8}" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="#059669">+</text>`;
+        svg += `<rect x="${sx}" y="58" width="98" height="74" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />`;
+        svg += `<text x="${sx + 49}" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">${isBM ? 'Tambahan' : 'Extra'}</text>`;
+        svg += `<text x="${sx + 49}" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">${subQty} ${labels.to}</text>`;
+      }
+
+      const cap = isBM
+        ? 'Tukarkan unit besar kepada unit kecil dengan menambah atau mendarab'
+        : 'Convert larger units to smaller units by adding or multiplying';
+      svg += `<rect x="40" y="150" width="360" height="24" rx="12" fill="#f1f5f9" />`;
+      svg += `<text x="220" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${cap}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderVerticalTimeSVG(op, topH, topM, botH, botM, lang, stepState = 0) {
+      // op: 'add' or 'sub'
+      const w = 440;
+      const h = 232;
+      const isBM = lang === 'bm';
+
+      const tHStr = String(topH).padStart(2, ' ');
+      const bHStr = String(botH).padStart(2, ' ');
+      const tMStr = String(topM).padStart(2, '0');
+      const bMStr = String(botM).padStart(2, '0');
+
+      const totalTopM = topH * 60 + topM;
+      const totalBotM = botH * 60 + botM;
+      const resTotalM = op === 'add' ? (totalTopM + totalBotM) : (totalTopM - totalBotM);
+      const ansH = Math.floor(resTotalM / 60);
+      const ansM = resTotalM % 60;
+
+      const carryH = (op === 'add' && (topM + botM >= 60)) ? 1 : 0;
+      const borrowH = (op === 'sub' && topM < botM) ? 1 : 0;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
+      svg += `<rect x="36" y="8" width="368" height="214" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />`;
+
+      // Column headers
+      svg += `<text x="175" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">${isBM ? 'Jam' : 'Hour'}</text>`;
+      svg += `<text x="280" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">${isBM ? 'Minit' : 'Minute'}</text>`;
+      svg += `<line x1="228" y1="18" x2="228" y2="178" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3" />`;
+
+      // Highlight boxes per stepState
+      if (stepState === 2) {
+        svg += `<rect x="236" y="38" width="88" height="134" rx="10" fill="#fef9c3" fill-opacity="0.75" />`;
+      } else if (stepState === 3) {
+        svg += `<rect x="132" y="38" width="88" height="134" rx="10" fill="#d1fae5" fill-opacity="0.75" />`;
+      } else if (stepState >= 4) {
+        svg += `<rect x="130" y="138" width="194" height="38" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />`;
+      }
+
+      // Regrouping / Borrowing annotations
+      if (stepState >= 2 && carryH === 1) {
+        svg += `<rect x="148" y="42" width="54" height="22" rx="11" fill="#dc2626" />`;
+        svg += `<text x="175" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">+1 ${isBM ? 'jam' : 'hr'}</text>`;
+        svg += `<text x="280" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">${topM + botM} − 60 = ${ansM}</text>`;
+      }
+      if (stepState >= 2 && borrowH === 1) {
+        svg += `<line x1="156" y1="88" x2="194" y2="70" stroke="#dc2626" stroke-width="2.5" />`;
+        svg += `<text x="175" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">${topH - 1}</text>`;
+        svg += `<rect x="242" y="41" width="76" height="20" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1" />`;
+        svg += `<text x="280" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">${topM}+60=${topM + 60}</text>`;
+      }
+
+      // Top values
+      svg += `<text x="175" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${tHStr}</text>`;
+      svg += `<text x="228" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">:</text>`;
+      svg += `<text x="280" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${tMStr}</text>`;
+
+      // Operator + Bottom values
+      const sym = op === 'add' ? '+' : '−';
+      svg += `<text x="115" y="124" text-anchor="middle" font-size="24" font-weight="800" fill="${op === 'add' ? '#059669' : '#dc2626'}">${sym}</text>`;
+      svg += `<text x="175" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${bHStr}</text>`;
+      svg += `<text x="228" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">:</text>`;
+      svg += `<text x="280" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${bMStr}</text>`;
+
+      // Equals lines
+      svg += `<line x1="100" y1="135" x2="330" y2="135" stroke="#0f172a" stroke-width="2.5" />`;
+      svg += `<line x1="100" y1="176" x2="330" y2="176" stroke="#0f172a" stroke-width="2.5" />`;
+
+      // Answer display by step
+      if (stepState === 0 || stepState === 1) {
+        svg += `<text x="228" y="163" text-anchor="middle" font-size="18" font-weight="800" fill="#94a3b8">?</text>`;
+      } else if (stepState === 2) {
+        svg += `<text x="228" y="164" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">:</text>`;
+        svg += `<text x="280" y="164" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">${String(ansM).padStart(2, '0')}</text>`;
+      } else {
+        svg += `<text x="175" y="164" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${ansH}</text>`;
+        svg += `<text x="228" y="164" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">:</text>`;
+        svg += `<text x="280" y="164" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${String(ansM).padStart(2, '0')}</text>`;
+      }
+
+      const ruleCap = isBM ? 'Ingat: 1 jam = 60 minit • Kira lajur Minit dahulu!' : 'Remember: 1 hour = 60 minutes • Calculate Minute column first!';
+      svg += `<text x="220" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${ruleCap}</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderTimelineJumpSVG(startLabel, jump1Label, midLabel, jump2Label, endLabel, isBackward, lang) {
+      const w = 440;
+      const h = 152;
+      const isBM = lang === 'bm';
+      const arrowDir = isBackward ? '←' : '→';
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="14" y="8" width="412" height="136" rx="16" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" />
+          <text x="220" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">
+            ${isBM ? 'Kaedah Garis Masa Lompatan' : 'Timeline Jump Method'} (${arrowDir})
+          </text>
+          <line x1="55" y1="92" x2="385" y2="92" stroke="#0f172a" stroke-width="2.5" />
+          <path d="${isBackward ? 'M 365 89 Q 292 34 220 89' : 'M 75 89 Q 148 34 220 89'}" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,3" />
+          <path d="${isBackward ? 'M 220 89 Q 148 34 75 89' : 'M 220 89 Q 292 34 365 89'}" fill="none" stroke="#0284c7" stroke-width="2.5" />
+          <text x="${isBackward ? 292 : 148}" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">${jump1Label}</text>
+          <text x="${isBackward ? 148 : 292}" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0284c7">${jump2Label}</text>
+          <circle cx="75" cy="92" r="6" fill="${isBackward ? '#dc2626' : '#0f172a'}" />
+          <circle cx="220" cy="92" r="6" fill="#059669" />
+          <circle cx="365" cy="92" r="6" fill="${isBackward ? '#0f172a' : '#dc2626'}" />
+          <text x="75" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isBackward ? '#dc2626' : '#0f172a'}">${isBackward ? endLabel : startLabel}</text>
+          <text x="220" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">${midLabel}</text>
+          <text x="365" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isBackward ? '#0f172a' : '#dc2626'}">${isBackward ? startLabel : endLabel}</text>
+        </svg>
+      `;
+    }
+
+    function renderScenarioBannerSVG(badgeText, leftTitle, leftVal, rightTitle, rightVal, lang) {
+      const w = 440;
+      const h = 112;
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+          <rect x="12" y="8" width="416" height="96" rx="18" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" />
+          <rect x="115" y="16" width="210" height="22" rx="11" fill="#d1fae5" />
+          <text x="220" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${badgeText}</text>
+          <rect x="28" y="46" width="180" height="46" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+          <text x="118" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">${leftTitle}</text>
+          <text x="118" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${leftVal}</text>
+          <rect x="232" y="46" width="180" height="46" rx="12" fill="#fefce8" stroke="#fde047" stroke-width="1.5" />
+          <text x="322" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">${rightTitle}</text>
+          <text x="322" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${rightVal}</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. BANK OF 32 UNIQUE SCENARIOS (YEAR 2 KSSR SEMAKAN: MASA & WAKTU)
+    // =========================================================================
+    function makeClockCard(id, h, m, bmName, enName, dists, priority = false) {
+      const timeStr = `${h}:${String(m).padStart(2, '0')}`;
+      const minStepCount = m === 0 ? 12 : m / 5;
+      const m1BM = [
+        `Langkah 1: Cari jarum pendek (merah) iaitu Jarum Jam. Ia menunjuk ke arah nombor ${h}${m >= 30 ? ` (antara ${h} dan ${h === 12 ? 1 : h + 1})` : ''}. Jadi jamnya ialah ${h}.`,
+        `Langkah 2: Cari jarum panjang (biru) iaitu Jarum Minit. Ia menunjuk tepat pada nombor ${m === 0 ? 12 : m / 5}.`,
+        m === 0
+          ? `Langkah 3: Apabila jarum minit menunjuk tepat pada nombor 12, minitnya ialah 00 minit (tepat).`
+          : `Langkah 3: Bilang senggatan 5 minit dari nombor 12 hingga nombor ${m / 5} (${minStepCount} langkah × 5 = ${m} minit).`,
+        `Langkah 4: Gabungkan jam dan minit: ${timeStr} (${bmName}).`
+      ];
+      const m1EN = [
+        `Step 1: Find the short red Hour Hand. It points to ${h}${m >= 30 ? ` (between ${h} and ${h === 12 ? 1 : h + 1})` : ''}. So the hour is ${h}.`,
+        `Step 2: Find the long blue Minute Hand. It points directly at number ${m === 0 ? 12 : m / 5}.`,
+        m === 0
+          ? `Step 3: When the minute hand points straight at 12, it is 00 minutes (o'clock).`
+          : `Step 3: Skip-count by 5 minutes from 12 to ${m / 5} (${minStepCount} steps × 5 = ${m} minutes).`,
+        `Step 4: Combine hour and minutes: ${timeStr} (${enName}).`
+      ];
+      const m2BM = [
+        `Langkah 1: Guna sifir 5 untuk minit! Setiap nombor pada jam bernilai 5 minit.`,
+        `Langkah 2: Darabkan nombor jarum minit (${m === 0 ? 12 : m / 5}) dengan 5: ${m === 0 ? '12 → 00 minit' : `${m / 5} × 5 = ${m} minit`}.`,
+        `Langkah 3: ${m === 15 ? '15 minit juga disebut suku jam.' : m === 30 ? '30 minit juga disebut setengah jam.' : m === 45 ? '45 minit juga disebut tiga suku jam.' : 'Gabungkan dengan nilai jam.'} Jawapan tepat ialah ${timeStr}.`
+      ];
+      const m2EN = [
+        `Step 1: Use the 5 times table for minutes! Every number on the clock equals 5 minutes.`,
+        `Step 2: Multiply the minute hand number (${m === 0 ? 12 : m / 5}) by 5: ${m === 0 ? '12 → 00 minutes' : `${m / 5} × 5 = ${m} minutes`}.`,
+        `Step 3: ${m === 15 ? '15 minutes is also called quarter past.' : m === 30 ? '30 minutes is also called half past.' : m === 45 ? '45 minutes is three-quarter hour.' : 'Combine with the hour.'} Exact time is ${timeStr}.`
+      ];
+
+      return {
+        id,
+        cat: 'clock',
+        challengePriority: priority,
+        scratchTemplate: { op: 'clock', h, m },
+        bm: {
+          catName: 'Muka Jam Analog',
+          prompt: 'Apakah waktu yang ditunjukkan pada muka jam analog di atas?',
+          correctMsg: `Tepat! Jarum jam pada ${h} dan jarum minit pada ${m} minit → ${timeStr} (${bmName}).`,
+          m1: m1BM,
+          m2: m2BM
+        },
+        en: {
+          catName: 'Analog Clock Face',
+          prompt: 'What time is shown on the analog clock face above?',
+          correctMsg: `Correct! Hour hand at ${h} and minute hand at ${m} minutes → ${timeStr} (${enName}).`,
+          m1: m1EN,
+          m2: m2EN
+        },
+        ans: timeStr,
+        distractors: dists,
+        renderQ: (lang) => renderClockSVG(h, m, lang, 0),
+        renderStepM1: (step, lang) => renderClockSVG(h, m, lang, step),
+        renderStepM2: (step, lang) => renderSkipCountTableSVG(m, lang)
+      };
+    }
+
+    const FULL_DECK = [
+      // --- CATEGORY A: ANALOG CLOCKS (12 Cards) ---
+      makeClockCard('clk1', 3, 0, 'Pukul tiga tepat', "Three o'clock", ['3:12', '12:15', '6:00'], false),
+      makeClockCard('clk2', 2, 15, 'Pukul dua suku', 'Quarter past two', ['2:03', '3:10', '2:45'], false),
+      makeClockCard('clk3', 6, 30, 'Pukul enam setengah', 'Half past six', ['6:06', '7:30', '12:30'], false),
+      makeClockCard('clk4', 4, 45, 'Pukul empat tiga suku', 'Four forty-five (three-quarter hour)', ['5:45', '4:09', '9:20'], true),
+      makeClockCard('clk5', 1, 5, 'Pukul satu lima minit', 'Five past one', ['1:01', '1:50', '5:05'], false),
+      makeClockCard('clk6', 5, 10, 'Pukul lima sepuluh minit', 'Ten past five', ['5:02', '2:25', '10:25'], false),
+      makeClockCard('clk7', 7, 20, 'Pukul tujuh dua puluh minit', 'Twenty past seven', ['7:04', '4:35', '8:20'], false),
+      makeClockCard('clk8', 8, 25, 'Pukul lapan dua puluh lima minit', 'Twenty-five past eight', ['8:05', '5:40', '9:25'], false),
+      makeClockCard('clk9', 10, 35, 'Pukul sepuluh tiga puluh lima minit', 'Ten thirty-five', ['11:35', '7:50', '10:07'], true),
+      makeClockCard('clk10', 11, 40, 'Pukul sebelas empat puluh minit', 'Eleven forty', ['12:40', '8:55', '11:08'], true),
+      makeClockCard('clk11', 9, 50, 'Pukul sembilan lima puluh minit', 'Nine fifty', ['10:50', '9:10', '10:45'], true),
+      makeClockCard('clk12', 12, 55, 'Pukul dua belas lima puluh lima minit', 'Twelve fifty-five', ['1:55', '11:55', '12:11'], true),
+
+      // --- CATEGORY B: TIME RELATIONSHIPS & CONVERSIONS (8 Cards) ---
+      {
+        id: 'rel1', cat: 'rel', challengePriority: false,
+        scratchTemplate: { op: 'convert', unit: 'day_hr', mainQty: 1, subQty: 0 },
+        bm: {
+          catName: 'Perkaitan Hari & Jam',
+          prompt: 'Lengkapkan perkaitan masa: 1 hari = ____ jam.',
+          correctMsg: 'Betul! Bumi berputar lengkap sekali dalam 1 hari = 24 jam.',
+          m1: [
+            'Langkah 1: Kenali unit masa asas bagi satu hari penuh (siang dan malam).',
+            'Langkah 2: Jarum jam pada muka jam berpusing sebanyak 2 kali pusingan penuh dalam sehari.',
+            'Langkah 3: 12 jam siang + 12 jam malam = 24 jam.',
+            'Langkah 4: Jadi, 1 hari bersamaan dengan 24 jam.'
+          ],
+          m2: [
+            'Langkah 1: Ingat sifir asas masa: 1 hari ada 2 pusingan jam (12 jam × 2).',
+            'Langkah 2: 12 + 12 = 24 jam.',
+            'Langkah 3: Maka jawapannya ialah 24 jam.'
+          ]
+        },
+        en: {
+          catName: 'Day & Hour Relation',
+          prompt: 'Complete the time relationship: 1 day = ____ hours.',
+          correctMsg: 'Correct! One full day (day and night) equals 24 hours.',
+          m1: [
+            'Step 1: Understand one full day (both daytime and nighttime).',
+            'Step 2: The hour hand makes 2 full turns around the clock in a day.',
+            'Step 3: 12 hours + 12 hours = 24 hours.',
+            'Step 4: Therefore, 1 day = 24 hours.'
+          ],
+          m2: [
+            'Step 1: Remember the golden time rule: 1 day = 2 clock cycles (12 × 2).',
+            'Step 2: 12 + 12 = 24 hours.',
+            'Step 3: The answer is 24 hours.'
+          ]
+        },
+        ansBM: '24 jam', ansEN: '24 hours',
+        distractorsBM: ['12 jam', '60 jam', '7 jam'],
+        distractorsEN: ['12 hours', '60 hours', '7 hours'],
+        renderQ: (lang) => renderUnitRelationSVG('day_hr', 1, 0, lang, 0),
+        renderStepM1: (step, lang) => renderUnitRelationSVG('day_hr', 1, 0, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('0', '+12 jam', '12 jam', '+12 jam', '24 jam', false, lang)
+      },
+      {
+        id: 'rel2', cat: 'rel', challengePriority: false,
+        scratchTemplate: { op: 'convert', unit: 'hr_min', mainQty: 1, subQty: 0 },
+        bm: {
+          catName: 'Perkaitan Jam & Minit',
+          prompt: '1 jam bersamaan dengan berapa minit?',
+          correctMsg: 'Tepat sekali! 1 jam = 60 minit.',
+          m1: [
+            'Langkah 1: Satu pusingan penuh jarum minit dari nombor 12 kembali ke 12 ialah 1 jam.',
+            'Langkah 2: Terdapat 60 senggatan kecil di sekeliling muka jam.',
+            'Langkah 3: Bilangan 12 nombor × 5 minit setiap satu = 60 minit.',
+            'Langkah 4: Jadi, 1 jam = 60 minit.'
+          ],
+          m2: [
+            'Langkah 1: Guna sifir 5 untuk 12 nombor pada jam.',
+            'Langkah 2: 12 × 5 = 60 minit.',
+            'Langkah 3: Maka, 1 jam = 60 minit.'
+          ]
+        },
+        en: {
+          catName: 'Hour & Minute Relation',
+          prompt: '1 hour is equal to how many minutes?',
+          correctMsg: 'Spot on! 1 hour = 60 minutes.',
+          m1: [
+            'Step 1: One full turn of the minute hand from 12 back to 12 equals 1 hour.',
+            'Step 2: There are 60 small tick marks around the clock face.',
+            'Step 3: 12 numbers × 5 minutes each = 60 minutes.',
+            'Step 4: Therefore, 1 hour = 60 minutes.'
+          ],
+          m2: [
+            'Step 1: Use the 5 times table for the 12 numbers on a clock.',
+            'Step 2: 12 × 5 = 60 minutes.',
+            'Step 3: So, 1 hour = 60 minutes.'
+          ]
+        },
+        ansBM: '60 minit', ansEN: '60 minutes',
+        distractorsBM: ['24 minit', '100 minit', '30 minit'],
+        distractorsEN: ['24 minutes', '100 minutes', '30 minutes'],
+        renderQ: (lang) => renderUnitRelationSVG('hr_min', 1, 0, lang, 0),
+        renderStepM1: (step, lang) => renderUnitRelationSVG('hr_min', 1, 0, lang, step),
+        renderStepM2: (step, lang) => renderSkipCountTableSVG(0, lang)
+      },
+      {
+        id: 'rel3', cat: 'rel', challengePriority: false,
+        scratchTemplate: { op: 'convert', unit: 'min_sec', mainQty: 1, subQty: 0 },
+        bm: {
+          catName: 'Perkaitan Minit & Saat',
+          prompt: 'Berapakah bilangan saat dalam 1 minit?',
+          correctMsg: 'Hebat! 1 minit = 60 saat.',
+          m1: [
+            'Langkah 1: Jam randik atau jarum saat bergerak pantas mengelilingi 60 senggatan.',
+            'Langkah 2: Setiap kali jarum saat melengkapkan 1 pusingan penuh (60 senggatan), masa bertambah 1 minit.',
+            'Langkah 3: Jadi, 1 minit mengandungi 60 saat.',
+            'Langkah 4: Ingat pasangan kembar 60: 1 jam = 60 minit dan 1 minit = 60 saat.'
+          ],
+          m2: [
+            'Langkah 1: Samakan peraturan saat dengan minit.',
+            'Langkah 2: 1 minit = 60 saat.',
+            'Langkah 3: Jawapan tepat ialah 60 saat.'
+          ]
+        },
+        en: {
+          catName: 'Minute & Second Relation',
+          prompt: 'How many seconds are there in 1 minute?',
+          correctMsg: 'Great! 1 minute = 60 seconds.',
+          m1: [
+            'Step 1: The second hand moves quickly around 60 small ticks on the clock.',
+            'Step 2: Each full turn of 60 seconds makes 1 minute.',
+            'Step 3: Therefore, 1 minute has 60 seconds.',
+            'Step 4: Remember the 60-pair rule: 1 hour = 60 minutes and 1 minute = 60 seconds.'
+          ],
+          m2: [
+            'Step 1: Match the seconds rule with minutes.',
+            'Step 2: 1 minute = 60 seconds.',
+            'Step 3: The exact answer is 60 seconds.'
+          ]
+        },
+        ansBM: '60 saat', ansEN: '60 seconds',
+        distractorsBM: ['24 saat', '100 saat', '12 saat'],
+        distractorsEN: ['24 seconds', '100 seconds', '12 seconds'],
+        renderQ: (lang) => renderUnitRelationSVG('min_sec', 1, 0, lang, 0),
+        renderStepM1: (step, lang) => renderUnitRelationSVG('min_sec', 1, 0, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('0s', '+30s', '30s', '+30s', '60s', false, lang)
+      },
+      {
+        id: 'rel4', cat: 'rel', challengePriority: false,
+        scratchTemplate: { op: 'convert', unit: 'hr_min', mainQty: 0.25, subQty: 0 },
+        bm: {
+          catName: 'Suku Jam ke Minit',
+          prompt: 'Suku jam bersamaan dengan berapa minit?',
+          correctMsg: 'Betul! Suku jam (1/4 daripada 60 minit) = 15 minit.',
+          m1: [
+            'Langkah 1: 1 jam penuh mempunyai 60 minit.',
+            'Langkah 2: "Suku" bermaksud 1 daripada 4 bahagian yang sama besar (dari 12 ke 3 pada jam).',
+            'Langkah 3: Bilang senggatan 5 minit dari 12 ke 3: 5, 10, 15.',
+            'Langkah 4: Maka, suku jam = 15 minit.'
+          ],
+          m2: [
+            'Langkah 1: Bahagikan 60 minit kepada 4 bahagian sama banyak.',
+            'Langkah 2: Separuh daripada 60 ialah 30. Separuh daripada 30 ialah 15.',
+            'Langkah 3: Jadi, suku jam = 15 minit.'
+          ]
+        },
+        en: {
+          catName: 'Quarter Hour to Minutes',
+          prompt: 'One quarter of an hour is equal to how many minutes?',
+          correctMsg: 'Correct! Quarter hour (1/4 of 60 minutes) = 15 minutes.',
+          m1: [
+            'Step 1: 1 full hour has 60 minutes.',
+            'Step 2: "Quarter" means 1 out of 4 equal parts (from 12 to 3 on the clock).',
+            'Step 3: Skip-count by 5 from 12 to 3: 5, 10, 15.',
+            'Step 4: Therefore, a quarter hour = 15 minutes.'
+          ],
+          m2: [
+            'Step 1: Divide 60 minutes into 4 equal parts.',
+            'Step 2: Half of 60 is 30. Half of 30 is 15.',
+            'Step 3: So, quarter hour = 15 minutes.'
+          ]
+        },
+        ansBM: '15 minit', ansEN: '15 minutes',
+        distractorsBM: ['30 minit', '45 minit', '20 minit'],
+        distractorsEN: ['30 minutes', '45 minutes', '20 minutes'],
+        renderQ: (lang) => renderUnitRelationSVG('hr_min', 0.25, 0, lang, 0),
+        renderStepM1: (step, lang) => renderUnitRelationSVG('hr_min', 0.25, 0, lang, step),
+        renderStepM2: (step, lang) => renderClockSVG(12, 15, lang, 3)
+      },
+      {
+        id: 'rel5', cat: 'rel', challengePriority: true,
+        scratchTemplate: { op: 'convert', unit: 'hr_min', mainQty: 0.75, subQty: 0 },
+        bm: {
+          catName: 'Tiga Suku Jam ke Minit',
+          prompt: 'Tiga suku jam bersamaan dengan berapa minit?',
+          correctMsg: 'Tepat! 3 suku × 15 minit = 45 minit.',
+          m1: [
+            'Langkah 1: 1 suku jam = 15 minit (jarum minit di nombor 3).',
+            'Langkah 2: "Tiga suku" bermaksud 3 bahagian suku jam (dari 12 hingga nombor 9).',
+            'Langkah 3: Tambah 15 minit sebanyak 3 kali: 15 + 15 + 15 = 45 minit.',
+            'Langkah 4: Maka, tiga suku jam = 45 minit.'
+          ],
+          m2: [
+            'Langkah 1: Pada muka jam, tiga suku jam berakhir di nombor 9.',
+            'Langkah 2: Guna sifir 5: 9 × 5 = 45 minit.',
+            'Langkah 3: Jadi jawapannya ialah 45 minit.'
+          ]
+        },
+        en: {
+          catName: 'Three-Quarter Hour to Minutes',
+          prompt: 'Three-quarters of an hour is equal to how many minutes?',
+          correctMsg: 'Spot on! 3 quarters × 15 minutes = 45 minutes.',
+          m1: [
+            'Step 1: 1 quarter hour = 15 minutes (minute hand at 3).',
+            'Step 2: "Three-quarters" means 3 quarter parts (from 12 to 9).',
+            'Step 3: Add 15 minutes 3 times: 15 + 15 + 15 = 45 minutes.',
+            'Step 4: Thus, three-quarters of an hour = 45 minutes.'
+          ],
+          m2: [
+            'Step 1: On the clock, three-quarters ends at number 9.',
+            'Step 2: Use the 5 times table: 9 × 5 = 45 minutes.',
+            'Step 3: So the answer is 45 minutes.'
+          ]
+        },
+        ansBM: '45 minit', ansEN: '45 minutes',
+        distractorsBM: ['15 minit', '30 minit', '50 minit'],
+        distractorsEN: ['15 minutes', '30 minutes', '50 minutes'],
+        renderQ: (lang) => renderUnitRelationSVG('hr_min', 0.75, 0, lang, 0),
+        renderStepM1: (step, lang) => renderUnitRelationSVG('hr_min', 0.75, 0, lang, step),
+        renderStepM2: (step, lang) => renderClockSVG(12, 45, lang, 3)
+      },
+      {
+        id: 'rel6', cat: 'rel', challengePriority: true,
+        scratchTemplate: { op: 'convert', unit: 'hr_min', mainQty: 2, subQty: 0 },
+        bm: {
+          catName: 'Tukaran Jam ke Minit',
+          prompt: 'Tukarkan 2 jam kepada minit.',
+          correctMsg: 'Cemerlang! 60 minit + 60 minit = 120 minit.',
+          m1: [
+            'Langkah 1: Ingat perkaitan asas: 1 jam = 60 minit.',
+            'Langkah 2: Kita ada 2 jam, bermakna dua blok 60 minit.',
+            'Langkah 3: Tambah kedua-dua blok: 60 + 60 = 120 minit.',
+            'Langkah 4: Jadi, 2 jam = 120 minit.'
+          ],
+          m2: [
+            'Langkah 1: Guna garis masa lompatan 60 minit.',
+            'Langkah 2: Lompatan 1 (+60) → 60 minit. Lompatan 2 (+60) → 120 minit.',
+            'Langkah 3: Jawapan akhir ialah 120 minit.'
+          ]
+        },
+        en: {
+          catName: 'Hour to Minute Conversion',
+          prompt: 'Convert 2 hours into minutes.',
+          correctMsg: 'Excellent! 60 minutes + 60 minutes = 120 minutes.',
+          m1: [
+            'Step 1: Recall the basic rule: 1 hour = 60 minutes.',
+            'Step 2: We have 2 hours, which means two blocks of 60 minutes.',
+            'Step 3: Add both blocks: 60 + 60 = 120 minutes.',
+            'Step 4: Therefore, 2 hours = 120 minutes.'
+          ],
+          m2: [
+            'Step 1: Use a timeline with +60 minute jumps.',
+            'Step 2: Jump 1 (+60) → 60 min. Jump 2 (+60) → 120 min.',
+            'Step 3: The final answer is 120 minutes.'
+          ]
+        },
+        ansBM: '120 minit', ansEN: '120 minutes',
+        distractorsBM: ['80 minit', '100 minit', '200 minit'],
+        distractorsEN: ['80 minutes', '100 minutes', '200 minutes'],
+        renderQ: (lang) => renderUnitRelationSVG('hr_min', 2, 0, lang, 0),
+        renderStepM1: (step, lang) => renderUnitRelationSVG('hr_min', 2, 0, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('0m', '+60m', '60m', '+60m', '120m', false, lang)
+      },
+      {
+        id: 'rel7', cat: 'rel', challengePriority: true,
+        scratchTemplate: { op: 'convert', unit: 'hr_min', mainQty: 1, subQty: 25 },
+        bm: {
+          catName: 'Jam & Minit ke Minit',
+          prompt: 'Tukarkan 1 jam 25 minit kepada minit sahaja.',
+          correctMsg: 'Hebat! 60 minit + 25 minit = 85 minit.',
+          m1: [
+            'Langkah 1: Tukarkan bahagian "1 jam" kepada minit terlebih dahulu: 1 jam = 60 minit.',
+            'Langkah 2: Kekalkan bahagian "25 minit" yang sedia ada.',
+            'Langkah 3: Jumlahkan kedua-duanya: 60 minit + 25 minit = 85 minit.',
+            'Langkah 4: Jangan tulis 125 minit! 1 jam ialah 60, bukan 100. Jawapannya ialah 85 minit.'
+          ],
+          m2: [
+            'Langkah 1: Mula dari 0 minit di garis masa.',
+            'Langkah 2: Lompat +60 minit untuk 1 jam → sampai ke 60 minit.',
+            'Langkah 3: Lompat lagi +25 minit → 60 + 25 = 85 minit.'
+          ]
+        },
+        en: {
+          catName: 'Hours & Minutes to Minutes',
+          prompt: 'Convert 1 hour 25 minutes into minutes only.',
+          correctMsg: 'Awesome! 60 minutes + 25 minutes = 85 minutes.',
+          m1: [
+            'Step 1: Convert the "1 hour" part to minutes first: 1 hour = 60 minutes.',
+            'Step 2: Keep the extra "25 minutes".',
+            'Step 3: Add them together: 60 minutes + 25 minutes = 85 minutes.',
+            'Step 4: Watch out! 1 hour is 60, not 100. So the answer is 85 minutes.'
+          ],
+          m2: [
+            'Step 1: Start at 0 minutes on a timeline.',
+            'Step 2: Jump +60 min for 1 hour → reaches 60 minutes.',
+            'Step 3: Jump +25 min more → 60 + 25 = 85 minutes.'
+          ]
+        },
+        ansBM: '85 minit', ansEN: '85 minutes',
+        distractorsBM: ['125 minit', '65 minit', '75 minit'],
+        distractorsEN: ['125 minutes', '65 minutes', '75 minutes'],
+        renderQ: (lang) => renderUnitRelationSVG('hr_min', 1, 25, lang, 0),
+        renderStepM1: (step, lang) => renderUnitRelationSVG('hr_min', 1, 25, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('0m', '+60m', '60m', '+25m', '85m', false, lang)
+      },
+      {
+        id: 'rel8', cat: 'rel', challengePriority: true,
+        scratchTemplate: { op: 'convert', unit: 'day_hr', mainQty: 2, subQty: 0 },
+        bm: {
+          catName: 'Tukaran Hari ke Jam',
+          prompt: 'Perkhemahan sekolah berlangsung selama 2 hari. Berapakah jumlah jamnya?',
+          correctMsg: 'Betul! 24 jam + 24 jam = 48 jam.',
+          m1: [
+            'Langkah 1: Ingat perkaitan asas: 1 hari = 24 jam.',
+            'Langkah 2: Untuk 2 hari, kita ada dua blok 24 jam.',
+            'Langkah 3: Tambah sa dahulu (4 + 4 = 8), kemudian puluh (2 + 2 = 4) → 48.',
+            'Langkah 4: Jadi, 2 hari = 48 jam.'
+          ],
+          m2: [
+            'Langkah 1: Lompat +24 jam di garis masa bagi setiap hari.',
+            'Langkah 2: Hari 1 = 24 jam. Hari 2 = 24 + 24 = 48 jam.',
+            'Langkah 3: Jumlah masa perkhemahan ialah 48 jam.'
+          ]
+        },
+        en: {
+          catName: 'Day to Hour Conversion',
+          prompt: 'A school camp lasts for 2 days. How many hours is that in total?',
+          correctMsg: 'Correct! 24 hours + 24 hours = 48 hours.',
+          m1: [
+            'Step 1: Recall the basic rule: 1 day = 24 hours.',
+            'Step 2: For 2 days, we have two blocks of 24 hours.',
+            'Step 3: Add ones first (4 + 4 = 8), then tens (2 + 2 = 4) → 48.',
+            'Step 4: Therefore, 2 days = 48 hours.'
+          ],
+          m2: [
+            'Step 1: Jump +24 hours on a timeline for each day.',
+            'Step 2: Day 1 = 24 hours. Day 2 = 24 + 24 = 48 hours.',
+            'Step 3: Total camp duration is 48 hours.'
+          ]
+        },
+        ansBM: '48 jam', ansEN: '48 hours',
+        distractorsBM: ['24 jam', '36 jam', '60 jam'],
+        distractorsEN: ['24 hours', '36 hours', '60 hours'],
+        renderQ: (lang) => renderUnitRelationSVG('day_hr', 2, 0, lang, 0),
+        renderStepM1: (step, lang) => renderUnitRelationSVG('day_hr', 2, 0, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('0j', '+24j', '24j', '+24j', '48j', false, lang)
+      },
+
+      // --- CATEGORY C: DAILY TIME WORD PROBLEMS (12 Cards) ---
+      {
+        id: 'prob1', cat: 'prob', challengePriority: false,
+        scratchTemplate: { op: 'add', topH: 8, topM: 15, botH: 1, botM: 20 },
+        bm: {
+          catName: 'Cari Waktu Tamat',
+          prompt: 'Kelas lukisan bermula pada pukul 8:15 pagi dan berlangsung selama 1 jam 20 minit. Pukul berapakah kelas itu tamat?',
+          correctMsg: 'Tepat! 8:15 + 1 jam 20 minit = 9:35 pagi.',
+          m1: [
+            'Langkah 1: Susun waktu mula (8 : 15) dan tempoh (1 : 20) dalam bentuk lazim lajur Jam | Minit.',
+            'Langkah 2: Kira lajur Minit di sebelah kanan dahulu: 15 + 20 = 35 minit.',
+            'Langkah 3: Kira lajur Jam di sebelah kiri: 8 + 1 = 9 jam.',
+            'Langkah 4: Gabungkan jawapan menjadi pukul 9:35 pagi.'
+          ],
+          m2: [
+            'Langkah 1: Mula dari pukul 8:15 pagi pada garis masa.',
+            'Langkah 2: Lompat +1 jam ke hadapan → pukul 9:15 pagi.',
+            'Langkah 3: Lompat +20 minit lagi → pukul 9:35 pagi.'
+          ]
+        },
+        en: {
+          catName: 'Find End Time',
+          prompt: 'Art class starts at 8:15 a.m. and lasts for 1 hour 20 minutes. What time does the class end?',
+          correctMsg: 'Spot on! 8:15 + 1 hour 20 minutes = 9:35 a.m.',
+          m1: [
+            'Step 1: Align start time (8 : 15) and duration (1 : 20) in vertical Hour | Minute columns.',
+            'Step 2: Add the Minute column on the right first: 15 + 20 = 35 minutes.',
+            'Step 3: Add the Hour column on the left: 8 + 1 = 9 hours.',
+            'Step 4: Combine both columns to get 9:35 a.m.'
+          ],
+          m2: [
+            'Step 1: Start at 8:15 a.m. on the timeline.',
+            'Step 2: Jump forward +1 hour → 9:15 a.m.',
+            'Step 3: Jump +20 minutes more → 9:35 a.m.'
+          ]
+        },
+        ansBM: '9:35 pagi', ansEN: '9:35 a.m.',
+        distractorsBM: ['9:15 pagi', '8:35 pagi', '10:35 pagi'],
+        distractorsEN: ['9:15 a.m.', '8:35 a.m.', '10:35 a.m.'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Waktu Tamat' : 'Find End Time', lang === 'bm' ? 'Waktu Mula' : 'Start Time', lang === 'bm' ? '8:15 pagi' : '8:15 a.m.', lang === 'bm' ? 'Tempoh Masa' : 'Duration', lang === 'bm' ? '1 jam 20 minit' : '1 hr 20 min', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('add', 8, 15, 1, 20, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('8:15', '+1 jam', '9:15', '+20 min', '9:35', false, lang)
+      },
+      {
+        id: 'prob2', cat: 'prob', challengePriority: true,
+        scratchTemplate: { op: 'add', topH: 3, topM: 25, botH: 0, botM: 45 },
+        bm: {
+          catName: 'Waktu Tamat (Kumpul Semula)',
+          prompt: 'Amir mula bermain bola sepak pada pukul 3:25 petang selama 45 minit. Pukul berapakah dia selesai bermain?',
+          correctMsg: 'Syabas! 25 + 45 = 70 minit → kumpul 60 minit jadi +1 jam → 4:10 petang.',
+          m1: [
+            'Langkah 1: Susun 3 : 25 + 0 : 45 dalam bentuk lazim Jam | Minit.',
+            'Langkah 2: Kira lajur Minit dahulu: 25 + 45 = 70 minit. Kerana 70 ≥ 60, tukar 60 minit = +1 jam! Baki minit: 70 − 60 = 10 minit.',
+            'Langkah 3: Bawa +1 jam ke lajur Jam: 3 + 1 = 4 jam.',
+            'Langkah 4: Gabungkan jawapan: pukul 4:10 petang.'
+          ],
+          m2: [
+            'Langkah 1: Dari 3:25 petang, kita pecahkan 45 minit kepada 35 minit + 10 minit.',
+            'Langkah 2: Lompat +35 minit untuk genapkan ke pukul 4:00 petang.',
+            'Langkah 3: Lompat baki +10 minit → pukul 4:10 petang!'
+          ]
+        },
+        en: {
+          catName: 'End Time (Regrouping)',
+          prompt: 'Amir starts playing football at 3:25 p.m. for 45 minutes. What time does he finish playing?',
+          correctMsg: 'Well done! 25 + 45 = 70 min → regroup 60 min as +1 hr → 4:10 p.m.',
+          m1: [
+            'Step 1: Align 3 : 25 + 0 : 45 in Hour | Minute vertical columns.',
+            'Step 2: Add Minutes first: 25 + 45 = 70 min. Since 70 ≥ 60, regroup 60 min = +1 hour! Remaining minutes: 70 − 60 = 10 min.',
+            'Step 3: Carry +1 hour to the Hour column: 3 + 1 = 4 hours.',
+            'Step 4: Combine both columns to get 4:10 p.m.'
+          ],
+          m2: [
+            'Step 1: From 3:25 p.m., split 45 minutes into 35 min + 10 min.',
+            'Step 2: Jump +35 min to reach the exact hour 4:00 p.m.',
+            'Step 3: Jump the remaining +10 min → 4:10 p.m.!'
+          ]
+        },
+        ansBM: '4:10 petang', ansEN: '4:10 p.m.',
+        distractorsBM: ['3:70 petang', '4:05 petang', '4:20 petang'],
+        distractorsEN: ['3:70 p.m.', '4:05 p.m.', '4:20 p.m.'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Waktu Tamat' : 'Find End Time', lang === 'bm' ? 'Waktu Mula' : 'Start Time', lang === 'bm' ? '3:25 petang' : '3:25 p.m.', lang === 'bm' ? 'Tempoh Masa' : 'Duration', lang === 'bm' ? '45 minit' : '45 minutes', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('add', 3, 25, 0, 45, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('3:25', '+35 min', '4:00', '+10 min', '4:10', false, lang)
+      },
+      {
+        id: 'prob3', cat: 'prob', challengePriority: true,
+        scratchTemplate: { op: 'add', topH: 10, topM: 40, botH: 0, botM: 35 },
+        bm: {
+          catName: 'Waktu Tamat (Kumpul Semula)',
+          prompt: 'Siti mula mewarna pada pukul 10:40 pagi selama 35 minit. Pukul berapakah dia selesai?',
+          correctMsg: 'Betul! 40 + 35 = 75 minit → 1 jam 15 minit → 11:15 pagi.',
+          m1: [
+            'Langkah 1: Susun 10 : 40 + 0 : 35 dalam bentuk lazim Jam | Minit.',
+            'Langkah 2: Tambah lajur Minit: 40 + 35 = 75 minit. Tukar 60 minit = +1 jam. Baki minit: 75 − 60 = 15 minit.',
+            'Langkah 3: Tambah +1 jam ke lajur Jam: 10 + 1 = 11 jam.',
+            'Langkah 4: Jawapannya ialah pukul 11:15 pagi.'
+          ],
+          m2: [
+            'Langkah 1: Pecahkan 35 minit kepada 20 minit + 15 minit.',
+            'Langkah 2: Dari 10:40 pagi, lompat +20 minit ke pukul 11:00 pagi.',
+            'Langkah 3: Lompat +15 minit lagi → pukul 11:15 pagi.'
+          ]
+        },
+        en: {
+          catName: 'End Time (Regrouping)',
+          prompt: 'Siti starts colouring at 10:40 a.m. for 35 minutes. What time does she finish?',
+          correctMsg: 'Correct! 40 + 35 = 75 min → 1 hr 15 min → 11:15 a.m.',
+          m1: [
+            'Step 1: Align 10 : 40 + 0 : 35 in Hour | Minute columns.',
+            'Step 2: Add Minutes: 40 + 35 = 75 min. Regroup 60 min = +1 hour. Remaining minutes: 75 − 60 = 15 min.',
+            'Step 3: Carry +1 hour to Hours: 10 + 1 = 11 hours.',
+            'Step 4: The answer is 11:15 a.m.'
+          ],
+          m2: [
+            'Step 1: Split 35 minutes into 20 min + 15 min.',
+            'Step 2: From 10:40 a.m., jump +20 min to 11:00 a.m.',
+            'Step 3: Jump +15 min more → 11:15 a.m.'
+          ]
+        },
+        ansBM: '11:15 pagi', ansEN: '11:15 a.m.',
+        distractorsBM: ['11:05 pagi', '11:25 pagi', '10:75 pagi'],
+        distractorsEN: ['11:05 a.m.', '11:25 a.m.', '10:75 a.m.'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Waktu Tamat' : 'Find End Time', lang === 'bm' ? 'Waktu Mula' : 'Start Time', lang === 'bm' ? '10:40 pagi' : '10:40 a.m.', lang === 'bm' ? 'Tempoh Masa' : 'Duration', lang === 'bm' ? '35 minit' : '35 minutes', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('add', 10, 40, 0, 35, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('10:40', '+20 min', '11:00', '+15 min', '11:15', false, lang)
+      },
+      {
+        id: 'prob4', cat: 'prob', challengePriority: true,
+        scratchTemplate: { op: 'add', topH: 7, topM: 30, botH: 1, botM: 30 },
+        bm: {
+          catName: 'Waktu Tamat (Genap Jam)',
+          prompt: 'Zaki mengulang kaji pelajaran dari pukul 7:30 malam selama 1 jam 30 minit. Pukul berapakah dia tamat?',
+          correctMsg: 'Tepat! 30 + 30 = 60 minit (+1 jam), jadi 7 + 1 + 1 = 9:00 malam.',
+          m1: [
+            'Langkah 1: Susun 7 : 30 + 1 : 30 dalam lajur Jam | Minit.',
+            'Langkah 2: Kira lajur Minit: 30 + 30 = 60 minit. Ingat 60 minit = +1 jam dan baki minit menjadi 00.',
+            'Langkah 3: Kira lajur Jam bersama +1 jam yang dibawa: 7 + 1 + 1 = 9 jam.',
+            'Langkah 4: Waktu tamat ialah pukul 9:00 malam.'
+          ],
+          m2: [
+            'Langkah 1: Mula dari pukul 7:30 malam.',
+            'Langkah 2: Lompat +1 jam → pukul 8:30 malam.',
+            'Langkah 3: Lompat +30 minit → pukul 9:00 malam.'
+          ]
+        },
+        en: {
+          catName: 'End Time (Exact Hour)',
+          prompt: 'Zaki revises his lessons starting at 7:30 p.m. for 1 hour 30 minutes. What time does he finish?',
+          correctMsg: 'Spot on! 30 + 30 = 60 min (+1 hr), so 7 + 1 + 1 = 9:00 p.m.',
+          m1: [
+            'Step 1: Align 7 : 30 + 1 : 30 in Hour | Minute columns.',
+            'Step 2: Add Minutes: 30 + 30 = 60 min. Remember 60 min = +1 hour, leaving 00 minutes.',
+            'Step 3: Add Hours including the carried +1 hour: 7 + 1 + 1 = 9 hours.',
+            'Step 4: The end time is 9:00 p.m.'
+          ],
+          m2: [
+            'Step 1: Start at 7:30 p.m.',
+            'Step 2: Jump +1 hour → 8:30 p.m.',
+            'Step 3: Jump +30 minutes → 9:00 p.m.'
+          ]
+        },
+        ansBM: '9:00 malam', ansEN: '9:00 p.m.',
+        distractorsBM: ['8:30 malam', '8:60 malam', '9:30 malam'],
+        distractorsEN: ['8:30 p.m.', '8:60 p.m.', '9:30 p.m.'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Waktu Tamat' : 'Find End Time', lang === 'bm' ? 'Waktu Mula' : 'Start Time', lang === 'bm' ? '7:30 malam' : '7:30 p.m.', lang === 'bm' ? 'Tempoh Masa' : 'Duration', lang === 'bm' ? '1 jam 30 minit' : '1 hr 30 min', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('add', 7, 30, 1, 30, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('7:30', '+1 jam', '8:30', '+30 min', '9:00', false, lang)
+      },
+      {
+        id: 'prob5', cat: 'prob', challengePriority: false,
+        scratchTemplate: { op: 'sub', topH: 10, topM: 45, botH: 9, botM: 10 },
+        bm: {
+          catName: 'Cari Tempoh Masa',
+          prompt: 'Aina membaca buku cerita dari pukul 9:10 pagi hingga 10:45 pagi. Berapa lamakah dia membaca?',
+          correctMsg: 'Betul! 10:45 − 9:10 = 1 jam 35 minit.',
+          m1: [
+            'Langkah 1: Untuk mencari tempoh masa, tolak Waktu Mula daripada Waktu Tamat (10 : 45 − 9 : 10).',
+            'Langkah 2: Tolak lajur Minit di sebelah kanan dahulu: 45 − 10 = 35 minit.',
+            'Langkah 3: Tolak lajur Jam di sebelah kiri: 10 − 9 = 1 jam.',
+            'Langkah 4: Jadi tempoh masa membaca ialah 1 jam 35 minit.'
+          ],
+          m2: [
+            'Langkah 1: Mula dari 9:10 pagi ke 10:45 pagi pada garis masa.',
+            'Langkah 2: Lompat +1 jam dari 9:10 ke 10:10 pagi.',
+            'Langkah 3: Dari 10:10 ke 10:45 ialah +35 minit. Jumlah tempoh = 1 jam 35 minit.'
+          ]
+        },
+        en: {
+          catName: 'Find Duration',
+          prompt: 'Aina reads a storybook from 9:10 a.m. until 10:45 a.m. How long does she read?',
+          correctMsg: 'Correct! 10:45 − 9:10 = 1 hour 35 minutes.',
+          m1: [
+            'Step 1: To find duration, subtract Start Time from End Time (10 : 45 − 9 : 10).',
+            'Step 2: Subtract the Minute column on the right first: 45 − 10 = 35 minutes.',
+            'Step 3: Subtract the Hour column on the left: 10 − 9 = 1 hour.',
+            'Step 4: The reading duration is 1 hour 35 minutes.'
+          ],
+          m2: [
+            'Step 1: Go from 9:10 a.m. to 10:45 a.m. on the timeline.',
+            'Step 2: Jump +1 hour from 9:10 to 10:10 a.m.',
+            'Step 3: From 10:10 to 10:45 is +35 minutes. Total = 1 hour 35 minutes.'
+          ]
+        },
+        ansBM: '1 jam 35 minit', ansEN: '1 hour 35 minutes',
+        distractorsBM: ['1 jam 55 minit', '35 minit', '2 jam 35 minit'],
+        distractorsEN: ['1 hour 55 minutes', '35 minutes', '2 hours 35 minutes'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Tempoh Masa' : 'Find Duration', lang === 'bm' ? 'Waktu Mula' : 'Start Time', lang === 'bm' ? '9:10 pagi' : '9:10 a.m.', lang === 'bm' ? 'Waktu Tamat' : 'End Time', lang === 'bm' ? '10:45 pagi' : '10:45 a.m.', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('sub', 10, 45, 9, 10, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('9:10', '+1 jam', '10:10', '+35 min', '10:45', false, lang)
+      },
+      {
+        id: 'prob6', cat: 'prob', challengePriority: true,
+        scratchTemplate: { op: 'sub', topH: 3, topM: 15, botH: 2, botM: 40 },
+        bm: {
+          catName: 'Tempoh Masa (Pinjam 1 Jam)',
+          prompt: 'Haziq berbasikal dari pukul 2:40 petang hingga 3:15 petang. Berapa minitkah dia berbasikal?',
+          correctMsg: 'Syabas! Pinjam 1 jam (60 min): 75 − 40 = 35 minit.',
+          m1: [
+            'Langkah 1: Susun Waktu Tamat di atas dan Waktu Mula di bawah: 3 : 15 − 2 : 40.',
+            'Langkah 2: Di lajur Minit, 15 tidak cukup untuk tolak 40! Pinjam 1 jam (60 minit) daripada 3 jam → jam tinggal 2, minit menjadi 15 + 60 = 75.',
+            'Langkah 3: Sekarang tolak minit: 75 − 40 = 35 minit. Tolak jam: 2 − 2 = 0.',
+            'Langkah 4: Maka tempoh masa berbasikal ialah 35 minit.'
+          ],
+          m2: [
+            'Langkah 1: Gunakan pukul 3:00 petang sebagai batu loncatan.',
+            'Langkah 2: Dari 2:40 ke 3:00 ialah 20 minit.',
+            'Langkah 3: Dari 3:00 ke 3:15 ialah 15 minit. Jumlah: 20 + 15 = 35 minit!'
+          ]
+        },
+        en: {
+          catName: 'Duration (Borrow 1 Hour)',
+          prompt: 'Haziq cycles from 2:40 p.m. until 3:15 p.m. How many minutes does he cycle?',
+          correctMsg: 'Well done! Borrow 1 hour (60 min): 75 − 40 = 35 minutes.',
+          m1: [
+            'Step 1: Put End Time on top and Start Time below: 3 : 15 − 2 : 40.',
+            'Step 2: In Minutes, 15 is too small to subtract 40! Borrow 1 hour (60 min) from 3 → Hours becomes 2, Minutes becomes 15 + 60 = 75.',
+            'Step 3: Subtract Minutes: 75 − 40 = 35 min. Subtract Hours: 2 − 2 = 0.',
+            'Step 4: The cycling duration is 35 minutes.'
+          ],
+          m2: [
+            'Step 1: Use 3:00 p.m. as a stepping stone on the timeline.',
+            'Step 2: From 2:40 to 3:00 is 20 minutes.',
+            'Step 3: From 3:00 to 3:15 is 15 minutes. Total: 20 + 15 = 35 minutes!'
+          ]
+        },
+        ansBM: '35 minit', ansEN: '35 minutes',
+        distractorsBM: ['25 minit', '45 minit', '1 jam 25 minit'],
+        distractorsEN: ['25 minutes', '45 minutes', '1 hour 25 minutes'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Tempoh Masa' : 'Find Duration', lang === 'bm' ? 'Waktu Mula' : 'Start Time', lang === 'bm' ? '2:40 petang' : '2:40 p.m.', lang === 'bm' ? 'Waktu Tamat' : 'End Time', lang === 'bm' ? '3:15 petang' : '3:15 p.m.', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('sub', 3, 15, 2, 40, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('2:40', '+20 min', '3:00', '+15 min', '3:15', false, lang)
+      },
+      {
+        id: 'prob7', cat: 'prob', challengePriority: true,
+        scratchTemplate: { op: 'sub', topH: 5, topM: 5, botH: 4, botM: 20 },
+        bm: {
+          catName: 'Tempoh Masa (Pinjam 1 Jam)',
+          prompt: 'Ibu mula membuat kek pada pukul 4:20 petang dan siap pada pukul 5:05 petang. Berapa lamakah ibu membuat kek?',
+          correctMsg: 'Hebat! 5:05 menjadi 4 jam 65 minit. 65 − 20 = 45 minit!',
+          m1: [
+            'Langkah 1: Susun 5 : 05 − 4 : 20 dalam lajur Jam | Minit.',
+            'Langkah 2: 05 tidak cukup untuk tolak 20. Pinjam 1 jam (60 minit) daripada 5 jam → jam tinggal 4, minit menjadi 5 + 60 = 65.',
+            'Langkah 3: Tolak minit: 65 − 20 = 45 minit. Tolak jam: 4 − 4 = 0.',
+            'Langkah 4: Tempoh ibu membuat kek ialah 45 minit (tiga suku jam).'
+          ],
+          m2: [
+            'Langkah 1: Pecahkan perjalanan dari 4:20 ke 5:05 melalui pukul 5:00.',
+            'Langkah 2: Dari 4:20 ke 5:00 ialah 40 minit.',
+            'Langkah 3: Dari 5:00 ke 5:05 ialah 5 minit. Jumlah = 40 + 5 = 45 minit.'
+          ]
+        },
+        en: {
+          catName: 'Duration (Borrow 1 Hour)',
+          prompt: 'Mom starts baking a cake at 4:20 p.m. and finishes at 5:05 p.m. How long does she bake?',
+          correctMsg: 'Awesome! 5:05 becomes 4 hr 65 min. 65 − 20 = 45 minutes!',
+          m1: [
+            'Step 1: Align 5 : 05 − 4 : 20 in Hour | Minute columns.',
+            'Step 2: 05 is smaller than 20. Borrow 1 hour (60 min) from 5 → Hours becomes 4, Minutes becomes 5 + 60 = 65.',
+            'Step 3: Subtract Minutes: 65 − 20 = 45 min. Subtract Hours: 4 − 4 = 0.',
+            'Step 4: Baking duration is 45 minutes (three-quarters of an hour).'
+          ],
+          m2: [
+            'Step 1: Break the path from 4:20 to 5:05 at 5:00 p.m.',
+            'Step 2: From 4:20 to 5:00 is 40 minutes.',
+            'Step 3: From 5:00 to 5:05 is 5 minutes. Total = 40 + 5 = 45 minutes.'
+          ]
+        },
+        ansBM: '45 minit', ansEN: '45 minutes',
+        distractorsBM: ['15 minit', '35 minit', '1 jam 15 minit'],
+        distractorsEN: ['15 minutes', '35 minutes', '1 hour 15 minutes'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Tempoh Masa' : 'Find Duration', lang === 'bm' ? 'Waktu Mula' : 'Start Time', lang === 'bm' ? '4:20 petang' : '4:20 p.m.', lang === 'bm' ? 'Waktu Tamat' : 'End Time', lang === 'bm' ? '5:05 petang' : '5:05 p.m.', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('sub', 5, 5, 4, 20, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('4:20', '+40 min', '5:00', '+5 min', '5:05', false, lang)
+      },
+      {
+        id: 'prob8', cat: 'prob', challengePriority: false,
+        scratchTemplate: { op: 'sub', topH: 10, topM: 30, botH: 8, botM: 0 },
+        bm: {
+          catName: 'Cari Tempoh Masa',
+          prompt: 'Lawatan ke muzium bermula pada pukul 8:00 pagi dan tamat pada pukul 10:30 pagi. Berapa lamakah lawatan itu?',
+          correctMsg: 'Betul! 10:30 − 8:00 = 2 jam 30 minit.',
+          m1: [
+            'Langkah 1: Susun Waktu Tamat (10 : 30) − Waktu Mula (8 : 00).',
+            'Langkah 2: Tolak lajur Minit: 30 − 00 = 30 minit.',
+            'Langkah 3: Tolak lajur Jam: 10 − 8 = 2 jam.',
+            'Langkah 4: Tempoh lawatan ialah 2 jam 30 minit.'
+          ],
+          m2: [
+            'Langkah 1: Mula dari pukul 8:00 pagi.',
+            'Langkah 2: Lompat +2 jam ke pukul 10:00 pagi.',
+            'Langkah 3: Lompat +30 minit ke 10:30 pagi → jumlah 2 jam 30 minit.'
+          ]
+        },
+        en: {
+          catName: 'Find Duration',
+          prompt: 'A museum trip starts at 8:00 a.m. and ends at 10:30 a.m. How long is the trip?',
+          correctMsg: 'Correct! 10:30 − 8:00 = 2 hours 30 minutes.',
+          m1: [
+            'Step 1: Align End Time (10 : 30) − Start Time (8 : 00).',
+            'Step 2: Subtract Minutes: 30 − 00 = 30 minutes.',
+            'Step 3: Subtract Hours: 10 − 8 = 2 hours.',
+            'Step 4: The trip duration is 2 hours 30 minutes.'
+          ],
+          m2: [
+            'Step 1: Start at 8:00 a.m.',
+            'Step 2: Jump +2 hours to 10:00 a.m.',
+            'Step 3: Jump +30 minutes to 10:30 a.m. → total 2 hours 30 minutes.'
+          ]
+        },
+        ansBM: '2 jam 30 minit', ansEN: '2 hours 30 minutes',
+        distractorsBM: ['1 jam 30 minit', '2 jam', '3 jam 30 minit'],
+        distractorsEN: ['1 hour 30 minutes', '2 hours', '3 hours 30 minutes'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Tempoh Masa' : 'Find Duration', lang === 'bm' ? 'Waktu Mula' : 'Start Time', lang === 'bm' ? '8:00 pagi' : '8:00 a.m.', lang === 'bm' ? 'Waktu Tamat' : 'End Time', lang === 'bm' ? '10:30 pagi' : '10:30 a.m.', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('sub', 10, 30, 8, 0, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('8:00', '+2 jam', '10:00', '+30 min', '10:30', false, lang)
+      },
+      {
+        id: 'prob9', cat: 'prob', challengePriority: true,
+        scratchTemplate: { op: 'sub', topH: 11, topM: 30, botH: 0, botM: 45 },
+        bm: {
+          catName: 'Waktu Mula (Undur Masa)',
+          prompt: 'Latihan bola jaring tamat pada pukul 11:30 pagi selepas berlangsung selama 45 minit. Pukul berapakah latihan itu bermula?',
+          correctMsg: 'Cemerlang! 11:30 − 45 minit = 10:45 pagi.',
+          m1: [
+            'Langkah 1: Untuk mencari Waktu Mula, tolak Tempoh daripada Waktu Tamat: 11 : 30 − 0 : 45.',
+            'Langkah 2: 30 tidak cukup tolak 45. Pinjam 1 jam (60 minit) daripada 11 → jam menjadi 10, minit menjadi 30 + 60 = 90.',
+            'Langkah 3: Tolak minit: 90 − 45 = 45 minit. Jam kekal 10.',
+            'Langkah 4: Latihan bermula pada pukul 10:45 pagi.'
+          ],
+          m2: [
+            'Langkah 1: Undur ke belakang dari pukul 11:30 pagi sebanyak 45 minit (pecah 30 + 15).',
+            'Langkah 2: Undur −30 minit → pukul 11:00 pagi.',
+            'Langkah 3: Undur −15 minit lagi → pukul 10:45 pagi!'
+          ]
+        },
+        en: {
+          catName: 'Find Start Time (Backward)',
+          prompt: 'Netball practice ends at 11:30 a.m. after lasting 45 minutes. What time did practice start?',
+          correctMsg: 'Excellent! 11:30 − 45 minutes = 10:45 a.m.',
+          m1: [
+            'Step 1: To find Start Time, subtract Duration from End Time: 11 : 30 − 0 : 45.',
+            'Step 2: 30 cannot subtract 45. Borrow 1 hour (60 min) from 11 → Hours becomes 10, Minutes becomes 30 + 60 = 90.',
+            'Step 3: Subtract Minutes: 90 − 45 = 45 min. Hours stays 10.',
+            'Step 4: Practice started at 10:45 a.m.'
+          ],
+          m2: [
+            'Step 1: Jump backward from 11:30 a.m. by 45 minutes (split into 30 + 15).',
+            'Step 2: Jump −30 min → 11:00 a.m.',
+            'Step 3: Jump −15 min more → 10:45 a.m.!'
+          ]
+        },
+        ansBM: '10:45 pagi', ansEN: '10:45 a.m.',
+        distractorsBM: ['11:15 pagi', '10:15 pagi', '10:35 pagi'],
+        distractorsEN: ['11:15 a.m.', '10:15 a.m.', '10:35 a.m.'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Waktu Mula' : 'Find Start Time', lang === 'bm' ? 'Waktu Tamat' : 'End Time', lang === 'bm' ? '11:30 pagi' : '11:30 a.m.', lang === 'bm' ? 'Tempoh Masa' : 'Duration', lang === 'bm' ? '45 minit' : '45 minutes', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('sub', 11, 30, 0, 45, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('11:30', '−30 min', '11:00', '−15 min', '10:45', true, lang)
+      },
+      {
+        id: 'prob10', cat: 'prob', challengePriority: false,
+        scratchTemplate: { op: 'sub', topH: 5, topM: 50, botH: 1, botM: 25 },
+        bm: {
+          catName: 'Cari Waktu Mula',
+          prompt: 'Kelas piano tamat pada pukul 5:50 petang. Jika kelas itu berlangsung selama 1 jam 25 minit, pukul berapakah kelas bermula?',
+          correctMsg: 'Betul! 5:50 − 1 jam 25 minit = 4:25 petang.',
+          m1: [
+            'Langkah 1: Tolak Tempoh daripada Waktu Tamat: 5 : 50 − 1 : 25.',
+            'Langkah 2: Tolak lajur Minit: 50 − 25 = 25 minit.',
+            'Langkah 3: Tolak lajur Jam: 5 − 1 = 4 jam.',
+            'Langkah 4: Kelas piano bermula pada pukul 4:25 petang.'
+          ],
+          m2: [
+            'Langkah 1: Undur dari pukul 5:50 petang.',
+            'Langkah 2: Undur −1 jam → pukul 4:50 petang.',
+            'Langkah 3: Undur −25 minit → pukul 4:25 petang.'
+          ]
+        },
+        en: {
+          catName: 'Find Start Time',
+          prompt: 'Piano class ends at 5:50 p.m. If the class lasted 1 hour 25 minutes, what time did it start?',
+          correctMsg: 'Correct! 5:50 − 1 hour 25 minutes = 4:25 p.m.',
+          m1: [
+            'Step 1: Subtract Duration from End Time: 5 : 50 − 1 : 25.',
+            'Step 2: Subtract Minutes: 50 − 25 = 25 minutes.',
+            'Step 3: Subtract Hours: 5 − 1 = 4 hours.',
+            'Step 4: Piano class started at 4:25 p.m.'
+          ],
+          m2: [
+            'Step 1: Go backward from 5:50 p.m.',
+            'Step 2: Jump −1 hour → 4:50 p.m.',
+            'Step 3: Jump −25 minutes → 4:25 p.m.'
+          ]
+        },
+        ansBM: '4:25 petang', ansEN: '4:25 p.m.',
+        distractorsBM: ['4:35 petang', '3:25 petang', '4:15 petang'],
+        distractorsEN: ['4:35 p.m.', '3:25 p.m.', '4:15 p.m.'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Waktu Mula' : 'Find Start Time', lang === 'bm' ? 'Waktu Tamat' : 'End Time', lang === 'bm' ? '5:50 petang' : '5:50 p.m.', lang === 'bm' ? 'Tempoh Masa' : 'Duration', lang === 'bm' ? '1 jam 25 minit' : '1 hr 25 min', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('sub', 5, 50, 1, 25, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('5:50', '−1 jam', '4:50', '−25 min', '4:25', true, lang)
+      },
+      {
+        id: 'prob11', cat: 'prob', challengePriority: true,
+        scratchTemplate: { op: 'sub', topH: 9, topM: 15, botH: 0, botM: 30 },
+        bm: {
+          catName: 'Waktu Mula (Pinjam 1 Jam)',
+          prompt: 'Farah masuk tidur pada pukul 9:15 malam selepas menonton kartun selama 30 minit. Pukul berapakah dia mula menonton?',
+          correctMsg: 'Tepat! 9:15 → 8 jam 75 minit. 75 − 30 = 45 → 8:45 malam.',
+          m1: [
+            'Langkah 1: Susun 9 : 15 − 0 : 30 dalam bentuk lazim Jam | Minit.',
+            'Langkah 2: 15 tidak cukup tolak 30. Pinjam 1 jam (60 minit) daripada 9 → jam tinggal 8, minit menjadi 15 + 60 = 75.',
+            'Langkah 3: Tolak minit: 75 − 30 = 45 minit. Jam kekal 8.',
+            'Langkah 4: Farah mula menonton pada pukul 8:45 malam.'
+          ],
+          m2: [
+            'Langkah 1: Undur 30 minit dari pukul 9:15 malam (pecah 15 + 15).',
+            'Langkah 2: Undur −15 minit ke pukul 9:00 malam.',
+            'Langkah 3: Undur −15 minit lagi ke pukul 8:45 malam!'
+          ]
+        },
+        en: {
+          catName: 'Start Time (Borrow 1 Hour)',
+          prompt: 'Farah goes to bed at 9:15 p.m. after watching cartoons for 30 minutes. What time did she start watching?',
+          correctMsg: 'Spot on! 9:15 → 8 hr 75 min. 75 − 30 = 45 → 8:45 p.m.',
+          m1: [
+            'Step 1: Align 9 : 15 − 0 : 30 in Hour | Minute columns.',
+            'Step 2: 15 cannot subtract 30. Borrow 1 hour (60 min) from 9 → Hours becomes 8, Minutes becomes 15 + 60 = 75.',
+            'Step 3: Subtract Minutes: 75 − 30 = 45 min. Hours stays 8.',
+            'Step 4: Farah started watching at 8:45 p.m.'
+          ],
+          m2: [
+            'Step 1: Jump back 30 minutes from 9:15 p.m. (split into 15 + 15).',
+            'Step 2: Jump −15 min to 9:00 p.m.',
+            'Step 3: Jump −15 min more to 8:45 p.m.!'
+          ]
+        },
+        ansBM: '8:45 malam', ansEN: '8:45 p.m.',
+        distractorsBM: ['8:35 malam', '8:55 malam', '9:45 malam'],
+        distractorsEN: ['8:35 p.m.', '8:55 p.m.', '9:45 p.m.'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Waktu Mula' : 'Find Start Time', lang === 'bm' ? 'Waktu Tamat' : 'End Time', lang === 'bm' ? '9:15 malam' : '9:15 p.m.', lang === 'bm' ? 'Tempoh Masa' : 'Duration', lang === 'bm' ? '30 minit' : '30 minutes', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('sub', 9, 15, 0, 30, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('9:15', '−15 min', '9:00', '−15 min', '8:45', true, lang)
+      },
+      {
+        id: 'prob12', cat: 'prob', challengePriority: true,
+        scratchTemplate: { op: 'sub', topH: 12, topM: 0, botH: 1, botM: 15 },
+        bm: {
+          catName: 'Waktu Mula (Pinjam dari 12:00)',
+          prompt: 'Lina selesai menolong ibunya memasak tepat pukul 12:00 tengah hari selepas 1 jam 15 minit. Pukul berapakah dia mula menolong?',
+          correctMsg: 'Hebat! 12:00 → 11 jam 60 minit. Tolak 1 jam 15 minit = 10:45 pagi.',
+          m1: [
+            'Langkah 1: Susun 12 : 00 − 1 : 15 dalam lajur Jam | Minit.',
+            'Langkah 2: 00 tidak boleh tolak 15. Pinjam 1 jam (60 minit) daripada 12 → jam menjadi 11, minit menjadi 60.',
+            'Langkah 3: Tolak minit: 60 − 15 = 45 minit. Tolak jam: 11 − 1 = 10 jam.',
+            'Langkah 4: Jadi, Lina mula menolong pada pukul 10:45 pagi.'
+          ],
+          m2: [
+            'Langkah 1: Undur ke belakang dari pukul 12:00 tengah hari.',
+            'Langkah 2: Undur −1 jam → pukul 11:00 pagi.',
+            'Langkah 3: Undur −15 minit lagi → pukul 10:45 pagi.'
+          ]
+        },
+        en: {
+          catName: 'Start Time (Borrow from 12:00)',
+          prompt: 'Lina finishes helping her mother cook at 12:00 noon after 1 hour 15 minutes. What time did she start helping?',
+          correctMsg: 'Awesome! 12:00 → 11 hr 60 min. Minus 1 hr 15 min = 10:45 a.m.',
+          m1: [
+            'Step 1: Align 12 : 00 − 1 : 15 in Hour | Minute columns.',
+            'Step 2: 00 cannot subtract 15. Borrow 1 hour (60 min) from 12 → Hours becomes 11, Minutes becomes 60.',
+            'Step 3: Subtract Minutes: 60 − 15 = 45 min. Subtract Hours: 11 − 1 = 10 hours.',
+            'Step 4: So Lina started helping at 10:45 a.m.'
+          ],
+          m2: [
+            'Step 1: Count backward from 12:00 noon.',
+            'Step 2: Jump −1 hour → 11:00 a.m.',
+            'Step 3: Jump −15 minutes more → 10:45 a.m.'
+          ]
+        },
+        ansBM: '10:45 pagi', ansEN: '10:45 a.m.',
+        distractorsBM: ['11:45 pagi', '10:15 pagi', '11:15 pagi'],
+        distractorsEN: ['11:45 a.m.', '10:15 a.m.', '11:15 a.m.'],
+        renderQ: (lang) => renderScenarioBannerSVG(lang === 'bm' ? 'Cari Waktu Mula' : 'Find Start Time', lang === 'bm' ? 'Waktu Tamat' : 'End Time', lang === 'bm' ? '12:00 t/hari' : '12:00 noon', lang === 'bm' ? 'Tempoh Masa' : 'Duration', lang === 'bm' ? '1 jam 15 minit' : '1 hr 15 min', lang),
+        renderStepM1: (step, lang) => renderVerticalTimeSVG('sub', 12, 0, 1, 15, lang, step),
+        renderStepM2: (step, lang) => renderTimelineJumpSVG('12:00', '−1 jam', '11:00', '−15 min', '10:45', true, lang)
+      }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES SHUFFLE & ANTI-REPEAT ANSWER BALANCER (max 2 consecutive)
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildUniqueOptions(card) {
+      const correctBM = card.ansBM || card.ans;
+      const correctEN = card.ansEN || card.ans;
+      const distBM = card.distractorsBM || card.distractors;
+      const distEN = card.distractorsEN || card.distractors;
+
+      const seenBM = new Set([correctBM]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+
+      for (let i = 0; i < distBM.length; i++) {
+        if (!seenBM.has(distBM[i]) && pool.length < 4) {
+          seenBM.add(distBM[i]);
+          pool.push({ bm: distBM[i], en: distEN[i] || distBM[i], isCorrect: false });
+        }
+      }
+
+      const shuffled = fisherYatesShuffle(pool);
+
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currPos = shuffled.findIndex(o => o.isCorrect);
+        if (currPos === forbiddenIdx) {
+          const swapIdx = (currPos + 1) % 4;
+          [shuffled[currPos], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currPos]];
+        }
+      }
+
+      const finalCorrectIdx = shuffled.findIndex(o => o.isCorrect);
+      prevCorrectPositions.push(finalCorrectIdx);
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ INITIALIZATION & RENDERING
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+
+      score = 0;
+      currentIdx = 0;
+      answersHistory = [];
+      prevCorrectPositions = [];
+      sessionStartTime = Date.now();
+
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority));
+        orderedPool = [...hardCards, ...normCards].slice(0, 20);
+        orderedPool = fisherYatesShuffle(orderedPool);
+      } else {
+        orderedPool = fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      }
+
+      sessionDeck = orderedPool.map(card => ({
+        ...card,
+        options: buildUniqueOptions(card)
+      }));
+
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.remove('hidden');
+      if (resSec) resSec.classList.add('hidden');
+
+      updateStaticUIText();
+      renderProgressStrip();
+      renderQuestion();
+    }
+
+    function switchMode(mode) {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      if (currentMode === mode) return;
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('ds_lang', lang);
+      updateStaticUIText();
+
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec && !quizSec.classList.contains('hidden')) {
+        renderQuestion(true);
+      } else {
+        renderResultScreen();
+      }
+      const notesEl = document.getElementById('notesModal');
+      if (notesEl && !notesEl.classList.contains('hidden')) {
+        renderNotesContent();
+      }
+      const corrEl = document.getElementById('correctionModal');
+      if (corrEl && !corrEl.classList.contains('hidden')) {
+        renderModalStep(true);
+      }
+      if (scratchOpen) {
+        drawScratchTemplateLayer();
+      }
+    }
+
+    function setText(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      const btnBM = document.getElementById('btnLangBM');
+      const btnEN = document.getElementById('btnLangEN');
+      if (btnBM) {
+        btnBM.className = isBM
+          ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+      }
+      if (btnEN) {
+        btnEN.className = !isBM
+          ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-emerald-800 hover:bg-emerald-200';
+      }
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 2: Masa dan Waktu' : 'Year 2 Maths Quiz: Time');
+      setText('hdrSub', isBM
+        ? 'KSSR Semakan Tahun 2 • Muka Jam, Perkaitan Masa & Masalah Harian'
+        : 'KSSR Revised Year 2 • Clock Face, Time Relations & Daily Problems');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 2 • BAB 7 (KSSR SEMAKAN)' : 'YEAR 2 MATHEMATICS • CHAPTER 7 (KSSR REVISED)');
+      setText('heroHeading', isBM ? 'Jom Belajar Masa dan Waktu!' : "Let's Learn Time!");
+      setText('heroDesc', isBM
+        ? 'Baca muka jam analog mengikut senggatan 5 minit, kuasai perkaitan hari, jam, minit dan saat, serta guna Kertas Conteng bentuk lazim Jam | Minit!'
+        : 'Read analog clocks by 5-minute intervals, master day, hour, minute & second relations, and use the Hour | Minute vertical Scratchpad!');
+
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const btnNotes = document.getElementById('btnNotes');
+      const timerBadge = document.getElementById('challengeTimerBadge');
+      const btnP = document.getElementById('btnModePractice');
+      const btnC = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-600 text-white';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        if (btnNotes) {
+          btnNotes.disabled = false;
+          btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm';
+          btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes';
+        }
+        if (timerBadge) timerBadge.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-emerald-900 hover:bg-emerald-50';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (btnNotes) {
+          btnNotes.disabled = true;
+          btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed';
+          btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked';
+        }
+        if (timerBadge) timerBadge.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM
+        ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}`
+        : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+
+      setText('scratchTitle', isBM
+        ? '✏️ Kertas Conteng (Bentuk Lazim Jam | Minit)'
+        : '✏️ Scratchpad (Hour | Minute Vertical Columns)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen
+        ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad')
+        : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        let cls = 'h-2.5 rounded-full transition-all ';
+        if (ansObj) {
+          cls += ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500';
+        } else if (i === currentIdx) {
+          cls += 'bg-amber-400 ring-2 ring-amber-500';
+        } else {
+          cls += 'bg-emerald-100';
+        }
+        dot.className = cls;
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      clearChallengeTimer();
+      const card = sessionDeck[currentIdx];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText();
+      renderProgressStrip();
+
+      setText('qCategoryBadge', content.catName);
+      setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const visBox = document.getElementById('visualContainer');
+      if (visBox) {
+        if (currentMode === 'practice' || card.cat === 'clock') {
+          visBox.innerHTML = card.renderQ(currentLang);
+        } else {
+          visBox.innerHTML = `
+            <div class="py-4 px-5 text-center space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+                🔥 ${isBM ? 'Mod Cabaran: Tanpa Rajah Bantuan' : 'Challenge Mode: No Visual Aid'}
+              </span>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600">
+                ${isBM ? 'Gunakan kertas conteng petak kosong jika perlu.' : 'Use the blank grid scratchpad if needed.'}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">
+            ${letters[idx]}
+          </span>
+          <span>${isBM ? opt.bm : opt.en}</span>
+        `;
+
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!existingAns) {
+          fb.classList.add('hidden');
+          questionStartTime = Date.now();
+          if (currentMode === 'challenge') startChallengeTimer();
+        } else if (preserveAnsweredState) {
+          showFeedbackBanner(existingAns.isCorrect);
+        }
+      }
+
+      if (scratchOpen) {
+        setupTwoLayerScratchpad(true);
+      }
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer();
+      challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge');
+      const txt = document.getElementById('timerText');
+      if (badge) badge.classList.remove('timer-danger');
+      if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && badge) {
+          badge.classList.add('timer-danger');
+        }
+        if (challengeSecondsLeft <= 0) {
+          clearChallengeTimer();
+          handleAnswer(-1);
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      clearChallengeTimer();
+
+      const card = sessionDeck[currentIdx];
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timeTaken });
+
+      const btns = document.querySelectorAll('#optionsGrid .option-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+
+      updateStaticUIText();
+      renderProgressStrip();
+
+      if (currentMode === 'practice') {
+        showFeedbackBanner(isCorrect);
+        if (!isCorrect) {
+          openCorrectionModal(currentIdx);
+        }
+      } else {
+        showFeedbackBanner(isCorrect);
+      }
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[currentIdx];
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner');
+      const fbText = document.getElementById('feedbackText');
+      const btnSteps = document.getElementById('btnOpenSteps');
+      const btnNext = document.getElementById('btnNextQ');
+      if (!fb || !fbText || !btnSteps || !btnNext) return;
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbText.textContent = `✅ ${content.correctMsg}`;
+        btnSteps.classList.add('hidden');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? (card.ansBM || card.ans) : (card.ansEN || card.ans);
+        fbText.textContent = isBM
+          ? `❌ Jawapan tepat ialah ${ansStr}.`
+          : `❌ The correct answer is ${ansStr}.`;
+
+        if (currentMode === 'practice') {
+          btnSteps.classList.remove('hidden');
+          btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution';
+        } else {
+          btnSteps.classList.add('hidden');
+        }
+      }
+
+      btnNext.textContent = currentIdx === 19
+        ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆')
+        : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      if (currentIdx < 19) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishSession();
+      }
+    }
+
+    // =========================================================================
+    // 6. FINAL SUMMARY & LOCALSTORAGE TELEMETRY (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: 'masa-tahun-2',
+          grade_level: 'Tahun 2',
+          mode: currentMode,
+          score: score,
+          total: 20,
+          duration_seconds: totalSeconds,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {
+        console.warn('Could not save ds_attempts:', e);
+      }
+
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.add('hidden');
+      if (resSec) resSec.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(totalSeconds = 120) {
+      const isBM = currentLang === 'bm';
+      const avgSec = totalSeconds / 20;
+      const isHigh = score >= 16;
+
+      setText('trophyEmoji', currentMode === 'challenge'
+        ? (isHigh ? '🏆' : '🎖️')
+        : (isHigh ? '🌟' : '👏'));
+
+      const speedBadge = document.getElementById('speedBadge');
+      if (speedBadge) {
+        if (currentMode === 'challenge' && isHigh && avgSec < 15) {
+          speedBadge.classList.remove('hidden');
+          speedBadge.textContent = isBM
+            ? '⚡ Lencana Bonus Laju (< 15s / soalan)'
+            : '⚡ Speed Bonus Badge (< 15s / question)';
+        } else {
+          speedBadge.classList.add('hidden');
+        }
+      }
+
+      setText('resTitle', isBM
+        ? (isHigh ? 'Cemerlang! Anda Pakar Masa Tahun 2!' : 'Tahniah! Sesi Latihan Selesai!')
+        : (isHigh ? 'Excellent! Year 2 Time Master!' : 'Well Done! Practice Session Complete!'));
+
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM
+        ? `Anda menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.`
+        : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect);
+      const revBox = document.getElementById('reviewMistakesBox');
+      const revList = document.getElementById('reviewMistakesList');
+
+      if (revBox && revList) {
+        if (currentMode === 'challenge' && mistakes.length > 0) {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM
+            ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)`
+            : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`);
+          revList.innerHTML = '';
+          mistakes.forEach(m => {
+            const c = sessionDeck[m.qIndex];
+            const txt = isBM ? c.bm.prompt : c.en.prompt;
+            const ans = isBM ? (c.ansBM || c.ans) : (c.ansEN || c.ans);
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            itemBtn.innerHTML = `
+              <span class="truncate">Soalan ${m.qIndex + 1}: ${txt}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold shrink-0">${ans} →</span>
+            `;
+            itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+            revList.appendChild(itemBtn);
+          });
+        } else {
+          revBox.classList.add('hidden');
+        }
+      }
+
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share to WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnBackDashEnd', isBM ? '🏫 Kembali ke Lobi Sekolah' : '🏫 Back to School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 2 (Masa dan Waktu) di DigiSchool.my dengan skor ${score}/20!`
+        : `Mom/Dad, I just completed Year 2 Maths Quiz (Time) on DigiSchool.my with a score of ${score}/20!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. ZERO-TO-MASTERY 2-METHOD CORRECTION MODAL ENGINE
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalCardObj = sessionDeck[qIdx];
+      if (!modalCardObj) return;
+      modalMethod = 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+
+      const modal = document.getElementById('correctionModal');
+      if (modal) modal.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const modal = document.getElementById('correctionModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function selectModalMethod(m) {
+      clearAllModalTimers();
+      modalMethod = m;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayAllSteps() {
+      clearAllModalTimers();
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayCurrentStep() {
+      clearAllModalTimers();
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused
+        ? (isBM ? '▶ Sambung' : '▶ Resume')
+        : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      const out = document.getElementById('typewriterOutput');
+      if (out) out.textContent = currentFullStepText;
+      scheduleAutoNextStep();
+    }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? modalCardObj.bm : modalCardObj.en;
+      const stepsArr = modalMethod === 1 ? content.m1 : content.m2;
+
+      if (modalStepIdx >= stepsArr.length) modalStepIdx = stepsArr.length - 1;
+
+      setText('modalErrBadge', isBM
+        ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah'
+        : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused
+        ? (isBM ? '▶ Sambung' : '▶ Resume')
+        : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Teruskan →' : 'Got It, Continue →');
+
+      const t1 = document.getElementById('tabMethod1');
+      const t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        t1.textContent = isBM
+          ? '🎨 Kaedah 1: Muka Jam / Bentuk Lazim Jam | Minit'
+          : '🎨 Method 1: Clock Face / Hour | Minute Columns';
+        t2.textContent = isBM
+          ? '⚡ Kaedah 2: Sifir 5 / Garis Masa Lompatan'
+          : '⚡ Method 2: 5× Table / Timeline Jump';
+
+        if (modalMethod === 1) {
+          t1.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition';
+          t2.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+        } else {
+          t1.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-emerald-50 transition';
+          t2.className = 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm text-left transition';
+        }
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${
+            idx === modalStepIdx
+              ? 'active'
+              : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
+          }`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.onclick = () => {
+            clearAllModalTimers();
+            modalStepIdx = idx;
+            isTypewriterPaused = false;
+            renderModalStep(false);
+          };
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stage = document.getElementById('modalSvgStage');
+      if (stage) {
+        stage.innerHTML = modalMethod === 1
+          ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang)
+          : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      }
+
+      setText('activeStepTitle', isBM
+        ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}`
+        : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+
+      currentFullStepText = stepsArr[modalStepIdx];
+      const out = document.getElementById('typewriterOutput');
+      if (!out) return;
+
+      if (instantText) {
+        out.textContent = currentFullStepText;
+        return;
+      }
+
+      currentTypedCharIdx = 0;
+      out.innerHTML = `<span class="cursor-blink"></span>`;
+
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          const slice = currentFullStepText.slice(0, currentTypedCharIdx);
+          out.innerHTML = `${slice}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.textContent = currentFullStepText;
+          scheduleAutoNextStep();
+        }
+      }, 26);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? modalCardObj.bm : modalCardObj.en;
+      const stepsArr = modalMethod === 1 ? content.m1 : content.m2;
+      if (modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2800);
+      }
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER RESPONSIVE SCRATCHPAD ENGINE (JAM | MINIT + CLOCK + CONVERT)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const drawer = document.getElementById('scratchpadDrawer');
+      if (!drawer) return;
+      if (scratchOpen) {
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => setupTwoLayerScratchpad(true));
+      } else {
+        drawer.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+
+    function setPenColor(color, eraser = false) {
+      penColor = color;
+      isEraser = eraser;
+
+      const btnRed = document.getElementById('btnPenRed');
+      const btnBlue = document.getElementById('btnPenBlue');
+      const btnBlack = document.getElementById('btnPenBlack');
+      const btnEr = document.getElementById('btnEraser');
+
+      [btnRed, btnBlue, btnBlack].forEach(b => {
+        if (b) b.classList.remove('ring-2', 'ring-offset-1', 'ring-red-600', 'ring-blue-600', 'ring-slate-900', 'scale-110');
+      });
+      if (btnEr) btnEr.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+
+      if (eraser && btnEr) {
+        btnEr.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      } else if (color === '#dc2626' && btnRed) {
+        btnRed.classList.add('ring-2', 'ring-offset-1', 'ring-red-600', 'scale-110');
+      } else if (color === '#2563eb' && btnBlue) {
+        btnBlue.classList.add('ring-2', 'ring-offset-1', 'ring-blue-600', 'scale-110');
+      } else if (btnBlack) {
+        btnBlack.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+      }
+    }
+
+    function clearScratchpad() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.save();
+      dCtx.setTransform(1, 0, 0, 1, 0, 0);
+      dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      dCtx.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const stage = document.getElementById('scratchStage');
+      const tplCanvas = document.getElementById('templateCanvas');
+      const drawCanvas = document.getElementById('drawCanvas');
+      const drawer = document.getElementById('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+
+      const card = sessionDeck[currentIdx];
+      const tpl = card ? card.scratchTemplate : null;
+      const isPractice = currentMode === 'practice' && tpl;
+
+      let stageHeight = 300;
+      if (isPractice && (tpl.op === 'add' || tpl.op === 'sub')) stageHeight = 320;
+      else if (isPractice && tpl.op === 'clock') stageHeight = 290;
+      else if (isPractice && tpl.op === 'convert') stageHeight = 295;
+      stage.style.height = `${stageHeight}px`;
+
+      const rect = stage.getBoundingClientRect();
+      const cssW = Math.max(300, Math.floor(rect.width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr;
+      tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr;
+      drawCanvas.height = cssH * dpr;
+
+      const tCtx = tplCanvas.getContext('2d');
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (savedInk) {
+        dCtx.drawImage(savedInk, 0, 0, cssW, cssH);
+      }
+
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const {
+        fill = '#ffffff',
+        stroke = '#64748b',
+        lineWidth = 1.8,
+        dashed = false,
+        text = '',
+        textColor = '#0f172a',
+        font = '800 22px "Quicksand", sans-serif'
+      } = options;
+
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, w, h, 8);
+      } else {
+        ctx.rect(x, y, w, h);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      if (text !== '') {
+        ctx.setLineDash([]);
+        ctx.fillStyle = textColor;
+        ctx.font = font;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(text), x + w / 2, y + h / 2 + 1);
+      }
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas');
+      const stage = document.getElementById('scratchStage');
+      const hintEl = document.getElementById('scratchHint');
+      if (!tplCanvas || !stage || !hintEl) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(300, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '300', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Graph grid lines
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke();
+      }
+      for (let y = 24; y < cssH; y += 24) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke();
+      }
+
+      const card = sessionDeck[currentIdx];
+      const isBM = currentLang === 'bm';
+
+      // CHALLENGE MODE: Blank grid only
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate) {
+        hintEl.textContent = isBM
+          ? 'Mod Cabaran: Petak grid kosong sahaja — lukis lajur Jam | Minit atau garis masa anda sendiri.'
+          : 'Challenge Mode: Blank grid paper only — draw your own Hour | Minute columns or timeline.';
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+
+      // -----------------------------------------------------------------------
+      // TEMPLATE 1: BENTUK LAZIM JAM | MINIT (ADD & SUB)
+      // -----------------------------------------------------------------------
+      if (tpl.op === 'add' || tpl.op === 'sub') {
+        hintEl.textContent = isBM
+          ? 'Templat Bentuk Lazim Jam | Minit: Tulis kumpul semula (+1 jam = 60 minit) atau pinjam di petak kuning atas, kira lajur Minit dari kanan!'
+          : 'Hour | Minute Vertical Template: Write carry (+1 hr = 60 min) or borrow in the top amber boxes; calculate Minute column first!';
+
+        const maxAvailW = cssW - 24;
+        const opW = Math.min(40, Math.floor(maxAvailW * 0.11));
+        const colonW = 20;
+        const gap = 8;
+        const rawColW = Math.floor((maxAvailW - opW - colonW - gap * 5) / 4);
+        const colW = Math.max(44, Math.min(58, rawColW));
+        const boxW = colW - 4;
+
+        const totalLayoutW = opW + gap + 4 * colW + 3 * gap + colonW + gap;
+        const startX = Math.max(12, Math.floor((cssW - totalLayoutW) / 2));
+
+        const tH = String(tpl.topH).padStart(2, ' ');
+        const bH = String(tpl.botH).padStart(2, ' ');
+        const tM = String(tpl.topM).padStart(2, '0');
+        const bM = String(tpl.botM).padStart(2, '0');
+
+        let curX = startX + opW + gap;
+        const cols = [];
+
+        cols.push({ x: curX, header: isBM ? 'Puluh J' : 'Hr Tens', color: '#047857', top: tH[0].trim(), bot: bH[0].trim() });
+        curX += colW + gap;
+        cols.push({ x: curX, header: isBM ? 'Sa Jam' : 'Hr Ones', color: '#047857', top: tH[1].trim(), bot: bH[1].trim() });
+        curX += colW + gap;
+
+        const colonCenterX = curX + colonW / 2;
+        curX += colonW + gap;
+
+        cols.push({ x: curX, header: isBM ? 'Puluh M' : 'Min Tens', color: '#0369a1', top: tM[0], bot: bM[0] });
+        curX += colW + gap;
+        cols.push({ x: curX, header: isBM ? 'Sa Minit' : 'Min Ones', color: '#0369a1', top: tM[1], bot: bM[1] });
+
+        const headerY = 20;
+        const row1Y = 34;   // Amber carry/borrow boxes
+        const row2Y = 82;   // Top number
+        const row3Y = 140;  // Bottom number
+        const line1Y = 198;
+        const row4Y = 206;  // Answer boxes
+        const line2Y = 264;
+
+        // Column group labels
+        ctx.save();
+        ctx.fillStyle = '#047857';
+        ctx.font = '800 10.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBM ? 'JAM' : 'HOUR', (cols[0].x + cols[1].x + colW) / 2, 11);
+        ctx.fillStyle = '#0369a1';
+        ctx.fillText(isBM ? 'MINIT' : 'MINUTE', (cols[2].x + cols[3].x + colW) / 2, 11);
+        ctx.restore();
+
+        cols.forEach(c => {
+          ctx.save();
+          ctx.fillStyle = c.color;
+          ctx.font = '800 10px "Quicksand", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(c.header, c.x + colW / 2, headerY + 4);
+          ctx.restore();
+
+          drawBoxCell(ctx, c.x + 2, row1Y, boxW, 38, { fill: '#fffbeb', stroke: '#f59e0b', lineWidth: 1.5, dashed: true });
+          drawBoxCell(ctx, c.x + 2, row2Y, boxW, 48, { fill: '#ffffff', stroke: '#475569', lineWidth: 1.8, text: c.top, textColor: '#0f172a' });
+          drawBoxCell(ctx, c.x + 2, row3Y, boxW, 48, { fill: '#ffffff', stroke: '#475569', lineWidth: 1.8, text: c.bot, textColor: '#0f172a' });
+          drawBoxCell(ctx, c.x + 2, row4Y, boxW, 50, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+        });
+
+        // Operator symbol
+        ctx.save();
+        ctx.fillStyle = tpl.op === 'add' ? '#059669' : '#dc2626';
+        ctx.font = '800 28px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tpl.op === 'add' ? '+' : '−', startX + opW / 2, row3Y + 24);
+        ctx.restore();
+
+        // Colon separators between Jam and Minit
+        ctx.save();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 24px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(':', colonCenterX, row2Y + 32);
+        ctx.fillText(':', colonCenterX, row3Y + 32);
+        ctx.fillStyle = '#059669';
+        ctx.fillText(':', colonCenterX, row4Y + 34);
+        ctx.restore();
+
+        const rightEdge = cols[3].x + colW + 4;
+        ctx.save();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(startX, line1Y); ctx.lineTo(rightEdge, line1Y); ctx.stroke();
+
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(startX, line2Y); ctx.lineTo(rightEdge, line2Y);
+        ctx.moveTo(startX, line2Y + 5); ctx.lineTo(rightEdge, line2Y + 5);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 10.5px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          isBM ? 'Petak kuning: +1 jam (60 min) / pinjam' : 'Amber boxes: +1 hr (60 min) / borrow',
+          cssW / 2,
+          cssH - 12,
+          cssW - 16
+        );
+        ctx.restore();
+        return;
+      }
+
+      // -----------------------------------------------------------------------
+      // TEMPLATE 2: ANALOG CLOCK SKIP-COUNTING & DIGITAL ANSWER BOXES
+      // -----------------------------------------------------------------------
+      if (tpl.op === 'clock') {
+        hintEl.textContent = isBM
+          ? 'Templat Senggatan 5 Minit: Kira gandaan 5 dari nombor 1 hingga 12, kemudian tulis waktu pada petak Jam : Minit di bawah.'
+          : '5-Minute Interval Template: Skip-count by 5 from 1 to 12, then write the time in the Hour : Minute boxes below.';
+
+        const gridCols = 6;
+        const cellGap = 8;
+        const cellW = Math.max(44, Math.min(72, Math.floor((cssW - 32 - (gridCols - 1) * cellGap) / gridCols)));
+        const rowW = gridCols * cellW + (gridCols - 1) * cellGap;
+        const startX = Math.floor((cssW - rowW) / 2);
+
+        for (let n = 1; n <= 12; n++) {
+          const r = Math.floor((n - 1) / 6);
+          const c = (n - 1) % 6;
+          const bx = startX + c * (cellW + cellGap);
+          const by = 22 + r * 74;
+
+          drawBoxCell(ctx, bx, by, cellW, 64, { fill: '#ffffff', stroke: '#34d399', lineWidth: 1.6 });
+          ctx.save();
+          ctx.fillStyle = '#d1fae5';
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(bx + 1, by + 1, cellW - 2, 22, [7, 7, 0, 0]);
+          else ctx.rect(bx + 1, by + 1, cellW - 2, 22);
+          ctx.fill();
+
+          ctx.fillStyle = '#065f46';
+          ctx.font = '800 11px "Quicksand", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${isBM ? 'No.' : '#'} ${n}`, bx + cellW / 2, by + 15);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 10px "Quicksand", sans-serif';
+          ctx.fillText('× 5 =', bx + cellW / 2, by + 36);
+          ctx.restore();
+        }
+
+        const ansY = 198;
+        ctx.save();
+        ctx.fillStyle = '#064e3b';
+        ctx.font = '800 14px "Quicksand", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(isBM ? 'Waktu =' : 'Time =', cssW / 2 - 48, ansY + 30);
+        ctx.restore();
+
+        drawBoxCell(ctx, cssW / 2 - 36, ansY, 54, 52, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+        ctx.save();
+        ctx.fillStyle = '#059669';
+        ctx.font = '800 28px "Quicksand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(':', cssW / 2 + 28, ansY + 35);
+        ctx.restore();
+        drawBoxCell(ctx, cssW / 2 + 38, ansY, 64, 52, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+        return;
+      }
+
+      // -----------------------------------------------------------------------
+      // TEMPLATE 3: UNIT CONVERSION WORKSPACE (HARI | JAM | MINIT | SAAT)
+      // -----------------------------------------------------------------------
+      if (tpl.op === 'convert') {
+        hintEl.textContent = isBM
+          ? 'Templat Perkaitan Masa: Isi nilai 1 unit di petak kuning, kemudian tulis pengiraan anda dalam kotak kosong.'
+          : 'Time Relation Template: Fill in the 1-unit value in the amber box, then write your working in the blank box.';
+
+        const ruleStr = tpl.unit === 'day_hr'
+          ? (isBM ? 'Tukar Unit: 1 hari = ____ jam' : 'Convert Units: 1 day = ____ hours')
+          : tpl.unit === 'hr_min'
+          ? (isBM ? 'Tukar Unit: 1 jam = ____ minit' : 'Convert Units: 1 hour = ____ minutes')
+          : (isBM ? 'Tukar Unit: 1 minit = ____ saat' : 'Convert Units: 1 minute = ____ seconds');
+
+        drawBoxCell(ctx, 20, 16, cssW - 40, 38, {
+          fill: '#fef9c3',
+          stroke: '#f59e0b',
+          lineWidth: 1.8,
+          text: ruleStr,
+          textColor: '#854d0e',
+          font: '800 13px "Quicksand", sans-serif'
+        });
+
+        drawBoxCell(ctx, 20, 68, cssW - 40, 130, {
+          fill: '#ffffff',
+          stroke: '#6ee7b7',
+          lineWidth: 1.8,
+          dashed: true
+        });
+        ctx.save();
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 11px "Quicksand", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isBM ? 'Ruang kiraan (tambah berulang / lompatan):' : 'Working area (repeated addition / jumps):', 32, 88);
+        ctx.restore();
+
+        const ansY = 216;
+        ctx.save();
+        ctx.fillStyle = '#064e3b';
+        ctx.font = '800 14px "Quicksand", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(isBM ? 'Jawapan =' : 'Answer =', cssW / 2 - 12, ansY + 28);
+        ctx.restore();
+        drawBoxCell(ctx, cssW / 2, ansY, 130, 50, { fill: '#ecfdf5', stroke: '#059669', lineWidth: 2 });
+      }
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+
+      function getCoords(e) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startPos(e) {
+        isDrawing = true;
+        const pos = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function movePos(e) {
+        if (!isDrawing) return;
+        const pos = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = penColor;
+        }
+
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function endPos() {
+        isDrawing = false;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      drawCanvas.addEventListener('mousedown', startPos);
+      drawCanvas.addEventListener('mousemove', movePos);
+      window.addEventListener('mouseup', endPos);
+
+      drawCanvas.addEventListener('touchstart', startPos, { passive: false });
+      drawCanvas.addEventListener('touchmove', movePos, { passive: false });
+      drawCanvas.addEventListener('touchend', endPos);
+
+      window.addEventListener('resize', () => {
+        if (scratchOpen) {
+          setupTwoLayerScratchpad(false);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL (3 VISUAL CARDS)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentMode === 'challenge') return;
+      renderNotesContent();
+      const modal = document.getElementById('notesModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const modal = document.getElementById('notesModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesHeaderBadge', isBM
+        ? '📖 Nota Konsep Bergambar: Masa dan Waktu'
+        : '📖 Illustrated Concept Notes: Time');
+      setText('btnCloseNotesBottom', isBM
+        ? 'Faham, Mula Latihan'
+        : 'Got It, Start Practice');
+
+      const body = document.getElementById('notesCardsBody');
+      if (!body) return;
+      body.innerHTML = `
+        <!-- CARD 1: ANALOG CLOCK & 5-MINUTE INTERVALS -->
+        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-emerald-950">
+            ${isBM ? '1. Muka Jam Analog & Mengapa 1 Senggatan = 5 Minit' : '1. Analog Clock Face & Why 1 Interval = 5 Minutes'}
+          </h3>
+          <svg viewBox="0 0 440 286" class="w-full max-w-lg mx-auto">
+            <!-- Full Clock Preview -->
+            <circle cx="95" cy="80" r="62" fill="#ffffff" stroke="#059669" stroke-width="3" />
+            <!-- Highlighted 12 to 1 wedge (1 big interval = 5 min) -->
+            <path d="M 95 80 L 95 22 A 58 58 0 0 1 124 29.8 Z" fill="#fef08a" fill-opacity="0.85" />
+            <text x="95" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">12</text>
+            <text x="122" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">1</text>
+            <text x="142" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3</text>
+            <text x="95" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">6</text>
+            <text x="48" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">9</text>
+            <line x1="95" y1="80" x2="95" y2="38" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="95" y1="80" x2="128" y2="80" stroke="#dc2626" stroke-width="5" stroke-linecap="round" />
+            <circle cx="95" cy="80" r="4.5" fill="#0f172a" />
+
+            <rect x="180" y="14" width="248" height="36" rx="10" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5" />
+            <text x="304" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">
+              ${isBM ? 'Jarum Pendek (Merah) = Jam' : 'Short Hand (Red) = Hour'}
+            </text>
+
+            <rect x="180" y="58" width="248" height="36" rx="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5" />
+            <text x="304" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">
+              ${isBM ? 'Jarum Panjang (Biru) = Minit (× 5)' : 'Long Hand (Blue) = Minutes (× 5)'}
+            </text>
+
+            <rect x="180" y="102" width="248" height="44" rx="10" fill="#fef9c3" stroke="#facc15" stroke-width="1.5" />
+            <text x="304" y="121" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">
+              ${isBM ? 'No. 3 = 15 min (Suku) • No. 6 = 30 min (Setengah)' : '#3 = 15 min (Quarter) • #6 = 30 min (Half)'}
+            </text>
+            <text x="304" y="137" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">
+              ${isBM ? 'No. 9 = 45 min (Tiga Suku)' : '#9 = 45 min (Three-Quarter)'}
+            </text>
+
+            <!-- Zoomed-in 5 Small Ticks = 1 Big Interval Panel -->
+            <rect x="12" y="160" width="416" height="118" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="1.8" />
+            <text x="220" y="178" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">
+              ${isBM ? '🔍 Zum Muka Jam: 1 Senggatan Besar = 5 Senggatan Kecil = 5 Minit' : '🔍 Clock Zoom: 1 Big Interval = 5 Small Ticks = 5 Minutes'}
+            </text>
+
+            <!-- Summary pills above each big interval -->
+            <rect x="64" y="186" width="128" height="19" rx="9.5" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.3" />
+            <text x="128" y="199" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e">
+              ${isBM ? '5 × 1 minit = 5 minit' : '5 × 1 min = 5 minutes'}
+            </text>
+            <rect x="248" y="186" width="128" height="19" rx="9.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" />
+            <text x="312" y="199" text-anchor="middle" font-size="9.5" font-weight="800" fill="#075985">
+              ${isBM ? '+5 minit → 10 minit' : '+5 min → 10 minutes'}
+            </text>
+
+            <!-- Magnified clock rim line from 12 (x=36) to 1 (x=220) to 2 (x=404) -->
+            <line x1="36" y1="234" x2="404" y2="234" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- 5 small hops from 12 to 1 -->
+            <path d="M 36 232 Q 54.4 214 72.8 232" fill="none" stroke="#d97706" stroke-width="1.6" />
+            <path d="M 72.8 232 Q 91.2 214 109.6 232" fill="none" stroke="#d97706" stroke-width="1.6" />
+            <path d="M 109.6 232 Q 128 214 146.4 232" fill="none" stroke="#d97706" stroke-width="1.6" />
+            <path d="M 146.4 232 Q 164.8 214 183.2 232" fill="none" stroke="#d97706" stroke-width="1.6" />
+            <path d="M 183.2 232 Q 201.6 214 220 232" fill="none" stroke="#d97706" stroke-width="1.6" />
+            <text x="54.4" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">+1</text>
+            <text x="91.2" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">+1</text>
+            <text x="128" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">+1</text>
+            <text x="164.8" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">+1</text>
+            <text x="201.6" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">+1</text>
+
+            <!-- 5 small hops from 1 to 2 -->
+            <path d="M 220 232 Q 238.4 214 256.8 232" fill="none" stroke="#0284c7" stroke-width="1.6" />
+            <path d="M 256.8 232 Q 275.2 214 293.6 232" fill="none" stroke="#0284c7" stroke-width="1.6" />
+            <path d="M 293.6 232 Q 312 214 330.4 232" fill="none" stroke="#0284c7" stroke-width="1.6" />
+            <path d="M 330.4 232 Q 348.8 214 367.2 232" fill="none" stroke="#0284c7" stroke-width="1.6" />
+            <path d="M 367.2 232 Q 385.6 214 404 232" fill="none" stroke="#0284c7" stroke-width="1.6" />
+            <text x="238.4" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#0369a1">+1</text>
+            <text x="275.2" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#0369a1">+1</text>
+            <text x="312" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#0369a1">+1</text>
+            <text x="348.8" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#0369a1">+1</text>
+            <text x="385.6" y="218" text-anchor="middle" font-size="8" font-weight="800" fill="#0369a1">+1</text>
+
+            <!-- Small tick marks & minute counts -->
+            <line x1="72.8" y1="227" x2="72.8" y2="241" stroke="#64748b" stroke-width="1.6" />
+            <line x1="109.6" y1="227" x2="109.6" y2="241" stroke="#64748b" stroke-width="1.6" />
+            <line x1="146.4" y1="227" x2="146.4" y2="241" stroke="#64748b" stroke-width="1.6" />
+            <line x1="183.2" y1="227" x2="183.2" y2="241" stroke="#64748b" stroke-width="1.6" />
+            <text x="72.8" y="252" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">1</text>
+            <text x="109.6" y="252" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">2</text>
+            <text x="146.4" y="252" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">3</text>
+            <text x="183.2" y="252" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">4</text>
+
+            <line x1="256.8" y1="227" x2="256.8" y2="241" stroke="#64748b" stroke-width="1.6" />
+            <line x1="293.6" y1="227" x2="293.6" y2="241" stroke="#64748b" stroke-width="1.6" />
+            <line x1="330.4" y1="227" x2="330.4" y2="241" stroke="#64748b" stroke-width="1.6" />
+            <line x1="367.2" y1="227" x2="367.2" y2="241" stroke="#64748b" stroke-width="1.6" />
+            <text x="256.8" y="252" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">6</text>
+            <text x="293.6" y="252" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">7</text>
+            <text x="330.4" y="252" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">8</text>
+            <text x="367.2" y="252" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">9</text>
+
+            <!-- Big Clock Numbers (12, 1, 2) -->
+            <circle cx="36" cy="234" r="10" fill="#059669" />
+            <text x="36" y="237.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">12</text>
+            <text x="36" y="269" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">0 min</text>
+
+            <circle cx="220" cy="234" r="10" fill="#f59e0b" />
+            <text x="220" y="237.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">1</text>
+            <text x="220" y="269" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">5 min</text>
+
+            <circle cx="404" cy="234" r="10" fill="#0284c7" />
+            <text x="404" y="237.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">2</text>
+            <text x="404" y="269" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">10 min</text>
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            ${isBM
+              ? '• Di antara dua nombor besar (contoh: dari <strong>12 ke 1</strong>), terdapat <strong>5 senggatan kecil</strong> (1 senggatan kecil = <strong>1 minit</strong>). Oleh itu, <strong>1 senggatan besar = 5 minit</strong>!<br>• Baca <strong>Jarum Jam (pendek)</strong> dahulu, kemudian bilang gandaan <strong>5 minit</strong> dari nombor 12 ke arah <strong>Jarum Minit (panjang)</strong>.'
+              : '• Between any two big numbers (e.g., from <strong>12 to 1</strong>), there are <strong>5 small ticks</strong> (1 small tick = <strong>1 minute</strong>). Therefore, <strong>1 big interval = 5 minutes</strong>!<br>• Read the <strong>Hour Hand (short)</strong> first, then skip-count by <strong>5 minutes</strong> from 12 to the <strong>Minute Hand (long)</strong>.'}
+          </p>
+        </div>
+
+        <!-- CARD 2: TIME RELATIONSHIPS -->
+        <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-sky-950">
+            ${isBM ? '2. Perkaitan Unit Masa (Hari, Jam, Minit & Saat)' : '2. Time Unit Relationships (Day, Hour, Minute & Second)'}
+          </h3>
+          <svg viewBox="0 0 440 112" class="w-full max-w-lg mx-auto">
+            <rect x="12" y="10" width="132" height="90" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="1.8" />
+            <text x="78" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${isBM ? '1 Hari' : '1 Day'}</text>
+            <text x="78" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">=</text>
+            <text x="78" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${isBM ? '24 Jam' : '24 Hours'}</text>
+
+            <rect x="154" y="10" width="132" height="90" rx="14" fill="#ffffff" stroke="#38bdf8" stroke-width="1.8" />
+            <text x="220" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#075985">${isBM ? '1 Jam' : '1 Hour'}</text>
+            <text x="220" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#0284c7">=</text>
+            <text x="220" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${isBM ? '60 Minit' : '60 Minutes'}</text>
+
+            <rect x="296" y="10" width="132" height="90" rx="14" fill="#ffffff" stroke="#fbbf24" stroke-width="1.8" />
+            <text x="362" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${isBM ? '1 Minit' : '1 Minute'}</text>
+            <text x="362" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#d97706">=</text>
+            <text x="362" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${isBM ? '60 Saat' : '60 Seconds'}</text>
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            ${isBM
+              ? '• Gunakan sifir tambah berulang: <strong>2 jam</strong> = 60 + 60 = <strong>120 minit</strong>; <strong>2 hari</strong> = 24 + 24 = <strong>48 jam</strong>.'
+              : '• Use repeated addition: <strong>2 hours</strong> = 60 + 60 = <strong>120 minutes</strong>; <strong>2 days</strong> = 24 + 24 = <strong>48 hours</strong>.'}
+          </p>
+        </div>
+
+        <!-- CARD 3: VERTICAL HOUR | MINUTE CALCULATIONS -->
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-base sm:text-lg font-bold text-amber-950">
+            ${isBM ? '3. Bentuk Lazim Lajur Jam | Minit (Kumpul Semula & Pinjam 60)' : '3. Vertical Hour | Minute Columns (Regroup & Borrow 60)'}
+          </h3>
+          <svg viewBox="0 0 440 132" class="w-full max-w-lg mx-auto">
+            <rect x="14" y="6" width="198" height="120" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="1.6" />
+            <text x="113" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">
+              ${isBM ? 'Tambah: 60 min → +1 jam' : 'Add: 60 min → +1 hr'}
+            </text>
+            <rect x="48" y="31" width="44" height="16" rx="8" fill="#dc2626" />
+            <text x="70" y="42" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">+1</text>
+            <text x="113" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">3 : 25</text>
+            <text x="113" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">+ 0 : 45</text>
+            <line x1="65" y1="86" x2="162" y2="86" stroke="#0f172a" stroke-width="1.8" />
+            <text x="113" y="106" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">4 : 10</text>
+            <text x="113" y="120" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">(70 − 60 = 10 min)</text>
+
+            <rect x="228" y="6" width="198" height="120" rx="14" fill="#ffffff" stroke="#fda4af" stroke-width="1.6" />
+            <text x="327" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">
+              ${isBM ? 'Tolak: Pinjam 1 jam = +60 min' : 'Subtract: Borrow 1 hr = +60 min'}
+            </text>
+            <text x="327" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">2 jam  |  75 min</text>
+            <text x="327" y="63" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">3 : 15</text>
+            <text x="327" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">− 2 : 40</text>
+            <line x1="278" y1="87" x2="376" y2="87" stroke="#0f172a" stroke-width="1.8" />
+            <text x="327" y="107" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">0 : 35</text>
+            <text x="327" y="120" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">(15 + 60 = 75 min)</text>
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            ${isBM
+              ? '• Sentiasa kira lajur <strong>Minit</strong> dahulu! Ingat nombor ajaib ialah <strong>60</strong> (bukan 100): bawa <strong>+1 jam</strong> bila minit ≥ 60, atau pinjam <strong>+60 minit</strong> bila minit tidak cukup ditolak.'
+              : '• Always calculate the <strong>Minute</strong> column first! The magic number is <strong>60</strong> (not 100): carry <strong>+1 hour</strong> when min ≥ 60, or borrow <strong>+60 min</strong> when subtracting.'}
+          </p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      bindCanvasEvents();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

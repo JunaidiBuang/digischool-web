@@ -1,0 +1,132 @@
+# MASTERPLAN INDUK & SPESIFIKASI TEKNIKAL (v4.0)
+**DigiSchool.my — Sekolah Digital Interaktif (KSSR, KSSM, Peperiksaan & KAFA)**
+*Single Source of Truth • Override v1.0, v2.0 & v3.0*
+
+---
+
+## 0. Aliran Kerja Pembangunan (Developer Workflow)
+- **Rujukan Kod Struktur Terkini (Skema Utama):** Gunakan `Kuiz/kuiz_pecahan_tahun3.html` sebagai **model skema dan templat rujukan utama terbaharu** untuk semua pembinaan modul baharu selepas ini *(mengatasi templat terdahulu seperti `kuiz_wang_tahun2.html`, `kuiz_ukuran_tahun2.html`, `kuiz_tambah_tolak_tahun3.html`, dan `kuiz_darab_bahagi_tahun3.html` yang kekal sebagai rujukan kes khusus pengiraan bertulis/ukuran)*.
+- **Mod Penghantaran Tanpa Pra-Lihat Automatik:** Jangan jalankan atau buka *live browser preview* / subagen pelayar secara automatik kecuali diminta secara khusus oleh pengguna.
+- **Prinsip Pengemaskinian Dokumentasi:** Elakkan menampal blok kod *boilerplate* yang panjang berulang-ulang; nyatakan dengan jelas bahagian enjin asas yang kekal (disalin daripada fail rujukan) dan bahagian yang berubah mengikut bab.
+- **Pengesahan Selepas Suntingan:** Selepas fail dicipta atau dikemas kini, nyatakan nama fail serta ringkasan perubahan ringkas supaya pengguna boleh menyemak terus fail di folder dan membuka fail `.html` secara manual di pelayar.
+
+---
+
+## 1. Seni Bina SaaS, PWA & Infrastruktur
+- **Domain Rasmi & Infrastruktur:**
+  - Domain: `https://digischool.my`
+  - Hosting: **Vercel** • Repositori: GitHub `digischool-web` • Backend / Auth / DB: **Supabase**.
+  - **Auto-Backup Terjadual (10:00 AM & 10:00 PM):** Skrip `auto_backup_10am_10pm.ps1` (rujuk `PANDUAN_AUTO_BACKUP_GDRIVE_GITHUB.md`) menjalankan sandaran sehala (`robocopy /MIR`) ke `G:\My Drive\DigiSchool_Backup\digischool_web` dan sandaran GitHub (`git status`/`add`/`commit`/`push`), serta merekod status ke `logs/auto_backup.log` & `logs/last_status.txt`.
+- **Struktur Fail Statik PWA:**
+  - `index.html` — Halaman Utama (*Landing Page* + Kalkulator Harga Telus + Kod Promo Alumni).
+  - `dashboard.html` — Lobi Sekolah (*Student Dashboard* + Penukar Profil Anak + Kredit Percuma/Pro).
+  - `manifest.json` & `sw.js` — Sokongan pemasangan aplikasi skrin utama (*Add to Home Screen*).
+  - `Kuiz/*.html` — Semua modul kuiz dibina sebagai **Single-File Self-Contained HTML** dengan pautan balik ke `../dashboard.html` serta penyimpanan rekod ke `localStorage` (`ds_attempts`, termasuk `duration_seconds`) dan Supabase (`quiz_attempts`).
+- **Model Langganan, Pro-Rate & Kawalan Akses:**
+  - **Akaun Percuma:** 3 kredit set soalan percuma (rekod topik dibuka disimpan dalam `unlocked_topics` supaya ulang kaji tidak menolak kredit tambahan), had **1 nombor WhatsApp unik**.
+  - **Pelan Pro & Caj FPX:** **RM5/bulan**, **RM28/6 bulan**, **RM50/tahun** + caj transaksi FPX **RM1.00** melalui **CHIP / Billplz**.
+  - **Profil Anak Tambahan & Kiraan Pro-Rate:** Kadar asas anak tambahan ialah **+RM3.50/bulan**, **+RM19.50/6 bulan**, atau **+RM35.00/tahun** dengan **kiraan pro-rate** mengikut baki tempoh langganan akaun induk yang sedang aktif.
+  - **Kawalan 1-Peranti Aktif:** `active_session_token` disemak semasa mula kuiz dan semasa penghantaran markah untuk mengelakkan perkongsian sesi serentak.
+- **Ciri WhatsApp & Sistem Ganjaran Top 10 Bulanan:**
+  - **Butang Kongsi Keputusan Tamat Kuiz (`wa.me` — Percuma / Semua Akaun):** Tindakan perkongsian terus secara manual melalui pautan `wa.me` daripada peranti murid/ibu bapa sendiri tanpa sebarang kos mesej API pelayan; wajib diletakkan pada **kedua-dua Mod Latihan dan Mod Cabaran** (sebagaimana piawaian rujukan Tahun 2 / Darjah 2 dan modul v4.0).
+  - **Laporan Prestasi WhatsApp Hujung Bulan Automatik (Eksklusif Pro — Pelayan/API):** Ringkasan pencapaian bulanan murid yang dijana dan dihantar secara automatik melalui integrasi pelayan/API WhatsApp terus kepada ibu bapa akaun Pro pada setiap hujung bulan.
+  - **Leaderboard Top 10 Bulanan:**
+    - Sekatan kemenangan: **Maksimum 1 kali setiap 3 bulan** bagi setiap pemenang supaya peluang hadiah diagihkan secara adil.
+    - Susunan prioriti penentu kedudukan (*tie-breaker*): **(1) paling banyak soalan dijawab → (2) paling banyak jawapan betul → (3) jumlah masa terpantas (`duration_seconds`)**.
+
+---
+
+## 2. Identiti Visual & Kod Warna Mengikut Tahun
+- **Tipografi & Gaya:** Fon Google (`Quicksand` / `Plus Jakarta Sans` + `Fredoka`), latar belakang bertekstur polka-dot (`radial-gradient`), kad putih berpenjuru bulat (`border-radius: 24px`), pil skor kuning emas (`#f59e0b` / `#facc15`), sepanduk mesra kanak-kanak (*"Jom Belajar..."*).
+- **Kod Warna Tahap:**
+  - **Tahun 1 (KSSR Semakan):** Biru Langit (`#0284c7`)
+  - **Tahun 2 (KSSR Semakan):** Hijau Zamrud (`#059669`)
+  - **Tahun 3 (KSSR Semakan):** Ungu Violet Ceria (`#7c3aed`)
+  - **Tahun 4 – Tahun 6:** Warna ceria berbeza setiap tahun
+  - **Tingkatan 1 – Tingkatan 5 (KSSM):** Tema Bersih / Fokus Peperiksaan
+
+---
+
+## 3. Piawaian Modul *Single-File Self-Contained HTML* (Kekal vs Berubah)
+
+### A. Bahagian Kekal / Salin daripada Model Skema Terbaharu (`Kuiz/kuiz_pecahan_tahun3.html`)
+Bahagian rangka dan enjin teras ini dikekalkan seragam merentas semua modul tanpa menulis semula logik asas:
+1. **Rangka Single-File, Tema & Pil Skor:** Struktur HTML/CSS kendiri, pautan balik `../dashboard.html`, kod warna tahun, serta pil skor kuning emas (`⭐ Skor: X / 20 • Soalan Nombor Y` / `⭐ Score: X / 20 • Question Y`).
+2. **Dwibahasa Serentak (`BM | EN`):** Fungsi `setLanguage()` dan `updateStaticUIText()` yang menukar bahasa UI, soalan, pilihan, label dalam SVG, Nota Konsep, Kertas Conteng, Modal Pembetulan, dan skrin tamat serta-merta tanpa memuat semula halaman.
+3. **Enjin Kitaran 20 Soalan, Variasi Kad & Pengimbangan Pilihan (Minimum `24–30+` Kad/Senario Unik):**
+   - Setiap modul wajib menyediakan **minimum 24–30+ kad/senario unik** menggunakan gabungan **penjana parameter dinamik** (bagi topik berparameter luas seperti nombor, operasi, wang, dan ukuran) dan **variasi terkawal** (bagi topik bervisual atau skop silibus spesifik), kemudian dikocok menggunakan `fisherYatesShuffle()` bagi membentuk sesi 20 soalan unik.
+   - `buildUniqueOptions()` menggunakan `Set()` untuk menjamin tepat 4 pilihan unik (A, B, C, D) dengan 1 jawapan betul, serta memastikan **pilihan distraktor (`Set()`) dan langkah pembetulan 2 kaedah sentiasa selari dengan nilai soalan yang dijana**.
+   - Pengimbang kedudukan `prevCorrectPositions` supaya huruf jawapan betul tidak berada pada huruf yang sama melebihi **2 soalan berturut-turut** (`prev1 === prev2`).
+4. **Mod Latihan Berpandu vs Mod Cabaran (35s), Semak Kesilapan & Skrin Tamat:**
+   - **Mod Latihan Berpandu:** Tanpa pemasa; sertakan **petunjuk/clue ringkas yang mesra murid dan jelas** (`#practiceClueBox`) pada soalan. Apabila jawapan salah, paparkan jawapan tepat beserta butang **`🔍 Lihat Jalan Kira 2 Kaedah`** (`🔍 View 2-Method Solution`) dalam `#feedbackBanner` supaya murid boleh membuka semula tutorial pada bila-bila masa, selain membuka Modal Pembetulan 2 Kaedah.
+   - **Mod Cabaran (35s):** Pemasa **35 saat/soalan**, pemberat soalan mudah dikurangkan (`challengePriority`), Nota Konsep dikunci (`🔒`), dan mengekalkan tahap ujian tanpa petunjuk/bantuan penuh.
+   - **Semakan Kesilapan & Kongsi WhatsApp untuk Kedua-dua Mod:** Kedua-dua Mod Latihan dan Mod Cabaran menyediakan senarai **Semak Kesilapan** (`#reviewMistakesBox`) pada skrin keputusan akhir (memaparkan nombor & teks soalan, `Jawapan kamu: ... • Tepat: ...`, serta butang **`💡 2 Kaedah →`** untuk membuka semula tutorial langkah demi langkah) supaya murid dapat bermuhasabah kelemahan mereka selepas tamat sesi. Butang **Kongsi ke WhatsApp (`wa.me`)** juga wajib tersedia pada skrin keputusan untuk **kedua-dua Mod Latihan dan Mod Cabaran** *(berbeza daripada Laporan Prestasi WhatsApp Hujung Bulan automatik yang eksklusif untuk akaun Pro)*.
+   - **Skrin Tamat & Telemetri:** Animasi pop-up ganjaran/trofi (`spring-pop` untuk skor $\ge 16/20$ + lencana bonus laju jika layak), serta rakaman ke `localStorage` (`ds_attempts`, termasuk `duration_seconds`, `topic_slug`, `grade_level`, `mode`, `score`) dan Supabase (`quiz_attempts`).
+5. **Susunan DOM Utama & Kertas Conteng 2 Lapisan Boleh Skrol (Piawaian Rasmi Pengiraan Bertulis):**
+   - Turutan wajib `#quizSection`: **`#visualContainer` → `#optionsGrid` → `#feedbackBanner` → `#scratchpadDrawer`**.
+   - **Kertas Conteng Boleh Skrol ke Bawah (`Scrollable Tall Canvas Viewport`):** Piawaian rasmi mulai sekarang untuk semua modul pengiraan bertulis (terutama bahagi panjang dan operasi bertingkat) — bar alat contengan (warna pen, pemadam `destination-out`, padam contengan) kekal tetap di bahagian atas `#scratchpadDrawer`; kedua-dua lapisan `<canvas id="templateCanvas">` (`pointer-events: none`) dan `<canvas id="drawCanvas">` lutsinar dibalut dalam bekas viewport boleh skrol menegak (`height: 260–300px; overflow-y: auto`) dengan ketinggian kanvas dalaman lebih panjang (`620–680px`) serta jalur skrol sentuh tepi (`touch-action: pan-y`) dan butang lompat `↑ Atas` / `↓ Bawah`; pengiraan koordinat lukisan menggunakan `clientX/clientY` ditolak `getBoundingClientRect()` kanvas, saiz kanvas DPR diset secara responsif selepas laci dibuka dengan pengekalan dakwat semasa `resize` / buka semula laci, dan grid kosong sahaja dalam Mod Cabaran.
+6. **Pembersihan Pemasa:** `clearChallengeTimer()` dan `clearAllModalTimers()` (`clearInterval`/`clearTimeout`) dijalankan pada awal setiap penukaran soalan, mod, langkah modal, atau penutupan modal.
+
+### B. Bahagian Berubah Mengikut Bab
+Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setiap modul:
+1. **Bank Soalan Unik & Strategi Variasi (Minimum `24–30+` Kad/Senario):** Gabungan **penjana parameter dinamik** (topik berparameter luas: nombor, operasi, wang, ukuran) dan **variasi terkawal** (topik bervisual/silibus spesifik), dikocok dengan `fisherYatesShuffle()`, meliputi variasi *pool* dan kes silibus bab (termasuk soalan berayat harian dan cari nilai anu `[ ? ]` tanpa membocorkan hasil pertengahan atau jawapan songsangan), dengan distraktor `Set()` yang sepadan dengan nilai terhasil.
+2. **Rajah & Animasi SVG Bab:** Penjana SVG khusus bab (*Zero Answer-Leak*: tidak memaparkan jawapan terus, label jawapan dalam kurungan, atau rumus terus pada kad soalan).
+3. **Templat Awal Kertas Conteng Bab (Bahasa Mesra Murid):** Susunan kotak/lajur/jalur/garis panduan pada `templateCanvas` dalam Mod Latihan yang membantu murid merangka kiraan tanpa membocorkan jawapan (dan bertukar kepada grid kosong dalam Mod Cabaran). **Penting:** Pada teks antara muka dan arahan Kertas Conteng yang dibaca murid, **jangan guna frasa teknikal** seperti *"tanpa bocor jawapan"*; tulis arahan yang natural dan jelas untuk kanak-kanak.
+4. **Nota Konsep Bergambar SVG Lengkap Silibus (`📖 Nota Konsep`):** Wajib menyertakan ringkasan rumus/perkaitan serta **contoh bergambar rajah SVG untuk semua subtopik utama bab tersebut mengikut skop silibus tahap masing-masing** *(contohnya bagi Pecahan Tahun 3: pecahan wajar, pecahan tak wajar, pecahan setara, bentuk termudah, serta tambah/tolak penyebut sama sahaja — tanpa menyamakan penyebut berbeza; bagi Perpuluhan & Peratus: sertakan kotak **Petua** `BM | EN` dengan contoh menukar `1/100` kepada `0.01` menerangkan 2 sifar pada `100` dan pergerakan titik 2 tempat ke kiri, pasangan pendaraban ke penyebut 100 seperti `2 × 50 = 100`, `4 × 25 = 100`, `10 × 10 = 100`, serta pergerakan titik `× 100` / `÷ 100`)*, berserta amaran penting yang di-*bold* dan di-*highlight*.
+5. **Modal Pembetulan 2 Kaedah (`4–5` Langkah atau `N + 1` *Baby Steps* Operasi Berdigit):**
+   - **Kaedah 1** (Visual Konkrit / Bentuk Lazim berperingkat dengan sorotan SVG selari mengikut formula `N + 1` langkah bagi bilangan digit/nilai tempat operasi, seperti 3 digit = 4 langkah, 4 digit = 5 langkah, 5 digit = 6 langkah) & **Kaedah 2** (Garis Nombor / Sifir / Faktor Sepunya / Cerakinan / Model Bar / Semakan Songsangan / Pembina Nilai Tempat).
+   - **Perincian Langkah Perpuluhan, Perseratus & Tukaran Peratus:** Tutorial perpuluhan/perseratus tidak boleh melompat terus kepada jawapan akhir — terangkan dahulu bilangan petak perseratus serta sebab tiada baris penuh `10` (kerana `10` petak = `1` persepuluh) apabila `< 10`, diikuti langkah meletakkan titik perpuluhan dan mengisi nilai tempat (`Sa`, `Persepuluh`, `Perseratus`) secara berperingkat; bagi tukaran pecahan kepada peratus (seperti `3/4`), nyatakan pasangan pendaraban ke penyebut `100` secara terang (`4 × 25 = 100` serta pengangka didarab dengan `25` supaya nilai kekal setara).
+   - *Typewriter* langkah demi langkah selaras dengan sorotan SVG tanpa teks bertindih, butang **⏸ Jeda / ▶ Sambung**, **↻ Ulang Langkah**, **↻ Ulang Animasi**, dan berhenti pada langkah terakhir. Apabila modal ditutup, kekal pada soalan semasa supaya murid menekan butang **`Soalan Seterusnya →`** secara manual.
+   - **Keselarasan Nilai & Konteks Soalan Asal serta Jawapan Dipilih:** Pastikan semua nilai langkah pengiraan dan sorotan SVG bagi kedua-dua kaedah **sentiasa selari dengan nilai soalan yang dijana** (termasuk kad berparameter dinamik). Wajib masukkan semula teks/konteks soalan asal serta paparkan secara jelas **`Jawapan dipilih: [jawapan yang diklik murid]`** (`Selected answer`) di dalam modal pembetulan supaya murid sentiasa nampak konteks penuh dan kesilapan sendiri ketika meneliti langkah penyelesaian.
+
+---
+
+## 4. Piawaian Pencegahan Ralat Kod (*Bug-Free Guardrails*)
+1. **Permulaan Selamat:** Balut permulaan dalam `window.addEventListener('DOMContentLoaded', ...)` dengan semakan kewujudan elemen DOM (`if (!el) return;`) sebelum manipulasi.
+2. **Pembersihan Pemasa:** Jalankan `clearInterval()` dan `clearTimeout()` pada baris pertama setiap fungsi penukaran soalan, mod, penutupan modal, atau pertukaran langkah modal bagi mengelakkan teks *typewriter* bertindih atau pemasa bergerak dua kali ganda laju.
+3. **Kapsyen SVG Anti-Potong:** Gunakan pembungkus lencana berpusat (`x="220"`, lebar maksimum `340–390px` dalam `viewBox="0 0 440 ..."`) dan `maxWidth` pada `fillText()` kanvas supaya teks tidak terkeluar bingkai pada skrin telefon.
+4. **Saiz Kanvas Responsif & Skrol Tepat:** Tetapkan dimensi `<canvas>` Kertas Conteng secara dinamik hanya selepas laci dibuka (`display: block` / kelas `.hidden` dibuang), kekalkan dakwat sedia ada semasa `resize` atau pembukaan semula laci pada soalan sama, gunakan viewport boleh skrol (`overflow-y: auto`) dengan ketinggian dalaman kanvas panjang (`620–680px`) dan jalur skrol sentuh (`touch-action: pan-y`) bagi bahagi panjang/operasi bertingkat, serta hitung koordinat lukisan daripada `getBoundingClientRect()` kanvas.
+5. **Modulo Guard Selamat:** Sentiasa guna pengawal panjang tatasusunan (`len > 0`) dan normalisasi modulo positif (`((idx % len) + len) % len`) bagi mengelakkan indeks negatif, `NaN`, atau pembahagian sifar.
+6. **Semakan Penutupan Blok & Fungsi:** Pastikan semua tag HTML, `<script>`, fungsi JavaScript, kurungan `{ }`, dan template literal ditutup sempurna sebelum fail disimpan agar kod tidak terpotong.
+
+---
+
+## 5. Pengajaran daripada Pembaikan Modul Masa & Waktu
+- **Variasi Pool & Kombinasi Mencukupi:** Pastikan variasi kombinasi jam, waktu, hari, bulan, atau aktiviti mencukupi (minimum 30+ senario) dan dikocok dengan *Fisher-Yates* supaya soalan tidak berulang dalam kitaran 20 soalan.
+- **Kad Visual / Kalendar Bebas Kebocoran:** Kad visual jam, perkaitan unit masa, atau kalendar wajib menggunakan petunjuk neutral atau kotak `[ ? ]` tanpa membocorkan jawapan (formula nilai terus, angka tukaran, atau label waktu jawapan) secara langsung.
+- **Keselarasan Animasi SVG & *Typewriter*:** Pastikan animasi jarum jam/sorotan SVG dan teks *typewriter* bergerak selari langkah demi langkah (*Step 1 → Step 2 → Step 3...*) dan **berhenti pada langkah terakhir** kecuali diulang (`↻ Ulang Animasi`) atau dilompat manual oleh murid melalui pil langkah.
+
+---
+
+## 6. Status Kemajuan Semasa, Senarai Fail Legasi & Hala Tuju Pengembangan
+- **Tahun 1 — Kelompok 2 (8 Modul, Tema Biru Langit `#0284c7`) — LULUS & Diseragamkan ke Piawaian v4.0 (`LAPORAN_KELOMPOK2_V4.md`):**
+  - `Kuiz/kuiz_nombor_tahun1.html` (Bab 1: Nombor Bulat hingga 100 — 28 kad unik)
+  - `Kuiz/kuiz_bundar_tahun1.html` (Bab 1: Bundarkan kepada Puluh Terdekat — 26 kad unik)
+  - `Kuiz/kuiz_operasi_tahun1.html` (Bab 2: Tambah & Tolak hingga 100 — 26 kad unik)
+  - `Kuiz/kuiz_pecahan_tahun1.html` (Bab 3: Pecahan 1/2, 1/4, 2/4, 3/4 — 28 kad unik)
+  - `Kuiz/kuiz_wang_tahun1.html` (Bab 4: Wang hingga RM10 — 26 kad unik)
+  - `Kuiz/kuiz_masa_tahun1.html` (Bab 5: Masa & Waktu — 26 kad unik)
+  - `Kuiz/kuiz_ukuran_tahun1.html` (Bab 6: Ukuran & Sukatan Unit Bukan Piawai — 26 kad unik)
+  - `Kuiz/kuiz_bentuk_tahun1.html` (Bab 7: Ruang — Bentuk 3D, 2D & Pola — 26 kad unik)
+- **Tahun 2 — Kelompok 1 & Bab 5–10 (10 Modul, Tema Hijau Zamrud `#059669`) — LULUS Piawaian v4.0:**
+  - **Kelompok 1 (`LAPORAN_KELOMPOK1_V4.md`):** `kuiz_nombor_tahun2.html`, `kuiz_bundar_tahun2.html`, `kuiz_tambah_tolak_tahun2.html`, `kuiz_darab_bahagi_tahun2.html`.
+  - **Bab 5–10:** `kuiz_pecahan_perpuluhan_tahun2.html`, `kuiz_wang_tahun2.html`, `kuiz_masa_tahun2.html`, `kuiz_ukuran_tahun2.html`, `kuiz_bentuk_tahun2.html`, `kuiz_data_tahun2.html`.
+- **Senarai Fail Legasi Diarkibkan ke `_archive/` (Telah Dipindahkan — Tiada Pemadaman Kekal):**
+  - `_archive/kuiz_pecahan_tahun1.htm` *(asal: `Kuiz/kuiz_pecahan_tahun1.htm`)* — digantikan sepenuhnya oleh `Kuiz/kuiz_pecahan_tahun1.html` (v4.0); tiada rujukan aktif di workspace.
+  - `_archive/enjin-kuiz.html` *(asal: `Kuiz/enjin-kuiz.html`)* — enjin prototaip lama; semua modul v4.0 kini berdikari sepenuhnya (*Single-File Self-Contained HTML*). Pautan `dashboard.html` bagi `bundar-puluh` kini dipetakan terus ke `Kuiz/kuiz_bundar_tahun2.html`, manakala topik prototaip Tahun 4 / Tingkatan 1 yang belum dimigrasikan ke v4.0 disalurkan ke `_archive/enjin-kuiz.html` supaya tiada pautan terputus.
+- **Kerangka Pecahan Modul Matematik Tahun 3 (KSSR Semakan — Tema Ungu Violet `#7c3aed`):**
+  1. `Kuiz/kuiz_nombor_tahun3.html` — Bab 1: Nombor Bulat hingga 10 000 *(Siap v4.0)*
+  2. `Kuiz/kuiz_tambah_tolak_tahun3.html` — Bab 2A: Tambah & Tolak dalam Lingkungan 10 000 *(Siap v4.0 — 30 kad unik)*
+  3. `Kuiz/kuiz_darab_bahagi_tahun3.html` — Bab 2B & 2C: Darab & Bahagi dalam Lingkungan 10 000 *(Siap v4.0 — 30 kad unik)*
+  4. `Kuiz/kuiz_masalah_operasi_tahun3.html` — Bab 2D: Penyelesaian Masalah Operasi Asas (10 000)
+  5. `Kuiz/kuiz_pecahan_tahun3.html` — Bab 3A: Pecahan Wajar, Pecahan Setara, Bentuk Termudah & Tambah/Tolak Penyebut Sama *(penyebut hingga 10)* *(Siap v4.0 — 30 kad unik • Skema Rujukan Terbaharu)*
+  6. `Kuiz/kuiz_perpuluhan_peratus_tahun3.html` — Bab 3B: Perpuluhan & Peratus *(hingga 2 tempat perpuluhan, tukaran ↔ peratus `%`)* *(Siap v4.0 — 30 kad unik)*
+  7. `Kuiz/kuiz_wang_tahun3.html` — Bab 4A: Wang hingga RM10 000 *(tambah, tolak, darab & bahagi wang)* *(Siap v4.0 — 30 kad unik)*
+  8. `Kuiz/kuiz_celik_wang_tahun3.html` — Bab 4B: Mata Wang ASEAN, Simpanan, Keperluan vs Kehendak & Masalah Wang
+  9. `Kuiz/kuiz_masa_tahun3.html` — Bab 5A: Masa & Waktu *(bacaan minit, kalendar & perkaitan unit masa)*
+  10. `Kuiz/kuiz_operasi_masa_tahun3.html` — Bab 5B: Operasi Masa & Masalah Tempoh *(jam, minit & saat)*
+  11. `Kuiz/kuiz_panjang_tahun3.html` — Bab 6A: Panjang (`m` & `cm`) — Tukaran Unit & Empat Operasi
+  12. `Kuiz/kuiz_jisim_isipadu_tahun3.html` — Bab 6B: Jisim (`kg` & `g`) dan Isi Padu Cecair (`l` & `ml`)
+  13. `Kuiz/kuiz_ruang_kedudukan_data_tahun3.html` — Bab 7–9: Ruang (Prisma, Poligon, Paksi Simetri), Koordinat & Pengurusan Data *(Piktograf, Carta Palang, Carta Pai)*
+- **Turutan Pembangunan Seterusnya:**
+  - Melengkapkan baki modul Matematik Tahun 3 → Tahun 4 hingga Tingkatan 5 + bahan pemasaran → Fasa Tutorial Pra-Kuiz, Narasi Suara Opt-In (`🔊`), Bilik Peperiksaan Multi-Topik (UASA Tahun 6, UASA Tingkatan 3, SPM) → Kurikulum **KAFA / UPKK**.

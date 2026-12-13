@@ -11,9 +11,11 @@
   - **Sehala Sahaja:** Sebarang suntingan atau pemadaman fail di folder Google Drive **tidak akan mengubah fail asal di laptop**; larian berikutnya akan memulihkan semula cerminan sehala dari laptop ke Google Drive.
   - Folder `logs/`, `.git/`, `.vscode/` dan fail sementara (`*.tmp`, `~$*`) dikecualikan daripada salinan.
 - **Sandaran GitHub (`git status` → `git add -A` → `git commit` → `git push`):**
-  - Hanya melakukan `commit` dan `push` apabila terdapat perubahan baharu atau *commit* tempatan yang belum dihantar.
+  - Hanya melakukan `commit` dan `push` apabila terdapat perubahan baharu atau *commit* tempatan yang belum dihantar (termasuk pengesanan cabang tanpa *upstream* `@{u}`).
+  - Fail `.gitignore` mengecualikan `logs/`, `*.tmp`, dan `~$*` daripada sejarah Git supaya penulisan log setiap larian tidak mencetuskan *commit* kosong.
 - **Log & Kod Keluar (*Anti-Silent Failure*):**
   - Setiap larian merekod log terperinci ke `logs/auto_backup.log` dan status ringkas ke `logs/last_status.txt`.
+  - Arahan asli (`robocopy`, `git`) dijalankan melalui pembungkus `Invoke-Native` supaya output `stderr` biasa tidak mencetuskan ralat palsu PowerShell (`$ErrorActionPreference = "Stop"`), dan mod bukan interaktif (`GCM_INTERACTIVE=never`, `GIT_TERMINAL_PROMPT=0`) mengelakkan Task Scheduler tergantung.
   - Jika Google Drive **atau** GitHub gagal, skrip memulangkan kod keluar `1` supaya Windows Task Scheduler (`Last Task Result`) memaparkan ralat dengan jelas.
 
 ---

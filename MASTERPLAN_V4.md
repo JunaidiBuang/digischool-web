@@ -69,7 +69,7 @@ Bahagian rangka dan enjin teras ini dikekalkan seragam merentas semua modul tanp
    - Turutan wajib `#quizSection`: **`#visualContainer` → `#optionsGrid` → `#feedbackBanner` → `#scratchpadDrawer`**.
    - **Kertas Conteng Boleh Skrol ke Bawah (`Scrollable Tall Canvas Viewport`):** Piawaian rasmi mulai sekarang untuk semua modul pengiraan bertulis (terutama bahagi panjang dan operasi bertingkat) — bar alat contengan (warna pen, pemadam `destination-out`, padam contengan) kekal tetap di bahagian atas `#scratchpadDrawer`; kedua-dua lapisan `<canvas id="templateCanvas">` (`pointer-events: none`) dan `<canvas id="drawCanvas">` lutsinar dibalut dalam bekas viewport boleh skrol menegak (`height: 260–300px; overflow-y: auto`) dengan ketinggian kanvas dalaman lebih panjang (`620–680px`) serta jalur skrol sentuh tepi (`touch-action: pan-y`) dan butang lompat `↑ Atas` / `↓ Bawah`; pengiraan koordinat lukisan menggunakan `clientX/clientY` ditolak `getBoundingClientRect()` kanvas, saiz kanvas DPR diset secara responsif selepas laci dibuka dengan pengekalan dakwat semasa `resize` / buka semula laci, dan grid kosong sahaja dalam Mod Cabaran.
 6. **Pembersihan Pemasa:** `clearChallengeTimer()` dan `clearAllModalTimers()` (`clearInterval`/`clearTimeout`) dijalankan pada awal setiap penukaran soalan, mod, langkah modal, atau penutupan modal.
-7. **Gaya Huruf *Cursive* bagi Unit Liter (`l` & `ml`):** Setiap kali simbol `l` (liter / litre) atau `ml` (mililiter / millilitre) muncul dalam mana-mana modul kuiz — merangkumi teks soalan, pilihan jawapan, petunjuk/*clue*, Kertas Conteng, Nota Konsep, Modal Pembetulan (termasuk teks *typewriter*), serta label dalam rajah SVG — huruf kecil `l` wajib dipaparkan menggunakan gaya *cursive* (`.lit-cursive` pada elemen HTML dengan fon kursif/skrip yang jelas seperti `'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive` serta `<tspan class="lit-cursive">` atau gaya kursif kemas pada rajah `<svg>`) supaya tidak keliru dengan nombor `1`. Unit liter juga sentiasa dijelaskan sebagai `l (liter)` dalam BM dan `l (litre)` dalam EN.
+7. **Gaya Huruf *Cursive* bagi Unit Liter (`l` & `ml`):** Setiap kali simbol `l` (liter / litre) atau `ml` (mililiter / millilitre) muncul di seluruh modul kuiz — merangkumi teks soalan, pilihan jawapan, petunjuk/*clue*, Kertas Conteng, Nota Konsep, Modal Pembetulan (termasuk *typewriter*), serta label rajah `<svg>` — huruf kecil `l` **wajib** menggunakan gaya *cursive* (`.lit-cursive` pada HTML melalui `formatLitreHTML()` / `formatLitreRichHTML()` dengan fon kursif/skrip yang jelas seperti `'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive`, dan `<tspan class="lit-cursive">` pada SVG melalui `litSvg()`) supaya tidak keliru dengan nombor `1`. Unit liter dijelaskan sebagai `l (liter)` (BM) dan `l (litre)` (EN).
 
 ### B. Bahagian Berubah Mengikut Bab
 Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setiap modul:
@@ -85,20 +85,24 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 
 ---
 
-## 4. Piawaian Pencegahan Ralat Kod (*Bug-Free Guardrails*)
+## 4. Piawaian Pencegahan Ralat Kod & Semakan Kendiri Pra-Hantar (*Pre-Delivery Checklist*)
 1. **Permulaan Selamat:** Balut permulaan dalam `window.addEventListener('DOMContentLoaded', ...)` dengan semakan kewujudan elemen DOM (`if (!el) return;`) sebelum manipulasi.
 2. **Pembersihan Pemasa:** Jalankan `clearInterval()` dan `clearTimeout()` pada baris pertama setiap fungsi penukaran soalan, mod, penutupan modal, atau pertukaran langkah modal bagi mengelakkan teks *typewriter* bertindih atau pemasa bergerak dua kali ganda laju.
-3. **Kapsyen SVG Anti-Potong:** Gunakan pembungkus lencana berpusat (`x="220"`, lebar maksimum `340–390px` dalam `viewBox="0 0 440 ..."`) dan `maxWidth` pada `fillText()` kanvas supaya teks tidak terkeluar bingkai pada skrin telefon.
-4. **Saiz Kanvas Responsif & Skrol Tepat:** Tetapkan dimensi `<canvas>` Kertas Conteng secara dinamik hanya selepas laci dibuka (`display: block` / kelas `.hidden` dibuang), kekalkan dakwat sedia ada semasa `resize` atau pembukaan semula laci pada soalan sama, gunakan viewport boleh skrol (`overflow-y: auto`) dengan ketinggian dalaman kanvas panjang (`620–680px`) dan jalur skrol sentuh (`touch-action: pan-y`) bagi bahagi panjang/operasi bertingkat, serta hitung koordinat lukisan daripada `getBoundingClientRect()` kanvas.
-5. **Modulo Guard Selamat:** Sentiasa guna pengawal panjang tatasusunan (`len > 0`) dan normalisasi modulo positif (`((idx % len) + len) % len`) bagi mengelakkan indeks negatif, `NaN`, atau pembahagian sifar.
-6. **Semakan Penutupan Blok & Fungsi:** Pastikan semua tag HTML, `<script>`, fungsi JavaScript, kurungan `{ }`, dan template literal ditutup sempurna sebelum fail disimpan agar kod tidak terpotong.
+3. **Kapsyen, Paksi & Label SVG Anti-Potong:** Gunakan pembungkus lencana berpusat (`x="220"`, lebar maksimum `340–390px` dalam `viewBox="0 0 440 ..."`) dan `maxWidth` pada `fillText()` kanvas supaya teks tidak terkeluar bingkai pada skrin telefon. Pastikan semua label paksi/unit lengkap (termasuk paksi `x` dan `y` pada grid koordinat) serta kedudukan lencana/label tidak bertindih atau terpotong.
+4. **Saiz Kanvas Responsif & Skrol Tepat:** Tetapkan dimensi `<canvas>` Kertas Conteng secara dinamik hanya selepas laci dibuka (`display: block` / kelas `.hidden` dibuang), kekalkan dakwat sedia ada semasa `resize` atau pembukaan semula laci pada soalan sama, gunakan viewport boleh skrol (`overflow-y: auto`) dengan ketinggian dalaman kanvas panjang (`620–680px`) dan jalur skrol sentuh (`touch-action: pan-y`), serta hitung koordinat lukisan daripada `getBoundingClientRect()` kanvas.
+5. **Modulo Guard Selamat & Penutupan Blok:** Sentiasa guna pengawal panjang tatasusunan (`len > 0`) dan normalisasi modulo positif (`((idx % len) + len) % len`), serta pastikan semua tag HTML, `<script>`, fungsi JS, kurungan `{ }`, dan template literal ditutup sempurna agar kod tidak terpotong.
+6. **Semakan Kendiri Pra-Hantar (*Pre-Delivery Checklist*):**
+   - **4 Pilihan Unik & Bersih:** Hasilkan tepat 4 pilihan unik (`A, B, C, D`) melalui `buildUniqueOptions()` (`Set()`) dan `fisherYatesShuffle()`, lengkap dengan pengimbang huruf jawapan (`prev1 === prev2` disemak agar tidak berulang `> 2` kali berturut-turut) dan bebas daripada artefak atau tanda kurung pelik pada teks pilihan.
+   - **Susunan DOM & Kertas Conteng:** Kekalkan susunan `#visualContainer` → `#optionsGrid` → `#feedbackBanner` → `#scratchpadDrawer` bersama Kertas Conteng 2 lapisan (`templateCanvas` + `drawCanvas` dengan `destination-out`) dan arahan mesra murid tanpa frasa teknikal.
+   - **Gaya Liter & Bebas Kebocoran:** Sahkan semua simbol `l`/`ml` menggunakan `.lit-cursive` / `<tspan class="lit-cursive">`, dan tiada kebocoran jawapan pada rajah SVG, petunjuk, atau templat conteng.
 
 ---
 
-## 5. Pengajaran daripada Pembaikan Modul Masa & Waktu
-- **Variasi Pool & Kombinasi Mencukupi:** Pastikan variasi kombinasi jam, waktu, hari, bulan, atau aktiviti mencukupi (minimum 30+ senario) dan dikocok dengan *Fisher-Yates* supaya soalan tidak berulang dalam kitaran 20 soalan.
-- **Kad Visual / Kalendar Bebas Kebocoran:** Kad visual jam, perkaitan unit masa, atau kalendar wajib menggunakan petunjuk neutral atau kotak `[ ? ]` tanpa membocorkan jawapan (formula nilai terus, angka tukaran, atau label waktu jawapan) secara langsung.
-- **Keselarasan Animasi SVG & *Typewriter*:** Pastikan animasi jarum jam/sorotan SVG dan teks *typewriter* bergerak selari langkah demi langkah (*Step 1 → Step 2 → Step 3...*) dan **berhenti pada langkah terakhir** kecuali diulang (`↻ Ulang Animasi`) atau dilompat manual oleh murid melalui pil langkah.
+## 5. Pengajaran Audit & Keselarasan Soalan–Rajah–Silibus
+- **Variasi Pool & Kombinasi Mencukupi:** Pastikan variasi kombinasi jam, waktu, hari, bulan, kategori data, atau aktiviti mencukupi (minimum `24–30+` senario) dan dikocok dengan *Fisher-Yates* supaya soalan tidak berulang dalam kitaran 20 soalan.
+- **Keselarasan Soalan & Rajah (Slot `?` / `[ ? ]`):** Elemen visual/rajah wajib sepadan dengan teks soalan — jika nilai kategori tertentu belum diketahui dalam soalan, sediakan slot/penanda seperti `?` atau `[ ? ]` pada rajah (legenda/sektor carta pai, piktograf, carta palang, kalendar, atau jadual) tanpa membocorkan jawapannya secara langsung.
+- **Tafsiran Data & Had Silibus Tahun 3:** Soalan wajib menguji bacaan dan tafsiran data mengikut tahap silibus semasa (bukan sekadar pengiraan operasi asas yang semua angkanya sudah tertulis penuh), serta **tidak melangkaui silibus** (contohnya tidak mengaitkan peratus `%` pada carta pai mudah Tahun 3, dan tidak menyamakan penyebut berbeza dalam tambah/tolak pecahan Tahun 3).
+- **Keselarasan Animasi SVG & *Typewriter*:** Pastikan animasi jarum jam/sorotan SVG dan teks *typewriter* bergerak selari langkah demi langkah (*Step 1 → Step 2 → Step 3...*) dan **berhenti pada langkah terakhir** kecuali diulang (`↻ Ulang Animasi`) atau dilompat manual melalui pil langkah.
 
 ---
 
@@ -118,19 +122,27 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 - **Senarai Fail Legasi Diarkibkan ke `_archive/` (Telah Dipindahkan — Tiada Pemadaman Kekal):**
   - `_archive/kuiz_pecahan_tahun1.htm` *(asal: `Kuiz/kuiz_pecahan_tahun1.htm`)* — digantikan sepenuhnya oleh `Kuiz/kuiz_pecahan_tahun1.html` (v4.0); tiada rujukan aktif di workspace.
   - `_archive/enjin-kuiz.html` *(asal: `Kuiz/enjin-kuiz.html`)* — enjin prototaip lama; semua modul v4.0 kini berdikari sepenuhnya (*Single-File Self-Contained HTML*). Pautan `dashboard.html` bagi `bundar-puluh` kini dipetakan terus ke `Kuiz/kuiz_bundar_tahun2.html`, manakala topik prototaip Tahun 4 / Tingkatan 1 yang belum dimigrasikan ke v4.0 disalurkan ke `_archive/enjin-kuiz.html` supaya tiada pautan terputus.
-- **Kerangka Pecahan Modul Matematik Tahun 3 (KSSR Semakan — Tema Ungu Violet `#7c3aed`):**
-  1. `Kuiz/kuiz_nombor_tahun3.html` — Bab 1: Nombor Bulat hingga 10 000 *(Siap v4.0)*
-  2. `Kuiz/kuiz_tambah_tolak_tahun3.html` — Bab 2A: Tambah & Tolak dalam Lingkungan 10 000 *(Siap v4.0 — 30 kad unik)*
-  3. `Kuiz/kuiz_darab_bahagi_tahun3.html` — Bab 2B & 2C: Darab & Bahagi dalam Lingkungan 10 000 *(Siap v4.0 — 30 kad unik)*
-  4. `Kuiz/kuiz_masalah_operasi_tahun3.html` — Bab 2D: Penyelesaian Masalah Operasi Asas (10 000)
-  5. `Kuiz/kuiz_pecahan_tahun3.html` — Bab 3A: Pecahan Wajar, Pecahan Setara, Bentuk Termudah & Tambah/Tolak Penyebut Sama *(penyebut hingga 10)* *(Siap v4.0 — 30 kad unik • Skema Rujukan Terbaharu)*
-  6. `Kuiz/kuiz_perpuluhan_peratus_tahun3.html` — Bab 3B: Perpuluhan & Peratus *(hingga 2 tempat perpuluhan, tukaran ↔ peratus `%`)* *(Siap v4.0 — 30 kad unik)*
-  7. `Kuiz/kuiz_wang_tahun3.html` — Bab 4A: Wang hingga RM10 000 *(tambah, tolak, darab & bahagi wang)* *(Siap v4.0 — 30 kad unik)*
-  8. `Kuiz/kuiz_celik_wang_tahun3.html` — Bab 4B: Mata Wang ASEAN, Simpanan, Keperluan vs Kehendak & Masalah Wang
-  9. `Kuiz/kuiz_masa_tahun3.html` — Bab 5A: Masa & Waktu *(bacaan minit, kalendar & perkaitan unit masa)*
-  10. `Kuiz/kuiz_operasi_masa_tahun3.html` — Bab 5B: Operasi Masa & Masalah Tempoh *(jam, minit & saat)*
-  11. `Kuiz/kuiz_panjang_tahun3.html` — Bab 6A: Panjang (`m` & `cm`) — Tukaran Unit & Empat Operasi
-  12. `Kuiz/kuiz_jisim_isipadu_tahun3.html` — Bab 6B: Jisim (`kg` & `g`) dan Isi Padu Cecair (`l` & `ml`)
-  13. `Kuiz/kuiz_ruang_kedudukan_data_tahun3.html` — Bab 7–9: Ruang (Prisma, Poligon, Paksi Simetri), Koordinat & Pengurusan Data *(Piktograf, Carta Palang, Carta Pai)*
+- **Matematik Tahun 3 (17 Modul, KSSR Semakan — Tema Ungu Violet `#7c3aed`) — SIAP & DIAUDIT v4.0:**
+  1. `Kuiz/kuiz_nombor_tahun3.html` — Nombor Bulat hingga 10 000
+  2. `Kuiz/kuiz_tambah_tolak_tahun3.html` — Tambah & Tolak dalam Lingkungan 10 000
+  3. `Kuiz/kuiz_darab_bahagi_tahun3.html` — Darab & Bahagi dalam Lingkungan 10 000
+  4. `Kuiz/kuiz_pecahan_tahun3.html` — Pecahan Wajar, Setara, Termudah & Tambah/Tolak Penyebut Sama *(Skema Rujukan Utama)*
+  5. `Kuiz/kuiz_peratus_tahun3.html` — Asas Peratus (`%`)
+  6. `Kuiz/kuiz_perpuluhan_peratus_tahun3.html` — Perpuluhan & Peratus *(hingga 2 tempat perpuluhan)*
+  7. `Kuiz/kuiz_pecahan_perpuluhan_tahun3.html` — Pecahan & Perpuluhan
+  8. `Kuiz/kuiz_wang_tahun3.html` — Wang hingga RM10 000
+  9. `Kuiz/kuiz_masa_tahun3.html` — Masa & Waktu *(bacaan minit, kalendar & perkaitan unit)*
+  10. `Kuiz/kuiz_operasi_masa_tahun3.html` — Operasi Masa & Masalah Tempoh
+  11. `Kuiz/kuiz_panjang_tahun3.html` — Panjang (`m` & `cm`)
+  12. `Kuiz/kuiz_jisim_isipadu_tahun3.html` — Jisim (`kg` & `g`) & Isi Padu Cecair (`l` & `ml`)
+  13. `Kuiz/kuiz_tukar_unit_tahun3.html` — Penukaran Unit (Panjang, Jisim & Isi Padu)
+  14. `Kuiz/kuiz_prisma_poligon_tahun3.html` — Ruang (Prisma & Poligon)
+  15. `Kuiz/kuiz_koordinat_tahun3.html` — Koordinat (Sukuan Pertama)
+  16. `Kuiz/kuiz_piktograf_palang_tahun3.html` — Pengurusan Data (Piktograf & Carta Palang)
+  17. `Kuiz/kuiz_carta_pai_tahun3.html` — Pengurusan Data (Carta Pai Mudah) *(**Modul Penutup Siri Tahun 3**)*
+- **Ringkasan Semakan Audit Tahun 3 yang Telah Dikumpulkan:**
+  - Penyeragaman gaya huruf `l` *cursive* (`.lit-cursive` / `<tspan class="lit-cursive">`) pada semua unit `l` dan `ml`.
+  - Pelengkapan label paksi `x` dan `y` (grid koordinat) serta pencegahan lencana/label SVG bertindih atau terpotong.
+  - Keselarasan soalan & rajah (penanda `?` / `[ ? ]` bagi kategori belum diketahui, bebas kebocoran jawapan), tafsiran data mengikut tahap silibus (tanpa peratus pada carta pai mudah Tahun 3), serta penapisan 4 pilihan unik bebas artefak dan susunan DOM + Kertas Conteng 2 lapisan boleh skrol.
 - **Turutan Pembangunan Seterusnya:**
-  - Melengkapkan baki modul Matematik Tahun 3 → Tahun 4 hingga Tingkatan 5 + bahan pemasaran → Fasa Tutorial Pra-Kuiz, Narasi Suara Opt-In (`🔊`), Bilik Peperiksaan Multi-Topik (UASA Tahun 6, UASA Tingkatan 3, SPM) → Kurikulum **KAFA / UPKK**.
+  - Memulakan pembangunan **Matematik Tahun 4** → Tahun 5 hingga Tingkatan 5 + bahan pemasaran → Fasa Tutorial Pra-Kuiz, Narasi Suara Opt-In (`🔊`), Bilik Peperiksaan Multi-Topik (UASA Tahun 6, UASA Tingkatan 3, SPM) → Kurikulum **KAFA / UPKK**.

@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 3: Koordinat (Sukuan Pertama)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f5f3ff;
+      background-image: radial-gradient(#c4b5fd 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .lit-cursive {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.24em;
+      line-height: 1;
+      display: inline-block;
+      padding: 0 0.06em;
+      letter-spacing: 0.01em;
+    }
+    svg text tspan.lit-cursive {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.28em;
+      letter-spacing: 0.03em;
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #ddd6fe;
+    }
+    .gold-pill {
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      color: #854d0e;
+      font-weight: 800;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+    }
+    .hero-card {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.08);
+    }
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #ddd6fe;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(76, 29, 149, 0.08);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 18px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      background: #ffe4e6 !important;
+      color: #881337 !important;
+    }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #a78bfa;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+    }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+    }
+    .scratch-viewport {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #a78bfa;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: flex-start;
+    }
+    .scratch-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 640px;
+      background: #ffffff;
+    }
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .scratch-scroll-rail {
+      width: 28px;
+      height: 640px;
+      flex: 0 0 28px;
+      background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 50%, #f5f3ff 100%);
+      border-left: 1.5px dashed #c4b5fd;
+      touch-action: pan-y;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 2px;
+      user-select: none;
+      color: #6d28d9;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-extrabold flex items-center justify-center text-lg border border-violet-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V5" />
+            <path d="M4 20h15" />
+            <path d="M4 5l-2 2.5M4 5l2 2.5M19 20l-2.5-2M19 20l-2.5 2" />
+            <circle cx="13" cy="11" r="2.3" fill="currentColor" />
+            <path d="M4 11h6.5M13 13.5V20" stroke-dasharray="2 2" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-violet-950 leading-tight">Kuiz Matematik Tahun 3: Koordinat</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-violet-700 leading-snug">KSSR Semakan Tahun 3 • Sukuan Pertama: Paksi Mengufuk &amp; Paksi Mencancang</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-violet-100 p-1 border border-violet-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-violet-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 3 • KOORDINAT</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-violet-950 mb-1">Jom Kuasai Koordinat Sukuan Pertama Tahun 3!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-violet-900/90 font-medium leading-relaxed mb-4">
+        Baca dan tentukan kedudukan objek pada grid (mengufuk dahulu, kemudian mencancang), kenal pasti objek pada koordinat tertentu, serta kira jarak mengufuk dan jarak mencancang!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-violet-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-violet-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-violet-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-violet-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-extrabold">Koordinat Tahun 3</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 border-2 border-violet-300 text-violet-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+
+      <h3 id="qPromptText" class="font-kids text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Memuatkan soalan...</h3>
+
+      <div id="practiceClueBox" class="hidden rounded-2xl bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-amber-950"></div>
+
+      <!-- Canonical DOM Order: #visualContainer -> #optionsGrid -> #feedbackBanner -> #scratchpadDrawer -->
+      <div id="visualContainer" class="w-full bg-violet-50/70 border-2 border-violet-100 rounded-2xl p-3 sm:p-4 flex items-center justify-center min-h-[155px] overflow-x-auto"></div>
+
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">🔍 Lihat Jalan Kira 2 Kaedah</button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">Soalan Seterusnya →</button>
+        </div>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-violet-50/95 border-2 border-violet-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-violet-950">✏️ Kertas Conteng (Grid Koordinat &amp; Kiraan Jarak)</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenPurple" onclick="setPenColor('#7c3aed', false)" class="w-8 h-8 rounded-full bg-violet-600 border-2 border-white ring-2 ring-violet-600 shadow transition" title="Ungu"></button>
+            <button type="button" id="btnPenRed" onclick="setPenColor('#e11d48', false)" class="w-8 h-8 rounded-full bg-rose-600 border-2 border-white shadow transition" title="Merah"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition" title="Hitam"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()" class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">Padam Contengan</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-violet-900 leading-relaxed"></p>
+          <div class="flex items-center gap-1.5 ml-auto shrink-0">
+            <span id="scratchScrollNote" class="text-[11px] font-bold text-violet-700">↕ Skrol di jalur tepi kanan untuk ruang bawah</span>
+            <button type="button" id="btnScratchTop" onclick="scrollScratchpadTo('top')" class="px-2 py-1 rounded-lg bg-white border border-violet-300 text-[11px] font-extrabold text-violet-800 hover:bg-violet-100 transition">↑ Atas</button>
+            <button type="button" id="btnScratchBottom" onclick="scrollScratchpadTo('bottom')" class="px-2 py-1 rounded-lg bg-white border border-violet-300 text-[11px] font-extrabold text-violet-800 hover:bg-violet-100 transition">↓ Bawah</button>
+          </div>
+        </div>
+        <div id="scratchViewport" class="scratch-viewport shadow-inner">
+          <div id="scratchStage" class="scratch-stage">
+            <canvas id="templateCanvas"></canvas>
+            <canvas id="drawCanvas"></canvas>
+          </div>
+          <div id="scratchScrollRail" class="scratch-scroll-rail" aria-hidden="true">
+            <span>▲</span>
+            <span>↕</span>
+            <span>↕</span>
+            <span>▼</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">⚡ Lencana Bonus Laju (&lt; 15s / soalan)</span>
+      </div>
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-violet-950">Tahniah! Sesi Tamat!</h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-violet-600">0 / 20</p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+        <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-3.5">
+          <p id="lblResScore" class="text-xs font-bold text-violet-700 uppercase">Skor Akhir</p>
+          <p id="resScoreVal" class="font-kids text-2xl font-bold text-violet-950 mt-1">0 / 20</p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
+          <p id="lblResTime" class="text-xs font-bold text-amber-700 uppercase">Masa Diambil</p>
+          <p id="resTimeVal" class="font-kids text-2xl font-bold text-amber-900 mt-1">0s</p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5">
+          <p id="lblResBonus" class="text-xs font-bold text-emerald-700 uppercase">Status Lencana</p>
+          <p id="resBonusVal" class="font-kids text-base font-bold text-emerald-900 mt-2">🌟 Hebat!</p>
+        </div>
+      </div>
+
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">📋 Semak Kesilapan</h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">📲 Kongsi ke WhatsApp</button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow transition">↻ Main Semula (20 Soalan Baharu)</button>
+        <button type="button" id="btnSwitchOtherMode" onclick="switchMode(currentMode === 'practice' ? 'challenge' : 'practice')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow transition">🔥 Cuba Mod Cabaran</button>
+        <a href="../dashboard.html" id="btnBackDashEnd" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">🏠 Lobi Sekolah</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-violet-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 text-xs font-extrabold transition">↻ Ulang Animasi</button>
+          <button type="button" onclick="closeCorrectionModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)" class="px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition">🎨 Kaedah 1: Anak Panah Grid</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)" class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition">⚡ Kaedah 2: Lajur, Baris &amp; Kiraan</button>
+      </div>
+
+      <div id="modalQuestionContext" class="bg-violet-50/90 border border-violet-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm space-y-1"></div>
+
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <div id="modalSvgStage" class="w-full bg-violet-50/70 border-2 border-violet-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto min-h-[205px]"></div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-violet-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">⏸ Jeda</button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">↻ Ulang Langkah</button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">⏭ Langkau Teks</button>
+          </div>
+        </div>
+        <p id="modalTypewriterText" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[78px]"></p>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">📖 Nota Konsep Bergambar: Koordinat Tahun 3</span>
+        <button type="button" onclick="closeNotesModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+      </div>
+      <div id="notesCardsBody" class="space-y-4"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Mula Latihan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE, DOM HELPERS & TIMER MANAGEMENT
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+    let lastDurationSeconds = 5;
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalQuestionIdx = 0;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    let scratchOpen = false;
+    let lastScratchQuestionKey = '';
+    let isDrawing = false;
+    let penColor = '#7c3aed';
+    let isEraser = false;
+
+    function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function wrapLitreTextSegment(txt, tag) {
+      const open = tag === 'tspan' ? '<tspan class="lit-cursive">' : '<span class="lit-cursive">';
+      const close = tag === 'tspan' ? '</tspan>' : '</span>';
+      return String(txt)
+        .replace(/(^|[^A-Za-z])l(\s*\((?:liter|litre)\))/g, `$1${open}l${close}$2`)
+        .replace(/(^|[^A-Za-z])m(l)(?![A-Za-z])/g, `$1m${open}$2${close}`);
+    }
+    function formatLitreHTML(str) {
+      return wrapLitreTextSegment(escapeHtml(str), 'span');
+    }
+    function formatLitreRichHTML(htmlStr) {
+      return String(htmlStr).replace(/(>[^<]*<)/g, (seg) => wrapLitreTextSegment(seg, 'span'));
+    }
+    function litSvg(svgStr) {
+      return String(svgStr).replace(/(>[^<]*<)/g, (seg) => wrapLitreTextSegment(seg, 'tspan'));
+    }
+    function setHtmlFormatted(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = formatLitreHTML(txt);
+    }
+    function safeIndex(idx, len) { return (!len || len <= 0) ? 0 : ((idx % len) + len) % len; }
+
+    function clearAllModalTimers() {
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceStepTimer) { clearTimeout(autoAdvanceStepTimer); autoAdvanceStepTimer = null; }
+    }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+
+    // =========================================================================
+    // 2. COORDINATE GRID SVG ENGINE & ICON ARTWORK
+    // =========================================================================
+    function svgCoordIcon(kind, cx, cy, ringCol = '#7c3aed') {
+      let art = '';
+      if (kind === 'cat') {
+        art = `<circle cx="0" cy="1" r="7.2" fill="#fb923c" stroke="#9a3412" stroke-width="1.4" />
+               <polygon points="-6,-3 -3,-9 0,-4" fill="#fb923c" stroke="#9a3412" stroke-width="1.2" />
+               <polygon points="6,-3 3,-9 0,-4" fill="#fb923c" stroke="#9a3412" stroke-width="1.2" />
+               <circle cx="-2.4" cy="0.5" r="1" fill="#0f172a" />
+               <circle cx="2.4" cy="0.5" r="1" fill="#0f172a" />
+               <polygon points="-1.2,2.5 1.2,2.5 0,4" fill="#e11d48" />`;
+      } else if (kind === 'house') {
+        art = `<polygon points="0,-8.5 -8,-1.5 8,-1.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.3" stroke-linejoin="round" />
+               <rect x="-6" y="-1.5" width="12" height="9" rx="1" fill="#fef08a" stroke="#92400e" stroke-width="1.3" />
+               <rect x="-2" y="2" width="4" height="5.5" fill="#7c3aed" />`;
+      } else if (kind === 'school') {
+        art = `<rect x="-7.5" y="-2" width="15" height="9.5" rx="1" fill="#bfdbfe" stroke="#1e40af" stroke-width="1.3" />
+               <polygon points="0,-8 -8.5,-2 8.5,-2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.3" />
+               <line x1="0" y1="-8" x2="0" y2="-11" stroke="#0f172a" stroke-width="1.3" />
+               <polygon points="0,-11 5,-9.5 0,-8" fill="#ef4444" />`;
+      } else if (kind === 'book') {
+        art = `<rect x="-7.5" y="-5.5" width="7" height="11" rx="1" fill="#ddd6fe" stroke="#5b21b6" stroke-width="1.3" />
+               <rect x="0.5" y="-5.5" width="7" height="11" rx="1" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.3" />
+               <line x1="-5" y1="-2" x2="-2" y2="-2" stroke="#5b21b6" stroke-width="1.2" />
+               <line x1="2.5" y1="-2" x2="5.5" y2="-2" stroke="#5b21b6" stroke-width="1.2" />`;
+      } else if (kind === 'tree') {
+        art = `<rect x="-2" y="2.5" width="4" height="6" fill="#92400e" />
+               <circle cx="0" cy="-2.5" r="7" fill="#34d399" stroke="#065f46" stroke-width="1.4" />`;
+      } else if (kind === 'ball') {
+        art = `<circle cx="0" cy="0" r="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+               <polygon points="0,-3.2 3,-1 1.8,2.5 -1.8,2.5 -3,-1" fill="#0f172a" />`;
+      } else if (kind === 'shop') {
+        art = `<rect x="-7" y="-1" width="14" height="8.5" fill="#fde68a" stroke="#b45309" stroke-width="1.3" />
+               <polygon points="-8.5,-1 8.5,-1 7,-6.5 -7,-6.5" fill="#f97316" stroke="#9a3412" stroke-width="1.3" />
+               <rect x="-2.5" y="2.5" width="5" height="5" fill="#ffffff" stroke="#b45309" stroke-width="1" />`;
+      } else if (kind === 'clinic') {
+        art = `<rect x="-7.5" y="-7.5" width="15" height="15" rx="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" />
+               <rect x="-1.8" y="-4.8" width="3.6" height="9.6" fill="#dc2626" />
+               <rect x="-4.8" y="-1.8" width="9.6" height="3.6" fill="#dc2626" />`;
+      } else if (kind === 'canteen') {
+        art = `<circle cx="0" cy="1" r="6.5" fill="#ef4444" stroke="#991b1b" stroke-width="1.3" />
+               <path d="M 0 -5.5 Q 3 -9 5.5 -6.5 Q 2 -5 0 -5.5" fill="#22c55e" stroke="#15803d" stroke-width="1" />`;
+      } else if (kind === 'car') {
+        art = `<rect x="-8" y="-1.5" width="16" height="6" rx="2" fill="#f43f5e" stroke="#881337" stroke-width="1.3" />
+               <path d="M -5 -1.5 L -3 -6 L 3 -6 L 5 -1.5 Z" fill="#fda4af" stroke="#881337" stroke-width="1.2" />
+               <circle cx="-4.5" cy="5.5" r="2.2" fill="#0f172a" />
+               <circle cx="4.5" cy="5.5" r="2.2" fill="#0f172a" />`;
+      } else if (kind === 'rocket') {
+        art = `<path d="M 0 -9 C 4 -4 4 2 3 5 L -3 5 C -4 2 -4 -4 0 -9 Z" fill="#a78bfa" stroke="#4c1d95" stroke-width="1.3" />
+               <circle cx="0" cy="-2" r="1.8" fill="#fef08a" />
+               <polygon points="-3,4 -6,8 -2,5.5" fill="#f97316" />
+               <polygon points="3,4 6,8 2,5.5" fill="#f97316" />`;
+      } else if (kind === 'robot') {
+        art = `<rect x="-6.5" y="-4.5" width="13" height="10" rx="2.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3" />
+               <line x1="0" y1="-4.5" x2="0" y2="-8.5" stroke="#0369a1" stroke-width="1.3" />
+               <circle cx="0" cy="-8.5" r="1.5" fill="#f59e0b" />
+               <circle cx="-2.5" cy="-0.5" r="1.3" fill="#ffffff" />
+               <circle cx="2.5" cy="-0.5" r="1.3" fill="#ffffff" />`;
+      } else if (kind === 'star') {
+        art = `<polygon points="0,-8.5 2.4,-2.8 8.5,-2.3 3.8,1.7 5.2,7.8 0,4.5 -5.2,7.8 -3.8,1.7 -8.5,-2.3 -2.4,-2.8" fill="#facc15" stroke="#b45309" stroke-width="1.3" />`;
+      } else if (kind === 'flower') {
+        art = `<circle cx="0" cy="-4.5" r="3" fill="#f472b6" />
+               <circle cx="4.3" cy="-1.2" r="3" fill="#f472b6" />
+               <circle cx="2.7" cy="4" r="3" fill="#f472b6" />
+               <circle cx="-2.7" cy="4" r="3" fill="#f472b6" />
+               <circle cx="-4.3" cy="-1.2" r="3" fill="#f472b6" />
+               <circle cx="0" cy="0.3" r="2.8" fill="#facc15" stroke="#b45309" stroke-width="1" />`;
+      } else if (kind === 'flag') {
+        art = `<line x1="-4" y1="8" x2="-4" y2="-8" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" />
+               <polygon points="-4,-8 7,-4 -4,0" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />`;
+      } else if (kind === 'fish') {
+        art = `<ellipse cx="-1" cy="0" rx="6.5" ry="4.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3" />
+               <polygon points="5,0 9,-4 9,4" fill="#0284c7" stroke="#0369a1" stroke-width="1.1" />
+               <circle cx="-4" cy="-1" r="1" fill="#0f172a" />`;
+      } else {
+        // letter dot
+        art = `<circle cx="0" cy="0" r="8" fill="${ringCol}" stroke="#ffffff" stroke-width="1.8" />
+               <text x="0" y="3.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">${escapeHtml(kind)}</text>`;
+        return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})">${art}</g>`;
+      }
+      return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})">
+        <circle cx="0" cy="0" r="10.5" fill="#ffffff" fill-opacity="0.92" stroke="${ringCol}" stroke-width="1.7" />
+        ${art}
+      </g>`;
+    }
+
+    function renderCoordGridSVG(cfg) {
+      const isBM = cfg.lang === 'bm';
+      const step = cfg.stepState || 0;
+      const mode = cfg.mode || 'read_m1';
+      const w = 440, h = 252;
+      const hasRightPanel = step > 0;
+      const gx0 = hasRightPanel ? 120 : 158;
+      const gy0 = 164;
+      const cellW = hasRightPanel ? 25 : 34;
+      const cellH = 20;
+      const gxMax = gx0 + 6 * cellW;
+      const gyTop = gy0 - 6 * cellH; // 44
+
+      const ptX = (x) => gx0 + x * cellW;
+      const ptY = (y) => gy0 - y * cellH;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <defs>
+          <marker id="arrBlue" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+          <marker id="arrGreen" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#059669" />
+          </marker>
+          <marker id="arrAxis" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#4c1d95" />
+          </marker>
+        </defs>
+        <rect x="10" y="6" width="420" height="240" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      // Grid background
+      svg += `<rect x="${gx0}" y="${gyTop}" width="${6 * cellW}" height="${6 * cellH}" fill="#faf5ff" />`;
+
+      // Highlight column / row for read_m2, find_m2, axis modes
+      const t = cfg.target || {};
+      if (step > 0 && (mode === 'read_m2' || mode === 'find_m2' || mode === 'axis_col')) {
+        if (step >= 1 && typeof t.x === 'number') {
+          svg += `<rect x="${ptX(t.x) - cellW / 2 + 2}" y="${gyTop}" width="${cellW - 4}" height="${6 * cellH}" fill="#bae6fd" fill-opacity="0.55" />`;
+        }
+        if ((mode === 'read_m2' || mode === 'find_m2') && step >= 2 && typeof t.y === 'number') {
+          svg += `<rect x="${gx0}" y="${ptY(t.y) - cellH / 2 + 2}" width="${6 * cellW}" height="${cellH - 4}" fill="#fde68a" fill-opacity="0.55" />`;
+        }
+      }
+      if (step > 0 && mode === 'axis_row' && step >= 1 && typeof t.y === 'number') {
+        svg += `<rect x="${gx0}" y="${ptY(t.y) - cellH / 2 + 2}" width="${6 * cellW}" height="${cellH - 4}" fill="#fde68a" fill-opacity="0.6" />`;
+      }
+
+      // Grid lines (0..6)
+      for (let i = 0; i <= 6; i++) {
+        const vx = ptX(i);
+        const hy = ptY(i);
+        svg += `<line x1="${vx}" y1="${gyTop}" x2="${vx}" y2="${gy0}" stroke="${i === 0 ? '#4c1d95' : '#ddd6fe'}" stroke-width="${i === 0 ? 2.4 : 1.2}" />`;
+        svg += `<line x1="${gx0}" y1="${hy}" x2="${gxMax}" y2="${hy}" stroke="${i === 0 ? '#4c1d95' : '#ddd6fe'}" stroke-width="${i === 0 ? 2.4 : 1.2}" />`;
+      }
+
+      // Axes arrow extensions + endpoint (x, y) badges
+      svg += `<line x1="${gx0}" y1="${gy0}" x2="${gxMax + 12}" y2="${gy0}" stroke="#4c1d95" stroke-width="2.4" marker-end="url(#arrAxis)" />
+              <line x1="${gx0}" y1="${gy0}" x2="${gx0}" y2="${gyTop - 13}" stroke="#4c1d95" stroke-width="2.4" marker-end="url(#arrAxis)" />
+              <text x="${gxMax + 18}" y="${gy0 + 3.5}" text-anchor="start" font-size="10.5" font-weight="800" fill="#4c1d95">x</text>
+              <text x="${gx0}" y="${gyTop - 19}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">y</text>`;
+
+      // Tick numbers (with clear breathing room below X-axis and left of Y-axis)
+      for (let i = 0; i <= 6; i++) {
+        const xHighlight = step >= 2 && (mode === 'read_m1' || mode === 'find_m1' || mode === 'read_m2' || mode === 'find_m2') && t.x === i;
+        const yHighlight = step >= 3 && (mode === 'read_m1' || mode === 'find_m1' || mode === 'read_m2' || mode === 'find_m2') && t.y === i;
+        svg += `<text x="${ptX(i)}" y="${gy0 + 18}" text-anchor="middle" font-size="10" font-weight="800" fill="${xHighlight ? '#2563eb' : '#4c1d95'}">${i}</text>`;
+        if (i > 0) {
+          svg += `<text x="${gx0 - 9}" y="${ptY(i) + 3.5}" text-anchor="end" font-size="10" font-weight="800" fill="${yHighlight ? '#059669' : '#4c1d95'}">${i}</text>`;
+        }
+      }
+
+      // Axis titles (always crisp, horizontal, non-overlapping inside frame)
+      const axisBoxW = hasRightPanel ? 84 : 104;
+      const axisVertX = hasRightPanel ? 58 : 76;
+      const axisFont = hasRightPanel ? 8.3 : 9.1;
+      svg += `<rect x="${axisVertX - axisBoxW / 2}" y="84" width="${axisBoxW}" height="34" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2" />
+              <text x="${axisVertX}" y="98" text-anchor="middle" font-size="${axisFont}" font-weight="800" fill="#5b21b6">${isBM ? '↑ Paksi' : '↑ Vertical'}</text>
+              <text x="${axisVertX}" y="111" text-anchor="middle" font-size="${axisFont}" font-weight="800" fill="#5b21b6">${isBM ? 'Mencancang (y)' : 'Axis (y)'}</text>`;
+      svg += `<text x="${gx0 + 3 * cellW}" y="${gy0 + 33}" text-anchor="middle" font-size="9.6" font-weight="800" fill="#5b21b6">${isBM ? 'Paksi Mengufuk (x) →' : 'Horizontal Axis (x) →'}</text>`;
+
+      // Step overlays BEFORE points so points stay on top
+      if (step > 0 && (mode === 'read_m1' || mode === 'find_m1')) {
+        if (step >= 1) {
+          svg += `<circle cx="${ptX(0)}" cy="${ptY(0)}" r="6" fill="#f59e0b" fill-opacity="0.35" stroke="#d97706" stroke-width="2" />`;
+        }
+        if (step >= 2) {
+          if (t.x > 0) {
+            svg += `<line x1="${ptX(0)}" y1="${ptY(0)}" x2="${ptX(t.x) - 3}" y2="${ptY(0)}" stroke="#2563eb" stroke-width="3.6" marker-end="url(#arrBlue)" />`;
+          }
+          svg += `<circle cx="${ptX(t.x)}" cy="${ptY(0)}" r="5" fill="#2563eb" opacity="0.85" />`;
+        }
+        if (step >= 3) {
+          if (t.y > 0) {
+            svg += `<line x1="${ptX(t.x)}" y1="${ptY(0)}" x2="${ptX(t.x)}" y2="${ptY(t.y) + 5}" stroke="#059669" stroke-width="3.6" marker-end="url(#arrGreen)" />`;
+          }
+          svg += `<line x1="${gx0}" y1="${ptY(t.y)}" x2="${ptX(t.x)}" y2="${ptY(t.y)}" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" />`;
+        }
+      }
+
+      if (step > 0 && (mode === 'dist_m1' || mode === 'dist_m2')) {
+        const x1 = t.x0, y1 = t.y0, x2 = t.x, y2 = t.y;
+        const needH = t.askAxis === 'h' || t.askAxis === 'both';
+        const needV = t.askAxis === 'v' || t.askAxis === 'both';
+        if (mode === 'dist_m1') {
+          if (step >= 2 && needH && x1 !== x2) {
+            const dir = x2 > x1 ? 1 : -1;
+            const stepsH = Math.abs(x2 - x1);
+            for (let s = 0; s < stepsH; s++) {
+              const sx1 = ptX(x1 + s * dir), sx2 = ptX(x1 + (s + 1) * dir), sy = ptY(y1);
+              const mx = (sx1 + sx2) / 2;
+              svg += `<path d="M ${sx1} ${sy} Q ${mx} ${sy - 12} ${sx2} ${sy}" fill="none" stroke="#2563eb" stroke-width="2.4" />
+                      <circle cx="${mx}" cy="${sy - 12}" r="6.5" fill="#2563eb" />
+                      <text x="${mx}" y="${sy - 9}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">${s + 1}</text>`;
+            }
+          }
+          if (step >= 3 && needV && y1 !== y2) {
+            const dirY = y2 > y1 ? 1 : -1;
+            const stepsV = Math.abs(y2 - y1);
+            const anchorGridX = needH ? x2 : x1;
+            const anchorX = ptX(anchorGridX);
+            const arcSide = anchorGridX >= 6 ? -1 : 1;
+            for (let s = 0; s < stepsV; s++) {
+              const sy1 = ptY(y1 + s * dirY), sy2 = ptY(y1 + (s + 1) * dirY);
+              const my = (sy1 + sy2) / 2;
+              svg += `<path d="M ${anchorX} ${sy1} Q ${anchorX + arcSide * 13} ${my} ${anchorX} ${sy2}" fill="none" stroke="#059669" stroke-width="2.4" />
+                      <circle cx="${anchorX + arcSide * 13}" cy="${my}" r="6.5" fill="#059669" />
+                      <text x="${anchorX + arcSide * 13}" y="${my + 3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">${s + 1}</text>`;
+            }
+          }
+        } else {
+          // dist_m2 dashed projection to axes
+          if (step >= 1) {
+            svg += `<line x1="${ptX(x1)}" y1="${ptY(y1)}" x2="${ptX(x1)}" y2="${gy0}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3,2" />
+                    <line x1="${gx0}" y1="${ptY(y1)}" x2="${ptX(x1)}" y2="${ptY(y1)}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3,2" />`;
+          }
+          if (step >= 2) {
+            svg += `<line x1="${ptX(x2)}" y1="${ptY(y2)}" x2="${ptX(x2)}" y2="${gy0}" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3,2" />
+                    <line x1="${gx0}" y1="${ptY(y2)}" x2="${ptX(x2)}" y2="${ptY(y2)}" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3,2" />`;
+          }
+        }
+      }
+
+      if (step > 0 && (mode === 'move_m1' || mode === 'move_m2')) {
+        const x1 = t.x0, y1 = t.y0, x2 = t.x, y2 = t.y;
+        if (step >= 2 && x1 !== x2) {
+          const endX = x2 > x1 ? ptX(x2) - 4 : ptX(x2) + 4;
+          svg += `<line x1="${ptX(x1)}" y1="${ptY(y1)}" x2="${endX}" y2="${ptY(y1)}" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arrBlue)" />`;
+          if (mode === 'move_m1') {
+            svg += `<circle cx="${ptX(x2)}" cy="${ptY(y1)}" r="4.5" fill="#2563eb" />`;
+          }
+        }
+        if (step >= 3 && y1 !== y2) {
+          const endY = y2 > y1 ? ptY(y2) + 4 : ptY(y2) - 4;
+          svg += `<line x1="${ptX(x2)}" y1="${ptY(y1)}" x2="${ptX(x2)}" y2="${endY}" stroke="#059669" stroke-width="3.2" marker-end="url(#arrGreen)" />`;
+        }
+        if (step >= 4) {
+          svg += `<circle cx="${ptX(x2)}" cy="${ptY(y2)}" r="13" fill="none" stroke="#059669" stroke-width="2.6" />`;
+          svg += svgCoordIcon('flag', ptX(x2), ptY(y2), '#059669');
+        }
+      }
+
+      // Draw points
+      const pts = cfg.points || [];
+      pts.forEach((p) => {
+        if (step === 0 && p.hideOnStep0) return;
+        const px = ptX(p.x), py = ptY(p.y);
+        const isHi = step >= 3 && p.highlight;
+        const ringCol = isHi ? '#059669' : (p.color || '#7c3aed');
+        if (isHi) {
+          svg += `<circle cx="${px}" cy="${py}" r="14.5" fill="#d1fae5" stroke="#059669" stroke-width="2.2" />`;
+        }
+        svg += svgCoordIcon(p.icon || 'star', px, py, ringCol);
+        const lbl = isBM ? p.labelBM : p.labelEN;
+        if (lbl) {
+          const placeBelow = p.y >= 5 || p.labelPos === 'bottom';
+          const ly = placeBelow ? py + 17 : py - 15;
+          const bw = Math.min(72, Math.max(28, lbl.length * 6.1 + 10));
+          const minCenterX = p.x === 0 ? (gx0 + bw / 2 + 2) : (gx0 + bw / 2 - 10);
+          const maxCenterX = gxMax - bw / 2 + 8;
+          const lx = Math.max(minCenterX, Math.min(maxCenterX, px));
+          svg += `<rect x="${(lx - bw / 2).toFixed(1)}" y="${(ly - 8).toFixed(1)}" width="${bw.toFixed(1)}" height="14" rx="6" fill="${isHi ? '#059669' : '#ffffff'}" fill-opacity="0.95" stroke="${isHi ? '#047857' : '#a78bfa'}" stroke-width="1.2" />
+                  <text x="${lx.toFixed(1)}" y="${(ly + 2).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="${isHi ? '#ffffff' : '#312e81'}">${escapeHtml(lbl)}</text>`;
+        }
+      });
+
+      // Right-hand progressive panel in Modal Step mode (step > 0)
+      if (hasRightPanel) {
+        const px = 294, pw = 128;
+        let rows = [];
+        if (mode === 'read_m1' || mode === 'find_m1') {
+          rows = [
+            { l: isBM ? '1. Mengufuk (→)' : '1. Horizontal (→)', v: step >= 2 ? String(t.x) : '?', bg: step >= 2 ? '#dbeafe' : '#f8fafc', st: step >= 2 ? '#2563eb' : '#cbd5e1', c: '#1e40af' },
+            { l: isBM ? '2. Mencancang (↑)' : '2. Vertical (↑)', v: step >= 3 ? String(t.y) : '?', bg: step >= 3 ? '#d1fae5' : '#f8fafc', st: step >= 3 ? '#059669' : '#cbd5e1', c: '#065f46' },
+            { l: isBM ? 'Susun (x, y)' : 'Order (x, y)', v: step >= 4 ? `(${t.x}, ${t.y})` : '( ? , ? )', bg: step >= 4 ? '#fef3c7' : '#f8fafc', st: step >= 4 ? '#d97706' : '#cbd5e1', c: '#92400e' }
+          ];
+        } else if (mode === 'read_m2' || mode === 'find_m2') {
+          rows = [
+            { l: isBM ? 'Lajur (x)' : 'Column (x)', v: step >= 1 ? `x = ${t.x}` : '?', bg: step >= 1 ? '#e0f2fe' : '#f8fafc', st: step >= 1 ? '#0284c7' : '#cbd5e1', c: '#0369a1' },
+            { l: isBM ? 'Baris (y)' : 'Row (y)', v: step >= 2 ? `y = ${t.y}` : '?', bg: step >= 2 ? '#fef3c7' : '#f8fafc', st: step >= 2 ? '#f59e0b' : '#cbd5e1', c: '#92400e' },
+            { l: isBM ? 'Hasil (x, y)' : 'Result (x, y)', v: step >= 4 ? `(${t.x}, ${t.y})` : '?', bg: step >= 4 ? '#d1fae5' : '#f8fafc', st: step >= 4 ? '#059669' : '#cbd5e1', c: '#065f46' }
+          ];
+        } else if (mode === 'dist_m1' || mode === 'dist_m2') {
+          const dx = Math.abs(t.x - t.x0), dy = Math.abs(t.y - t.y0);
+          const v2 = t.askAxis === 'h' ? `${dx} ${isBM ? 'unit' : 'units'}` : (t.askAxis === 'v' ? `${dy} ${isBM ? 'unit' : 'units'}` : `${dx} + ${dy}`);
+          const v3 = t.askAxis === 'h' ? `${dx} ${isBM ? 'unit' : 'units'}` : (t.askAxis === 'v' ? `${dy} ${isBM ? 'unit' : 'units'}` : `${dx + dy} ${isBM ? 'unit' : 'units'}`);
+          rows = [
+            { l: isBM ? 'Mula → Tamat' : 'Start → End', v: step >= 1 ? `(${t.x0},${t.y0})→(${t.x},${t.y})` : '?', bg: step >= 1 ? '#ede9fe' : '#f8fafc', st: step >= 1 ? '#7c3aed' : '#cbd5e1', c: '#4c1d95' },
+            { l: t.askAxis === 'v' ? (isBM ? 'Mencancang (↑)' : 'Vertical (↑)') : (isBM ? 'Mengufuk (→)' : 'Horizontal (→)'), v: step >= 2 ? (mode === 'dist_m2' && t.askAxis === 'h' ? `${Math.max(t.x, t.x0)}−${Math.min(t.x, t.x0)}=${dx}` : (mode === 'dist_m2' && t.askAxis === 'v' ? `${Math.max(t.y, t.y0)}−${Math.min(t.y, t.y0)}=${dy}` : v2)) : '?', bg: step >= 2 ? '#dbeafe' : '#f8fafc', st: step >= 2 ? '#2563eb' : '#cbd5e1', c: '#1e40af' },
+            { l: isBM ? 'Jumlah Jarak' : 'Total Distance', v: step >= 4 ? v3 : '?', bg: step >= 4 ? '#d1fae5' : '#f8fafc', st: step >= 4 ? '#059669' : '#cbd5e1', c: '#065f46' }
+          ];
+        } else if (mode === 'move_m1' || mode === 'move_m2') {
+          const dx = t.x - t.x0, dy = t.y - t.y0;
+          rows = [
+            { l: isBM ? 'Titik Mula' : 'Start Point', v: step >= 1 ? `(${t.x0}, ${t.y0})` : '?', bg: step >= 1 ? '#ede9fe' : '#f8fafc', st: step >= 1 ? '#7c3aed' : '#cbd5e1', c: '#4c1d95' },
+            { l: isBM ? 'Gerak x & y' : 'Move x & y', v: step >= 3 ? `${dx >= 0 ? '+' : ''}${dx}, ${dy >= 0 ? '+' : ''}${dy}` : (step >= 2 ? `x: ${t.x0}${dx >= 0 ? '+' : ''}${dx}=${t.x}` : '?'), bg: step >= 2 ? '#dbeafe' : '#f8fafc', st: step >= 2 ? '#2563eb' : '#cbd5e1', c: '#1e40af' },
+            { l: isBM ? 'Koordinat Akhir' : 'Final Point', v: step >= 4 ? `(${t.x}, ${t.y})` : '( ? , ? )', bg: step >= 4 ? '#d1fae5' : '#f8fafc', st: step >= 4 ? '#059669' : '#cbd5e1', c: '#065f46' }
+          ];
+        } else {
+          // axis_col, axis_row, compare
+          rows = [
+            { l: isBM ? 'Fokus Paksi' : 'Axis Focus', v: step >= 1 ? (mode === 'axis_row' ? `y = ${t.y}` : (mode === 'axis_col' ? `x = ${t.x}` : (isBM ? 'Banding x / y' : 'Compare x / y'))) : '?', bg: step >= 1 ? '#ede9fe' : '#f8fafc', st: step >= 1 ? '#7c3aed' : '#cbd5e1', c: '#4c1d95' },
+            { l: isBM ? 'Semak Nilai' : 'Check Value', v: step >= 2 ? (t.summaryMid || '✓') : '?', bg: step >= 2 ? '#fef3c7' : '#f8fafc', st: step >= 2 ? '#f59e0b' : '#cbd5e1', c: '#92400e' },
+            { l: isBM ? 'Jawapan Tepat' : 'Exact Answer', v: step >= 4 ? (isBM ? (t.ansBM || '') : (t.ansEN || '')) : '?', bg: step >= 4 ? '#d1fae5' : '#f8fafc', st: step >= 4 ? '#059669' : '#cbd5e1', c: '#065f46' }
+          ];
+        }
+
+        rows.forEach((r, idx) => {
+          const ry = 30 + idx * 46;
+          svg += `<rect x="${px}" y="${ry}" width="${pw}" height="38" rx="10" fill="${r.bg}" stroke="${r.st}" stroke-width="1.6" />
+                  <text x="${px + pw / 2}" y="${ry + 14}" text-anchor="middle" font-size="8.8" font-weight="800" fill="${r.c}">${escapeHtml(r.l)}</text>
+                  <text x="${px + pw / 2}" y="${ry + 30}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${escapeHtml(r.v)}</text>`;
+        });
+      }
+
+      // Bottom anti-clip caption
+      const cap = step === 0
+        ? (isBM ? (cfg.qCapBM || 'Perhatikan grid sukuan pertama (mengufuk dahulu, kemudian mencancang)') : (cfg.qCapEN || 'Observe the first-quadrant grid (horizontal first, then vertical)'))
+        : (isBM ? (cfg.stepCapBM || '') : (cfg.stepCapEN || ''));
+      svg += `<rect x="20" y="210" width="400" height="28" rx="12" fill="${step >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${step >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+              <text x="220" y="228" text-anchor="middle" font-size="10.2" font-weight="800" fill="${step >= 4 ? '#065f46' : '#5b21b6'}">${escapeHtml(cap)}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    // =========================================================================
+    // 3. QUESTION BANK BUILDERS (30 UNIQUE YEAR 3 COORDINATE SCENARIOS)
+    // =========================================================================
+    function coordStr(x, y) { return `(${x}, ${y})`; }
+
+    function buildReadCoordCard(id, opts) {
+      const { x, y, icon, nameBM, nameEN, decoys, priority = false, promptBM, promptEN } = opts;
+      const ans = coordStr(x, y);
+      const rev = x !== y ? coordStr(y, x) : coordStr(x, Math.min(6, y + 1));
+      const dPool = [rev];
+      const cands = [
+        coordStr(Math.max(0, x - 1), y),
+        coordStr(Math.min(6, x + 1), y),
+        coordStr(x, Math.max(0, y - 1)),
+        coordStr(x, Math.min(6, y + 1)),
+        coordStr(Math.min(6, y + 1), x),
+        coordStr(Math.min(6, x + 1), Math.min(6, y + 1)),
+        coordStr(Math.min(6, x + 2), y),
+        coordStr(x, Math.min(6, y + 2))
+      ];
+      cands.forEach(c => { if (c !== ans && !dPool.includes(c)) dPool.push(c); });
+      const points = [{ id: 't', x, y, icon, labelBM: nameBM, labelEN: nameEN, highlight: true, color: '#7c3aed' }, ...(decoys || [])];
+
+      return {
+        id,
+        cat: 'read_coord',
+        requiresDiagram: true,
+        challengePriority: priority,
+        scratchTemplate: { type: 'coord_grid' },
+        bm: {
+          catName: 'Membaca Koordinat',
+          prompt: promptBM,
+          correctMsg: `Syabas! ${nameBM} terletak di ${ans}: ${x} unit mengufuk ke kanan dan ${y} unit mencancang ke atas.`,
+          m1: [
+            `Langkah 1: Mulakan dari titik asalan (0, 0) di bucu kiri bawah grid sukuan pertama.`,
+            `Langkah 2: Gerak ke kanan di sepanjang Paksi Mengufuk hingga selari dengan ${nameBM}. Nilai mengufuk = ${x}.`,
+            `Langkah 3: Dari situ, gerak ke atas selari dengan Paksi Mencancang hingga ke ${nameBM}. Nilai mencancang = ${y}.`,
+            `Langkah 4 (Jawapan Akhir): Susun ikut aturan (mengufuk, mencancang) → ${ans}. Jangan terbalik menjadi ${rev}!`
+          ],
+          m2: [
+            `Langkah 1: Cari garis lajur menegak yang melalui ${nameBM} dan baca nombor pada Paksi Mengufuk di bawah: x = ${x}.`,
+            `Langkah 2: Cari garis baris melintang yang melalui ${nameBM} dan baca nombor pada Paksi Mencancang di kiri: y = ${y}.`,
+            `Langkah 3: Gabungkan kedua-dua bacaan dengan aturan wajib (x, y) iaitu (${x}, ${y}).`,
+            `Langkah 4 (Jawapan Akhir): Koordinat ${nameBM} ialah ${ans}.`
+          ]
+        },
+        en: {
+          catName: 'Reading Coordinates',
+          prompt: promptEN,
+          correctMsg: `Well done! The ${nameEN} is at ${ans}: ${x} units right horizontally and ${y} units up vertically.`,
+          m1: [
+            `Step 1: Start from the origin (0, 0) at the bottom-left corner of the first quadrant.`,
+            `Step 2: Move right along the Horizontal Axis until aligned with ${nameEN}. Horizontal value = ${x}.`,
+            `Step 3: From there, move straight up along the Vertical Axis to ${nameEN}. Vertical value = ${y}.`,
+            `Step 4 (Final Answer): Write as (horizontal, vertical) → ${ans}. Do not swap to ${rev}!`
+          ],
+          m2: [
+            `Step 1: Follow the vertical column through ${nameEN} down to the Horizontal Axis: x = ${x}.`,
+            `Step 2: Follow the horizontal row through ${nameEN} left to the Vertical Axis: y = ${y}.`,
+            `Step 3: Combine both values using the rule (x, y) = (${x}, ${y}).`,
+            `Step 4 (Final Answer): The coordinates of ${nameEN} are ${ans}.`
+          ]
+        },
+        ansBM: ans, ansEN: ans,
+        distractorsBM: dPool.slice(0, 3),
+        distractorsEN: dPool.slice(0, 3),
+        renderQ: (lang) => renderCoordGridSVG({ lang, points, stepState: 0, mode: 'read_m1' }),
+        renderStepM1: (step, lang) => renderCoordGridSVG({
+          lang, points, stepState: step, mode: 'read_m1', target: { x, y },
+          stepCapBM: step >= 4 ? `Koordinat ${nameBM} = ${ans}` : (step === 2 ? `Gerak mengufuk ${x} unit` : (step === 3 ? `Gerak mencancang ${y} unit` : 'Mula dari titik asalan (0, 0)')),
+          stepCapEN: step >= 4 ? `${nameEN} coordinates = ${ans}` : (step === 2 ? `Move ${x} units right` : (step === 3 ? `Move ${y} units up` : 'Start from origin (0, 0)'))
+        }),
+        renderStepM2: (step, lang) => renderCoordGridSVG({
+          lang, points, stepState: step, mode: 'read_m2', target: { x, y },
+          stepCapBM: step >= 4 ? `Pertemuan lajur x=${x} & baris y=${y} → ${ans}` : `Semak lajur (x) dan baris (y) bagi ${nameBM}`,
+          stepCapEN: step >= 4 ? `Column x=${x} & row y=${y} meet at ${ans}` : `Check column (x) and row (y) for ${nameEN}`
+        })
+      };
+    }
+
+    function buildFindObjCard(id, opts) {
+      const { targetIdx, objects, priority = false, promptBM, promptEN } = opts;
+      const target = objects[targetIdx];
+      const tx = target.x, ty = target.y;
+      const points = objects.map((o, idx) => ({ ...o, highlight: idx === targetIdx }));
+      const distBM = objects.filter((_, i) => i !== targetIdx).map(o => o.labelBM);
+      const distEN = objects.filter((_, i) => i !== targetIdx).map(o => o.labelEN);
+
+      return {
+        id,
+        cat: 'find_obj',
+        requiresDiagram: true,
+        challengePriority: priority,
+        scratchTemplate: { type: 'coord_grid' },
+        bm: {
+          catName: 'Mengenal Objek pada Koordinat',
+          prompt: promptBM,
+          correctMsg: `Tepat sekali! Pada koordinat (${tx}, ${ty}) terletaknya ${target.labelBM}.`,
+          m1: [
+            `Langkah 1: Koordinat (${tx}, ${ty}) bermaksud ${tx} unit mengufuk (kanan) dan ${ty} unit mencancang (atas).`,
+            `Langkah 2: Dari asalan (0, 0), gerak ${tx} unit ke kanan pada Paksi Mengufuk.`,
+            `Langkah 3: Kemudian gerak ${ty} unit ke atas selari dengan Paksi Mencancang.`,
+            `Langkah 4 (Jawapan Akhir): Kamu tiba tepat pada ${target.labelBM} di (${tx}, ${ty}).`
+          ],
+          m2: [
+            `Langkah 1: Cari semua objek pada lajur mengufuk x = ${tx}.`,
+            `Langkah 2: Seterusnya, perhatikan baris mencancang y = ${ty}.`,
+            `Langkah 3: Titik pertemuan lajur x = ${tx} dan baris y = ${ty} ialah (${tx}, ${ty}).`,
+            `Langkah 4 (Jawapan Akhir): Objek di titik pertemuan itu ialah ${target.labelBM}.`
+          ]
+        },
+        en: {
+          catName: 'Finding Objects by Coordinates',
+          prompt: promptEN,
+          correctMsg: `Spot on! At coordinates (${tx}, ${ty}) is the ${target.labelEN}.`,
+          m1: [
+            `Step 1: Coordinates (${tx}, ${ty}) mean ${tx} units horizontally (right) and ${ty} units vertically (up).`,
+            `Step 2: From the origin (0, 0), move ${tx} units right along the Horizontal Axis.`,
+            `Step 3: Then move ${ty} units straight up along the Vertical Axis.`,
+            `Step 4 (Final Answer): You land directly on ${target.labelEN} at (${tx}, ${ty}).`
+          ],
+          m2: [
+            `Step 1: Check the vertical column at x = ${tx}.`,
+            `Step 2: Next, trace the horizontal row at y = ${ty}.`,
+            `Step 3: The column x = ${tx} and row y = ${ty} intersect at (${tx}, ${ty}).`,
+            `Step 4 (Final Answer): The object at that intersection is ${target.labelEN}.`
+          ]
+        },
+        ansBM: target.labelBM, ansEN: target.labelEN,
+        distractorsBM: distBM, distractorsEN: distEN,
+        renderQ: (lang) => renderCoordGridSVG({ lang, points, stepState: 0, mode: 'find_m1' }),
+        renderStepM1: (step, lang) => renderCoordGridSVG({
+          lang, points, stepState: step, mode: 'find_m1', target: { x: tx, y: ty },
+          stepCapBM: step >= 4 ? `Objek di (${tx}, ${ty}) ialah ${target.labelBM}` : `Gerak ${tx} ke kanan, kemudian ${ty} ke atas`,
+          stepCapEN: step >= 4 ? `Object at (${tx}, ${ty}) is ${target.labelEN}` : `Move ${tx} right, then ${ty} up`
+        }),
+        renderStepM2: (step, lang) => renderCoordGridSVG({
+          lang, points, stepState: step, mode: 'find_m2', target: { x: tx, y: ty },
+          stepCapBM: step >= 4 ? `(${tx}, ${ty}) → ${target.labelBM}` : `Cari pertemuan lajur x=${tx} & baris y=${ty}`,
+          stepCapEN: step >= 4 ? `(${tx}, ${ty}) → ${target.labelEN}` : `Find intersection of x=${tx} & y=${ty}`
+        })
+      };
+    }
+
+    function buildDistanceCard(id, opts) {
+      const { a, b, askAxis, priority = true, promptBM, promptEN } = opts;
+      const dx = Math.abs(b.x - a.x);
+      const dy = Math.abs(b.y - a.y);
+      const ansNum = askAxis === 'h' ? dx : (askAxis === 'v' ? dy : dx + dy);
+      const ansBM = `${ansNum} unit`;
+      const ansEN = `${ansNum} ${ansNum === 1 ? 'unit' : 'units'}`;
+
+      const dNums = [];
+      [dx, dy, dx + dy, Math.abs(dx - dy), ansNum + 1, ansNum - 1, ansNum + 2, ansNum - 2, ansNum + 3, 1, 2, 3, 4, 5, 6].forEach(n => {
+        if (n > 0 && n !== ansNum && !dNums.includes(n)) dNums.push(n);
+      });
+      const distBM = dNums.slice(0, 3).map(n => `${n} unit`);
+      const distEN = dNums.slice(0, 3).map(n => `${n} ${n === 1 ? 'unit' : 'units'}`);
+
+      const points = [
+        { ...a, highlight: true, color: '#7c3aed' },
+        { ...b, highlight: true, color: '#059669' }
+      ];
+      const axisNameBM = askAxis === 'h' ? 'mengufuk' : (askAxis === 'v' ? 'mencancang' : 'mengufuk dan mencancang');
+      const axisNameEN = askAxis === 'h' ? 'horizontal' : (askAxis === 'v' ? 'vertical' : 'horizontal and vertical');
+      const target = { x0: a.x, y0: a.y, x: b.x, y: b.y, askAxis };
+
+      return {
+        id,
+        cat: 'distance',
+        requiresDiagram: true,
+        challengePriority: priority,
+        scratchTemplate: { type: 'coord_dist' },
+        bm: {
+          catName: 'Jarak Mengufuk & Mencancang',
+          prompt: promptBM,
+          correctMsg: `Bagus! Jarak ${axisNameBM} antara ${a.labelBM} dan ${b.labelBM} ialah ${ansBM}.`,
+          m1: [
+            `Langkah 1: Kenal pasti kedudukan ${a.labelBM} di (${a.x}, ${a.y}) dan ${b.labelBM} di (${b.x}, ${b.y}).`,
+            `Langkah 2: ${askAxis === 'v' ? `Fokus pada arah mencancang (atas/bawah) antara baris y=${a.y} hingga y=${b.y}.` : `Bilang lompatan petak mengufuk (kiri/kanan) dari x=${a.x} ke x=${b.x} = ${dx} unit.`}`,
+            `Langkah 3: ${askAxis === 'h' ? `Kita hanya perlukan jarak mengufuk sahaja, jadi jaraknya kekal ${dx} unit.` : `Bilang lompatan petak mencancang (atas/bawah) dari y=${a.y} ke y=${b.y} = ${dy} unit.`}`,
+            `Langkah 4 (Jawapan Akhir): ${askAxis === 'both' ? `Jumlah jarak = ${dx} + ${dy} = ${ansBM}.` : `Jarak ${axisNameBM} ialah ${ansBM}.`}`
+          ],
+          m2: [
+            `Langkah 1: Tulis koordinat pertama: ${a.labelBM} = (${a.x}, ${a.y}).`,
+            `Langkah 2: Tulis koordinat kedua: ${b.labelBM} = (${b.x}, ${b.y}).`,
+            `Langkah 3: ${askAxis === 'h' ? `Tolak nilai mengufuk (x): ${Math.max(a.x, b.x)} − ${Math.min(a.x, b.x)} = ${dx}.` : (askAxis === 'v' ? `Tolak nilai mencancang (y): ${Math.max(a.y, b.y)} − ${Math.min(a.y, b.y)} = ${dy}.` : `Jarak x = |${b.x}−${a.x}| = ${dx}, Jarak y = |${b.y}−${a.y}| = ${dy}.`)}`,
+            `Langkah 4 (Jawapan Akhir): ${askAxis === 'both' ? `${dx} + ${dy} = ${ansBM}.` : `Jawapan tepat ialah ${ansBM}.`}`
+          ]
+        },
+        en: {
+          catName: 'Horizontal & Vertical Distance',
+          prompt: promptEN,
+          correctMsg: `Great job! The ${axisNameEN} distance between ${a.labelEN} and ${b.labelEN} is ${ansEN}.`,
+          m1: [
+            `Step 1: Locate ${a.labelEN} at (${a.x}, ${a.y}) and ${b.labelEN} at (${b.x}, ${b.y}).`,
+            `Step 2: ${askAxis === 'v' ? `Focus on the vertical direction between row y=${a.y} and y=${b.y}.` : `Count the horizontal grid hops from x=${a.x} to x=${b.x} = ${dx} units.`}`,
+            `Step 3: ${askAxis === 'h' ? `Only the horizontal distance is asked, so it stays ${dx} units.` : `Count the vertical grid hops from y=${a.y} to y=${b.y} = ${dy} units.`}`,
+            `Step 4 (Final Answer): ${askAxis === 'both' ? `Total distance = ${dx} + ${dy} = ${ansEN}.` : `The ${axisNameEN} distance is ${ansEN}.`}`
+          ],
+          m2: [
+            `Step 1: Write the first point: ${a.labelEN} = (${a.x}, ${a.y}).`,
+            `Step 2: Write the second point: ${b.labelEN} = (${b.x}, ${b.y}).`,
+            `Step 3: ${askAxis === 'h' ? `Subtract the horizontal (x) values: ${Math.max(a.x, b.x)} − ${Math.min(a.x, b.x)} = ${dx}.` : (askAxis === 'v' ? `Subtract the vertical (y) values: ${Math.max(a.y, b.y)} − ${Math.min(a.y, b.y)} = ${dy}.` : `Horizontal = |${b.x}−${a.x}| = ${dx}, Vertical = |${b.y}−${a.y}| = ${dy}.`)}`,
+            `Step 4 (Final Answer): ${askAxis === 'both' ? `${dx} + ${dy} = ${ansEN}.` : `The exact distance is ${ansEN}.`}`
+          ]
+        },
+        ansBM, ansEN,
+        distractorsBM: distBM, distractorsEN: distEN,
+        renderQ: (lang) => renderCoordGridSVG({ lang, points, stepState: 0, mode: 'dist_m1' }),
+        renderStepM1: (step, lang) => renderCoordGridSVG({
+          lang, points, stepState: step, mode: 'dist_m1', target,
+          stepCapBM: step >= 4 ? `Jarak ${axisNameBM} = ${ansBM}` : `Bilang petak antara ${a.labelBM} dan ${b.labelBM}`,
+          stepCapEN: step >= 4 ? `${axisNameEN} distance = ${ansEN}` : `Count grid units between ${a.labelEN} and ${b.labelEN}`
+        }),
+        renderStepM2: (step, lang) => renderCoordGridSVG({
+          lang, points, stepState: step, mode: 'dist_m2', target,
+          stepCapBM: step >= 4 ? `Kiraan beza koordinat = ${ansBM}` : `Tolak nilai koordinat yang sepadan`,
+          stepCapEN: step >= 4 ? `Coordinate difference = ${ansEN}` : `Subtract matching coordinate values`
+        })
+      };
+    }
+
+    function buildMoveProblemCard(id, opts) {
+      const { x0, y0, dx, dy, icon, nameBM, nameEN, promptBM, promptEN, requiresDiagram = false } = opts;
+      const tx = x0 + dx, ty = y0 + dy;
+      const ans = coordStr(tx, ty);
+      const rev = tx !== ty ? coordStr(ty, tx) : coordStr(tx, Math.max(0, ty - 1));
+      const dPool = [rev];
+      [coordStr(tx, y0), coordStr(x0, ty), coordStr(Math.min(6, tx + 1), ty), coordStr(Math.max(0, tx - 1), ty), coordStr(tx, Math.max(0, ty - 1)), coordStr(tx, Math.min(6, ty + 1))].forEach(c => {
+        if (c !== ans && !dPool.includes(c)) dPool.push(c);
+      });
+      const points = [
+        { id: 'start', x: x0, y: y0, icon, labelBM: nameBM, labelEN: nameEN, highlight: false, color: '#7c3aed' }
+      ];
+      const hDirBM = dx >= 0 ? 'ke kanan' : 'ke kiri';
+      const hDirEN = dx >= 0 ? 'right' : 'left';
+      const vDirBM = dy >= 0 ? 'ke atas' : 'ke bawah';
+      const vDirEN = dy >= 0 ? 'up' : 'down';
+      const target = { x0, y0, x: tx, y: ty };
+
+      return {
+        id,
+        cat: 'problem',
+        requiresDiagram,
+        challengePriority: true,
+        scratchTemplate: { type: 'coord_grid' },
+        bm: {
+          catName: 'Penyelesaian Masalah Koordinat',
+          prompt: promptBM,
+          correctMsg: `Hebat! Dari (${x0}, ${y0}), bergerak ${Math.abs(dx)} unit ${hDirBM} dan ${Math.abs(dy)} unit ${vDirBM} berakhir di ${ans}.`,
+          m1: [
+            `Langkah 1: Tandakan titik mula ${nameBM} di (${x0}, ${y0}) pada grid.`,
+            `Langkah 2: Gerak ${Math.abs(dx)} unit mengufuk ${hDirBM} dari x=${x0} ke x=${tx}.`,
+            `Langkah 3: Dari (${tx}, ${y0}), gerak ${Math.abs(dy)} unit mencancang ${vDirBM} dari y=${y0} ke y=${ty}.`,
+            `Langkah 4 (Jawapan Akhir): Kedudukan baharu berada tepat pada koordinat ${ans}.`
+          ],
+          m2: [
+            `Langkah 1: Catat koordinat mula = (${x0}, ${y0}).`,
+            `Langkah 2: Kira nilai mengufuk (x) baharu: ${x0} ${dx >= 0 ? '+' : '−'} ${Math.abs(dx)} = ${tx}.`,
+            `Langkah 3: Kira nilai mencancang (y) baharu: ${y0} ${dy >= 0 ? '+' : '−'} ${Math.abs(dy)} = ${ty}.`,
+            `Langkah 4 (Jawapan Akhir): Susun (x, y) baharu → ${ans}.`
+          ]
+        },
+        en: {
+          catName: 'Coordinate Problem Solving',
+          prompt: promptEN,
+          correctMsg: `Awesome! Starting at (${x0}, ${y0}), moving ${Math.abs(dx)} units ${hDirEN} and ${Math.abs(dy)} units ${vDirEN} ends at ${ans}.`,
+          m1: [
+            `Step 1: Mark the starting point of ${nameEN} at (${x0}, ${y0}) on the grid.`,
+            `Step 2: Move ${Math.abs(dx)} units horizontally ${hDirEN} from x=${x0} to x=${tx}.`,
+            `Step 3: From (${tx}, ${y0}), move ${Math.abs(dy)} units vertically ${vDirEN} from y=${y0} to y=${ty}.`,
+            `Step 4 (Final Answer): The new position lands at ${ans}.`
+          ],
+          m2: [
+            `Step 1: Write the starting coordinates = (${x0}, ${y0}).`,
+            `Step 2: Compute the new horizontal (x): ${x0} ${dx >= 0 ? '+' : '−'} ${Math.abs(dx)} = ${tx}.`,
+            `Step 3: Compute the new vertical (y): ${y0} ${dy >= 0 ? '+' : '−'} ${Math.abs(dy)} = ${ty}.`,
+            `Step 4 (Final Answer): Combine (x, y) → ${ans}.`
+          ]
+        },
+        ansBM: ans, ansEN: ans,
+        distractorsBM: dPool.slice(0, 3),
+        distractorsEN: dPool.slice(0, 3),
+        renderQ: (lang) => renderCoordGridSVG({ lang, points, stepState: 0, mode: 'move_m1' }),
+        renderStepM1: (step, lang) => renderCoordGridSVG({
+          lang, points, stepState: step, mode: 'move_m1', target,
+          stepCapBM: step >= 4 ? `Kedudukan akhir = ${ans}` : `Mula di (${x0}, ${y0}), ikut arah pergerakan`,
+          stepCapEN: step >= 4 ? `Final position = ${ans}` : `Start at (${x0}, ${y0}), follow movement`
+        }),
+        renderStepM2: (step, lang) => renderCoordGridSVG({
+          lang, points, stepState: step, mode: 'move_m2', target,
+          stepCapBM: step >= 4 ? `(${tx}, ${ty}) adalah kedudukan baharu` : `Kira nilai x dan y secara berasingan`,
+          stepCapEN: step >= 4 ? `(${tx}, ${ty}) is the new position` : `Calculate x and y separately`
+        })
+      };
+    }
+
+    function pickRand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function buildCoordinateDeck() {
+      // Dynamic coordinates for several read_coord cards (guaranteeing x !== y and safe decoy separation)
+      const p1 = pickRand([[2, 4], [4, 2], [3, 5], [5, 3]]);
+      const p2 = pickRand([[1, 5], [5, 1], [2, 6], [6, 2]]);
+      const p3 = pickRand([[3, 2], [2, 3], [4, 5], [5, 4]]);
+      const p6 = pickRand([[6, 4], [4, 6], [6, 3], [3, 6]]);
+      const p7 = pickRand([[1, 4], [4, 1], [1, 6], [6, 1]]);
+      const axisX = pickRand([2, 3, 4, 5]);
+      const axisY = pickRand([2, 3, 4, 5]);
+
+      const deck = [
+        // --- 1..8: read_coord ---
+        buildReadCoordCard('rc1', {
+          x: p1[0], y: p1[1], icon: 'P', nameBM: 'Titik P', nameEN: 'Point P',
+          promptBM: 'Nyatakan koordinat bagi Titik P pada satah Cartes di bawah.',
+          promptEN: 'State the coordinates of Point P on the Cartesian plane below.'
+        }),
+        buildReadCoordCard('rc2', {
+          x: p2[0], y: p2[1], icon: 'cat', nameBM: 'Kucing', nameEN: 'Cat',
+          decoys: [{ id: 'd1', x: 4, y: 4, icon: 'tree', labelBM: 'Pokok', labelEN: 'Tree', color: '#059669' }],
+          promptBM: 'Di manakah kedudukan Kucing pada grid koordinat ini?',
+          promptEN: 'What is the position of the Cat on this coordinate grid?'
+        }),
+        buildReadCoordCard('rc3', {
+          x: p3[0], y: p3[1], icon: 'house', nameBM: 'Rumah', nameEN: 'House',
+          decoys: [{ id: 'd1', x: 1, y: 5, icon: 'school', labelBM: 'Sekolah', labelEN: 'School', color: '#0284c7' }],
+          promptBM: 'Apakah koordinat bagi Rumah pada peta kawasan ini?',
+          promptEN: 'What are the coordinates of the House on this area map?'
+        }),
+        buildReadCoordCard('rc4', {
+          x: axisX, y: 0, icon: 'clinic', nameBM: 'Klinik', nameEN: 'Clinic', priority: true,
+          decoys: [{ id: 'd1', x: 0, y: axisX, icon: 'shop', labelBM: 'Kedai', labelEN: 'Shop', color: '#f59e0b' }],
+          promptBM: 'Klinik terletak di atas Paksi Mengufuk. Apakah koordinat bagi Klinik?',
+          promptEN: 'The Clinic lies on the Horizontal Axis. What are the coordinates of the Clinic?'
+        }),
+        buildReadCoordCard('rc5', {
+          x: 0, y: axisY, icon: 'flag', nameBM: 'Bendera', nameEN: 'Flag', priority: true,
+          decoys: [{ id: 'd1', x: axisY, y: 0, icon: 'ball', labelBM: 'Padang', labelEN: 'Field', color: '#059669' }],
+          promptBM: 'Bendera terletak di atas Paksi Mencancang. Nyatakan koordinat Bendera.',
+          promptEN: 'The Flag lies on the Vertical Axis. State the coordinates of the Flag.'
+        }),
+        buildReadCoordCard('rc6', {
+          x: p6[0], y: p6[1], icon: 'school', nameBM: 'Sekolah', nameEN: 'School',
+          decoys: [{ id: 'd1', x: 2, y: 1, icon: 'canteen', labelBM: 'Kantin', labelEN: 'Canteen', color: '#e11d48' }],
+          promptBM: 'Baca dan tentukan koordinat Sekolah pada rajah grid di bawah.',
+          promptEN: 'Read and determine the coordinates of the School on the grid below.'
+        }),
+        buildReadCoordCard('rc7', {
+          x: p7[0], y: p7[1], icon: 'rocket', nameBM: 'Roket', nameEN: 'Rocket',
+          decoys: [{ id: 'd1', x: 3, y: 3, icon: 'star', labelBM: 'Bintang', labelEN: 'Star', color: '#f59e0b' }],
+          promptBM: 'Nyatakan koordinat kedudukan Roket pada grid sukuan pertama.',
+          promptEN: 'State the coordinates of the Rocket on the first-quadrant grid.'
+        }),
+        buildReadCoordCard('rc8', {
+          x: 0, y: 0, icon: 'O', nameBM: 'Asalan O', nameEN: 'Origin O', priority: true,
+          decoys: [{ id: 'd1', x: 2, y: 2, icon: 'star', labelBM: 'Bintang', labelEN: 'Star', color: '#f59e0b' }],
+          promptBM: 'Titik O ialah titik asalan di mana paksi mengufuk dan mencancang bertemu. Apakah koordinatnya?',
+          promptEN: 'Point O is the origin where the horizontal and vertical axes meet. What are its coordinates?'
+        }),
+
+        // --- 9..14: find_obj ---
+        buildFindObjCard('fo1', {
+          targetIdx: 0,
+          objects: [
+            { id: 'o1', x: 3, y: 5, icon: 'cat', labelBM: 'Kucing', labelEN: 'Cat' },
+            { id: 'o2', x: 5, y: 3, icon: 'house', labelBM: 'Rumah', labelEN: 'House' },
+            { id: 'o3', x: 2, y: 2, icon: 'flower', labelBM: 'Bunga', labelEN: 'Flower' },
+            { id: 'o4', x: 4, y: 1, icon: 'car', labelBM: 'Kereta', labelEN: 'Car' }
+          ],
+          promptBM: 'Objek manakah yang terletak pada koordinat (3, 5)?',
+          promptEN: 'Which object is located at coordinates (3, 5)?'
+        }),
+        buildFindObjCard('fo2', {
+          targetIdx: 1, priority: true,
+          objects: [
+            { id: 'o1', x: 1, y: 4, icon: 'canteen', labelBM: 'Kantin', labelEN: 'Canteen' },
+            { id: 'o2', x: 4, y: 1, icon: 'book', labelBM: 'Perpustakaan', labelEN: 'Library' },
+            { id: 'o3', x: 2, y: 2, icon: 'ball', labelBM: 'Padang', labelEN: 'Field' },
+            { id: 'o4', x: 5, y: 5, icon: 'tree', labelBM: 'Taman', labelEN: 'Park' }
+          ],
+          promptBM: 'Berdasarkan peta sekolah, tempat manakah berada pada koordinat (4, 1)?',
+          promptEN: 'Based on the school map, which place is at coordinates (4, 1)?'
+        }),
+        buildFindObjCard('fo3', {
+          targetIdx: 0,
+          objects: [
+            { id: 'o1', x: 2, y: 6, icon: 'rocket', labelBM: 'Roket', labelEN: 'Rocket' },
+            { id: 'o2', x: 6, y: 2, icon: 'robot', labelBM: 'Robot', labelEN: 'Robot' },
+            { id: 'o3', x: 4, y: 4, icon: 'star', labelBM: 'Bintang', labelEN: 'Star' },
+            { id: 'o4', x: 1, y: 2, icon: 'flag', labelBM: 'Bendera', labelEN: 'Flag' }
+          ],
+          promptBM: 'Kenal pasti objek yang terletak tepat pada koordinat (2, 6).',
+          promptEN: 'Identify the object located at coordinates (2, 6).'
+        }),
+        buildFindObjCard('fo4', {
+          targetIdx: 1, priority: true,
+          objects: [
+            { id: 'o1', x: 3, y: 0, icon: 'fish', labelBM: 'Kolam', labelEN: 'Pond' },
+            { id: 'o2', x: 0, y: 3, icon: 'shop', labelBM: 'Kedai', labelEN: 'Shop' },
+            { id: 'o3', x: 3, y: 3, icon: 'school', labelBM: 'Sekolah', labelEN: 'School' },
+            { id: 'o4', x: 6, y: 3, icon: 'tree', labelBM: 'Taman', labelEN: 'Park' }
+          ],
+          promptBM: 'Tempat manakah terletak pada koordinat (0, 3)?',
+          promptEN: 'Which place is located at coordinates (0, 3)?'
+        }),
+        buildFindObjCard('fo5', {
+          targetIdx: 0,
+          objects: [
+            { id: 'o1', x: 5, y: 1, icon: 'clinic', labelBM: 'Klinik', labelEN: 'Clinic' },
+            { id: 'o2', x: 1, y: 5, icon: 'shop', labelBM: 'Kedai', labelEN: 'Shop' },
+            { id: 'o3', x: 3, y: 4, icon: 'house', labelBM: 'Rumah', labelEN: 'House' },
+            { id: 'o4', x: 4, y: 3, icon: 'tree', labelBM: 'Taman', labelEN: 'Park' }
+          ],
+          promptBM: 'Tempat manakah berada pada koordinat (5, 1)?',
+          promptEN: 'Which place is at coordinates (5, 1)?'
+        }),
+        buildFindObjCard('fo6', {
+          targetIdx: 3, priority: true,
+          objects: [
+            { id: 'o1', x: 1, y: 3, icon: 'J', labelBM: 'Titik J', labelEN: 'Point J' },
+            { id: 'o2', x: 3, y: 1, icon: 'K', labelBM: 'Titik K', labelEN: 'Point K' },
+            { id: 'o3', x: 6, y: 4, icon: 'L', labelBM: 'Titik L', labelEN: 'Point L' },
+            { id: 'o4', x: 4, y: 5, icon: 'M', labelBM: 'Titik M', labelEN: 'Point M' }
+          ],
+          promptBM: 'Titik manakah yang ditandakan pada koordinat (4, 5)?',
+          promptEN: 'Which point is plotted at coordinates (4, 5)?'
+        }),
+
+        // --- 15..19: axis_compare ---
+        (() => {
+          const objs = [
+            { id: 'o1', x: 3, y: 2, icon: 'school', labelBM: 'Sekolah', labelEN: 'School', highlight: true, color: '#7c3aed' },
+            { id: 'o2', x: 3, y: 5, icon: 'tree', labelBM: 'Taman', labelEN: 'Park', highlight: true, color: '#059669' },
+            { id: 'o3', x: 5, y: 2, icon: 'shop', labelBM: 'Kedai', labelEN: 'Shop' },
+            { id: 'o4', x: 1, y: 4, icon: 'house', labelBM: 'Rumah', labelEN: 'House' }
+          ];
+          return {
+            id: 'ac1', cat: 'axis_compare', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'coord_grid' },
+            bm: {
+              catName: 'Banding Kedudukan & Paksi',
+              prompt: 'Tempat manakah mempunyai nilai Paksi Mengufuk (lajur x) yang SAMA dengan Sekolah (3, 2)?',
+              correctMsg: 'Betul! Taman (3, 5) dan Sekolah (3, 2) kedua-duanya berada di lajur mengufuk x = 3.',
+              m1: [
+                'Langkah 1: Cari kedudukan Sekolah pada grid iaitu di (3, 2).',
+                'Langkah 2: Lajur mengufuk yang sama bermaksud garisan menegak lurus ke atas dan ke bawah pada x = 3.',
+                'Langkah 3: Perhatikan semua objek di atas garisan x = 3: hanya Taman terletak pada x = 3.',
+                'Langkah 4 (Jawapan Akhir): Taman (3, 5) mempunyai nilai mengufuk yang sama dengan Sekolah.'
+              ],
+              m2: [
+                'Langkah 1: Catat koordinat Sekolah = (3, 2), maka nilai mengufuknya ialah x = 3.',
+                'Langkah 2: Semak koordinat lain: Taman (3, 5), Kedai (5, 2), Rumah (1, 4).',
+                'Langkah 3: Bandingkan nombor pertama (x): hanya Taman mempunyai x = 3.',
+                'Langkah 4 (Jawapan Akhir): Jawapannya ialah Taman.'
+              ]
+            },
+            en: {
+              catName: 'Comparing Positions & Axes',
+              prompt: 'Which place shares the SAME Horizontal Axis value (column x) as the School (3, 2)?',
+              correctMsg: 'Correct! Both Park (3, 5) and School (3, 2) lie on the vertical column x = 3.',
+              m1: [
+                'Step 1: Locate the School at (3, 2) on the grid.',
+                'Step 2: Same horizontal value means standing on the same vertical line at x = 3.',
+                'Step 3: Check along column x = 3: only the Park sits on that line.',
+                'Step 4 (Final Answer): Park (3, 5) has the same horizontal value as School.'
+              ],
+              m2: [
+                'Step 1: School = (3, 2), so its horizontal value is x = 3.',
+                'Step 2: List others: Park (3, 5), Shop (5, 2), House (1, 4).',
+                'Step 3: Compare the first number (x): only Park has x = 3.',
+                'Step 4 (Final Answer): The answer is Park.'
+              ]
+            },
+            ansBM: 'Taman', ansEN: 'Park',
+            distractorsBM: ['Kedai', 'Rumah', 'Tiada'], distractorsEN: ['Shop', 'House', 'None'],
+            renderQ: (lang) => renderCoordGridSVG({ lang, points: objs, stepState: 0, mode: 'axis_col' }),
+            renderStepM1: (step, lang) => renderCoordGridSVG({ lang, points: objs, stepState: step, mode: 'axis_col', target: { x: 3, summaryMid: 'x = 3', ansBM: 'Taman', ansEN: 'Park' }, stepCapBM: step >= 4 ? 'Sekolah (3,2) & Taman (3,5) berkongsi lajur x = 3' : 'Perhatikan lajur x = 3', stepCapEN: step >= 4 ? 'School (3,2) & Park (3,5) share column x = 3' : 'Check column x = 3' }),
+            renderStepM2: (step, lang) => renderCoordGridSVG({ lang, points: objs, stepState: step, mode: 'axis_col', target: { x: 3, summaryMid: '3 = 3', ansBM: 'Taman (3, 5)', ansEN: 'Park (3, 5)' }, stepCapBM: step >= 4 ? 'Nombor pertama sama (x = 3) → Taman' : 'Bandingkan nombor pertama setiap koordinat', stepCapEN: step >= 4 ? 'Same first number (x = 3) → Park' : 'Compare the first number of each coordinate' })
+          };
+        })(),
+        (() => {
+          const objs = [
+            { id: 'o1', x: 1, y: 4, icon: 'canteen', labelBM: 'Kantin', labelEN: 'Canteen', highlight: true, color: '#7c3aed' },
+            { id: 'o2', x: 5, y: 4, icon: 'book', labelBM: 'Perpustakaan', labelEN: 'Library', highlight: true, color: '#059669' },
+            { id: 'o3', x: 1, y: 1, icon: 'ball', labelBM: 'Padang', labelEN: 'Field' },
+            { id: 'o4', x: 4, y: 2, icon: 'clinic', labelBM: 'Klinik', labelEN: 'Clinic' }
+          ];
+          return {
+            id: 'ac2', cat: 'axis_compare', requiresDiagram: true, challengePriority: true, scratchTemplate: { type: 'coord_grid' },
+            bm: {
+              catName: 'Banding Kedudukan & Paksi',
+              prompt: 'Tempat manakah berada pada baris mencancang (nilai y) yang SAMA dengan Kantin (1, 4)?',
+              correctMsg: 'Tepat! Perpustakaan (5, 4) dan Kantin (1, 4) berkongsi baris mencancang y = 4.',
+              m1: [
+                'Langkah 1: Kenal pasti kedudukan Kantin di (1, 4).',
+                'Langkah 2: Nilai mencancang yang sama bermaksud berada pada baris melintang yang sama di y = 4.',
+                'Langkah 3: Ikut garisan melintang y = 4 ke kanan hingga bertemu Perpustakaan.',
+                'Langkah 4 (Jawapan Akhir): Perpustakaan (5, 4) sama tinggi dengan Kantin.'
+              ],
+              m2: [
+                'Langkah 1: Koordinat Kantin ialah (1, 4), maka nilai mencancangnya ialah y = 4.',
+                'Langkah 2: Semak koordinat lain: Perpustakaan (5, 4), Padang (1, 1), Klinik (4, 2).',
+                'Langkah 3: Bandingkan nombor kedua (y): hanya Perpustakaan mempunyai y = 4.',
+                'Langkah 4 (Jawapan Akhir): Jawapannya ialah Perpustakaan.'
+              ]
+            },
+            en: {
+              catName: 'Comparing Positions & Axes',
+              prompt: 'Which place is on the SAME vertical level (y value) as the Canteen (1, 4)?',
+              correctMsg: 'Exact! Library (5, 4) and Canteen (1, 4) share the horizontal row y = 4.',
+              m1: [
+                'Step 1: Locate the Canteen at (1, 4).',
+                'Step 2: Same vertical level means sitting on the same horizontal row y = 4.',
+                'Step 3: Trace across row y = 4 to the right until you reach the Library.',
+                'Step 4 (Final Answer): Library (5, 4) is at the same height as Canteen.'
+              ],
+              m2: [
+                'Step 1: Canteen is at (1, 4), so its vertical value is y = 4.',
+                'Step 2: Check others: Library (5, 4), Field (1, 1), Clinic (4, 2).',
+                'Step 3: Compare the second number (y): only Library has y = 4.',
+                'Step 4 (Final Answer): The answer is Library.'
+              ]
+            },
+            ansBM: 'Perpustakaan', ansEN: 'Library',
+            distractorsBM: ['Padang', 'Klinik', 'Tiada'], distractorsEN: ['Field', 'Clinic', 'None'],
+            renderQ: (lang) => renderCoordGridSVG({ lang, points: objs, stepState: 0, mode: 'axis_row' }),
+            renderStepM1: (step, lang) => renderCoordGridSVG({ lang, points: objs, stepState: step, mode: 'axis_row', target: { y: 4, summaryMid: 'y = 4', ansBM: 'Perpustakaan', ansEN: 'Library' }, stepCapBM: step >= 4 ? 'Kantin (1,4) & Perpustakaan (5,4) pada baris y = 4' : 'Perhatikan baris melintang y = 4', stepCapEN: step >= 4 ? 'Canteen (1,4) & Library (5,4) on row y = 4' : 'Check horizontal row y = 4' }),
+            renderStepM2: (step, lang) => renderCoordGridSVG({ lang, points: objs, stepState: step, mode: 'axis_row', target: { y: 4, summaryMid: '4 = 4', ansBM: 'Perpustakaan', ansEN: 'Library' }, stepCapBM: step >= 4 ? 'Nombor kedua sama (y = 4) → Perpustakaan' : 'Bandingkan nombor kedua setiap koordinat', stepCapEN: step >= 4 ? 'Same second number (y = 4) → Library' : 'Compare the second number of each coordinate' })
+          };
+        })(),
+        (() => {
+          const pt = [{ id: 'p', x: 4, y: 2, icon: 'star', labelBM: 'Bintang', labelEN: 'Star', highlight: true }];
+          return {
+            id: 'ac3', cat: 'axis_compare', requiresDiagram: false, challengePriority: false, scratchTemplate: { type: 'coord_grid' },
+            bm: {
+              catName: 'Aturan Paksi Mengufuk & Mencancang',
+              prompt: 'Apakah maksud koordinat (4, 2) daripada titik asalan (0, 0)?',
+              correctMsg: 'Betul! (4, 2) bermaksud 4 unit mengufuk ke kanan dan 2 unit mencancang ke atas.',
+              m1: [
+                'Langkah 1: Ingat peraturan utama koordinat: sentiasa baca Mengufuk (kanan) dahulu, kemudian Mencancang (atas).',
+                'Langkah 2: Nombor pertama ialah 4 → bergerak 4 unit ke kanan pada Paksi Mengufuk.',
+                'Langkah 3: Nombor kedua ialah 2 → bergerak 2 unit ke atas selari Paksi Mencancang.',
+                'Langkah 4 (Jawapan Akhir): Jadi (4, 2) ialah 4 unit ke kanan dan 2 unit ke atas.'
+              ],
+              m2: [
+                'Langkah 1: Padankan pasangan (x, y) dengan (4, 2).',
+                'Langkah 2: x = 4 menunjukkan jarak mengufuk ke kanan dari asalan.',
+                'Langkah 3: y = 2 menunjukkan jarak mencancang ke atas dari asalan.',
+                'Langkah 4 (Jawapan Akhir): 4 unit ke kanan dan 2 unit ke atas.'
+              ]
+            },
+            en: {
+              catName: 'Horizontal & Vertical Axis Rule',
+              prompt: 'What does the coordinate (4, 2) mean starting from the origin (0, 0)?',
+              correctMsg: 'Correct! (4, 2) means 4 units horizontally right and 2 units vertically up.',
+              m1: [
+                'Step 1: Remember the golden rule: always read Horizontal (right) first, then Vertical (up).',
+                'Step 2: First number is 4 → move 4 units right along the Horizontal Axis.',
+                'Step 3: Second number is 2 → move 2 units up along the Vertical Axis.',
+                'Step 4 (Final Answer): So (4, 2) means 4 units right and 2 units up.'
+              ],
+              m2: [
+                'Step 1: Match (x, y) with (4, 2).',
+                'Step 2: x = 4 is the horizontal distance to the right.',
+                'Step 3: y = 2 is the vertical distance upwards.',
+                'Step 4 (Final Answer): 4 units right and 2 units up.'
+              ]
+            },
+            ansBM: '4 unit ke kanan dan 2 unit ke atas',
+            ansEN: '4 units right and 2 units up',
+            distractorsBM: ['2 unit ke kanan dan 4 unit ke atas', '4 unit ke atas dan 2 unit ke kanan', '4 unit ke kiri dan 2 unit ke bawah'],
+            distractorsEN: ['2 units right and 4 units up', '4 units up and 2 units right', '4 units left and 2 units down'],
+            renderQ: (lang) => renderCoordGridSVG({ lang, points: pt, stepState: 0, mode: 'read_m1' }),
+            renderStepM1: (step, lang) => renderCoordGridSVG({ lang, points: pt, stepState: step, mode: 'read_m1', target: { x: 4, y: 2 }, stepCapBM: step >= 4 ? '(4, 2) = 4 kanan, 2 atas' : 'Kanan (4) dahulu, kemudian atas (2)', stepCapEN: step >= 4 ? '(4, 2) = 4 right, 2 up' : 'Right (4) first, then up (2)' }),
+            renderStepM2: (step, lang) => renderCoordGridSVG({ lang, points: pt, stepState: step, mode: 'read_m2', target: { x: 4, y: 2 }, stepCapBM: step >= 4 ? 'x = 4 (kanan), y = 2 (atas)' : 'Semak x = 4 dan y = 2', stepCapEN: step >= 4 ? 'x = 4 (right), y = 2 (up)' : 'Check x = 4 and y = 2' })
+          };
+        })(),
+        (() => {
+          const objs = [
+            { id: 'o1', x: 2, y: 5, icon: 'A', labelBM: 'A', labelEN: 'A' },
+            { id: 'o2', x: 6, y: 1, icon: 'B', labelBM: 'B', labelEN: 'B', highlight: true, color: '#059669' },
+            { id: 'o3', x: 4, y: 3, icon: 'C', labelBM: 'C', labelEN: 'C' },
+            { id: 'o4', x: 1, y: 4, icon: 'D', labelBM: 'D', labelEN: 'D' }
+          ];
+          return {
+            id: 'ac4', cat: 'axis_compare', requiresDiagram: true, challengePriority: false, scratchTemplate: { type: 'coord_grid' },
+            bm: {
+              catName: 'Banding Kedudukan & Paksi',
+              prompt: 'Titik manakah yang terletak PALING JAUH ke kanan (nilai Paksi Mengufuk terbesar)?',
+              correctMsg: 'Betul! Titik B di (6, 1) mempunyai nilai Paksi Mengufuk x = 6, paling jauh ke kanan.',
+              m1: [
+                'Langkah 1: "Paling jauh ke kanan" bermaksud melihat kedudukan paling hujung kanan pada Paksi Mengufuk.',
+                'Langkah 2: Baca nilai x setiap titik: A(2, 5)→2, B(6, 1)→6, C(4, 3)→4, D(1, 4)→1.',
+                'Langkah 3: Nombor terbesar di Paksi Mengufuk ialah 6.',
+                'Langkah 4 (Jawapan Akhir): Titik B berada paling jauh ke kanan.'
+              ],
+              m2: [
+                'Langkah 1: Senaraikan nombor pertama (x): A=2, B=6, C=4, D=1.',
+                'Langkah 2: Bandingkan 2, 6, 4 dan 1 untuk mencari nilai terbesar.',
+                'Langkah 3: 6 > 4 > 2 > 1, jadi x = 6 paling besar.',
+                'Langkah 4 (Jawapan Akhir): Titik B di (6, 1) paling jauh ke kanan.'
+              ]
+            },
+            en: {
+              catName: 'Comparing Positions & Axes',
+              prompt: 'Which point is located FURTHEST to the right (largest Horizontal Axis value)?',
+              correctMsg: 'Correct! Point B at (6, 1) has horizontal value x = 6, furthest to the right.',
+              m1: [
+                'Step 1: "Furthest to the right" means looking at the rightmost position along the Horizontal Axis.',
+                'Step 2: Read each x value: A(2,5)→2, B(6,1)→6, C(4,3)→4, D(1,4)→1.',
+                'Step 3: The largest number on the Horizontal Axis is 6.',
+                'Step 4 (Final Answer): Point B is furthest to the right.'
+              ],
+              m2: [
+                'Step 1: List the first numbers (x): A=2, B=6, C=4, D=1.',
+                'Step 2: Compare 2, 6, 4 and 1 to find the greatest.',
+                'Step 3: 6 > 4 > 2 > 1, so x = 6 is greatest.',
+                'Step 4 (Final Answer): Point B at (6, 1) is furthest right.'
+              ]
+            },
+            ansBM: 'Titik B', ansEN: 'Point B',
+            distractorsBM: ['Titik A', 'Titik C', 'Titik D'], distractorsEN: ['Point A', 'Point C', 'Point D'],
+            renderQ: (lang) => renderCoordGridSVG({ lang, points: objs, stepState: 0, mode: 'axis_col' }),
+            renderStepM1: (step, lang) => renderCoordGridSVG({ lang, points: objs, stepState: step, mode: 'axis_col', target: { x: 6, summaryMid: 'x = 6', ansBM: 'Titik B (6, 1)', ansEN: 'Point B (6, 1)' }, stepCapBM: step >= 4 ? 'Titik B pada lajur paling kanan (x = 6)' : 'Cari titik pada lajur x paling besar', stepCapEN: step >= 4 ? 'Point B is in the rightmost column (x = 6)' : 'Find the point with largest x column' }),
+            renderStepM2: (step, lang) => renderCoordGridSVG({ lang, points: objs, stepState: step, mode: 'axis_col', target: { x: 6, summaryMid: '6 > 4 > 2 > 1', ansBM: 'Titik B', ansEN: 'Point B' }, stepCapBM: step >= 4 ? 'x terbesar ialah 6 → Titik B' : 'Banding nilai mengufuk x bagi A, B, C, D', stepCapEN: step >= 4 ? 'Largest x is 6 → Point B' : 'Compare x values for A, B, C, D' })
+          };
+        })(),
+        (() => {
+          const objs = [
+            { id: 'o1', x: 5, y: 2, icon: 'P', labelBM: 'P', labelEN: 'P' },
+            { id: 'o2', x: 2, y: 6, icon: 'Q', labelBM: 'Q', labelEN: 'Q', highlight: true, color: '#059669' },
+            { id: 'o3', x: 6, y: 4, icon: 'R', labelBM: 'R', labelEN: 'R' },
+            { id: 'o4', x: 3, y: 1, icon: 'S', labelBM: 'S', labelEN: 'S' }
+          ];
+          return {
+            id: 'ac5', cat: 'axis_compare', requiresDiagram: true, challengePriority: false, scratchTemplate: { type: 'coord_grid' },
+            bm: {
+              catName: 'Banding Kedudukan & Paksi',
+              prompt: 'Titik manakah yang terletak PALING TINGGI ke atas (nilai Paksi Mencancang terbesar)?',
+              correctMsg: 'Tepat! Titik Q di (2, 6) berada di baris y = 6, paling tinggi ke atas.',
+              m1: [
+                'Langkah 1: "Paling tinggi ke atas" bermaksud melihat kedudukan paling atas pada Paksi Mencancang.',
+                'Langkah 2: Baca nilai y setiap titik: P(5, 2)→2, Q(2, 6)→6, R(6, 4)→4, S(3, 1)→1.',
+                'Langkah 3: Nombor terbesar di Paksi Mencancang ialah 6.',
+                'Langkah 4 (Jawapan Akhir): Titik Q terletak paling tinggi ke atas.'
+              ],
+              m2: [
+                'Langkah 1: Senaraikan nombor kedua (y): P=2, Q=6, R=4, S=1.',
+                'Langkah 2: Bandingkan 2, 6, 4 dan 1.',
+                'Langkah 3: 6 > 4 > 2 > 1, jadi y = 6 paling tinggi.',
+                'Langkah 4 (Jawapan Akhir): Titik Q di (2, 6) paling tinggi.'
+              ]
+            },
+            en: {
+              catName: 'Comparing Positions & Axes',
+              prompt: 'Which point is located HIGHEST up (largest Vertical Axis value)?',
+              correctMsg: 'Exact! Point Q at (2, 6) sits at row y = 6, the highest position.',
+              m1: [
+                'Step 1: "Highest up" means looking at the topmost position along the Vertical Axis.',
+                'Step 2: Read each y value: P(5,2)→2, Q(2,6)→6, R(6,4)→4, S(3,1)→1.',
+                'Step 3: The largest number on the Vertical Axis is 6.',
+                'Step 4 (Final Answer): Point Q is the highest.'
+              ],
+              m2: [
+                'Step 1: List the second numbers (y): P=2, Q=6, R=4, S=1.',
+                'Step 2: Compare 2, 6, 4 and 1.',
+                'Step 3: 6 > 4 > 2 > 1, so y = 6 is highest.',
+                'Step 4 (Final Answer): Point Q at (2, 6) is highest.'
+              ]
+            },
+            ansBM: 'Titik Q', ansEN: 'Point Q',
+            distractorsBM: ['Titik P', 'Titik R', 'Titik S'], distractorsEN: ['Point P', 'Point R', 'Point S'],
+            renderQ: (lang) => renderCoordGridSVG({ lang, points: objs, stepState: 0, mode: 'axis_row' }),
+            renderStepM1: (step, lang) => renderCoordGridSVG({ lang, points: objs, stepState: step, mode: 'axis_row', target: { y: 6, summaryMid: 'y = 6', ansBM: 'Titik Q (2, 6)', ansEN: 'Point Q (2, 6)' }, stepCapBM: step >= 4 ? 'Titik Q pada baris paling atas (y = 6)' : 'Cari titik pada baris y paling besar', stepCapEN: step >= 4 ? 'Point Q is in the top row (y = 6)' : 'Find the point with largest y row' }),
+            renderStepM2: (step, lang) => renderCoordGridSVG({ lang, points: objs, stepState: step, mode: 'axis_row', target: { y: 6, summaryMid: '6 > 4 > 2 > 1', ansBM: 'Titik Q', ansEN: 'Point Q' }, stepCapBM: step >= 4 ? 'y terbesar ialah 6 → Titik Q' : 'Banding nilai mencancang y bagi P, Q, R, S', stepCapEN: step >= 4 ? 'Largest y is 6 → Point Q' : 'Compare y values for P, Q, R, S' })
+          };
+        })(),
+
+        // --- 20..25: distance ---
+        buildDistanceCard('ds1', {
+          a: { id: 'a', x: 1, y: 3, icon: 'house', labelBM: 'Rumah', labelEN: 'House' },
+          b: { id: 'b', x: 5, y: 3, icon: 'school', labelBM: 'Sekolah', labelEN: 'School' },
+          askAxis: 'h', priority: false,
+          promptBM: 'Berapakah jarak mengufuk dari Rumah (1, 3) ke Sekolah (5, 3)?',
+          promptEN: 'What is the horizontal distance from the House (1, 3) to the School (5, 3)?'
+        }),
+        buildDistanceCard('ds2', {
+          a: { id: 'a', x: 2, y: 1, icon: 'shop', labelBM: 'Kedai', labelEN: 'Shop' },
+          b: { id: 'b', x: 2, y: 6, icon: 'tree', labelBM: 'Taman', labelEN: 'Park' },
+          askAxis: 'v', priority: false,
+          promptBM: 'Berapakah jarak mencancang dari Kedai (2, 1) ke Taman (2, 6)?',
+          promptEN: 'What is the vertical distance from the Shop (2, 1) to the Park (2, 6)?'
+        }),
+        buildDistanceCard('ds3', {
+          a: { id: 'a', x: 1, y: 2, icon: 'cat', labelBM: 'Kucing', labelEN: 'Cat' },
+          b: { id: 'b', x: 6, y: 5, icon: 'ball', labelBM: 'Bola', labelEN: 'Ball' },
+          askAxis: 'h', priority: true,
+          promptBM: 'Berapakah jarak MENGUFUK antara Kucing (1, 2) dan Bola (6, 5)?',
+          promptEN: 'What is the HORIZONTAL distance between the Cat (1, 2) and the Ball (6, 5)?'
+        }),
+        buildDistanceCard('ds4', {
+          a: { id: 'a', x: 2, y: 1, icon: 'clinic', labelBM: 'Klinik', labelEN: 'Clinic' },
+          b: { id: 'b', x: 5, y: 5, icon: 'book', labelBM: 'Perpustakaan', labelEN: 'Library' },
+          askAxis: 'v', priority: true,
+          promptBM: 'Berapakah jarak MENCANCANG antara Klinik (2, 1) dan Perpustakaan (5, 5)?',
+          promptEN: 'What is the VERTICAL distance between the Clinic (2, 1) and the Library (5, 5)?'
+        }),
+        buildDistanceCard('ds5', {
+          a: { id: 'a', x: 1, y: 1, icon: 'canteen', labelBM: 'Kantin', labelEN: 'Canteen' },
+          b: { id: 'b', x: 4, y: 5, icon: 'ball', labelBM: 'Padang', labelEN: 'Field' },
+          askAxis: 'both', priority: true,
+          promptBM: 'Kira jumlah jarak mengufuk dan jarak mencancang dari Kantin (1, 1) ke Padang (4, 5).',
+          promptEN: 'Find the total horizontal and vertical distance from the Canteen (1, 1) to the Field (4, 5).'
+        }),
+        buildDistanceCard('ds6', {
+          a: { id: 'a', x: 2, y: 2, icon: 'car', labelBM: 'Kereta', labelEN: 'Car' },
+          b: { id: 'b', x: 6, y: 4, icon: 'flag', labelBM: 'Bendera', labelEN: 'Flag' },
+          askAxis: 'both', priority: true,
+          promptBM: 'Sebuah Kereta di (2, 2) perlu menuju ke Bendera di (6, 4) mengikut garisan grid. Berapa unit jumlah jaraknya?',
+          promptEN: 'A Car at (2, 2) travels along grid lines to the Flag at (6, 4). What is its total distance in units?'
+        }),
+
+        // --- 26..30: problem solving ---
+        buildMoveProblemCard('pr1', {
+          x0: 1, y0: 2, dx: 4, dy: 2, icon: 'robot', nameBM: 'Aiman', nameEN: 'Aiman',
+          requiresDiagram: false,
+          promptBM: 'Aiman berdiri di koordinat (1, 2). Dia berjalan 4 unit ke kanan dan 2 unit ke atas. Apakah koordinat baharunya?',
+          promptEN: 'Aiman stands at (1, 2). He walks 4 units right and 2 units up. What are his new coordinates?'
+        }),
+        buildMoveProblemCard('pr2', {
+          x0: 6, y0: 5, dx: -4, dy: -2, icon: 'robot', nameBM: 'Robot', nameEN: 'Robot',
+          requiresDiagram: false,
+          promptBM: 'Sebuah robot berada di (6, 5). Ia bergerak 4 unit ke kiri dan 2 unit ke bawah. Di manakah robot itu berhenti?',
+          promptEN: 'A robot is at (6, 5). It moves 4 units left and 2 units down. Where does it stop?'
+        }),
+        buildDistanceCard('pr3', {
+          a: { id: 'a', x: 1, y: 4, icon: 'cat', labelBM: 'Zirafah', labelEN: 'Giraffe' },
+          b: { id: 'b', x: 4, y: 1, icon: 'star', labelBM: 'Singa', labelEN: 'Lion' },
+          askAxis: 'both', priority: true,
+          promptBM: 'Pada peta Zoo Mini, Zirafah di (1, 4) dan Singa di (4, 1). Berapakah jumlah langkah mengufuk dan mencancang di antara keduanya?',
+          promptEN: 'On a Mini Zoo map, the Giraffe is at (1, 4) and the Lion is at (4, 1). What is the total horizontal and vertical steps between them?'
+        }),
+        (() => {
+          const pt = [{ id: 'b', x: 5, y: 4, icon: 'ball', labelBM: 'Bola', labelEN: 'Ball', highlight: true }];
+          return {
+            id: 'pr4', cat: 'problem', requiresDiagram: false, challengePriority: true, scratchTemplate: { type: 'coord_grid' },
+            bm: {
+              catName: 'Penyelesaian Masalah Koordinat',
+              prompt: 'Sebiji Bola berada pada kedudukan mencancang y = 4. Jarak mengufuk Bola ke kanan dari Paksi Mencancang ialah 5 unit. Nyatakan koordinat Bola itu.',
+              correctMsg: 'Hebat! Jarak ke kanan dari x = 0 ialah 5 (jadi x = 5) dan y = 4, maka koordinat Bola ialah (5, 4).',
+              m1: [
+                'Langkah 1: Paksi Mencancang berada pada garis x = 0.',
+                'Langkah 2: Jarak 5 unit ke kanan dari x = 0 meletakkan Bola di lajur x = 5.',
+                'Langkah 3: Bola berada pada kedudukan mencancang y = 4.',
+                'Langkah 4 (Jawapan Akhir): Susun (mengufuk, mencancang) → (5, 4).'
+              ],
+              m2: [
+                'Langkah 1: Nilai mengufuk x = 0 + 5 = 5.',
+                'Langkah 2: Nilai mencancang y sudah diberi = 4.',
+                'Langkah 3: Gabungkan sebagai pasangan tertib (x, y) = (5, 4).',
+                'Langkah 4 (Jawapan Akhir): Koordinat Bola ialah (5, 4).'
+              ]
+            },
+            en: {
+              catName: 'Coordinate Problem Solving',
+              prompt: 'A Ball is at vertical position y = 4. Its horizontal distance to the right from the Vertical Axis is 5 units. State the Ball’s coordinates.',
+              correctMsg: 'Great! 5 units right from x = 0 gives x = 5, and y = 4, so the Ball is at (5, 4).',
+              m1: [
+                'Step 1: The Vertical Axis sits along x = 0.',
+                'Step 2: Moving 5 units right from x = 0 puts the Ball at column x = 5.',
+                'Step 3: The Ball is at vertical position y = 4.',
+                'Step 4 (Final Answer): Write (horizontal, vertical) → (5, 4).'
+              ],
+              m2: [
+                'Step 1: Horizontal value x = 0 + 5 = 5.',
+                'Step 2: Vertical value y is given as 4.',
+                'Step 3: Combine as ordered pair (x, y) = (5, 4).',
+                'Step 4 (Final Answer): The Ball’s coordinates are (5, 4).'
+              ]
+            },
+            ansBM: '(5, 4)', ansEN: '(5, 4)',
+            distractorsBM: ['(4, 5)', '(0, 5)', '(5, 0)'], distractorsEN: ['(4, 5)', '(0, 5)', '(5, 0)'],
+            renderQ: (lang) => renderCoordGridSVG({ lang, points: [{ id: 'o', x: 0, y: 4, icon: 'O', labelBM: 'x=0', labelEN: 'x=0', color: '#94a3b8' }], stepState: 0, mode: 'move_m1', qCapBM: 'Bayangkan Bola berada 5 unit ke kanan dari x = 0 pada y = 4', qCapEN: 'Imagine the Ball 5 units right of x = 0 on row y = 4' }),
+            renderStepM1: (step, lang) => renderCoordGridSVG({ lang, points: pt, stepState: step, mode: 'read_m1', target: { x: 5, y: 4 }, stepCapBM: step >= 4 ? '5 unit kanan & 4 unit atas → (5, 4)' : 'Kira 5 unit ke kanan dari x=0 pada y=4', stepCapEN: step >= 4 ? '5 units right & 4 units up → (5, 4)' : 'Count 5 units right from x=0 at y=4' }),
+            renderStepM2: (step, lang) => renderCoordGridSVG({ lang, points: pt, stepState: step, mode: 'read_m2', target: { x: 5, y: 4 }, stepCapBM: step >= 4 ? 'x = 5, y = 4 → (5, 4)' : 'Padankan lajur x = 5 dan baris y = 4', stepCapEN: step >= 4 ? 'x = 5, y = 4 → (5, 4)' : 'Match column x = 5 and row y = 4' })
+          };
+        })(),
+        buildMoveProblemCard('pr5', {
+          x0: 1, y0: 3, dx: 3, dy: 2, icon: 'book', nameBM: 'Meja Siti', nameEN: "Siti's Desk",
+          requiresDiagram: true,
+          promptBM: 'Meja Siti berada di (1, 3). Meja Mei terletak 3 unit ke kanan dan 2 unit ke atas dari meja Siti. Apakah koordinat meja Mei?',
+          promptEN: "Siti's desk is at (1, 3). Mei's desk is 3 units right and 2 units up from Siti's desk. What are the coordinates of Mei's desk?"
+        })
+      ];
+
+      return deck;
+    }
+
+    // =========================================================================
+    // 4. FISHER-YATES, SET() & A/B/C/D POSITION BALANCER
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildUniqueOptions(card) {
+      const correctBM = card.ansBM;
+      const correctEN = card.ansEN;
+      const distBM = card.distractorsBM || [];
+      const distEN = card.distractorsEN || [];
+      const seenBM = new Set([correctBM]);
+      const seenEN = new Set([correctEN]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+
+      for (let i = 0; i < distBM.length; i++) {
+        const bmVal = distBM[i], enVal = distEN[i] || bmVal;
+        if (!seenBM.has(bmVal) && !seenEN.has(enVal) && pool.length < 4) {
+          seenBM.add(bmVal); seenEN.add(enVal);
+          pool.push({ bm: bmVal, en: enVal, isCorrect: false });
+        }
+      }
+
+      // Safety net: ensure exactly 4 unique options even for edge-case coordinates or unit counts
+      const unitMatch = /^(\d+)\s+unit$/i.exec(correctBM);
+      const coordMatch = /^\((\d+),\s*(\d+)\)$/.exec(correctBM);
+      if (unitMatch && pool.length < 4) {
+        const baseN = parseInt(unitMatch[1], 10);
+        for (const candN of [baseN + 1, baseN - 1, baseN + 2, 1, 2, 3, 4, 5, 6, 7]) {
+          if (pool.length >= 4) break;
+          if (candN > 0) {
+            const bmVal = `${candN} unit`;
+            const enVal = `${candN} ${candN === 1 ? 'unit' : 'units'}`;
+            if (!seenBM.has(bmVal) && !seenEN.has(enVal)) {
+              seenBM.add(bmVal); seenEN.add(enVal);
+              pool.push({ bm: bmVal, en: enVal, isCorrect: false });
+            }
+          }
+        }
+      } else if (coordMatch && pool.length < 4) {
+        const cx = parseInt(coordMatch[1], 10), cy = parseInt(coordMatch[2], 10);
+        const fallbackCoords = [[cy, cx], [cx + 1, cy], [cx, cy + 1], [cx - 1, cy], [cx, cy - 1], [1, 1], [2, 3], [4, 2]];
+        for (const [fx, fy] of fallbackCoords) {
+          if (pool.length >= 4) break;
+          if (fx >= 0 && fx <= 6 && fy >= 0 && fy <= 6) {
+            const cStr = coordStr(fx, fy);
+            if (!seenBM.has(cStr) && !seenEN.has(cStr)) {
+              seenBM.add(cStr); seenEN.add(cStr);
+              pool.push({ bm: cStr, en: cStr, isCorrect: false });
+            }
+          }
+        }
+      }
+
+      const shuffled = fisherYatesShuffle(pool);
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currIdx = shuffled.findIndex(o => o.isCorrect);
+        if (currIdx === forbiddenIdx && shuffled.length > 1) {
+          const swapIdx = safeIndex(currIdx + 1, shuffled.length);
+          [shuffled[currIdx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currIdx]];
+        }
+      }
+      prevCorrectPositions.push(shuffled.findIndex(o => o.isCorrect));
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ ENGINE
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers(); closeCorrectionModal(); closeNotesModal();
+      score = 0; currentIdx = 0; answersHistory = []; prevCorrectPositions = [];
+      sessionStartTime = Date.now(); lastDurationSeconds = 5;
+      lastScratchQuestionKey = '';
+      clearScratchpad();
+
+      const fullDeck = buildCoordinateDeck();
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(fullDeck.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(fullDeck.filter(c => !c.challengePriority));
+        orderedPool = fisherYatesShuffle([...hardCards, ...normCards].slice(0, 20));
+      } else {
+        orderedPool = fisherYatesShuffle(fullDeck).slice(0, 20);
+      }
+
+      sessionDeck = orderedPool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.remove('hidden');
+      if (resSec) resSec.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+
+    function switchMode(mode) {
+      if (currentMode === mode) return;
+      clearChallengeTimer(); clearAllModalTimers();
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm';
+      localStorage.setItem('ds_lang', currentLang);
+      updateStaticUIText();
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec && !quizSec.classList.contains('hidden')) renderQuestion(true);
+      else renderResultScreen(lastDurationSeconds);
+      const notesModal = document.getElementById('notesModal');
+      if (notesModal && !notesModal.classList.contains('hidden')) renderNotesContent();
+      const corrModal = document.getElementById('correctionModal');
+      if (corrModal && !corrModal.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      document.title = isBM
+        ? 'DigiSchool.my — Matematik Tahun 3: Koordinat (Sukuan Pertama)'
+        : 'DigiSchool.my — Year 3 Maths: Coordinates (First Quadrant)';
+      const backLink = document.getElementById('backLink');
+      if (backLink) backLink.title = isBM ? 'Kembali ke Lobi Sekolah' : 'Back to School Lobby';
+      const pP = document.getElementById('btnPenPurple'), pR = document.getElementById('btnPenRed'), pK = document.getElementById('btnPenBlack');
+      if (pP) pP.title = isBM ? 'Ungu' : 'Purple';
+      if (pR) pR.title = isBM ? 'Merah' : 'Red';
+      if (pK) pK.title = isBM ? 'Hitam' : 'Black';
+
+      const btnBM = document.getElementById('btnLangBM'), btnEN = document.getElementById('btnLangEN');
+      if (btnBM) btnBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+      if (btnEN) btnEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 3: Koordinat' : 'Year 3 Maths Quiz: Coordinates');
+      setHtmlFormatted('hdrSub', isBM
+        ? 'KSSR Semakan Tahun 3 • Sukuan Pertama: Paksi Mengufuk & Paksi Mencancang'
+        : 'KSSR Revised Year 3 • First Quadrant: Horizontal & Vertical Axes');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 3 • KOORDINAT' : 'YEAR 3 MATHEMATICS • COORDINATES');
+      setHtmlFormatted('heroHeading', isBM
+        ? 'Jom Kuasai Koordinat Sukuan Pertama Tahun 3!'
+        : "Let's Master Year 3 First-Quadrant Coordinates!");
+      setHtmlFormatted('heroDesc', isBM
+        ? 'Baca dan tentukan kedudukan objek pada grid (mengufuk dahulu, kemudian mencancang), kenal pasti objek pada koordinat tertentu, serta kira jarak mengufuk dan jarak mencancang!'
+        : 'Read and determine object positions on a grid (horizontal first, then vertical), identify objects at given coordinates, and calculate horizontal and vertical distances!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const btnNotes = document.getElementById('btnNotes'), timerBadge = document.getElementById('challengeTimerBadge'), btnP = document.getElementById('btnModePractice'), btnC = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (btnNotes) { btnNotes.disabled = false; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (timerBadge) timerBadge.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (btnNotes) { btnNotes.disabled = true; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (timerBadge) timerBadge.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Grid Koordinat & Kiraan Jarak)' : '✏️ Scratchpad (Coordinate Grid & Distance Working)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+      setText('scratchScrollNote', isBM ? '↕ Skrol di jalur tepi kanan untuk ruang bawah' : '↕ Scroll via right rail for downward space');
+      setText('btnScratchTop', isBM ? '↑ Atas' : '↑ Top');
+      setText('btnScratchBottom', isBM ? '↓ Bawah' : '↓ Bottom');
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        dot.className = 'h-2.5 rounded-full transition-all ' + (ansObj ? (ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-violet-100'));
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText(); renderProgressStrip();
+      setHtmlFormatted('qCategoryBadge', content.catName);
+      setHtmlFormatted('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const clueBox = document.getElementById('practiceClueBox');
+      if (clueBox) {
+        if (currentMode === 'practice') {
+          const clueMapBM = {
+            read_coord: '💡 Petunjuk: Mula dari (0, 0). Baca nombor pada Paksi Mengufuk (kanan) DAHULU, baru baca Paksi Mencancang (atas) → (x, y).',
+            find_obj: '💡 Petunjuk: Nombor pertama ialah langkah ke kanan (mengufuk), dan nombor kedua ialah langkah ke atas (mencancang).',
+            axis_compare: '💡 Petunjuk: Lajur yang sama bermaksud nombor pertama (x) sama; baris yang sama bermaksud nombor kedua (y) sama.',
+            distance: '💡 Petunjuk: Jarak mengufuk dikira mengikut petak kanan/kiri (x); jarak mencancang dikira mengikut petak atas/bawah (y).',
+            problem: '💡 Petunjuk: Lukis atau bayangkan pergerakan pada grid: kanan (+x), kiri (−x), atas (+y), bawah (−y).'
+          };
+          const clueMapEN = {
+            read_coord: '💡 Hint: Start at (0, 0). Read the Horizontal Axis (right) FIRST, then the Vertical Axis (up) → (x, y).',
+            find_obj: '💡 Hint: The first number tells you how far right (horizontal); the second number tells you how far up (vertical).',
+            axis_compare: '💡 Hint: Same column means the first number (x) matches; same row means the second number (y) matches.',
+            distance: '💡 Hint: Count horizontal grid steps left/right for x, and vertical grid steps up/down for y.',
+            problem: '💡 Hint: Sketch or picture each move on the grid: right (+x), left (−x), up (+y), down (−y).'
+          };
+          clueBox.innerHTML = formatLitreHTML((isBM ? clueMapBM[card.cat] : clueMapEN[card.cat]) || '');
+          clueBox.classList.remove('hidden');
+        } else {
+          clueBox.classList.add('hidden');
+        }
+      }
+
+      const visBox = document.getElementById('visualContainer');
+      if (visBox) {
+        if (currentMode === 'practice' || card.requiresDiagram) {
+          visBox.innerHTML = card.renderQ(currentLang);
+        } else {
+          visBox.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tahap Ujian' : 'Challenge Mode: Exam Level'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong untuk melakar pergerakan koordinat kamu.' : 'Use the blank grid scratchpad to sketch your coordinate steps.'}</p></div>`;
+        }
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-violet-100 text-violet-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${formatLitreHTML(isBM ? opt.bm : opt.en)}</span>`;
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!existingAns) {
+          fb.classList.add('hidden');
+          questionStartTime = Date.now();
+          if (currentMode === 'challenge') startChallengeTimer();
+        } else if (preserveAnsweredState) {
+          showFeedbackBanner(existingAns.isCorrect);
+        }
+      }
+      if (!preserveAnsweredState) {
+        const vp = document.getElementById('scratchViewport');
+        if (vp) vp.scrollTop = 0;
+        clearScratchpad();
+        lastScratchQuestionKey = `${sessionStartTime}_${currentIdx}`;
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge'), txt = document.getElementById('timerText');
+      if (badge) badge.classList.remove('timer-danger');
+      if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && badge) badge.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      clearChallengeTimer();
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timedOut: selectedIdx === -1, timeTaken });
+      document.querySelectorAll('#optionsGrid .option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (currentMode === 'practice' && !isCorrect) openCorrectionModal(currentIdx);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner'), fbText = document.getElementById('feedbackText'), btnSteps = document.getElementById('btnOpenSteps'), btnNext = document.getElementById('btnNextQ');
+      if (!fb || !fbText || !btnSteps || !btnNext) return;
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbText.innerHTML = formatLitreHTML(`✅ ${content.correctMsg}`);
+        btnSteps.classList.add('hidden');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? card.ansBM : card.ansEN;
+        fbText.innerHTML = formatLitreHTML(isBM ? `❌ Jawapan tepat ialah ${ansStr}.` : `❌ The correct answer is ${ansStr}.`);
+        if (currentMode === 'practice') {
+          btnSteps.classList.remove('hidden');
+          btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution';
+        } else {
+          btnSteps.classList.add('hidden');
+        }
+      }
+      btnNext.textContent = currentIdx >= 19 ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆') : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() {
+      clearChallengeTimer(); clearAllModalTimers();
+      if (currentIdx < 19) { currentIdx++; renderQuestion(); }
+      else finishSession();
+    }
+
+    // =========================================================================
+    // 6. RESULT SCREEN & LOCALSTORAGE (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      lastDurationSeconds = totalSeconds;
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: 'koordinat-t3',
+          grade_level: 'Tahun 3',
+          mode: currentMode,
+          score,
+          total: 20,
+          duration_seconds: totalSeconds,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) { console.warn('Could not save ds_attempts:', e); }
+
+      const quizSec = document.getElementById('quizSection'), resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.add('hidden');
+      if (resSec) resSec.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(forcedSeconds) {
+      const isBM = currentLang === 'bm';
+      const totalSeconds = forcedSeconds || lastDurationSeconds || Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      const avgSec = totalSeconds / 20;
+      const isHigh = score >= 16;
+      const hasSpeedBonus = currentMode === 'challenge' && isHigh && avgSec < 15;
+
+      const trophyBox = document.getElementById('trophyContainer');
+      if (trophyBox) { trophyBox.classList.remove('spring-pop'); void trophyBox.offsetWidth; trophyBox.classList.add('spring-pop'); }
+      setText('trophyEmoji', currentMode === 'challenge' ? (isHigh ? '🏆' : '🎖️') : (isHigh ? '🌟' : '👏'));
+
+      const speedBadge = document.getElementById('speedBadge');
+      if (speedBadge) {
+        if (hasSpeedBonus) { speedBadge.classList.remove('hidden'); speedBadge.textContent = isBM ? '⚡ Lencana Bonus Laju (< 15s / soalan)' : '⚡ Speed Bonus Badge (< 15s / question)'; }
+        else speedBadge.classList.add('hidden');
+      }
+
+      setText('resTitle', isBM ? (isHigh ? 'Cemerlang! Pakar Koordinat Tahun 3!' : 'Tahniah! Sesi Latihan Selesai!') : (isHigh ? 'Excellent! Year 3 Coordinates Master!' : 'Well Done! Session Complete!'));
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM ? `Kamu menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.` : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+
+      setText('lblResScore', isBM ? 'Skor Akhir' : 'Final Score');
+      setText('lblResTime', isBM ? 'Masa Diambil' : 'Time Taken');
+      setText('lblResBonus', isBM ? 'Status Lencana' : 'Badge Status');
+      setText('resScoreVal', `${score} / 20`);
+      setText('resTimeVal', `${totalSeconds}s`);
+      setText('resBonusVal', hasSpeedBonus ? (isBM ? '⚡ Bonus Pantas!' : '⚡ Speed Bonus!') : (isHigh ? (isBM ? '🏅 Bintang Emas' : '🏅 Gold Star') : (isBM ? '🌱 Pelajar Gigih' : '🌱 Steady Learner')));
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect);
+      const revBox = document.getElementById('reviewMistakesBox'), revList = document.getElementById('reviewMistakesList');
+      if (revBox && revList) {
+        if (mistakes.length > 0) {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)` : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`);
+          revList.innerHTML = '';
+          mistakes.forEach(m => {
+            const c = sessionDeck[m.qIndex]; if (!c) return;
+            const txt = isBM ? c.bm.prompt : c.en.prompt;
+            const ans = isBM ? c.ansBM : c.ansEN;
+            const userAns = m.selectedIdx >= 0 ? (isBM ? c.options[m.selectedIdx].bm : c.options[m.selectedIdx].en) : (isBM ? 'Masa Tamat' : 'Time Out');
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            itemBtn.innerHTML = `<div class="space-y-0.5"><p class="font-extrabold text-slate-800">${m.qIndex + 1}. ${formatLitreHTML(txt)}</p><p class="text-xs font-semibold text-rose-700">${isBM ? 'Jawapan kamu' : 'Your answer'}: ${formatLitreHTML(userAns)} • <span class="text-emerald-700 font-extrabold">${isBM ? 'Tepat' : 'Correct'}: ${formatLitreHTML(ans)}</span></p></div><span class="px-2.5 py-1 rounded-lg bg-violet-100 text-violet-900 text-xs font-extrabold shrink-0">💡 ${isBM ? '2 Kaedah →' : '2 Methods →'}</span>`;
+            itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+            revList.appendChild(itemBtn);
+          });
+        } else {
+          revBox.classList.add('hidden');
+        }
+      }
+
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share on WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnSwitchOtherMode', currentMode === 'practice' ? (isBM ? '🔥 Cuba Mod Cabaran' : '🔥 Try Challenge Mode') : (isBM ? '🌱 Cuba Mod Latihan' : '🌱 Try Practice Mode'));
+      setText('btnBackDashEnd', isBM ? '🏠 Lobi Sekolah' : '🏠 School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const modeName = currentMode === 'challenge' ? (isBM ? 'Mod Cabaran' : 'Challenge Mode') : (isBM ? 'Mod Latihan' : 'Practice Mode');
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 3 — Koordinat [${modeName}] di DigiSchool.my dengan skor ${score}/20 (${lastDurationSeconds}s)!`
+        : `Mom/Dad, I just completed Year 3 Maths Quiz — Coordinates [${modeName}] on DigiSchool.my with a score of ${score}/20 (${lastDurationSeconds}s)!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. 2-METHOD CORRECTION MODAL ENGINE (STOPS ON LAST STEP, NO AUTO-ADVANCE)
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalQuestionIdx = safeIndex(qIdx, sessionDeck.length);
+      modalCardObj = sessionDeck[modalQuestionIdx];
+      if (!modalCardObj) return;
+      modalMethod = 1; modalStepIdx = 0; isTypewriterPaused = false;
+      const m = document.getElementById('correctionModal');
+      if (m) m.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const m = document.getElementById('correctionModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function selectModalMethod(m) {
+      clearAllModalTimers();
+      modalMethod = m === 2 ? 2 : 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayAllSteps() {
+      clearAllModalTimers();
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayCurrentStep() {
+      clearAllModalTimers();
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      if (isTypewriterPaused) {
+        clearAllModalTimers();
+      } else {
+        if (currentTypedCharIdx < currentFullStepText.length) startTypewriterInterval();
+        else scheduleAutoNextStep();
+      }
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      currentTypedCharIdx = currentFullStepText.length;
+      const out = document.getElementById('modalTypewriterText');
+      if (out) out.innerHTML = formatLitreHTML(currentFullStepText);
+      if (!isTypewriterPaused) scheduleAutoNextStep();
+    }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (!stepsArr || stepsArr.length === 0) return;
+      modalStepIdx = Math.max(0, Math.min(modalStepIdx, stepsArr.length - 1));
+
+      setText('modalErrBadge', isBM ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah' : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Tutup' : 'Got It, Close');
+
+      const ctxBox = document.getElementById('modalQuestionContext');
+      if (ctxBox) {
+        const content = isBM ? modalCardObj.bm : modalCardObj.en;
+        const ansEntry = answersHistory.find(a => a.qIndex === modalQuestionIdx);
+        let userAnsHtml = '';
+        if (ansEntry) {
+          const pickedTxt = ansEntry.selectedIdx >= 0 && modalCardObj.options[ansEntry.selectedIdx]
+            ? (isBM ? modalCardObj.options[ansEntry.selectedIdx].bm : modalCardObj.options[ansEntry.selectedIdx].en)
+            : (isBM ? 'Masa Tamat' : 'Time Out');
+          userAnsHtml = `<p class="text-[11px] font-bold text-rose-700">${isBM ? 'Jawapan dipilih' : 'Selected answer'}: <span class="underline">${formatLitreHTML(pickedTxt)}</span></p>`;
+        }
+        ctxBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-extrabold text-violet-900">${isBM ? `Soalan Asal #${modalQuestionIdx + 1}` : `Original Question #${modalQuestionIdx + 1}`} • ${formatLitreHTML(content.catName)}</span>
+            ${userAnsHtml}
+          </div>
+          <p class="font-bold text-slate-800 leading-snug">${formatLitreHTML(content.prompt)}</p>
+        `;
+      }
+
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        const cat = modalCardObj.cat;
+        if (cat === 'read_coord' || cat === 'find_obj') {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Anak Panah Kanan → Atas' : '🎨 Method 1: Right → Up Arrows');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Lajur (x) & Baris (y)' : '⚡ Method 2: Column (x) & Row (y)');
+        } else if (cat === 'distance') {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Bilang Lompatan Petak' : '🎨 Method 1: Count Grid Hops');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Kira Beza Koordinat' : '⚡ Method 2: Subtract Coordinates');
+        } else if (cat === 'problem') {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Laluan Grid Langkah' : '🎨 Method 1: Grid Step Path');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Tambah / Tolak Nilai x & y' : '⚡ Method 2: Add / Subtract x & y');
+        } else {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Sorotan Paksi pada Grid' : '🎨 Method 1: Grid Axis Highlight');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Banding Pasangan (x, y)' : '⚡ Method 2: Compare (x, y) Pairs');
+        }
+        t1.className = modalMethod === 1 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition';
+        t2.className = modalMethod === 2 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition';
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${idx === modalStepIdx ? 'active' : 'bg-violet-50 text-violet-900 border-violet-200 hover:bg-violet-100'}`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.onclick = () => { clearAllModalTimers(); modalStepIdx = idx; isTypewriterPaused = false; renderModalStep(false); };
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stage = document.getElementById('modalSvgStage');
+      if (stage) {
+        stage.innerHTML = modalMethod === 1
+          ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang)
+          : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      }
+
+      setText('activeStepTitle', isBM ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}` : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+      currentFullStepText = stepsArr[modalStepIdx] || '';
+      const out = document.getElementById('modalTypewriterText');
+      if (!out) return;
+      if (instantText) {
+        currentTypedCharIdx = currentFullStepText.length;
+        out.innerHTML = formatLitreHTML(currentFullStepText);
+        return;
+      }
+      currentTypedCharIdx = 0;
+      out.innerHTML = `<span class="cursor-blink"></span>`;
+      if (!isTypewriterPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        const out = document.getElementById('modalTypewriterText');
+        if (!out) return;
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          out.innerHTML = `${formatLitreHTML(currentFullStepText.slice(0, currentTypedCharIdx))}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.innerHTML = formatLitreHTML(currentFullStepText);
+          scheduleAutoNextStep();
+        }
+      }, 22);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (!modalCardObj || isTypewriterPaused) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (stepsArr && modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2300);
+      }
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER SCROLLABLE SCRATCHPAD ENGINE (CHILD-FRIENDLY GUIDANCE)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const d = document.getElementById('scratchpadDrawer');
+      if (!d) return;
+      if (scratchOpen) {
+        d.classList.remove('hidden');
+        const curKey = `${sessionStartTime}_${currentIdx}`;
+        const isNewQ = lastScratchQuestionKey !== curKey;
+        lastScratchQuestionKey = curKey;
+        requestAnimationFrame(() => setupTwoLayerScratchpad(isNewQ));
+      } else {
+        d.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+
+    function scrollScratchpadTo(pos) {
+      const vp = document.getElementById('scratchViewport');
+      if (!vp) return;
+      vp.scrollTo({ top: pos === 'bottom' ? vp.scrollHeight : 0, behavior: 'smooth' });
+    }
+
+    function setPenColor(color, eraser = false) {
+      penColor = color; isEraser = eraser;
+      const p = document.getElementById('btnPenPurple'), r = document.getElementById('btnPenRed'), k = document.getElementById('btnPenBlack'), er = document.getElementById('btnEraser');
+      [p, r, k].forEach(el => { if (el) el.classList.remove('ring-2', 'ring-offset-1', 'ring-violet-600', 'ring-rose-600', 'ring-slate-900', 'scale-110'); });
+      if (er) er.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      if (eraser && er) er.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      else if (color === '#7c3aed' && p) p.classList.add('ring-2', 'ring-offset-1', 'ring-violet-600', 'scale-110');
+      else if (color === '#e11d48' && r) r.classList.add('ring-2', 'ring-offset-1', 'ring-rose-600', 'scale-110');
+      else if (k) k.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+    }
+
+    function clearScratchpad() {
+      const d = document.getElementById('drawCanvas');
+      if (!d) return;
+      const c = d.getContext('2d');
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, d.width, d.height);
+      c.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const vp = document.getElementById('scratchViewport'), stage = document.getElementById('scratchStage'), tplCanvas = document.getElementById('templateCanvas'), drawCanvas = document.getElementById('drawCanvas'), drawer = document.getElementById('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+      const stageHeight = 640;
+      stage.style.height = `${stageHeight}px`;
+      const rail = document.getElementById('scratchScrollRail');
+      if (rail) rail.style.height = `${stageHeight}px`;
+      const cssW = Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      let savedCssW = cssW;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        const prevDpr = parseFloat(drawCanvas.dataset.dpr || String(dpr)) || dpr;
+        savedCssW = drawCanvas.width / prevDpr;
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr; tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr; drawCanvas.height = cssH * dpr;
+      drawCanvas.dataset.dpr = String(dpr);
+      const tCtx = tplCanvas.getContext('2d'); tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dCtx = drawCanvas.getContext('2d'); dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (savedInk) dCtx.drawImage(savedInk, 0, 0, savedCssW, cssH);
+      if (clearUserInk && vp) vp.scrollTop = 0;
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const { fill = '#ffffff', stroke = '#64748b', lineWidth = 1.8, dashed = false, text = '', textColor = '#0f172a', font = '800 12px "Quicksand", sans-serif' } = options;
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 8); else ctx.rect(x, y, w, h);
+      ctx.fill(); ctx.stroke();
+      if (text !== '') {
+        ctx.setLineDash([]);
+        ctx.fillStyle = textColor; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(text), x + w / 2, y + h / 2 + 1, Math.max(18, w - 10));
+      }
+      ctx.restore();
+    }
+
+    function drawScratchGridHelper(ctx, gx0, gy0, stepSize, isBM) {
+      const gxMax = gx0 + 6 * stepSize;
+      const gyTop = gy0 - 6 * stepSize;
+      ctx.save();
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2;
+      for (let i = 0; i <= 6; i++) {
+        ctx.beginPath(); ctx.moveTo(gx0 + i * stepSize, gyTop); ctx.lineTo(gx0 + i * stepSize, gy0); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(gx0, gy0 - i * stepSize); ctx.lineTo(gxMax, gy0 - i * stepSize); ctx.stroke();
+      }
+      ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(gx0, gyTop - 10); ctx.lineTo(gx0, gy0); ctx.lineTo(gxMax + 10, gy0); ctx.stroke();
+      ctx.fillStyle = '#4c1d95'; ctx.font = '800 11px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+      for (let i = 0; i <= 6; i++) {
+        ctx.fillText(String(i), gx0 + i * stepSize, gy0 + 14);
+        if (i > 0) ctx.fillText(String(i), gx0 - 12, gy0 - i * stepSize + 4);
+      }
+      ctx.fillText(isBM ? 'Paksi Mengufuk →' : 'Horizontal Axis →', gx0 + 3 * stepSize, gy0 + 30, 180);
+      ctx.fillText(isBM ? '↑ Mencancang' : '↑ Vertical', gx0 + 28, gyTop - 16, 100);
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas'), stage = document.getElementById('scratchStage');
+      if (!tplCanvas || !stage) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '640', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke(); }
+      for (let y = 24; y < cssH; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke(); }
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      const isBM = currentLang === 'bm';
+      const hintEl = document.getElementById('scratchHint');
+
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate || card.scratchTemplate.type === 'blank') {
+        if (hintEl) hintEl.textContent = currentMode === 'challenge'
+          ? (isBM ? 'Mod Cabaran: Petak grid kosong sahaja — lakar paksi koordinat atau kiraan kamu sendiri.' : 'Challenge Mode: Blank grid paper only — sketch your own coordinate axes or working.')
+          : (isBM ? 'Kertas Conteng Bebas: Lakar kedudukan titik atau tulis kiraan jarak kamu di bawah.' : 'Free Grid Scratchpad: Sketch points or jot down your distance working below.');
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+      const boxW = Math.min(280, cssW - 44);
+      const x0 = (cssW - boxW) / 2;
+
+      if (tpl.type === 'coord_grid') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Panduan Grid Koordinat: Tandakan titik di grid atas, kemudian tulis nilai Mengufuk (→) dahulu diikuti Mencancang (↑) di petak bawah.'
+          : 'Coordinate Grid Guide: Mark points on the grid above, then write Horizontal (→) first followed by Vertical (↑) in the boxes below.';
+        const stepSize = Math.min(34, Math.floor((cssW - 84) / 6));
+        const gx0 = Math.floor((cssW - 6 * stepSize) / 2) + 8;
+        drawScratchGridHelper(ctx, gx0, 246, stepSize, isBM);
+
+        const halfW = Math.floor((boxW - 10) / 2);
+        drawBoxCell(ctx, x0, 292, halfW, 30, { fill: '#dbeafe', stroke: '#2563eb', text: isBM ? '1. Mengufuk (x)' : '1. Horizontal (x)', textColor: '#1e40af' });
+        drawBoxCell(ctx, x0 + halfW + 10, 292, halfW, 30, { fill: '#d1fae5', stroke: '#059669', text: isBM ? '2. Mencancang (y)' : '2. Vertical (y)', textColor: '#065f46' });
+        drawBoxCell(ctx, x0, 328, halfW, 46, { fill: '#ffffff', stroke: '#2563eb', dashed: true });
+        drawBoxCell(ctx, x0 + halfW + 10, 328, halfW, 46, { fill: '#ffffff', stroke: '#059669', dashed: true });
+        drawBoxCell(ctx, x0, 390, boxW, 200, { fill: '#ffffff', stroke: '#cbd5e1', dashed: true });
+      } else if (tpl.type === 'coord_dist') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Panduan Kiraan Jarak: Catat koordinat Titik Mula dan Titik Akhir, kemudian kira beza langkah mengufuk dan mencancang.'
+          : 'Distance Working Guide: Note the Start and End coordinates, then count or subtract the horizontal and vertical steps.';
+        const halfW = Math.floor((boxW - 10) / 2);
+        drawBoxCell(ctx, x0, 22, halfW, 28, { fill: '#ede9fe', stroke: '#7c3aed', text: isBM ? 'Koordinat 1' : 'Point 1', textColor: '#4c1d95' });
+        drawBoxCell(ctx, x0 + halfW + 10, 22, halfW, 28, { fill: '#fef3c7', stroke: '#f59e0b', text: isBM ? 'Koordinat 2' : 'Point 2', textColor: '#92400e' });
+        drawBoxCell(ctx, x0, 56, halfW, 48, { fill: '#ffffff', stroke: '#7c3aed', dashed: true });
+        drawBoxCell(ctx, x0 + halfW + 10, 56, halfW, 48, { fill: '#ffffff', stroke: '#f59e0b', dashed: true });
+
+        drawBoxCell(ctx, x0, 120, boxW, 28, { fill: '#dbeafe', stroke: '#2563eb', text: isBM ? 'Jarak Mengufuk (→) = Beza x' : 'Horizontal Distance (→) = Diff x', textColor: '#1e40af' });
+        drawBoxCell(ctx, x0, 154, boxW, 46, { fill: '#ffffff', stroke: '#2563eb', dashed: true });
+        drawBoxCell(ctx, x0, 214, boxW, 28, { fill: '#d1fae5', stroke: '#059669', text: isBM ? 'Jarak Mencancang (↑) = Beza y' : 'Vertical Distance (↑) = Diff y', textColor: '#065f46' });
+        drawBoxCell(ctx, x0, 248, boxW, 46, { fill: '#ffffff', stroke: '#059669', dashed: true });
+
+        const stepSize = Math.min(32, Math.floor((cssW - 84) / 6));
+        const gx0 = Math.floor((cssW - 6 * stepSize) / 2) + 8;
+        drawScratchGridHelper(ctx, gx0, 540, stepSize, isBM);
+      }
+
+      ctx.save();
+      ctx.fillStyle = '#64748b'; ctx.font = '700 11px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isBM ? 'Ruang kerja tambahan di bawah — skrol jalur tepi jika perlu' : 'Extra work space below — scroll via right rail if needed', cssW / 2, cssH - 18, cssW - 32);
+      ctx.restore();
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+      function getCoords(e) {
+        const r = drawCanvas.getBoundingClientRect();
+        const dpr = parseFloat(drawCanvas.dataset.dpr || '1') || 1;
+        const logicalW = drawCanvas.width / dpr;
+        const logicalH = drawCanvas.height / dpr;
+        return {
+          x: (e.clientX - r.left) * (logicalW / Math.max(1, r.width)),
+          y: (e.clientY - r.top) * (logicalH / Math.max(1, r.height))
+        };
+      }
+      drawCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        if (drawCanvas.setPointerCapture) drawCanvas.setPointerCapture(e.pointerId);
+        const p = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+      drawCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const p = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = penColor;
+        }
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        drawCanvas.addEventListener(ev, () => {
+          isDrawing = false;
+          ctx.globalCompositeOperation = 'source-over';
+        });
+      });
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL (YEAR 3 COORDINATES COMPLETE)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentMode === 'challenge') return;
+      renderNotesContent();
+      const m = document.getElementById('notesModal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const m = document.getElementById('notesModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setHtmlFormatted('notesHeaderBadge', isBM
+        ? '📖 Nota Konsep Bergambar: Koordinat (Sukuan Pertama) Tahun 3'
+        : '📖 Illustrated Concept Notes: Year 3 Coordinates (First Quadrant)');
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+      const body = document.getElementById('notesCardsBody');
+      if (!body) return;
+
+      const svgNoteRead = renderCoordGridSVG({
+        lang: currentLang,
+        points: [
+          { id: 'c', x: 4, y: 3, icon: 'cat', labelBM: 'Kucing (4,3)', labelEN: 'Cat (4,3)', highlight: true },
+          { id: 'h', x: 3, y: 4, icon: 'house', labelBM: 'Rumah (3,4)', labelEN: 'House (3,4)', color: '#f59e0b' }
+        ],
+        stepState: 4,
+        mode: 'read_m1',
+        target: { x: 4, y: 3 },
+        stepCapBM: 'Kucing di (4, 3) berbeza dengan Rumah di (3, 4)!',
+        stepCapEN: 'Cat at (4, 3) is different from House at (3, 4)!'
+      });
+
+      const svgNoteAxes = renderCoordGridSVG({
+        lang: currentLang,
+        points: [
+          { id: 'a', x: 5, y: 0, icon: 'clinic', labelBM: 'Klinik (5,0)', labelEN: 'Clinic (5,0)', highlight: true },
+          { id: 'b', x: 0, y: 4, icon: 'flag', labelBM: 'Bendera (0,4)', labelEN: 'Flag (0,4)', color: '#2563eb' }
+        ],
+        stepState: 4,
+        mode: 'axis_col',
+        target: { x: 5, summaryMid: 'y=0 / x=0', ansBM: '(5,0) & (0,4)', ansEN: '(5,0) & (0,4)' },
+        stepCapBM: 'Titik atas paksi: (5, 0) di bawah, (0, 4) di kiri!',
+        stepCapEN: 'Points on axes: (5, 0) on bottom, (0, 4) on left!'
+      });
+
+      const svgNoteDist = renderCoordGridSVG({
+        lang: currentLang,
+        points: [
+          { id: 's', x: 1, y: 2, icon: 'house', labelBM: 'Rumah (1,2)', labelEN: 'House (1,2)', highlight: true },
+          { id: 'e', x: 5, y: 5, icon: 'school', labelBM: 'Sekolah (5,5)', labelEN: 'School (5,5)', highlight: true, color: '#059669' }
+        ],
+        stepState: 4,
+        mode: 'dist_m1',
+        target: { x0: 1, y0: 2, x: 5, y: 5, askAxis: 'both' },
+        stepCapBM: 'Mengufuk = 4 unit, Mencancang = 3 unit → Jumlah = 7 unit',
+        stepCapEN: 'Horizontal = 4 units, Vertical = 3 units → Total = 7 units'
+      });
+
+      body.innerHTML = formatLitreRichHTML(`
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">${isBM ? '📌 Peraturan Emas Koordinat Sukuan Pertama Tahun 3' : '📌 Golden Rules of Year 3 First-Quadrant Coordinates'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
+            <div class="bg-white border border-violet-200 rounded-xl px-3.5 py-2.5 space-y-1">
+              <p class="text-xs font-extrabold text-violet-800">${isBM ? '🧭 Aturan Wajib: (Mengufuk, Mencancang)' : '🧭 Mandatory Order: (Horizontal, Vertical)'}</p>
+              <p class="text-xs font-semibold text-slate-700">${isBM
+                ? '1) Mula dari <strong>titik asalan (0, 0)</strong>.<br>2) Gerak ke <strong>kanan (Paksi Mengufuk, x) DAHULU</strong>.<br>3) Kemudian naik ke <strong>atas (Paksi Mencancang, y)</strong>.'
+                : '1) Start at the <strong>origin (0, 0)</strong>.<br>2) Move <strong>right (Horizontal Axis, x) FIRST</strong>.<br>3) Then move <strong>up (Vertical Axis, y)</strong>.'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl px-3.5 py-2.5 space-y-1">
+              <p class="text-xs font-extrabold text-emerald-800">${isBM ? '📏 Kiraan Jarak (Bilangan Unit/Petak)' : '📏 Distance (Grid Units / Steps)'}</p>
+              <p class="text-xs font-semibold text-slate-700">${isBM
+                ? '• <strong>Jarak Mengufuk</strong> = bilangan petak ke kanan/kiri (beza <em>x</em>).<br>• <strong>Jarak Mencancang</strong> = bilangan petak ke atas/bawah (beza <em>y</em>).'
+                : '• <strong>Horizontal Distance</strong> = grid steps left/right (diff in <em>x</em>).<br>• <strong>Vertical Distance</strong> = grid steps up/down (diff in <em>y</em>).'}</p>
+            </div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            ⚠️ <strong class="bg-yellow-200 px-1 rounded">${isBM ? 'PETUA & AMARAN PENTING:' : 'IMPORTANT TIP & WARNING:'}</strong>
+            <strong>${isBM
+              ? 'Ingat formula "Kanan dulu, baru Naik!" — JANGAN sesekali terbalikkan susunan (x, y) kepada (y, x)! Koordinat (4, 3) TIDAK SAMA dengan (3, 4). Jika titik berada di atas garis Paksi Mengufuk, nilai y ialah 0 seperti (5, 0); jika di atas Paksi Mencancang, nilai x ialah 0 seperti (0, 4).'
+              : 'Remember "Right first, then Up!" — NEVER swap the order (x, y) into (y, x)! Coordinate (4, 3) is NOT the same as (3, 4). If a point sits on the Horizontal Axis, y is 0 like (5, 0); if on the Vertical Axis, x is 0 like (0, 4).'}</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+          <div class="bg-violet-50/80 border-2 border-violet-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-violet-950">${isBM ? '1. Membaca Koordinat (Mengufuk Dahulu, Kemudian Mencancang)' : '1. Reading Coordinates (Horizontal First, Then Vertical)'}</h3>
+            ${svgNoteRead}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-violet-200 rounded-xl p-3">
+              ${isBM
+                ? 'Untuk mencari <strong>Kucing</strong>: gerak <strong>4 unit ke kanan</strong> (x = 4), lalu <strong>3 unit ke atas</strong> (y = 3) → <strong>(4, 3)</strong>. Perhatikan bahawa <strong>Rumah</strong> di <strong>(3, 4)</strong> terletak di tempat yang berlainan!'
+                : 'To find the <strong>Cat</strong>: move <strong>4 units right</strong> (x = 4), then <strong>3 units up</strong> (y = 3) → <strong>(4, 3)</strong>. Notice that the <strong>House</strong> at <strong>(3, 4)</strong> is at a different spot!'}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-4 space-y-2.5">
+              <h3 class="font-kids text-sm sm:text-base font-bold text-sky-950">${isBM ? '2. Titik di Atas Paksi (x, 0) & (0, y)' : '2. Points on Axes (x, 0) & (0, y)'}</h3>
+              ${svgNoteAxes}
+              <p class="text-xs text-slate-800 leading-relaxed bg-white border border-sky-200 rounded-xl p-3">
+                ${isBM
+                  ? '<strong>Klinik (5, 0)</strong>: 5 ke kanan, 0 ke atas. <strong>Bendera (0, 4)</strong>: 0 ke kanan, 4 ke atas.'
+                  : '<strong>Clinic (5, 0)</strong>: 5 right, 0 up. <strong>Flag (0, 4)</strong>: 0 right, 4 up.'}
+              </p>
+            </div>
+
+            <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-4 space-y-2.5">
+              <h3 class="font-kids text-sm sm:text-base font-bold text-emerald-950">${isBM ? '3. Jarak Mengufuk & Jarak Mencancang' : '3. Horizontal & Vertical Distance'}</h3>
+              ${svgNoteDist}
+              <p class="text-xs text-slate-800 leading-relaxed bg-white border border-emerald-200 rounded-xl p-3">
+                ${isBM
+                  ? 'Dari <strong>Rumah (1, 2)</strong> ke <strong>Sekolah (5, 5)</strong>: jarak mengufuk = 5 − 1 = <strong>4 unit</strong>; jarak mencancang = 5 − 2 = <strong>3 unit</strong>.'
+                  : 'From <strong>House (1, 2)</strong> to <strong>School (5, 5)</strong>: horizontal = 5 − 1 = <strong>4 units</strong>; vertical = 5 − 2 = <strong>3 units</strong>.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 10. SAFE DOMCONTENTLOADED BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindCanvasEvents();
+      setPenColor('#7c3aed', false);
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

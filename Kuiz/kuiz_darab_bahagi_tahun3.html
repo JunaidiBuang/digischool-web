@@ -218,6 +218,8 @@
 
       <h3 id="qPromptText" class="font-kids text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Memuatkan soalan...</h3>
 
+      <div id="practiceClueBox" class="hidden rounded-2xl bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-amber-950"></div>
+
       <!-- Canonical DOM Order: #visualContainer -> #optionsGrid -> #feedbackBanner -> #scratchpadDrawer -->
       <div id="visualContainer" class="w-full bg-violet-50/70 border-2 border-violet-100 rounded-2xl p-3 sm:p-4 flex items-center justify-center min-h-[145px] overflow-x-auto"></div>
 
@@ -337,7 +339,7 @@
       </div>
 
       <div class="flex justify-end">
-        <button type="button" id="btnCloseModalBottom" onclick="closeAndNext()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Teruskan →</button>
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Tutup</button>
       </div>
     </div>
   </div>
@@ -368,6 +370,7 @@
     let prevCorrectPositions = [];
     let questionStartTime = Date.now();
     let sessionStartTime = Date.now();
+    let lastDurationSeconds = 5;
 
     let challengeInterval = null;
     let challengeSecondsLeft = 35;
@@ -480,7 +483,7 @@
       const cap = isFinalStep
         ? `${fmtNum(num)} × ${mult} = ${fmtNum(info.ans)}`
         : (isBM ? 'Darab dari kanan ke kiri: Sa → Puluh → Ratus → Ribu' : 'Multiply right to left: Ones → Tens → Hundreds → Thousands');
-      svg += `<text x="220" y="226" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      svg += `<rect x="26" y="209" width="388" height="22" rx="11" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2" /><text x="220" y="224" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
       return svg;
     }
 
@@ -544,16 +547,18 @@
       const colW = n === 4 ? 54 : 62;
       const startX = n === 4 ? 142 : 152;
       const w = 440;
-      const rowH = 42;
-      const h = Math.max(242, 148 + n * rowH);
+      const rowH = 46;
+      const h = Math.max(256, 152 + n * rowH);
 
       let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">`;
       svg += `<rect x="20" y="8" width="400" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
 
-      // Highlight active column for steps 1..n
+      // Highlight active column for steps 1..n, or top quotient row on final step
       if (stepState >= 1 && stepState <= n) {
         const cx = startX + (stepState - 1) * colW;
         svg += `<rect x="${cx - colW / 2 + 4}" y="18" width="${colW - 8}" height="${h - 48}" rx="10" fill="#fef9c3" fill-opacity="0.75" />`;
+      } else if (stepState >= n + 1) {
+        svg += `<rect x="${startX - colW / 2}" y="20" width="${n * colW}" height="30" rx="8" fill="#d1fae5" fill-opacity="0.85" />`;
       }
 
       // Divisor & division bracket
@@ -581,15 +586,17 @@
           const yProd = 112 + i * rowH;
           const yRem = yProd + 24;
           const prodStr = String(st.prod);
-          // Show product aligned at col i
-          svg += `<text x="${cx - 18}" y="${yProd}" text-anchor="middle" font-size="15" font-weight="800" fill="#e11d48">−</text>`;
+          // Show product aligned at col i without minus colliding with tens digit
           if (prodStr.length === 2 && i > 0) {
+            svg += `<text x="${cx - colW - 20}" y="${yProd}" text-anchor="middle" font-size="15" font-weight="800" fill="#e11d48">−</text>`;
             svg += `<text x="${cx - colW}" y="${yProd}" text-anchor="middle" font-size="18" font-weight="800" fill="#e11d48">${prodStr[0]}</text>`;
             svg += `<text x="${cx}" y="${yProd}" text-anchor="middle" font-size="18" font-weight="800" fill="#e11d48">${prodStr[1]}</text>`;
+            svg += `<line x1="${Math.max(brX + 4, cx - colW - 26)}" y1="${yProd + 6}" x2="${cx + colW * 0.48}" y2="${yProd + 6}" stroke="#475569" stroke-width="1.8" />`;
           } else {
+            svg += `<text x="${cx - 20}" y="${yProd}" text-anchor="middle" font-size="15" font-weight="800" fill="#e11d48">−</text>`;
             svg += `<text x="${cx}" y="${yProd}" text-anchor="middle" font-size="18" font-weight="800" fill="#e11d48">${st.prod}</text>`;
+            svg += `<line x1="${Math.max(brX + 6, cx - colW * 0.65)}" y1="${yProd + 6}" x2="${cx + colW * 0.48}" y2="${yProd + 6}" stroke="#475569" stroke-width="1.8" />`;
           }
-          svg += `<line x1="${Math.max(brX + 6, cx - colW * 0.85)}" y1="${yProd + 6}" x2="${cx + colW * 0.48}" y2="${yProd + 6}" stroke="#475569" stroke-width="1.8" />`;
 
           if (i < n - 1) {
             // Show remainder + brought down next digit
@@ -613,11 +620,11 @@
       const cap = stepState >= n + 1
         ? `${fmtNum(total)} ÷ ${divisor} = ${fmtNum(info.q)}${info.rem > 0 ? (isBM ? ` baki ${info.rem}` : ` remainder ${info.rem}`) : ''}`
         : (isBM ? 'Bahagi bentuk lazim dari kiri ke kanan (Ribu → Sa)' : 'Long division left to right (Thousands → Ones)');
-      svg += `<text x="220" y="${h - 14}" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      svg += `<rect x="26" y="${h - 32}" width="388" height="22" rx="11" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2" /><text x="220" y="${h - 17}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
       return svg;
     }
 
-    function renderDivVerifyM2SVG(total, divisor, lang, stepState = 4) {
+    function renderDivVerifyM2SVG(total, divisor, lang, stepState = 4, showBasicEq = false) {
       const isBM = lang === 'bm';
       const q = Math.floor(total / divisor);
       const rem = total % divisor;
@@ -632,10 +639,11 @@
         tableHtml += `<div class="px-1.5 py-1 rounded-lg border border-violet-200 text-[11px] text-center ${cls}">${r}×${divisor}=${r * divisor}</div>`;
       }
 
-      const showQuotient = stepState >= 2;
+      const showQuotient = showBasicEq ? (stepState >= 1) : (stepState >= 2);
       const showCheck = stepState >= 3;
       const showFinal = stepState >= 4;
       const qTxt = rem > 0 ? `${fmtNum(q)} ${isBM ? 'baki' : 'rem'} ${rem}` : fmtNum(q);
+      const basicEqTxt = showBasicEq ? `${fmtNum(total)} ÷ ${divisor} = ${qTxt}` : qTxt;
       const checkTxt = rem > 0
         ? `(${fmtNum(q)} × ${divisor}) + ${rem} = ${fmtNum(prod)} + ${rem}${showFinal ? ` = ${fmtNum(total)} ✓` : ' = ?'}`
         : `${fmtNum(q)} × ${divisor}${showFinal ? ` = ${fmtNum(total)} ✓` : ' = ?'}`;
@@ -645,11 +653,11 @@
         <div class="grid grid-cols-3 sm:grid-cols-9 gap-1">${tableHtml}</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-center">
           <div class="rounded-xl p-2 border-2 ${showQuotient ? 'bg-violet-50 border-violet-300 text-violet-950' : 'bg-slate-50 border-slate-200 text-slate-500'}">
-            <p class="text-[10.5px] font-bold uppercase">${isBM ? 'Hasil Bahagi &amp; Baki' : 'Quotient &amp; Remainder'}</p>
-            <p class="text-xs sm:text-sm font-extrabold mt-0.5">${showQuotient ? qTxt : '?'}</p>
+            <p class="text-[10.5px] font-bold uppercase">${showBasicEq ? (isBM ? '1. Operasi Bahagi Asas' : '1. Basic Division Operation') : (isBM ? 'Hasil Bahagi &amp; Baki' : 'Quotient &amp; Remainder')}</p>
+            <p class="text-xs sm:text-sm font-extrabold mt-0.5">${showQuotient ? basicEqTxt : '?'}</p>
           </div>
           <div class="rounded-xl p-2 border-2 ${showFinal ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : (showCheck ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-500')}">
-            <p class="text-[10.5px] font-bold uppercase">${isBM ? 'Semakan: (Hasil × Pembahagi) + Baki' : 'Verify: (Quotient × Divisor) + Rem'}</p>
+            <p class="text-[10.5px] font-bold uppercase">${showBasicEq ? (isBM ? '2. Semakan Songsangan' : '2. Inverse Check') : (isBM ? 'Semakan: (Hasil × Pembahagi) + Baki' : 'Verify: (Quotient × Divisor) + Rem')}</p>
             <p class="text-xs sm:text-sm font-extrabold mt-0.5">${showCheck ? checkTxt : '?'}</p>
           </div>
         </div>
@@ -665,12 +673,12 @@
       const ansTxt = rem > 0 ? `${fmtNum(q)} ${isBM ? 'baki' : 'rem'} ${rem}` : fmtNum(q);
 
       const title = op === 'mul'
-        ? (isBM ? `Sifir Pantas × ${fmtNum(factor10)} & Semakan` : `Quick × ${fmtNum(factor10)} Rule & Check`)
-        : (isBM ? `Semakan Darab + Baki (÷ ${fmtNum(factor10)})` : `Multiply + Remainder Check (÷ ${fmtNum(factor10)})`);
+        ? (isBM ? `Operasi Asas × ${fmtNum(factor10)} & Semakan` : `Basic × ${fmtNum(factor10)} Operation & Check`)
+        : (isBM ? `Operasi Bahagi Asas ÷ ${fmtNum(factor10)} & Semakan` : `Basic Division ÷ ${fmtNum(factor10)} & Check`);
 
       const line1 = op === 'mul'
-        ? (isBM ? `Tambah ${zeros} sifar di kanan ${fmtNum(num)}` : `Append ${zeros} zero(s) to right of ${fmtNum(num)}`)
-        : (isBM ? `Cari (? × ${fmtNum(factor10)})${rem > 0 ? ' + baki' : ''} = ${fmtNum(num)}` : `Find (? × ${fmtNum(factor10)})${rem > 0 ? ' + rem' : ''} = ${fmtNum(num)}`);
+        ? (isBM ? `Operasi Asas: ${fmtNum(num)} × ${fmtNum(factor10)} = ${fmtNum(q)} (tambah ${zeros} sifar)` : `Basic Operation: ${fmtNum(num)} × ${fmtNum(factor10)} = ${fmtNum(q)} (add ${zeros} zero)`)
+        : (isBM ? `Operasi Bahagi Asas: ${fmtNum(num)} ÷ ${fmtNum(factor10)} = ${ansTxt}` : `Basic Division: ${fmtNum(num)} ÷ ${fmtNum(factor10)} = ${ansTxt}`);
 
       const line2 = stepState >= 2
         ? (op === 'mul'
@@ -690,7 +698,7 @@
         <rect x="14" y="8" width="412" height="168" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
         <text x="220" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${title}</text>
         <rect x="34" y="38" width="372" height="28" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" />
-        <text x="220" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">${line1}</text>
+        <text x="220" y="56" text-anchor="middle" font-size="11.2" font-weight="800" fill="#4c1d95">${line1}</text>
         <rect x="34" y="72" width="180" height="36" rx="8" fill="${stepState >= 2 ? '#e0f2fe' : '#f8fafc'}" stroke="${stepState >= 2 ? '#0284c7' : '#cbd5e1'}" stroke-width="1.6" />
         <text x="124" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="${stepState >= 2 ? '#0369a1' : '#94a3b8'}">${line2}</text>
         <rect x="226" y="72" width="180" height="36" rx="8" fill="${stepState >= 3 ? '#fef3c7' : '#f8fafc'}" stroke="${stepState >= 3 ? '#d97706' : '#cbd5e1'}" stroke-width="1.6" />
@@ -732,17 +740,26 @@
       for (let i = 0; i < 5; i++) {
         const bx = 34 + i * 76;
         const isRemTop = op === 'div' && rem > 0 && i >= (5 - zerosCount) && stepState >= 2;
+        const isCancelTop = op === 'div' && rem === 0 && i >= (5 - zerosCount) && stepState >= 2;
+        const isOriginHi = op === 'mul' && nStr[i].trim() !== '' && stepState === 1;
+        const topFill = isRemTop ? '#fee2e2' : (isCancelTop ? '#fef3c7' : (isOriginHi ? '#fef9c3' : '#ffffff'));
+        const topStroke = isRemTop ? '#ef4444' : (isCancelTop ? '#f59e0b' : (isOriginHi ? '#f59e0b' : '#cbd5e1'));
         svg += `<rect x="${bx}" y="20" width="68" height="24" rx="6" fill="#ede9fe" stroke="#a78bfa" />
           <text x="${bx + 34}" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">${cols[i]}</text>`;
-        svg += `<rect x="${bx}" y="48" width="68" height="38" rx="8" fill="${isRemTop ? '#fee2e2' : '#ffffff'}" stroke="${isRemTop ? '#ef4444' : '#cbd5e1'}" stroke-width="1.6" />
+        svg += `<rect x="${bx}" y="48" width="68" height="38" rx="8" fill="${topFill}" stroke="${topStroke}" stroke-width="1.6" />
           <text x="${bx + 34}" y="73" text-anchor="middle" font-size="20" font-weight="800" fill="${isRemTop ? '#b91c1c' : '#0f172a'}">${nStr[i].trim()}</text>`;
 
-        const showAnsRow = stepState >= 2;
-        svg += `<rect x="${bx}" y="106" width="68" height="38" rx="8" fill="${showAnsRow ? '#d1fae5' : '#f8fafc'}" stroke="${showAnsRow ? '#059669' : '#cbd5e1'}" stroke-width="1.8" />`;
-        if (showAnsRow) {
-          svg += `<text x="${bx + 34}" y="131" text-anchor="middle" font-size="20" font-weight="800" fill="#047857">${qStr[i].trim()}</text>`;
-        } else if (i === 2) {
-          svg += `<text x="${bx + 34}" y="130" text-anchor="middle" font-size="15" font-weight="800" fill="#94a3b8">?</text>`;
+        const isTrailingZero = op === 'mul' && i >= (5 - zerosCount);
+        const showThisCell = (op === 'mul' && ((stepState >= 2 && !isTrailingZero) || stepState >= 3))
+          || (op === 'div' && stepState >= 3);
+        const isFinalHi = stepState >= 4;
+        const botFill = isFinalHi ? '#d1fae5' : (showThisCell ? '#ede9fe' : (stepState === 2 && isTrailingZero ? '#fef9c3' : '#f8fafc'));
+        const botStroke = isFinalHi ? '#059669' : (showThisCell ? '#7c3aed' : (stepState === 2 && isTrailingZero ? '#f59e0b' : '#cbd5e1'));
+        svg += `<rect x="${bx}" y="106" width="68" height="38" rx="8" fill="${botFill}" stroke="${botStroke}" stroke-width="1.8" />`;
+        if (showThisCell) {
+          svg += `<text x="${bx + 34}" y="131" text-anchor="middle" font-size="20" font-weight="800" fill="${isFinalHi ? '#047857' : '#4c1d95'}">${qStr[i].trim()}</text>`;
+        } else if ((op === 'mul' && stepState === 2 && isTrailingZero) || (stepState <= 2 && i === 2)) {
+          svg += `<text x="${bx + 34}" y="130" text-anchor="middle" font-size="15" font-weight="800" fill="#94a3b8">${op === 'mul' && stepState === 2 && isTrailingZero ? '0?' : '?'}</text>`;
         }
       }
 
@@ -755,8 +772,120 @@
       const cap = stepState >= 4
         ? `${fmtNum(num)} ${sym} ${fmtNum(factor10)} = ${fmtNum(q)}${rem > 0 ? (isBM ? ` baki ${rem}` : ` remainder ${rem}`) : ''}`
         : (isBM ? `Operasi ${sym} ${fmtNum(factor10)} mengikut nilai tempat` : `Place-value ${sym} ${fmtNum(factor10)} operation`);
-      svg += `<text x="220" y="164" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      svg += `<rect x="26" y="150" width="388" height="20" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.1" /><text x="220" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
       return svg;
+    }
+
+    function renderPetuaRegroupSVG(lang) {
+      const isBM = lang === 'bm';
+      return `<svg viewBox="0 0 440 166" class="w-full max-w-md mx-auto">
+        <rect x="12" y="6" width="416" height="154" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+        <text x="165" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">${isBM ? 'Ratus' : 'Hun'}</text>
+        <text x="235" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">${isBM ? 'Puluh' : 'Ten'}</text>
+        <text x="305" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">${isBM ? 'Sa' : 'One'}</text>
+        <rect x="209" y="34" width="52" height="90" rx="8" fill="#fef9c3" fill-opacity="0.8" />
+        <circle cx="235" cy="48" r="11" fill="#dc2626" />
+        <text x="235" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">+4</text>
+        <path d="M 294 60 Q 268 38 248 47" fill="none" stroke="#dc2626" stroke-width="2" />
+        <polygon points="246,48 253,42 254,50" fill="#dc2626" />
+        <text x="165" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">3</text>
+        <text x="235" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">7</text>
+        <text x="305" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">8</text>
+        <text x="118" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="#7c3aed">×</text>
+        <text x="305" y="102" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">6</text>
+        <line x1="108" y1="112" x2="334" y2="112" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+        <rect x="338" y="36" width="80" height="82" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4" />
+        <text x="378" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5b21b6">${isBM ? 'Langkah Puluh:' : 'Tens Step:'}</text>
+        <text x="378" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">1) 7 × 6 = 42</text>
+        <text x="378" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">2) 42 + 4 = 46</text>
+        <text x="378" y="108" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">${isBM ? 'Tulis 6, +4' : 'Write 6, +4'}</text>
+        <rect x="26" y="130" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">${isBM ? 'Darab digit dahulu, BARU tambah nombor bawa atas (+4)' : 'Multiply digit first, THEN add carried digit (+4)'}</text>
+      </svg>`;
+    }
+
+    function renderPetuaZeroDivSVG(lang) {
+      const isBM = lang === 'bm';
+      return `<svg viewBox="0 0 440 166" class="w-full max-w-md mx-auto">
+        <rect x="12" y="6" width="416" height="154" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+        <rect x="178" y="18" width="40" height="106" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+        <text x="72" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#7c3aed">6</text>
+        <path d="M 94 48 L 258 48" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M 94 48 Q 102 66 92 84" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+        <text x="118" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#047857">0</text>
+        <text x="158" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#047857">7</text>
+        <circle cx="198" cy="34" r="13" fill="#dc2626" />
+        <text x="198" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">0</text>
+        <text x="238" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#047857">3</text>
+        <text x="118" y="72" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">4</text>
+        <text x="158" y="72" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">2</text>
+        <text x="198" y="72" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">1</text>
+        <text x="238" y="72" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">8</text>
+        <text x="198" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">1 ÷ 6 = 0</text>
+        <line x1="198" y1="88" x2="198" y2="52" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" />
+        <polygon points="198,48 194,55 202,55" fill="#dc2626" />
+        <rect x="272" y="24" width="144" height="94" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4" />
+        <text x="344" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">${isBM ? 'Jangan tinggal kosong!' : 'Never skip the 0!'}</text>
+        <text x="344" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">1 &lt; 6 → ${isBM ? 'tulis' : 'write'} 0</text>
+        <text x="344" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">${isBM ? 'Lalu bawa turun 8' : 'Then bring down 8'}</text>
+        <text x="344" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">18 ÷ 6 = 3 → 703</text>
+        <rect x="26" y="130" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">${isBM ? 'Wajib tulis 0 di atas apabila digit yang diturunkan lebih kecil' : 'Always write 0 on top when the brought-down digit is too small'}</text>
+      </svg>`;
+    }
+
+    function renderPetuaPower10SVG(lang) {
+      const isBM = lang === 'bm';
+      return `<svg viewBox="0 0 440 166" class="w-full max-w-md mx-auto">
+        <rect x="12" y="6" width="416" height="154" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+        <rect x="24" y="18" width="188" height="104" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" />
+        <text x="118" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">${isBM ? 'Darab × 10 / 100 / 1 000' : 'Multiply × 10 / 100 / 1 000'}</text>
+        <text x="118" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#1e1b4b">45 × 100</text>
+        <line x1="170" y1="68" x2="72" y2="68" stroke="#7c3aed" stroke-width="2.2" />
+        <polygon points="66,68 75,63 75,73" fill="#7c3aed" />
+        <text x="118" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">${isBM ? 'Anjak KIRI + tambah 00' : 'Shift LEFT + add 00'}</text>
+        <rect x="42" y="89" width="152" height="26" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3" />
+        <text x="118" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#4c1d95">4 500</text>
+
+        <rect x="228" y="18" width="188" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
+        <text x="322" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? 'Bahagi ÷ 10 / 100 / 1 000' : 'Divide ÷ 10 / 100 / 1 000'}</text>
+        <text x="322" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">3 500 ÷ 10</text>
+        <line x1="274" y1="68" x2="370" y2="68" stroke="#0284c7" stroke-width="2.2" />
+        <polygon points="376,68 367,63 367,73" fill="#0284c7" />
+        <text x="322" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">${isBM ? 'Anjak KANAN + potong 0' : 'Shift RIGHT + drop 0'}</text>
+        <rect x="246" y="89" width="152" height="26" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.3" />
+        <text x="322" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">350</text>
+
+        <rect x="26" y="130" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">${isBM ? 'Bilangan anjakan digit mengikut bilangan sifar pada 10, 100, 1 000' : 'Shift places match the number of zeros in 10, 100, 1 000'}</text>
+      </svg>`;
+    }
+
+    function renderInverseUnknownNotesSVG(lang) {
+      const isBM = lang === 'bm';
+      return `<svg viewBox="0 0 440 166" class="w-full max-w-md mx-auto">
+        <rect x="12" y="6" width="416" height="154" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+        <rect x="24" y="18" width="190" height="104" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" />
+        <text x="119" y="35" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">${isBM ? 'Kes 1: Anu dalam Darab' : 'Case 1: Unknown in Multiply'}</text>
+        <text x="119" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e1b4b">[ ? ] × 8 = 4 800</text>
+        <line x1="119" y1="60" x2="119" y2="78" stroke="#059669" stroke-width="2.2" />
+        <polygon points="119,83 114,75 124,75" fill="#059669" />
+        <text x="166" y="73" text-anchor="middle" font-size="9" font-weight="800" fill="#059669">${isBM ? 'BAHAGI' : 'DIVIDE'}</text>
+        <rect x="38" y="84" width="162" height="29" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.4" />
+        <text x="119" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">4 800 ÷ 8 = 600</text>
+
+        <rect x="226" y="18" width="190" height="104" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
+        <text x="321" y="35" text-anchor="middle" font-size="10.2" font-weight="800" fill="#92400e">${isBM ? 'Kes 2: Anu Depan Bahagi' : 'Case 2: Front Unknown ÷'}</text>
+        <text x="321" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e1b4b">[ ? ] ÷ 6 = 415</text>
+        <line x1="321" y1="60" x2="321" y2="78" stroke="#0284c7" stroke-width="2.2" />
+        <polygon points="321,83 316,75 326,75" fill="#0284c7" />
+        <text x="368" y="73" text-anchor="middle" font-size="9" font-weight="800" fill="#0284c7">${isBM ? 'DARAB' : 'MULTIPLY'}</text>
+        <rect x="240" y="84" width="162" height="29" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+        <text x="321" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">415 × 6 = 2 490</text>
+
+        <rect x="26" y="130" width="388" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="220" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">${isBM ? 'Hubungan songsangan darab ↔ bahagi untuk mencari nilai [ ? ]' : 'Inverse multiplication ↔ division relationship to find [ ? ]'}</text>
+      </svg>`;
     }
 
     function renderEquationBoxSVG(eqText, lang) {
@@ -765,7 +894,8 @@
         <rect x="16" y="8" width="408" height="112" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
         <rect x="36" y="24" width="368" height="54" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8" />
         <text x="220" y="57" text-anchor="middle" font-size="19" font-weight="800" fill="#4c1d95">${eqText}</text>
-        <text x="220" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${isBM ? 'Gunakan Kertas Conteng bentuk lazim untuk mengira' : 'Use the vertical Scratchpad template to work it out'}</text>
+        <rect x="28" y="89" width="384" height="22" rx="11" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1" />
+        <text x="220" y="104" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">${isBM ? 'Gunakan Kertas Conteng bentuk lazim untuk mengira' : 'Use the vertical Scratchpad template to work it out'}</text>
       </svg>`;
     }
 
@@ -783,9 +913,9 @@
           <text x="${bx + boxW / 2}" y="68" text-anchor="middle" font-size="18" font-weight="800" fill="#047857">${stepState >= 2 ? quotient : '?'}</text>`;
       }
       if (rem > 0 && stepState >= 3) {
-        svg += `<text x="220" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">${isBM ? `Baki tidak cukup diagih = ${rem}` : `Leftover remainder = ${rem}`}</text>`;
+        svg += `<text x="220" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">${isBM ? `Baki tidak cukup diagih = ${rem}` : `Leftover remainder = ${rem}`}</text>`;
       }
-      svg += `<text x="220" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${isBM ? `${total} diagih kepada ${groups} kumpulan` : `${total} shared into ${groups} groups`}</text></svg>`;
+      svg += `<rect x="28" y="114" width="384" height="20" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.1" /><text x="220" y="128" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">${isBM ? `${total} diagih kepada ${groups} kumpulan` : `${total} shared into ${groups} groups`}</text></svg>`;
       return svg;
     }
 
@@ -817,18 +947,20 @@
 
       const th = Math.floor(num / 1000) * 1000, h = Math.floor((num % 1000) / 100) * 100, t = Math.floor((num % 100) / 10) * 10, o = num % 10;
       const parts = [th, h, t, o].filter(v => v > 0);
+      const remPartsBM = parts.slice(2).map(p => `${fmtNum(p)} × ${mult} = ${fmtNum(p * mult)}`).join(', ');
+      const remPartsEN = parts.slice(2).map(p => `${fmtNum(p)} × ${mult} = ${fmtNum(p * mult)}`).join(', ');
       const m2BM = [
         `Langkah 1: Cerakinkan ${fmtNum(num)} kepada ${parts.map(fmtNum).join(' + ')}.`,
         `Langkah 2: Darab bahagian pertama: ${fmtNum(parts[0])} × ${mult} = ${fmtNum(parts[0] * mult)}.`,
         parts[1] ? `Langkah 3: Darab bahagian seterusnya: ${fmtNum(parts[1])} × ${mult} = ${fmtNum(parts[1] * mult)}.` : `Langkah 3: Semak hasil darab dalam Sifir ${mult}.`,
-        `Langkah 4: Darab baki nilai tempat dan jumlahkan: ${parts.map(p => fmtNum(p * mult)).join(' + ')}.`,
+        `Langkah 4: Darab baki nilai tempat${remPartsBM ? ` (${remPartsBM})` : ''}, kemudian jumlahkan: ${parts.map(p => fmtNum(p * mult)).join(' + ')}.`,
         `Langkah 5 (Jawapan Akhir): Jumlah hasil darab ialah ${fmtNum(ans)}.`
       ];
       const m2EN = [
         `Step 1: Partition ${fmtNum(num)} into ${parts.map(fmtNum).join(' + ')}.`,
         `Step 2: Multiply first part: ${fmtNum(parts[0])} × ${mult} = ${fmtNum(parts[0] * mult)}.`,
         parts[1] ? `Step 3: Multiply next part: ${fmtNum(parts[1])} × ${mult} = ${fmtNum(parts[1] * mult)}.` : `Step 3: Check the ${mult} Times Table.`,
-        `Step 4: Multiply remaining parts and add: ${parts.map(p => fmtNum(p * mult)).join(' + ')}.`,
+        `Step 4: Multiply remaining parts${remPartsEN ? ` (${remPartsEN})` : ''}, then sum: ${parts.map(p => fmtNum(p * mult)).join(' + ')}.`,
         `Step 5 (Final Answer): Total product is ${fmtNum(ans)}.`
       ];
 
@@ -924,28 +1056,32 @@
 
       const m2BM = op === 'mul'
         ? [
-          `Langkah 1: Ingat sifir pantas ${fmtNum(factor10)}: tambah ${zeros} sifar di kanan.`,
-          `Langkah 2: ${fmtNum(num)} diikuti ${'0'.repeat(zeros)}.`,
-          `Langkah 3: Semak songsangan: ${ansBM} ÷ ${fmtNum(factor10)} = ${fmtNum(num)}.`,
+          `Langkah 1: Mulakan dengan operasi darab asas: ${fmtNum(num)} × ${fmtNum(factor10)} = ${fmtNum(q)} (tambah ${zeros} sifar di kanan).`,
+          `Langkah 2: Tulis ${fmtNum(num)} diikuti ${'0'.repeat(zeros)} → ${fmtNum(q)}.`,
+          `Langkah 3: Semak songsangan dengan bahagi: ${fmtNum(q)} ÷ ${fmtNum(factor10)} = ${fmtNum(num)}.`,
           `Langkah 4 (Jawapan Akhir): ${ansBM}.`
         ]
         : [
-          `Langkah 1: Guna semakan darab: (? × ${fmtNum(factor10)})${rem > 0 ? ' + baki' : ''} = ${fmtNum(num)}.`,
-          `Langkah 2: ${fmtNum(q)} × ${fmtNum(factor10)} = ${fmtNum(q * factor10)}.`,
-          rem > 0 ? `Langkah 3: ${fmtNum(num)} − ${fmtNum(q * factor10)} = ${rem} (baki).` : `Langkah 3: Baki = 0.`,
+          rem > 0
+            ? `Langkah 1: Mulakan dengan operasi bahagi asas: ${fmtNum(num)} ÷ ${fmtNum(factor10)} = ${fmtNum(q)} baki ${rem} (asingkan ${zeros} digit terakhir sebagai baki).`
+            : `Langkah 1: Mulakan dengan operasi bahagi asas (potong ${zeros} sifar di hujung): ${fmtNum(num)} ÷ ${fmtNum(factor10)} = ${fmtNum(q)}.`,
+          `Langkah 2: Semak dengan operasi darab: ${fmtNum(q)} × ${fmtNum(factor10)} = ${fmtNum(q * factor10)}.`,
+          rem > 0 ? `Langkah 3: Kira baki: ${fmtNum(num)} − ${fmtNum(q * factor10)} = ${rem} (baki).` : `Langkah 3: Semak baki: ${fmtNum(num)} − ${fmtNum(q * factor10)} = 0 (tepat).`,
           `Langkah 4 (Jawapan Akhir): ${ansBM}.`
         ];
       const m2EN = op === 'mul'
         ? [
-          `Step 1: Quick ${fmtNum(factor10)} rule: append ${zeros} zero(s) on the right.`,
-          `Step 2: ${fmtNum(num)} followed by ${'0'.repeat(zeros)}.`,
-          `Step 3: Inverse check: ${ansEN} ÷ ${fmtNum(factor10)} = ${fmtNum(num)}.`,
+          `Step 1: Start with the basic multiplication: ${fmtNum(num)} × ${fmtNum(factor10)} = ${fmtNum(q)} (append ${zeros} zero(s) on the right).`,
+          `Step 2: Write ${fmtNum(num)} followed by ${'0'.repeat(zeros)} → ${fmtNum(q)}.`,
+          `Step 3: Inverse division check: ${fmtNum(q)} ÷ ${fmtNum(factor10)} = ${fmtNum(num)}.`,
           `Step 4 (Final Answer): ${ansEN}.`
         ]
         : [
-          `Step 1: Use inverse check: (? × ${fmtNum(factor10)})${rem > 0 ? ' + rem' : ''} = ${fmtNum(num)}.`,
-          `Step 2: ${fmtNum(q)} × ${fmtNum(factor10)} = ${fmtNum(q * factor10)}.`,
-          rem > 0 ? `Step 3: ${fmtNum(num)} − ${fmtNum(q * factor10)} = ${rem} (remainder).` : `Step 3: Remainder = 0.`,
+          rem > 0
+            ? `Step 1: Start with the basic division: ${fmtNum(num)} ÷ ${fmtNum(factor10)} = ${fmtNum(q)} remainder ${rem} (separate the last ${zeros} digit(s) as remainder).`
+            : `Step 1: Start with the basic division (cancel ${zeros} trailing zero(s)): ${fmtNum(num)} ÷ ${fmtNum(factor10)} = ${fmtNum(q)}.`,
+          `Step 2: Check with multiplication: ${fmtNum(q)} × ${fmtNum(factor10)} = ${fmtNum(q * factor10)}.`,
+          rem > 0 ? `Step 3: Find remainder: ${fmtNum(num)} − ${fmtNum(q * factor10)} = ${rem} (remainder).` : `Step 3: Remainder check: ${fmtNum(num)} − ${fmtNum(q * factor10)} = 0 (exact).`,
           `Step 4 (Final Answer): ${ansEN}.`
         ];
 
@@ -998,28 +1134,28 @@
         ];
       } else {
         m2BM = [
-          `Langkah 1: Kenal pasti hubungan darab ↔ bahagi bagi ${eqDisplay}. Untuk cari faktor hilang, BAHAGI ${fmtNum(aVal)} ÷ ${bVal} guna Sifir ${bVal}.`,
-          `Langkah 2: Hasil bahagi daripada Sifir ${bVal} ialah ${fmtNum(ansVal)}.`,
-          `Langkah 3: Semak songsangan: ${fmtNum(ansVal)} × ${bVal} = ${fmtNum(aVal)}.`,
+          `Langkah 1: Tulis dahulu operasi bahagi asas daripada ${eqDisplay}: ${fmtNum(aVal)} ÷ ${bVal} = ${fmtNum(ansVal)}.`,
+          `Langkah 2: Rujuk Sifir ${bVal} untuk mengesahkan digit hasil bahagi = ${fmtNum(ansVal)}.`,
+          `Langkah 3: Semak dengan darab songsangan: ${fmtNum(ansVal)} × ${bVal} = ${fmtNum(aVal)}.`,
           `Langkah 4 (Jawapan Akhir): Semakan tepat! Nilai [ ? ] = ${fmtNum(ansVal)}.`
         ];
         m2EN = [
-          `Step 1: Identify multiplication ↔ division relationship for ${eqDisplay}. To find the missing factor, DIVIDE ${fmtNum(aVal)} ÷ ${bVal} using the ${bVal}× Table.`,
-          `Step 2: Quotient from the ${bVal}× Table is ${fmtNum(ansVal)}.`,
-          `Step 3: Inverse check: ${fmtNum(ansVal)} × ${bVal} = ${fmtNum(aVal)}.`,
+          `Step 1: Show the basic division operation first from ${eqDisplay}: ${fmtNum(aVal)} ÷ ${bVal} = ${fmtNum(ansVal)}.`,
+          `Step 2: Use the ${bVal}× Table to confirm each quotient digit = ${fmtNum(ansVal)}.`,
+          `Step 3: Verify with inverse multiplication: ${fmtNum(ansVal)} × ${bVal} = ${fmtNum(aVal)}.`,
           `Step 4 (Final Answer): Verified! [ ? ] = ${fmtNum(ansVal)}.`
         ];
       }
 
       return {
         id, cat: 'unknown', requiresDiagram: true, challengePriority: true,
-        scratchTemplate: { type: 'blank_4col' }, // Zero leak!
+        scratchTemplate: { type: 'blank_4col' },
         bm: { catName: catBM, prompt: promptBM, correctMsg: `Hebat! Nilai [ ? ] = ${fmtNum(ansVal)}.`, m1: m1BM, m2: m2BM },
         en: { catName: catEN, prompt: promptEN, correctMsg: `Awesome! [ ? ] = ${fmtNum(ansVal)}.`, m1: m1EN, m2: m2EN },
         ans: fmtNum(ansVal), distractors: distractors.map(fmtNum),
         renderQ: (lang) => renderEquationBoxSVG(eqDisplay, lang),
         renderStepM1: (step, lang) => base.renderStepM1(step, lang),
-        renderStepM2: (step, lang) => base.renderStepM2(step, lang)
+        renderStepM2: (step, lang) => solveOp === 'div' ? renderDivVerifyM2SVG(aVal, bVal, lang, step, true) : base.renderStepM2(step, lang)
       };
     }
 
@@ -1163,7 +1299,7 @@
     // =========================================================================
     function initQuiz() {
       clearChallengeTimer(); clearAllModalTimers(); closeCorrectionModal(); closeNotesModal();
-      score = 0; currentIdx = 0; answersHistory = []; prevCorrectPositions = []; sessionStartTime = Date.now();
+      score = 0; currentIdx = 0; answersHistory = []; prevCorrectPositions = []; sessionStartTime = Date.now(); lastDurationSeconds = 5;
       lastScratchQuestionKey = '';
       clearScratchpad();
 
@@ -1197,7 +1333,7 @@
       updateStaticUIText();
       const quizSec = document.getElementById('quizSection');
       if (quizSec && !quizSec.classList.contains('hidden')) renderQuestion(true);
-      else renderResultScreen();
+      else renderResultScreen(lastDurationSeconds);
       const notesModal = document.getElementById('notesModal');
       if (notesModal && !notesModal.classList.contains('hidden')) renderNotesContent();
       const corrModal = document.getElementById('correctionModal');
@@ -1279,6 +1415,30 @@
       updateStaticUIText(); renderProgressStrip();
       setText('qCategoryBadge', content.catName);
       setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const clueBox = document.getElementById('practiceClueBox');
+      if (clueBox) {
+        if (currentMode === 'practice') {
+          const clueMapBM = {
+            mul: '💡 Petunjuk: Darab dari kanan ke kiri (Sa → Puluh → Ratus → Ribu) dan tambah angka bawa atas selepas mendarab.',
+            mul10: '💡 Petunjuk: Darab dengan 10, 100 atau 1 000 akan menganjakkan setiap digit ke KIRI (1, 2 atau 3 tempat).',
+            div: '💡 Petunjuk: Bahagi bentuk lazim dari kiri ke kanan (Ribu → Sa). Jika digit kecil tidak cukup dibahagi, tulis 0 di atas.',
+            div10: '💡 Petunjuk: Bahagi dengan 10, 100 atau 1 000 menganjakkan digit ke KANAN; digit hujung yang tidak cukup menjadi baki.',
+            unknown: '💡 Petunjuk: Gunakan operasi songsangan! Bagi [ ? ] × b = c, bahagi c ÷ b. Bagi [ ? ] ÷ b = c, darab c × b.'
+          };
+          const clueMapEN = {
+            mul: '💡 Hint: Multiply right to left (Ones → Tens → Hundreds → Thousands) and add carried digits after multiplying.',
+            mul10: '💡 Hint: Multiplying by 10, 100 or 1 000 shifts every digit LEFT by 1, 2 or 3 places.',
+            div: '💡 Hint: Divide left to right (Thousands → Ones). Write 0 on top whenever a digit cannot divide.',
+            div10: '💡 Hint: Dividing by 10, 100 or 1 000 shifts digits RIGHT; trailing digits that cannot form a full group become the remainder.',
+            unknown: '💡 Hint: Use the inverse operation! For [ ? ] × b = c, divide c ÷ b. For [ ? ] ÷ b = c, multiply c × b.'
+          };
+          clueBox.textContent = (isBM ? clueMapBM[card.cat] : clueMapEN[card.cat]) || '';
+          clueBox.classList.remove('hidden');
+        } else {
+          clueBox.classList.add('hidden');
+        }
+      }
 
       const visBox = document.getElementById('visualContainer');
       if (visBox) {
@@ -1397,6 +1557,7 @@
     function finishSession() {
       clearChallengeTimer(); clearAllModalTimers();
       const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      lastDurationSeconds = totalSeconds;
       try {
         const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
         existing.push({
@@ -1419,7 +1580,7 @@
 
     function renderResultScreen(forcedSeconds) {
       const isBM = currentLang === 'bm';
-      const totalSeconds = forcedSeconds || Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      const totalSeconds = forcedSeconds || lastDurationSeconds || Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
       const avgSec = totalSeconds / 20;
       const isHigh = score >= 16;
       const hasSpeedBonus = currentMode === 'challenge' && isHigh && avgSec < 15;
@@ -1477,9 +1638,12 @@
 
     function shareWhatsApp() {
       const isBM = currentLang === 'bm';
+      const modeName = isBM
+        ? (currentMode === 'challenge' ? 'Mod Cabaran' : 'Mod Latihan')
+        : (currentMode === 'challenge' ? 'Challenge Mode' : 'Practice Mode');
       const msg = isBM
-        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 3 (Darab & Bahagi hingga 10 000) di DigiSchool.my dengan skor ${score}/20!`
-        : `Mom/Dad, I just completed Year 3 Maths Quiz (Multiplication & Division up to 10 000) on DigiSchool.my with a score of ${score}/20!`;
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 3 (Darab & Bahagi hingga 10 000) (${modeName}) di DigiSchool.my dengan skor ${score}/20 dalam masa ${lastDurationSeconds} saat!`
+        : `Mom/Dad, I just completed the Year 3 Maths Quiz (Multiplication & Division up to 10 000) (${modeName}) on DigiSchool.my with a score of ${score}/20 in ${lastDurationSeconds} seconds!`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -1563,9 +1727,7 @@
       setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
       setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
       setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
-      const rs = document.getElementById('resultSection');
-      const isAtEndScreen = rs && !rs.classList.contains('hidden');
-      setText('btnCloseModalBottom', isAtEndScreen ? (isBM ? 'Tutup →' : 'Close →') : (isBM ? 'Faham, Teruskan →' : 'Got It, Continue →'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Tutup' : 'Got It, Close');
 
       const ctxBox = document.getElementById('modalQuestionContext');
       if (ctxBox) {
@@ -1576,7 +1738,7 @@
           const pickedTxt = ansEntry.selectedIdx >= 0 && modalCardObj.options[ansEntry.selectedIdx]
             ? (isBM ? modalCardObj.options[ansEntry.selectedIdx].bm : modalCardObj.options[ansEntry.selectedIdx].en)
             : (isBM ? 'Masa Tamat' : 'Time Out');
-          userAnsHtml = `<p class="text-[11px] font-bold text-rose-700">${isBM ? 'Jawapan dipilih' : 'Your choice'}: <span class="underline">${pickedTxt}</span></p>`;
+          userAnsHtml = `<p class="text-[11px] font-bold text-rose-700">${isBM ? 'Jawapan dipilih' : 'Selected answer'}: <span class="underline">${pickedTxt}</span></p>`;
         }
         ctxBox.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -1789,7 +1951,7 @@
       if (tpl.type === 'mul' || tpl.type === 'blank_4col') {
         const isBlank = tpl.type === 'blank_4col';
         if (hintEl) hintEl.textContent = isBlank
-          ? (isBM ? 'Templat Nilai Tempat Kosong: Susun nombor sendiri untuk mengira tanpa bocor jawapan.' : 'Blank Place-Value Grid: Write and align numbers yourself to work out the answer.')
+          ? (isBM ? 'Templat Nilai Tempat Kosong: Susun nombor dan tulis jalan kira kamu sendiri di dalam petak.' : 'Blank Place-Value Grid: Write and align the numbers yourself to work out the answer.')
           : (isBM ? 'Templat Bentuk Lazim Darab: Tulis angka bawa atas di kotak kuning dan kira dari Sa.' : 'Vertical Multiplication Template: Write carried digits in top amber boxes and multiply from Ones.');
 
         const colsCount = 4;
@@ -1958,6 +2120,40 @@
           </div>
         </div>
 
+        <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-emerald-950">${isBM ? '💡 Petua Pantas Bergambar: Darab & Bahagi Tahun 3' : '💡 Illustrated Smart Tips: Year 3 Multiplication & Division'}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-800 leading-relaxed">
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? '1. Petua Darab Kumpul Semula (378 × 6)' : '1. Multiplication With Regrouping Tip (378 × 6)'}</p>
+              ${renderPetuaRegroupSVG(currentLang)}
+              <p>${isBM
+                ? 'Darab digit dahulu, <strong class="bg-yellow-200 px-1 rounded">BARU tambah angka bawa atas</strong>! Pada lajur Puluh: <code>7 × 6 = 42</code>, kemudian <code>42 + 4 = 46</code>.'
+                : 'Multiply the digit first, <strong class="bg-yellow-200 px-1 rounded">THEN add the carried number</strong>! In Tens: <code>7 × 6 = 42</code>, then <code>42 + 4 = 46</code>.'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? '2. Petua Bahagi Ada Sifar di Tengah (4 218 ÷ 6 = 703)' : '2. Middle-Zero Division Tip (4 218 ÷ 6 = 703)'}</p>
+              ${renderPetuaZeroDivSVG(currentLang)}
+              <p>${isBM
+                ? 'Apabila digit yang diturunkan (<code>1</code>) tidak cukup dibahagi oleh <code>6</code>, wajib tulis <strong class="bg-yellow-200 px-1 rounded">0</strong> di atas sebelum turunkan 8 → <strong>703</strong> (bukan 73).'
+                : 'When the brought-down digit (<code>1</code>) cannot be divided by <code>6</code>, write <strong class="bg-yellow-200 px-1 rounded">0</strong> on top before bringing down 8 → <strong>703</strong> (not 73).'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? '3. Petua Anjakan × / ÷ 10, 100, 1 000' : '3. Shift Tip for × / ÷ 10, 100, 1 000'}</p>
+              ${renderPetuaPower10SVG(currentLang)}
+              <p>${isBM
+                ? 'Darab (<code>×</code>) anjak ke <strong class="bg-yellow-200 px-1 rounded">KIRI</strong> dan tambah sifar (<code>45 × 100 = 4 500</code>). Bahagi (<code>÷</code>) anjak ke <strong class="bg-yellow-200 px-1 rounded">KANAN</strong> (<code>3 500 ÷ 10 = 350</code>).'
+                : 'Multiply (<code>×</code>) shifts <strong class="bg-yellow-200 px-1 rounded">LEFT</strong> and appends zeros (<code>45 × 100 = 4 500</code>). Divide (<code>÷</code>) shifts <strong class="bg-yellow-200 px-1 rounded">RIGHT</strong> (<code>3 500 ÷ 10 = 350</code>).'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? '4. Petua Hubungan Songsang Darab ↔ Bahagi & Anu [ ? ]' : '4. Inverse Multiply ↔ Divide & Unknown [ ? ] Tip'}</p>
+              ${renderInverseUnknownNotesSVG(currentLang)}
+              <p>${isBM
+                ? 'Jika anu bersama <strong class="bg-yellow-200 px-1 rounded">×</strong> (<code>[ ? ] × 8 = 4 800</code>), tukar kepada <strong class="bg-yellow-200 px-1 rounded">BAHAGI</strong> (<code>4 800 ÷ 8 = 600</code>). Jika anu di hadapan <strong class="bg-yellow-200 px-1 rounded">÷</strong> (<code>[ ? ] ÷ 6 = 415</code>), <strong class="bg-yellow-200 px-1 rounded">DARAB</strong> (<code>415 × 6 = 2 490</code>).'
+                : 'When the unknown is with <strong class="bg-yellow-200 px-1 rounded">×</strong> (<code>[ ? ] × 8 = 4 800</code>), switch to <strong class="bg-yellow-200 px-1 rounded">DIVISION</strong> (<code>4 800 ÷ 8 = 600</code>). When the unknown is before <strong class="bg-yellow-200 px-1 rounded">÷</strong> (<code>[ ? ] ÷ 6 = 415</code>), <strong class="bg-yellow-200 px-1 rounded">MULTIPLY</strong> (<code>415 × 6 = 2 490</code>).'}</p>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="bg-violet-50/70 border-2 border-violet-200 rounded-2xl p-4 space-y-2.5">
             <h3 class="font-kids text-sm sm:text-base font-bold text-violet-950">${isBM ? '1. Darab Mengumpul Semula (378 × 6 = 2 268)' : '1. Multiplication With Regrouping (378 × 6 = 2 268)'}</h3>
@@ -1980,9 +2176,29 @@
           </div>
 
           <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4 space-y-2.5">
-            <h3 class="font-kids text-sm sm:text-base font-bold text-emerald-950">${isBM ? '3. Agihan Sama Rata & Baki (17 ÷ 3 = 5 baki 2)' : '3. Equal Sharing & Remainder (17 ÷ 3 = 5 rem 2)'}</h3>
-            ${renderShareBoxesSVG(3, 17, 5, 2, currentLang, 4)}
+            <h3 class="font-kids text-sm sm:text-base font-bold text-emerald-950">${isBM ? '3. Kaedah Cerakinan Darab (378 × 6)' : '3. Partitioning Multiplication (378 × 6)'}</h3>
+            ${renderMulCerakinM2SVG(378, 6, currentLang, 5)}
             <p class="text-xs text-slate-800 leading-relaxed bg-white border border-emerald-200 rounded-xl p-3">
+              ${isBM
+                ? 'Cerakinkan <strong>378 = 300 + 70 + 8</strong>. Darab setiap nilai tempat dengan 6: <strong>1 800 + 420 + 48 = 2 268</strong>.'
+                : 'Partition <strong>378 = 300 + 70 + 8</strong>. Multiply each place value by 6: <strong>1 800 + 420 + 48 = 2 268</strong>.'}
+            </p>
+          </div>
+
+          <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-indigo-950">${isBM ? '4. Darab 10 / 100 / 1 000 (45 × 100 = 4 500)' : '4. Multiply by 10 / 100 / 1 000 (45 × 100 = 4 500)'}</h3>
+            ${renderPower10ShiftSVG(45, 100, 'mul', currentLang, 4)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-indigo-200 rounded-xl p-3">
+              ${isBM
+                ? '<strong>× 100</strong> ada <strong>2 sifar</strong>: anjakkan digit <strong>2 tempat ke kiri</strong> dan letak <strong>00</strong> di hujung → <strong>4 500</strong>.'
+                : '<strong>× 100</strong> has <strong>2 zeros</strong>: shift digits <strong>2 places left</strong> and append <strong>00</strong> at the end → <strong>4 500</strong>.'}
+            </p>
+          </div>
+
+          <div class="bg-teal-50/70 border-2 border-teal-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-teal-950">${isBM ? '5. Agihan Sama Rata & Baki (17 ÷ 3 = 5 baki 2)' : '5. Equal Sharing & Remainder (17 ÷ 3 = 5 rem 2)'}</h3>
+            ${renderShareBoxesSVG(3, 17, 5, 2, currentLang, 4)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-teal-200 rounded-xl p-3">
               ${isBM
                 ? 'Setiap kumpulan mendapat 5 biji (3 × 5 = 15) dan baki ialah <strong>2</strong> (kerana 2 &lt; 3).'
                 : 'Each group gets 5 items (3 × 5 = 15) and the remainder is <strong>2</strong> (since 2 &lt; 3).'}
@@ -1990,7 +2206,7 @@
           </div>
 
           <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 space-y-2.5">
-            <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">${isBM ? '4. Bahagi 100 Berbaki (4 560 ÷ 100)' : '4. Divide by 100 With Remainder (4 560 ÷ 100)'}</h3>
+            <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">${isBM ? '6. Bahagi 100 Berbaki (4 560 ÷ 100)' : '6. Divide by 100 With Remainder (4 560 ÷ 100)'}</h3>
             ${renderPower10ShiftSVG(4560, 100, 'div', currentLang, 4)}
             <p class="text-xs text-slate-800 leading-relaxed bg-white border border-amber-200 rounded-xl p-3">
               ${isBM

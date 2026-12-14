@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 3: Ruang (Prisma &amp; Poligon)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f5f3ff;
+      background-image: radial-gradient(#c4b5fd 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .lit-cursive {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.24em;
+      line-height: 1;
+      display: inline-block;
+      padding: 0 0.06em;
+      letter-spacing: 0.01em;
+    }
+    svg text tspan.lit-cursive {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.28em;
+      letter-spacing: 0.03em;
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #ddd6fe;
+    }
+    .gold-pill {
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      color: #854d0e;
+      font-weight: 800;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+    }
+    .hero-card {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.08);
+    }
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #ddd6fe;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(76, 29, 149, 0.08);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 18px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      background: #ffe4e6 !important;
+      color: #881337 !important;
+    }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #a78bfa;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+    }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+    }
+    .scratch-viewport {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #a78bfa;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: flex-start;
+    }
+    .scratch-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 640px;
+      background: #ffffff;
+    }
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .scratch-scroll-rail {
+      width: 28px;
+      height: 640px;
+      flex: 0 0 28px;
+      background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 50%, #f5f3ff 100%);
+      border-left: 1.5px dashed #c4b5fd;
+      touch-action: pan-y;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 2px;
+      user-select: none;
+      color: #6d28d9;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-extrabold flex items-center justify-center text-lg border border-violet-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 3 4 9 7 20 17 20 20 9 12 3" />
+            <line x1="12" y1="3" x2="12" y2="20" stroke-dasharray="2.5 2" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-violet-950 leading-tight">Kuiz Matematik Tahun 3: Ruang (Prisma &amp; Poligon)</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-violet-700 leading-snug">KSSR Semakan Tahun 3 • Bab 7: Mengenal Prisma, Ciri Prisma &amp; Poligon Sekata</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-violet-100 p-1 border border-violet-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-violet-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 3 • BAB 7</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-violet-950 mb-1">Jom Kuasai Ruang: Prisma &amp; Poligon Tahun 3!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-violet-900/90 font-medium leading-relaxed mb-4">
+        Kenali prisma dan bukan prisma, bilang permukaan rata, bucu &amp; sisi lurus, serta kuasai poligon sekata (pentagon, heksagon, heptagon, oktagon)!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-violet-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-violet-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-violet-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-violet-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-extrabold">Prisma &amp; Poligon</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 border-2 border-violet-300 text-violet-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+
+      <h3 id="qPromptText" class="font-kids text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Memuatkan soalan...</h3>
+
+      <div id="practiceClueBox" class="hidden rounded-2xl bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-amber-950"></div>
+
+      <!-- Canonical DOM Order: #visualContainer -> #optionsGrid -> #feedbackBanner -> #scratchpadDrawer -->
+      <div id="visualContainer" class="w-full bg-violet-50/70 border-2 border-violet-100 rounded-2xl p-3 sm:p-4 flex items-center justify-center min-h-[145px] overflow-x-auto"></div>
+
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">🔍 Lihat Jalan Kira 2 Kaedah</button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">Soalan Seterusnya →</button>
+        </div>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-violet-50/95 border-2 border-violet-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-violet-950">✏️ Kertas Conteng (Jadual Ciri &amp; Lakaran Bentuk)</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenPurple" onclick="setPenColor('#7c3aed', false)" class="w-8 h-8 rounded-full bg-violet-600 border-2 border-white ring-2 ring-violet-600 shadow transition" title="Ungu"></button>
+            <button type="button" id="btnPenRed" onclick="setPenColor('#e11d48', false)" class="w-8 h-8 rounded-full bg-rose-600 border-2 border-white shadow transition" title="Merah"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition" title="Hitam"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()" class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">Padam Contengan</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-violet-900 leading-relaxed"></p>
+          <div class="flex items-center gap-1.5 ml-auto shrink-0">
+            <span id="scratchScrollNote" class="text-[11px] font-bold text-violet-700">↕ Skrol di jalur tepi kanan untuk ruang bawah</span>
+            <button type="button" id="btnScratchTop" onclick="scrollScratchpadTo('top')" class="px-2 py-1 rounded-lg bg-white border border-violet-300 text-[11px] font-extrabold text-violet-800 hover:bg-violet-100 transition">↑ Atas</button>
+            <button type="button" id="btnScratchBottom" onclick="scrollScratchpadTo('bottom')" class="px-2 py-1 rounded-lg bg-white border border-violet-300 text-[11px] font-extrabold text-violet-800 hover:bg-violet-100 transition">↓ Bawah</button>
+          </div>
+        </div>
+        <div id="scratchViewport" class="scratch-viewport shadow-inner">
+          <div id="scratchStage" class="scratch-stage">
+            <canvas id="templateCanvas"></canvas>
+            <canvas id="drawCanvas"></canvas>
+          </div>
+          <div id="scratchScrollRail" class="scratch-scroll-rail" aria-hidden="true">
+            <span>▲</span>
+            <span>↕</span>
+            <span>↕</span>
+            <span>▼</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">⚡ Lencana Bonus Laju (&lt; 15s / soalan)</span>
+      </div>
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-violet-950">Tahniah! Sesi Tamat!</h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-violet-600">0 / 20</p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+        <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-3.5">
+          <p id="lblResScore" class="text-xs font-bold text-violet-700 uppercase">Skor Akhir</p>
+          <p id="resScoreVal" class="font-kids text-2xl font-bold text-violet-950 mt-1">0 / 20</p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
+          <p id="lblResTime" class="text-xs font-bold text-amber-700 uppercase">Masa Diambil</p>
+          <p id="resTimeVal" class="font-kids text-2xl font-bold text-amber-900 mt-1">0s</p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5">
+          <p id="lblResBonus" class="text-xs font-bold text-emerald-700 uppercase">Status Lencana</p>
+          <p id="resBonusVal" class="font-kids text-base font-bold text-emerald-900 mt-2">🌟 Hebat!</p>
+        </div>
+      </div>
+
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">📋 Semak Kesilapan</h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">📲 Kongsi ke WhatsApp</button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow transition">↻ Main Semula (20 Soalan Baharu)</button>
+        <button type="button" id="btnSwitchOtherMode" onclick="switchMode(currentMode === 'practice' ? 'challenge' : 'practice')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow transition">🔥 Cuba Mod Cabaran</button>
+        <a href="../dashboard.html" id="btnBackDashEnd" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">🏠 Lobi Sekolah</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-violet-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 text-xs font-extrabold transition">↻ Ulang Animasi</button>
+          <button type="button" onclick="closeCorrectionModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)" class="px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition">🎨 Kaedah 1: Visual Bentuk &amp; Ciri</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)" class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition">⚡ Kaedah 2: Formula &amp; Jadual</button>
+      </div>
+
+      <div id="modalQuestionContext" class="bg-violet-50/90 border border-violet-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm space-y-1"></div>
+
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <div id="modalSvgStage" class="w-full bg-violet-50/70 border-2 border-violet-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto min-h-[195px]"></div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-violet-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">⏸ Jeda</button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">↻ Ulang Langkah</button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">⏭ Langkau Teks</button>
+          </div>
+        </div>
+        <p id="modalTypewriterText" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[78px]"></p>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">📖 Nota Konsep Bergambar: Ruang (Prisma &amp; Poligon) Tahun 3</span>
+        <button type="button" onclick="closeNotesModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+      </div>
+      <div id="notesCardsBody" class="space-y-4"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Mula Latihan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE, DOM HELPERS & TIMER MANAGEMENT
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+    let lastDurationSeconds = 5;
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalQuestionIdx = 0;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    let scratchOpen = false;
+    let lastScratchQuestionKey = '';
+    let isDrawing = false;
+    let penColor = '#7c3aed';
+    let isEraser = false;
+
+    function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function wrapLitreTextSegment(txt, tag) {
+      const open = tag === 'tspan' ? '<tspan class="lit-cursive">' : '<span class="lit-cursive">';
+      const close = tag === 'tspan' ? '</tspan>' : '</span>';
+      return String(txt)
+        .replace(/(^|[^A-Za-z])l(\s*\((?:liter|litre)\))/g, `$1${open}l${close}$2`)
+        .replace(/(^|[^A-Za-z])m(l)(?![A-Za-z])/g, `$1m${open}$2${close}`);
+    }
+    function formatLitreHTML(str) {
+      return wrapLitreTextSegment(escapeHtml(str), 'span');
+    }
+    function formatLitreRichHTML(htmlStr) {
+      return String(htmlStr).replace(/(>[^<]*<)/g, (seg) => wrapLitreTextSegment(seg, 'span'));
+    }
+    function litSvg(svgStr) {
+      return String(svgStr).replace(/(>[^<]*<)/g, (seg) => wrapLitreTextSegment(seg, 'tspan'));
+    }
+    function setHtmlFormatted(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = formatLitreHTML(txt);
+    }
+    function safeIndex(idx, len) { return (!len || len <= 0) ? 0 : ((idx % len) + len) % len; }
+
+    function clearAllModalTimers() {
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceStepTimer) { clearTimeout(autoAdvanceStepTimer); autoAdvanceStepTimer = null; }
+    }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+
+    // =========================================================================
+    // 2. GEOMETRY & SHAPE DATA + SVG ENGINE (PRISMS, NON-PRISMS & POLYGONS)
+    // =========================================================================
+    const PRISM_META = {
+      tri_prism: {
+        n: 3, faces: 5, vertices: 6, edges: 9, sideFaces: 3,
+        nameBM: 'Prisma segi tiga', nameEN: 'Triangular prism',
+        baseBM: 'Segi tiga', baseEN: 'Triangle'
+      },
+      sq_prism: {
+        n: 4, faces: 6, vertices: 8, edges: 12, sideFaces: 4,
+        nameBM: 'Prisma segi empat sama', nameEN: 'Square prism',
+        baseBM: 'Segi empat sama', baseEN: 'Square'
+      },
+      rect_prism: {
+        n: 4, faces: 6, vertices: 8, edges: 12, sideFaces: 4,
+        nameBM: 'Prisma segi empat tepat', nameEN: 'Rectangular prism',
+        baseBM: 'Segi empat tepat', baseEN: 'Rectangle'
+      },
+      pent_prism: {
+        n: 5, faces: 7, vertices: 10, edges: 15, sideFaces: 5,
+        nameBM: 'Prisma pentagon', nameEN: 'Pentagonal prism',
+        baseBM: 'Pentagon (5 sisi)', baseEN: 'Pentagon (5 sides)'
+      },
+      hex_prism: {
+        n: 6, faces: 8, vertices: 12, edges: 18, sideFaces: 6,
+        nameBM: 'Prisma heksagon', nameEN: 'Hexagonal prism',
+        baseBM: 'Heksagon (6 sisi)', baseEN: 'Hexagon (6 sides)'
+      }
+    };
+
+    const POLY_META = {
+      5: { nameBM: 'Pentagon', nameEN: 'Pentagon', prefixBM: 'Penta = 5', prefixEN: 'Penta = 5' },
+      6: { nameBM: 'Heksagon', nameEN: 'Hexagon', prefixBM: 'Heksa = 6', prefixEN: 'Hexa = 6' },
+      7: { nameBM: 'Heptagon', nameEN: 'Heptagon', prefixBM: 'Hepta = 7', prefixEN: 'Hepta = 7' },
+      8: { nameBM: 'Oktagon', nameEN: 'Octagon', prefixBM: 'Okta = 8', prefixEN: 'Octa = 8' }
+    };
+
+    function svgPrismArtwork(type, cx, cy, scale = 1, hi = 'none') {
+      // hi: 'none' | 'bases' | 'side_faces' | 'all_faces' | 'vertices' | 'edges'
+      const baseFill = hi === 'bases' ? '#34d399' : (hi === 'all_faces' ? '#fde68a' : '#ddd6fe');
+      const baseBackFill = hi === 'bases' ? '#10b981' : '#c4b5fd';
+      const sideA = hi === 'side_faces' ? '#7dd3fc' : (hi === 'all_faces' ? '#fcd34d' : '#c4b5fd');
+      const sideB = hi === 'side_faces' ? '#38bdf8' : (hi === 'all_faces' ? '#fbbf24' : '#a78bfa');
+      const sideC = hi === 'side_faces' ? '#bae6fd' : (hi === 'all_faces' ? '#fef08a' : '#ede9fe');
+      const edgeCol = hi === 'edges' ? '#2563eb' : '#312e81';
+      const edgeW = hi === 'edges' ? 3.1 : 1.9;
+      const vertCol = '#e11d48';
+
+      let g = '';
+      let verts = [];
+
+      if (type === 'tri_prism') {
+        const f = [[-30, 26], [18, 26], [-6, -20]];
+        const b = [[4, 4], [52, 4], [28, -42]];
+        verts = [...f, ...b];
+        if (hi === 'bases') {
+          g += `<polygon points="${b[0]} ${b[1]} ${b[2]}" fill="${baseBackFill}" fill-opacity="0.55" stroke="#059669" stroke-width="2" stroke-dasharray="4,2" />`;
+        }
+        g += `<polygon points="${f[2]} ${b[2]} ${b[1]} ${f[1]}" fill="${sideB}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />`;
+        g += `<polygon points="${f[0]} ${f[1]} ${f[2]}" fill="${baseFill}" fill-opacity="${hi === 'bases' ? '0.92' : '0.95'}" stroke="${hi === 'bases' ? '#047857' : edgeCol}" stroke-width="${hi === 'bases' ? 2.6 : edgeW}" stroke-linejoin="round" />`;
+        g += `<line x1="${f[0][0]}" y1="${f[0][1]}" x2="${b[0][0]}" y2="${b[0][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[1][0]}" y2="${b[1][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[2][0]}" y2="${b[2][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />`;
+      } else if (type === 'sq_prism') {
+        const t = [[0, -46], [32, -31], [0, -16], [-32, -31]];
+        const b = [[0, 12], [32, 27], [0, 42], [-32, 27]];
+        verts = [...t, ...b];
+        if (hi === 'bases') {
+          g += `<polygon points="${b[0]} ${b[1]} ${b[2]} ${b[3]}" fill="${baseBackFill}" fill-opacity="0.55" stroke="#059669" stroke-width="2" stroke-dasharray="4,2" />`;
+        }
+        g += `<polygon points="${t[3]} ${t[2]} ${b[2]} ${b[3]}" fill="${sideA}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t[2]} ${t[1]} ${b[1]} ${b[2]}" fill="${sideB}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t[0]} ${t[1]} ${t[2]} ${t[3]}" fill="${baseFill}" stroke="${hi === 'bases' ? '#047857' : edgeCol}" stroke-width="${hi === 'bases' ? 2.6 : edgeW}" stroke-linejoin="round" />
+              <line x1="${t[0][0]}" y1="${t[0][1]}" x2="${b[0][0]}" y2="${b[0][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[3][0]}" y2="${b[3][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[1][0]}" y2="${b[1][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />`;
+      } else if (type === 'rect_prism') {
+        const t = [[-8, -36], [42, -16], [6, 4], [-44, -16]];
+        const b = [[-8, -4], [42, 16], [6, 36], [-44, 16]];
+        verts = [...t, ...b];
+        if (hi === 'bases') {
+          g += `<polygon points="${b[0]} ${b[1]} ${b[2]} ${b[3]}" fill="${baseBackFill}" fill-opacity="0.55" stroke="#059669" stroke-width="2" stroke-dasharray="4,2" />`;
+        }
+        g += `<polygon points="${t[3]} ${t[2]} ${b[2]} ${b[3]}" fill="${sideA}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t[2]} ${t[1]} ${b[1]} ${b[2]}" fill="${sideB}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t[0]} ${t[1]} ${t[2]} ${t[3]}" fill="${baseFill}" stroke="${hi === 'bases' ? '#047857' : edgeCol}" stroke-width="${hi === 'bases' ? 2.6 : edgeW}" stroke-linejoin="round" />
+              <line x1="${t[0][0]}" y1="${t[0][1]}" x2="${b[0][0]}" y2="${b[0][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[3][0]}" y2="${b[3][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[1][0]}" y2="${b[1][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.5 : 1.4}" stroke-dasharray="3.5,3" />`;
+      } else if (type === 'pent_prism') {
+        const t = [[0, -46], [34, -35], [22, -18], [-22, -18], [-34, -35]];
+        const b = [[0, 4], [34, 15], [22, 32], [-22, 32], [-34, 15]];
+        verts = [...t, ...b];
+        if (hi === 'bases') {
+          g += `<polygon points="${b.map(p => p.join(',')).join(' ')}" fill="${baseBackFill}" fill-opacity="0.55" stroke="#059669" stroke-width="2" stroke-dasharray="4,2" />`;
+        }
+        g += `<polygon points="${t[4]} ${t[3]} ${b[3]} ${b[4]}" fill="${sideC}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t[3]} ${t[2]} ${b[2]} ${b[3]}" fill="${sideA}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t[2]} ${t[1]} ${b[1]} ${b[2]}" fill="${sideB}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t.map(p => p.join(',')).join(' ')}" fill="${baseFill}" stroke="${hi === 'bases' ? '#047857' : edgeCol}" stroke-width="${hi === 'bases' ? 2.6 : edgeW}" stroke-linejoin="round" />
+              <line x1="${t[0][0]}" y1="${t[0][1]}" x2="${b[0][0]}" y2="${b[0][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.4 : 1.3}" stroke-dasharray="3,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[4][0]}" y2="${b[4][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.4 : 1.3}" stroke-dasharray="3,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[1][0]}" y2="${b[1][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.4 : 1.3}" stroke-dasharray="3,3" />`;
+      } else {
+        // hex_prism
+        const t = [[-18, -45], [18, -45], [36, -30], [18, -15], [-18, -15], [-36, -30]];
+        const b = [[-18, 5], [18, 5], [36, 20], [18, 35], [-18, 35], [-36, 20]];
+        verts = [...t, ...b];
+        if (hi === 'bases') {
+          g += `<polygon points="${b.map(p => p.join(',')).join(' ')}" fill="${baseBackFill}" fill-opacity="0.55" stroke="#059669" stroke-width="2" stroke-dasharray="4,2" />`;
+        }
+        g += `<polygon points="${t[5]} ${t[4]} ${b[4]} ${b[5]}" fill="${sideC}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t[4]} ${t[3]} ${b[3]} ${b[4]}" fill="${sideA}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t[3]} ${t[2]} ${b[2]} ${b[3]}" fill="${sideB}" stroke="${edgeCol}" stroke-width="${edgeW}" stroke-linejoin="round" />
+              <polygon points="${t.map(p => p.join(',')).join(' ')}" fill="${baseFill}" stroke="${hi === 'bases' ? '#047857' : edgeCol}" stroke-width="${hi === 'bases' ? 2.6 : edgeW}" stroke-linejoin="round" />
+              <line x1="${t[0][0]}" y1="${t[0][1]}" x2="${b[0][0]}" y2="${b[0][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.4 : 1.3}" stroke-dasharray="3,3" />
+              <line x1="${t[1][0]}" y1="${t[1][1]}" x2="${b[1][0]}" y2="${b[1][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.4 : 1.3}" stroke-dasharray="3,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[1][0]}" y2="${b[1][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.4 : 1.3}" stroke-dasharray="3,3" />
+              <line x1="${b[0][0]}" y1="${b[0][1]}" x2="${b[5][0]}" y2="${b[5][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.4 : 1.3}" stroke-dasharray="3,3" />
+              <line x1="${b[1][0]}" y1="${b[1][1]}" x2="${b[2][0]}" y2="${b[2][1]}" stroke="${hi === 'edges' ? '#059669' : '#64748b'}" stroke-width="${hi === 'edges' ? 2.4 : 1.3}" stroke-dasharray="3,3" />`;
+      }
+
+      if (hi === 'vertices') {
+        verts.forEach((p, idx) => {
+          g += `<circle cx="${p[0]}" cy="${p[1]}" r="4.3" fill="${vertCol}" stroke="#ffffff" stroke-width="1.3" />`;
+          if (idx < verts.length / 2) {
+            g += `<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="none" stroke="#f59e0b" stroke-width="1.2" opacity="0.7" />`;
+          }
+        });
+      }
+      return `<g transform="translate(${cx},${cy}) scale(${scale})">${g}</g>`;
+    }
+
+    function svgNonPrismArtwork(type, cx, cy, scale = 1, hi = 'none') {
+      let g = '';
+      if (type === 'sq_pyramid') {
+        const apex = [0, -42], b0 = [-34, 18], b1 = [6, 34], b2 = [38, 12], b3 = [-2, -4];
+        const fL = hi === 'side_faces' ? '#fda4af' : '#fde68a';
+        const fR = hi === 'side_faces' ? '#fb7185' : '#fcd34d';
+        g += `<polygon points="${apex} ${b0} ${b1}" fill="${fL}" stroke="#92400e" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="${apex} ${b1} ${b2}" fill="${fR}" stroke="#92400e" stroke-width="2" stroke-linejoin="round" />
+              <line x1="${b0[0]}" y1="${b0[1]}" x2="${b3[0]}" y2="${b3[1]}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3.5,3" />
+              <line x1="${b2[0]}" y1="${b2[1]}" x2="${b3[0]}" y2="${b3[1]}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3.5,3" />
+              <line x1="${apex[0]}" y1="${apex[1]}" x2="${b3[0]}" y2="${b3[1]}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3.5,3" />`;
+        if (hi === 'apex') {
+          g += `<circle cx="0" cy="-42" r="5.5" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" />`;
+        }
+      } else if (type === 'cylinder') {
+        const bodyFill = hi === 'curved' ? '#bae6fd' : '#a5f3fc';
+        const capFill = hi === 'bases' ? '#6ee7b7' : '#cffafe';
+        g += `<path d="M -30 -26 L -30 22 A 30 10 0 0 0 30 22 L 30 -26 Z" fill="${bodyFill}" stroke="#0369a1" stroke-width="2" />
+              <ellipse cx="0" cy="-26" rx="30" ry="10" fill="${capFill}" stroke="#0369a1" stroke-width="2" />
+              <ellipse cx="0" cy="22" rx="30" ry="10" fill="none" stroke="#0369a1" stroke-width="1.8" />
+              <path d="M -30 22 A 30 10 0 0 1 30 22" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" />`;
+      } else if (type === 'cone') {
+        const bodyFill = hi === 'curved' ? '#bae6fd' : '#fed7aa';
+        const baseFill = hi === 'bases' ? '#fde047' : '#fdba74';
+        g += `<path d="M 0 -42 L -30 22 A 30 10 0 0 0 30 22 Z" fill="${bodyFill}" stroke="#c2410c" stroke-width="2" />
+              <ellipse cx="0" cy="22" rx="30" ry="10" fill="${baseFill}" stroke="#c2410c" stroke-width="1.8" />`;
+        if (hi === 'apex') g += `<circle cx="0" cy="-42" r="5" fill="#e11d48" />`;
+      } else {
+        // sphere
+        g += `<circle cx="0" cy="0" r="32" fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+              <ellipse cx="0" cy="0" rx="32" ry="9" fill="none" stroke="#9d174d" stroke-width="1.4" stroke-dasharray="3.5,3" />`;
+      }
+      return `<g transform="translate(${cx},${cy}) scale(${scale})">${g}</g>`;
+    }
+
+    function getPolygonVertices(sides, cx, cy, r) {
+      const pts = [];
+      for (let i = 0; i < sides; i++) {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
+        pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      }
+      return pts;
+    }
+
+    function svgPolygonArtwork(sides, cx, cy, r, opts = {}) {
+      const { fill = '#ede9fe', stroke = '#6d28d9', strokeW = 2.6, countSides = 0, showVertices = false } = opts;
+      const pts = getPolygonVertices(sides, cx, cy, r);
+      let g = `<polygon points="${pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round" />`;
+      if (countSides > 0) {
+        const lim = Math.min(countSides, sides);
+        for (let i = 0; i < lim; i++) {
+          const p1 = pts[i], p2 = pts[(i + 1) % sides];
+          const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+          const dx = mx - cx, dy = my - cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          const lx = mx + (dx / dist) * 14, ly = my + (dy / dist) * 14;
+          g += `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="#059669" stroke-width="3.4" stroke-linecap="round" />
+                <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="8.5" fill="#059669" />
+                <text x="${lx.toFixed(1)}" y="${(ly + 3.4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">${i + 1}</text>`;
+        }
+      }
+      if (showVertices) {
+        pts.forEach(p => {
+          g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#e11d48" stroke="#ffffff" stroke-width="1.3" />`;
+        });
+      }
+      return g;
+    }
+
+    function svgNonPolygonArtwork(type, cx, cy, r = 30) {
+      if (type === 'semicircle') {
+        return `<path d="M ${cx - r} ${cy + 10} A ${r} ${r} 0 0 1 ${cx + r} ${cy + 10} Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />`;
+      }
+      if (type === 'open_shape') {
+        return `<polyline points="${cx - 24},${cy + 20} ${cx - 28},${cy - 8} ${cx},${cy - 26} ${cx + 28},${cy - 8} ${cx + 22},${cy + 20}" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="${cx - 24}" cy="${cy + 20}" r="3.2" fill="#e11d48" />
+                <circle cx="${cx + 22}" cy="${cy + 20}" r="3.2" fill="#e11d48" />`;
+      }
+      // oval / curved
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${Math.round(r * 0.68)}" fill="#fce7f3" stroke="#db2777" stroke-width="2.5" />`;
+    }
+
+    // --- Question & Modal Step SVG Renderers ---
+    function renderPrismQuestionOrStepSVG(type, lang, stepState = 0, mode = 'identify') {
+      const isBM = lang === 'bm';
+      const meta = PRISM_META[type];
+      const w = 440, h = 212;
+      let hi = 'none';
+      if (mode === 'identify') {
+        if (stepState === 1) hi = 'all_faces';
+        else if (stepState === 2) hi = 'bases';
+        else if (stepState === 3) hi = 'side_faces';
+        else if (stepState >= 4) hi = 'bases';
+      } else if (mode === 'faces') {
+        hi = stepState === 1 ? 'bases' : (stepState >= 2 ? 'all_faces' : 'none');
+      } else if (mode === 'vertices') {
+        hi = stepState === 1 ? 'bases' : (stepState >= 2 ? 'vertices' : 'none');
+      } else if (mode === 'edges') {
+        hi = stepState === 1 ? 'bases' : (stepState >= 2 ? 'edges' : 'none');
+      } else if (mode === 'all') {
+        if (stepState === 1) hi = 'bases';
+        else if (stepState === 2) hi = 'all_faces';
+        else if (stepState === 3) hi = 'vertices';
+        else if (stepState >= 4) hi = 'edges';
+      }
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      if (stepState === 0) {
+        svg += svgPrismArtwork(type, 220, 92, 1.38, 'none');
+        const cap = isBM ? 'Perhatikan bentuk 3D ini dan ciri-cirinya dengan teliti' : 'Observe this 3D shape and its properties carefully';
+        svg += `<rect x="30" y="166" width="380" height="28" rx="12" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5" />
+          <text x="220" y="184" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+        return litSvg(svg);
+      }
+
+      svg += svgPrismArtwork(type, 134, 92, 1.24, hi);
+
+      // Right-side progressive summary cards in step mode
+      const cards = [
+        { lbl: isBM ? 'Tapak Sama (2)' : 'Equal Bases (2)', val: stepState >= 1 ? (isBM ? meta.baseBM : meta.baseEN) : '?', bg: stepState >= 1 ? '#ecfdf5' : '#f8fafc', st: stepState >= 1 ? '#059669' : '#cbd5e1', col: '#065f46' },
+        { lbl: isBM ? 'Permukaan Rata' : 'Flat Surfaces', val: (mode === 'faces' || mode === 'all') ? (stepState >= 2 ? `2 + ${meta.sideFaces} = ${meta.faces}` : '?') : (stepState >= 3 ? `${meta.sideFaces} ${isBM ? 'segi empat' : 'rectangles'}` : '?'), bg: stepState >= 2 ? '#fef3c7' : '#f8fafc', st: stepState >= 2 ? '#f59e0b' : '#cbd5e1', col: '#92400e' },
+        { lbl: isBM ? 'Bucu & Sisi Lurus' : 'Vertices & Edges', val: mode === 'vertices' ? (stepState >= 3 ? `${meta.vertices} ${isBM ? 'bucu' : 'vertices'}` : '?') : (mode === 'edges' ? (stepState >= 3 ? `${meta.edges} ${isBM ? 'sisi lurus' : 'edges'}` : '?') : (stepState >= 4 ? `${meta.vertices} / ${meta.edges}` : (isBM ? meta.nameBM : meta.nameEN))), bg: stepState >= 3 ? '#e0f2fe' : '#f8fafc', st: stepState >= 3 ? '#0284c7' : '#cbd5e1', col: '#0369a1' }
+      ];
+      cards.forEach((c, i) => {
+        const cy = 24 + i * 44;
+        svg += `<rect x="236" y="${cy}" width="174" height="36" rx="10" fill="${c.bg}" stroke="${c.st}" stroke-width="1.6" />
+          <text x="323" y="${cy + 13}" text-anchor="middle" font-size="9.2" font-weight="800" fill="${c.col}">${c.lbl}</text>
+          <text x="323" y="${cy + 29}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${c.val}</text>`;
+      });
+
+      let cap = isBM ? `Ciri asas: 2 tapak ${meta.baseBM} sama bentuk & saiz` : `Core fact: 2 matching ${meta.baseEN} bases`;
+      if (mode === 'identify' && stepState >= 4) cap = `${isBM ? 'Nama prisma' : 'Prism name'}: ${isBM ? meta.nameBM : meta.nameEN}`;
+      else if (mode === 'faces' && stepState >= 4) cap = `${isBM ? 'Jumlah permukaan rata' : 'Total flat surfaces'} = 2 + ${meta.sideFaces} = ${meta.faces}`;
+      else if (mode === 'vertices' && stepState >= 4) cap = `${isBM ? 'Jumlah bucu' : 'Total vertices'} = ${meta.n} + ${meta.n} = ${meta.vertices}`;
+      else if (mode === 'edges' && stepState >= 4) cap = `${isBM ? 'Jumlah sisi lurus' : 'Total straight edges'} = ${meta.n} + ${meta.n} + ${meta.n} = ${meta.edges}`;
+      else if (mode === 'all' && stepState >= 4) cap = `${meta.faces} ${isBM ? 'permukaan' : 'faces'}, ${meta.vertices} ${isBM ? 'bucu' : 'vertices'}, ${meta.edges} ${isBM ? 'sisi lurus' : 'edges'}`;
+
+      svg += `<rect x="26" y="166" width="388" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="184" text-anchor="middle" font-size="11" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderPrismFormulaM2SVG(type, lang, stepState = 1, askFocus = 'all') {
+      const isBM = lang === 'bm';
+      const meta = PRISM_META[type];
+      const w = 440, h = 212;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="28" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">${isBM ? `Kaedah Formula Tapak (n = ${meta.n} sisi tapak)` : `Base Formula Method (n = ${meta.n} base sides)`}</text>`;
+
+      // Left box: 2D base polygon
+      svg += `<rect x="24" y="40" width="132" height="114" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" />`;
+      if (type === 'rect_prism') {
+        svg += `<rect x="52" y="68" width="76" height="46" rx="4" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2.4" />`;
+      } else {
+        svg += svgPolygonArtwork(meta.n, 90, 92, 34, { countSides: stepState >= 1 ? meta.n : 0, showVertices: stepState >= 1 });
+      }
+      svg += `<text x="90" y="144" text-anchor="middle" font-size="10.2" font-weight="800" fill="#4c1d95">${isBM ? `Tapak: ${meta.n} sisi` : `Base: ${meta.n} sides`}</text>`;
+
+      const rows = [
+        { lbl: isBM ? 'Permukaan Rata (2 + n)' : 'Flat Surfaces (2 + n)', eq: `2 + ${meta.n} = ${meta.faces}`, show: stepState >= 2, active: askFocus === 'faces' || askFocus === 'all', bg: '#fef3c7', st: '#f59e0b', col: '#92400e' },
+        { lbl: isBM ? 'Bucu (2 × n)' : 'Vertices (2 × n)', eq: `2 × ${meta.n} = ${meta.vertices}`, show: stepState >= 3, active: askFocus === 'vertices' || askFocus === 'all', bg: '#ffe4e6', st: '#e11d48', col: '#9f1239' },
+        { lbl: isBM ? 'Sisi Lurus (3 × n)' : 'Straight Edges (3 × n)', eq: `3 × ${meta.n} = ${meta.edges}`, show: stepState >= 4, active: askFocus === 'edges' || askFocus === 'all', bg: '#e0f2fe', st: '#0284c7', col: '#075985' }
+      ];
+      rows.forEach((r, idx) => {
+        const ry = 40 + idx * 39;
+        svg += `<rect x="170" y="${ry}" width="244" height="33" rx="10" fill="${r.show ? r.bg : '#f8fafc'}" stroke="${r.show ? r.st : '#cbd5e1'}" stroke-width="${r.active && r.show ? 2.4 : 1.5}" />
+          <text x="182" y="${ry + 21}" text-anchor="start" font-size="10.4" font-weight="800" fill="${r.show ? r.col : '#64748b'}">${r.lbl}</text>
+          <text x="402" y="${ry + 21}" text-anchor="end" font-size="12" font-weight="800" fill="${r.show ? '#0f172a' : '#94a3b8'}">${r.show ? r.eq : '?'}</text>`;
+      });
+
+      const cap = stepState >= 4
+        ? `${isBM ? meta.nameBM : meta.nameEN}: ${meta.faces} ${isBM ? 'permukaan' : 'faces'}, ${meta.vertices} ${isBM ? 'bucu' : 'vertices'}, ${meta.edges} ${isBM ? 'sisi lurus' : 'edges'}`
+        : (isBM ? `Guna bilangan sisi tapak (n = ${meta.n}) untuk mengira dengan pantas` : `Use base side count (n = ${meta.n}) to calculate quickly`);
+      svg += `<rect x="24" y="166" width="392" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="184" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderFourPanelPQRS_SVG(items, lang, stepState = 0, targetIdx = -1, capBM = '', capEN = '') {
+      // items: [{ kind: 'prism'|'nonprism'|'poly'|'nonpoly'|'obj', shape: '...', ok: bool, tagBM, tagEN }]
+      const isBM = lang === 'bm';
+      const labels = ['P', 'Q', 'R', 'S'];
+      const w = 440, h = 204;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      items.forEach((it, idx) => {
+        const px = 22 + idx * 100;
+        const isTarget = stepState >= 3 && idx === targetIdx;
+        const showCheck = stepState >= 2;
+        const cardFill = isTarget ? (it.ok ? '#d1fae5' : '#fef3c7') : (showCheck && !it.ok ? '#fff1f2' : '#f8fafc');
+        const cardStroke = isTarget ? (it.ok ? '#059669' : '#d97706') : (showCheck && !it.ok ? '#fda4af' : '#cbd5e1');
+
+        svg += `<rect x="${px}" y="18" width="92" height="134" rx="12" fill="${cardFill}" stroke="${cardStroke}" stroke-width="${isTarget ? 2.4 : 1.6}" />
+          <rect x="${px + 32}" y="24" width="28" height="20" rx="8" fill="#7c3aed" />
+          <text x="${px + 46}" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${labels[idx]}</text>`;
+
+        if (it.kind === 'prism') svg += svgPrismArtwork(it.shape, px + 46, 92, 0.72, isTarget ? 'bases' : 'none');
+        else if (it.kind === 'nonprism') svg += svgNonPrismArtwork(it.shape, px + 46, 92, 0.74, 'none');
+        else if (it.kind === 'poly') svg += svgPolygonArtwork(it.shape, px + 46, 92, 26, { countSides: stepState >= 3 && isTarget ? it.shape : 0 });
+        else if (it.kind === 'nonpoly') svg += svgNonPolygonArtwork(it.shape, px + 46, 92, 26);
+        else if (it.kind === 'obj') svg += svgEverydayObject(it.shape, px + 46, 92);
+
+        if (showCheck) {
+          const mark = it.ok ? '✓' : '✗';
+          const mCol = it.ok ? '#059669' : '#e11d48';
+          svg += `<text x="${px + 46}" y="143" text-anchor="middle" font-size="11" font-weight="800" fill="${mCol}">${mark} ${isBM ? (it.tagBM || '') : (it.tagEN || '')}</text>`;
+        }
+      });
+
+      const cap = stepState === 0
+        ? (isBM ? 'Perhatikan keempat-empat rajah P, Q, R dan S dengan teliti' : 'Observe all four diagrams P, Q, R and S carefully')
+        : (isBM ? capBM : capEN);
+      svg += `<rect x="24" y="162" width="392" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="180" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function svgEverydayObject(shape, cx, cy) {
+      if (shape === 'box') {
+        return svgPrismArtwork('rect_prism', cx, cy, 0.72, 'none');
+      }
+      if (shape === 'tin') {
+        return `<g transform="translate(${cx},${cy}) scale(0.76)">
+          <path d="M -26 -24 L -26 22 A 26 9 0 0 0 26 22 L 26 -24 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2" />
+          <ellipse cx="0" cy="-24" rx="26" ry="9" fill="#fde047" stroke="#ca8a04" stroke-width="2" />
+          <rect x="-25" y="-6" width="50" height="14" fill="#fca5a5" opacity="0.7" />
+        </g>`;
+      }
+      if (shape === 'cone_obj') {
+        return `<g transform="translate(${cx},${cy}) scale(0.76)">
+          <path d="M 0 -38 L -26 20 L 26 20 Z" fill="#fb923c" stroke="#9a3412" stroke-width="2" />
+          <rect x="-32" y="20" width="64" height="8" rx="3" fill="#ea580c" stroke="#9a3412" stroke-width="1.8" />
+          <polygon points="-11,-8 11,-8 16,6 -16,6" fill="#ffffff" />
+        </g>`;
+      }
+      // ball
+      return `<g transform="translate(${cx},${cy}) scale(0.78)">
+        <circle cx="0" cy="0" r="28" fill="#fdba74" stroke="#9a3412" stroke-width="2.2" />
+        <path d="M -28 0 Q 0 -14 28 0 M -28 0 Q 0 14 28 0 M 0 -28 L 0 28" fill="none" stroke="#9a3412" stroke-width="1.6" />
+      </g>`;
+    }
+
+    function renderNonPrismCheckSVG(shapeType, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const w = 440, h = 212;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      if (stepState === 0) {
+        svg += svgNonPrismArtwork(shapeType, 220, 92, 1.38, 'none');
+        svg += `<rect x="30" y="166" width="380" height="28" rx="12" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5" />
+          <text x="220" y="184" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">${isBM ? 'Perhatikan ciri permukaan bentuk 3D ini' : 'Observe the surface features of this 3D shape'}</text></svg>`;
+        return litSvg(svg);
+      }
+
+      const hi = shapeType === 'sq_pyramid' ? (stepState >= 3 ? 'side_faces' : 'apex') : (stepState >= 2 ? 'curved' : 'none');
+      svg += svgNonPrismArtwork(shapeType, 118, 92, 1.24, hi);
+
+      const isPyr = shapeType === 'sq_pyramid';
+      const checks = [
+        { qBM: '1. Tiada permukaan melengkung?', qEN: '1. No curved surface?', pass: isPyr, show: stepState >= 1 },
+        { qBM: '2. Ada 2 tapak sama bentuk?', qEN: '2. Has 2 matching bases?', pass: !isPyr && shapeType === 'cylinder', show: stepState >= 2 },
+        { qBM: '3. Muka sisi segi empat?', qEN: '3. Rectangular side faces?', pass: false, show: stepState >= 3 }
+      ];
+      checks.forEach((c, i) => {
+        const ry = 26 + i * 44;
+        const bg = !c.show ? '#f8fafc' : (c.pass ? '#d1fae5' : '#ffe4e6');
+        const st = !c.show ? '#cbd5e1' : (c.pass ? '#059669' : '#e11d48');
+        const col = !c.show ? '#64748b' : (c.pass ? '#065f46' : '#9f1239');
+        svg += `<rect x="206" y="${ry}" width="208" height="36" rx="10" fill="${bg}" stroke="${st}" stroke-width="1.6" />
+          <text x="218" y="${ry + 22}" text-anchor="start" font-size="10.2" font-weight="800" fill="${col}">${isBM ? c.qBM : c.qEN}</text>
+          <text x="402" y="${ry + 22}" text-anchor="end" font-size="13" font-weight="800" fill="${col}">${c.show ? (c.pass ? '✓' : '✗') : '?'}</text>`;
+      });
+
+      const cap = stepState >= 4
+        ? (isPyr ? (isBM ? 'Bukan Prisma: hanya 1 tapak & muka sisi segi tiga' : 'Not a Prism: only 1 base & triangular side faces') : (isBM ? 'Bukan Prisma: mempunyai permukaan melengkung' : 'Not a Prism: has a curved surface'))
+        : (isBM ? 'Semak ketiga-tiga syarat prisma' : 'Check all three prism conditions');
+      svg += `<rect x="24" y="166" width="392" height="28" rx="12" fill="${stepState >= 4 ? '#ffe4e6' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#e11d48' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="184" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#9f1239' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderPolygonQuestionOrStepSVG(sides, lang, stepState = 0, mode = 'count') {
+      const isBM = lang === 'bm';
+      const meta = POLY_META[sides];
+      const w = 440, h = 212;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      if (stepState === 0) {
+        svg += svgPolygonArtwork(sides, 220, 92, 54, { fill: '#ede9fe', stroke: '#6d28d9' });
+        svg += `<rect x="30" y="166" width="380" height="28" rx="12" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5" />
+          <text x="220" y="184" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">${isBM ? 'Bilang sisi lurus sama panjang dan bucu bentuk ini' : 'Count the equal straight sides and vertices of this shape'}</text></svg>`;
+        return litSvg(svg);
+      }
+
+      if (mode === 'prefix_table') {
+        svg += svgPolygonArtwork(sides, 114, 92, 48, { countSides: stepState >= 2 ? sides : 0, showVertices: stepState >= 2 });
+        const rows = [5, 6, 7, 8];
+        rows.forEach((n, idx) => {
+          const ry = 20 + idx * 34;
+          const isMatch = stepState >= 3 && n === sides;
+          const m = POLY_META[n];
+          svg += `<rect x="206" y="${ry}" width="208" height="28" rx="9" fill="${isMatch ? '#d1fae5' : '#f8fafc'}" stroke="${isMatch ? '#059669' : '#cbd5e1'}" stroke-width="${isMatch ? 2.2 : 1.3}" />
+            <text x="220" y="${ry + 18}" text-anchor="start" font-size="10.4" font-weight="800" fill="${isMatch ? '#065f46' : '#334155'}">${n} ${isBM ? 'sisi lurus' : 'sides'}</text>
+            <text x="402" y="${ry + 18}" text-anchor="end" font-size="10.8" font-weight="800" fill="${isMatch ? '#047857' : '#4c1d95'}">${isBM ? m.nameBM : m.nameEN}</text>`;
+        });
+        const cap = stepState >= 4
+          ? `${sides} ${isBM ? 'sisi lurus & bucu' : 'straight sides & vertices'} → ${isBM ? meta.nameBM : meta.nameEN}`
+          : (isBM ? `Padankan bilangan sisi (${sides}) dengan jadual nama poligon` : `Match side count (${sides}) with polygon name table`);
+        svg += `<rect x="24" y="166" width="392" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+          <text x="220" y="184" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+        return litSvg(svg);
+      }
+
+      const countToShow = stepState === 1 ? 0 : (stepState === 2 ? Math.ceil(sides / 2) : sides);
+      svg += svgPolygonArtwork(sides, 146, 92, 50, { countSides: countToShow, showVertices: stepState >= 3 });
+      svg += `<rect x="240" y="34" width="166" height="44" rx="12" fill="${stepState >= 2 ? '#ecfdf5' : '#f8fafc'}" stroke="${stepState >= 2 ? '#059669' : '#cbd5e1'}" stroke-width="1.6" />
+        <text x="323" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">${isBM ? 'Sisi Lurus Sama Panjang' : 'Equal Straight Sides'}</text>
+        <text x="323" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#047857">${stepState >= 3 ? sides : (stepState === 2 ? `${countToShow}...` : '?')}</text>
+        <rect x="240" y="92" width="166" height="44" rx="12" fill="${stepState >= 3 ? '#ffe4e6' : '#f8fafc'}" stroke="${stepState >= 3 ? '#e11d48' : '#cbd5e1'}" stroke-width="1.6" />
+        <text x="323" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">${isBM ? 'Bilangan Bucu' : 'Number of Vertices'}</text>
+        <text x="323" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="#be123c">${stepState >= 3 ? sides : '?'}</text>`;
+
+      const cap = stepState >= 4
+        ? `${isBM ? meta.nameBM : meta.nameEN} (${sides} ${isBM ? 'sisi lurus' : 'straight sides'}, ${sides} ${isBM ? 'bucu' : 'vertices'})`
+        : (stepState === 1 ? (isBM ? 'Bentuk 2D tertutup dengan sisi lurus sahaja' : 'Closed 2D shape with straight sides only') : (isBM ? 'Teruskan membilang setiap sisi lurus mengelilingi bentuk' : 'Keep counting each straight side around the shape'));
+      svg += `<rect x="24" y="166" width="392" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="184" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderBaseNetClueSVG(baseShape, sideCount, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const w = 440, h = 200;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      // Left: 2 matching bases
+      svg += `<rect x="26" y="24" width="174" height="122" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+        <text x="113" y="42" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">${isBM ? '2 Permukaan Sama' : '2 Matching Surfaces'}</text>`;
+      if (baseShape === 'square') {
+        svg += `<rect x="52" y="60" width="48" height="48" fill="#6ee7b7" stroke="#047857" stroke-width="2.2" />
+                <rect x="122" y="60" width="48" height="48" fill="#6ee7b7" stroke="#047857" stroke-width="2.2" />`;
+      } else {
+        svg += `<polygon points="76,56 48,108 104,108" fill="#6ee7b7" stroke="#047857" stroke-width="2.2" />
+                <polygon points="148,56 120,108 176,108" fill="#6ee7b7" stroke="#047857" stroke-width="2.2" />`;
+      }
+
+      // Right: side rectangular faces
+      svg += `<rect x="218" y="24" width="196" height="122" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
+        <text x="316" y="42" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0369a1">${isBM ? `${sideCount} Muka Segi Empat` : `${sideCount} Rectangular Faces`}</text>`;
+      const rw = sideCount === 4 ? 32 : 42;
+      const rx0 = 316 - (sideCount * rw + (sideCount - 1) * 8) / 2;
+      for (let i = 0; i < sideCount; i++) {
+        svg += `<rect x="${rx0 + i * (rw + 8)}" y="58" width="${rw}" height="64" rx="3" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.8" />`;
+      }
+
+      const cap = stepState >= 4
+        ? (baseShape === 'square' ? (isBM ? 'Prisma segi empat sama' : 'Square prism') : (isBM ? 'Prisma segi tiga' : 'Triangular prism'))
+        : (isBM ? 'Cantumkan semua permukaan rata untuk membentuk prisma' : 'Combine all flat surfaces to form the prism');
+      svg += `<rect x="26" y="158" width="388" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="176" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderScenarioGeometrySVG(kind, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const w = 440, h = 204;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      if (kind === 'road_sign') {
+        svg += `<rect x="213" y="108" width="14" height="50" fill="#64748b" />`;
+        svg += svgPolygonArtwork(8, 220, 74, 48, { fill: '#ef4444', stroke: '#ffffff', strokeW: 3, countSides: stepState >= 2 ? 8 : 0, showVertices: stepState >= 3 });
+        svg += `<circle cx="220" cy="74" r="14" fill="#ffffff" opacity="0.25" />`;
+        const cap = stepState >= 4
+          ? (isBM ? 'Papan tanda 8 sisi lurus = Oktagon' : '8-sided road sign = Octagon')
+          : (isBM ? 'Perhatikan bentuk papan tanda berbingkai merah ini' : 'Look closely at this red-bordered road sign');
+        svg += `<rect x="26" y="162" width="388" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+          <text x="220" y="180" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text>`;
+      } else if (kind === 'honeycomb') {
+        const centers = [[220, 78], [168, 108], [272, 108]];
+        centers.forEach(([cx, cy], idx) => {
+          svg += svgPolygonArtwork(6, cx, cy, 30, { fill: idx === 0 ? '#fde047' : '#fef08a', stroke: '#b45309', strokeW: 2.4, countSides: idx === 0 && stepState >= 2 ? 6 : 0, showVertices: idx === 0 && stepState >= 3 });
+        });
+        const cap = stepState >= 4
+          ? (isBM ? 'Sel sarang lebah (6 sisi lurus) = Heksagon' : 'Honeycomb cell (6 straight sides) = Hexagon')
+          : (isBM ? 'Perhatikan bentuk satu sel sarang lebah' : 'Observe the shape of one honeycomb cell');
+        svg += `<rect x="26" y="162" width="388" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+          <text x="220" y="180" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text>`;
+      } else if (kind === 'tent') {
+        svg += svgPrismArtwork('tri_prism', 220, 92, 1.38, stepState === 0 ? 'none' : (stepState === 2 ? 'bases' : (stepState >= 3 ? 'vertices' : 'all_faces')));
+        const cap = stepState >= 4
+          ? (isBM ? 'Khemah = Prisma segi tiga (6 bucu)' : 'Tent = Triangular prism (6 vertices)')
+          : (isBM ? 'Bentuk khemah perkhemahan di tapak kem' : 'Shape of the camping tent at camp');
+        svg += `<rect x="26" y="162" width="388" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+          <text x="220" y="180" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text>`;
+      } else if (kind === 'straw') {
+        svg += svgPrismArtwork('rect_prism', 220, 90, 1.32, stepState === 0 ? 'none' : (stepState === 2 ? 'edges' : (stepState >= 3 ? 'vertices' : 'none')));
+        const cap = stepState >= 4
+          ? (isBM ? '12 sisi lurus (penyedut) • 8 bucu (plastisin)' : '12 straight edges (straws) • 8 vertices (clay balls)')
+          : (isBM ? 'Rangka prisma segi empat tepat (sisi lurus & bucu)' : 'Rectangular prism frame (straight edges & vertices)');
+        svg += `<rect x="26" y="162" width="388" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+          <text x="220" y="180" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text>`;
+      } else {
+        // compare_oct_pent
+        svg += svgPolygonArtwork(8, 126, 86, 44, { countSides: stepState >= 2 ? 8 : 0 });
+        svg += `<text x="220" y="94" text-anchor="middle" font-size="22" font-weight="800" fill="#7c3aed">vs</text>`;
+        svg += svgPolygonArtwork(5, 314, 86, 42, { fill: '#fef3c7', stroke: '#d97706', countSides: stepState >= 3 ? 5 : 0 });
+        const cap = stepState >= 4
+          ? (isBM ? 'Oktagon (8) − Pentagon (5) = 3 sisi lurus' : 'Octagon (8) − Pentagon (5) = 3 straight sides')
+          : (isBM ? 'Bandingkan bilangan sisi lurus kedua-dua poligon' : 'Compare the straight sides of both polygons');
+        svg += `<rect x="26" y="162" width="388" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+          <text x="220" y="180" text-anchor="middle" font-size="10.8" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text>`;
+      }
+      svg += `</svg>`;
+      return litSvg(svg);
+    }
+
+    function renderOppositeBasesConceptSVG(lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const w = 440, h = 204;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+      svg += svgPrismArtwork('pent_prism', 148, 92, 1.25, stepState >= 1 ? 'bases' : 'none');
+      svg += `<rect x="256" y="34" width="150" height="52" rx="12" fill="${stepState >= 2 ? '#d1fae5' : '#f8fafc'}" stroke="${stepState >= 2 ? '#059669' : '#cbd5e1'}" stroke-width="1.6" />
+        <text x="331" y="55" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">${isBM ? 'Tapak Atas' : 'Top Base'}</text>
+        <text x="331" y="74" text-anchor="middle" font-size="11.2" font-weight="800" fill="#047857">${stepState >= 2 ? (isBM ? 'Pentagon' : 'Pentagon') : '?'}</text>
+        <rect x="256" y="96" width="150" height="52" rx="12" fill="${stepState >= 3 ? '#d1fae5' : '#f8fafc'}" stroke="${stepState >= 3 ? '#059669' : '#cbd5e1'}" stroke-width="1.6" />
+        <text x="331" y="117" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">${isBM ? 'Tapak Bawah' : 'Bottom Base'}</text>
+        <text x="331" y="136" text-anchor="middle" font-size="11.2" font-weight="800" fill="#047857">${stepState >= 3 ? (isBM ? 'Sama Bentuk & Saiz' : 'Same Shape & Size') : '?'}</text>`;
+      const cap = stepState >= 4
+        ? (isBM ? 'Dua tapak bertentangan prisma sentiasa sama bentuk & saiz' : 'Opposite bases of a prism are always the same shape & size')
+        : (isBM ? 'Perhatikan tapak atas dan tapak bawah prisma ini' : 'Observe the top and bottom bases of this prism');
+      svg += `<rect x="24" y="162" width="392" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="180" text-anchor="middle" font-size="10.6" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    // =========================================================================
+    // 3. QUESTION DECK (31 UNIQUE YEAR 3 CARDS — ZERO ANSWER-LEAK)
+    // =========================================================================
+    function makeIdentifyPrismCard(id, type, distractorsBM, distractorsEN, challengePriority = false) {
+      const m = PRISM_META[type];
+      return {
+        id, cat: 'prism_name', requiresDiagram: true, challengePriority,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Mengenal Prisma',
+          prompt: 'Apakah nama prisma yang ditunjukkan dalam rajah di bawah?',
+          correctMsg: `Tepat! Bentuk ini ialah ${m.nameBM} kerana dua tapak bertentangannya berbentuk ${m.baseBM.toLowerCase()}.`,
+          m1: [
+            'Langkah 1: Ingat ciri asas prisma — ia mempunyai semua permukaan rata dan tiada permukaan melengkung.',
+            `Langkah 2: Perhatikan dua permukaan bertentangan yang sama bentuk dan saiz (tapak berwarna hijau): berbentuk ${m.baseBM}.`,
+            `Langkah 3: ${m.sideFaces} permukaan rata lain berbentuk segi empat tepat menyambungkan kedua-dua tapak.`,
+            `Langkah 4 (Jawapan Akhir): Prisma dinamakan mengikut bentuk tapaknya, jadi ini ialah ${m.nameBM}.`
+          ],
+          m2: [
+            'Langkah 1: Gunakan kaedah mengira bilangan sisi lurus pada satu tapak prisma.',
+            `Langkah 2: Bilang sisi lurus pada tapak atas: terdapat ${m.n} sisi lurus (${m.baseBM}).`,
+            `Langkah 3: Semua muka sisi penghubung adalah segi empat tepat tanpa lengkungan.`,
+            `Langkah 4 (Jawapan Akhir): Tapak ${m.baseBM.toLowerCase()} → ${m.nameBM}.`
+          ]
+        },
+        en: {
+          catName: 'Identify Prism',
+          prompt: 'What is the name of the prism shown in the diagram below?',
+          correctMsg: `Spot on! This is a ${m.nameEN} because its two opposite bases are ${m.baseEN.toLowerCase()}s.`,
+          m1: [
+            'Step 1: Remember the basic prism rule — all faces are flat with no curved surfaces.',
+            `Step 2: Look at the two opposite matching bases (highlighted green): both are ${m.baseEN}.`,
+            `Step 3: The ${m.sideFaces} connecting side faces are all flat rectangles.`,
+            `Step 4 (Final Answer): A prism is named after its base shape, so this is a ${m.nameEN}.`
+          ],
+          m2: [
+            'Step 1: Count the straight sides on one base face of the prism.',
+            `Step 2: On the top base, there are ${m.n} straight sides (${m.baseEN}).`,
+            'Step 3: All side faces are rectangles with zero curved surfaces.',
+            `Step 4 (Final Answer): ${m.baseEN} base → ${m.nameEN}.`
+          ]
+        },
+        ansBM: m.nameBM, ansEN: m.nameEN,
+        distractorsBM, distractorsEN,
+        renderQ: (lang) => renderPrismQuestionOrStepSVG(type, lang, 0, 'identify'),
+        renderStepM1: (step, lang) => renderPrismQuestionOrStepSVG(type, lang, step, 'identify'),
+        renderStepM2: (step, lang) => renderPrismFormulaM2SVG(type, lang, step, 'all')
+      };
+    }
+
+    function makePrismPropCard(id, type, propType, promptBM, promptEN, ansBM, ansEN, distractorsBM, distractorsEN, challengePriority = true) {
+      const m = PRISM_META[type];
+      const m1StepsBM = propType === 'faces'
+        ? [
+            `Langkah 1: Kenal pasti bentuk tapak ${m.nameBM} dahulu (${m.baseBM}, ${m.n} sisi lurus).`,
+            `Langkah 2: Bilang 2 permukaan tapak yang sama bentuk dan saiz (atas + bawah = 2).`,
+            `Langkah 3: Bilang muka sisi segi empat di sekelilingnya (${m.sideFaces} muka sisi).`,
+            `Langkah 4 (Jawapan Akhir): Jumlah permukaan rata = 2 + ${m.sideFaces} = ${m.faces}.`
+          ]
+        : (propType === 'vertices'
+          ? [
+              `Langkah 1: Kenal pasti tapak ${m.nameBM} yang mempunyai ${m.n} sisi dan ${m.n} bucu.`,
+              `Langkah 2: Bilang bucu (titik sudut merah) pada tapak pertama: ${m.n} bucu.`,
+              `Langkah 3: Bilang bucu pada tapak bertentangan yang sama: ${m.n} bucu lagi.`,
+              `Langkah 4 (Jawapan Akhir): Jumlah bucu = ${m.n} + ${m.n} = ${m.vertices}.`
+            ]
+          : (propType === 'edges'
+            ? [
+                `Langkah 1: Kenal pasti tapak ${m.nameBM} yang mempunyai ${m.n} sisi lurus.`,
+                `Langkah 2: Bilang sisi lurus pada tapak atas (${m.n}) dan tapak bawah (${m.n}).`,
+                `Langkah 3: Bilang sisi lurus tegak yang menyambungkan kedua-dua tapak (${m.n} lagi).`,
+                `Langkah 4 (Jawapan Akhir): Jumlah sisi lurus = ${m.n} + ${m.n} + ${m.n} = ${m.edges}.`
+              ]
+            : [
+                `Langkah 1: Kenal pasti ciri tapak ${m.nameBM} (${m.baseBM}, ${m.n} sisi).`,
+                `Langkah 2: Permukaan rata = 2 tapak + ${m.sideFaces} muka sisi = ${m.faces}.`,
+                `Langkah 3: Bucu = ${m.n} atas + ${m.n} bawah = ${m.vertices} bucu.`,
+                `Langkah 4 (Jawapan Akhir): Sisi lurus = ${m.n} + ${m.n} + ${m.n} = ${m.edges} (${m.faces} permukaan rata, ${m.vertices} bucu, ${m.edges} sisi lurus).`
+              ]));
+
+      const m1StepsEN = propType === 'faces'
+        ? [
+            `Step 1: Identify the base of the ${m.nameEN} first (${m.baseEN}, ${m.n} straight sides).`,
+            'Step 2: Count the 2 matching opposite bases (top + bottom = 2).',
+            `Step 3: Count the rectangular side faces around it (${m.sideFaces} side faces).`,
+            `Step 4 (Final Answer): Total flat surfaces = 2 + ${m.sideFaces} = ${m.faces}.`
+          ]
+        : (propType === 'vertices'
+          ? [
+              `Step 1: Identify the base of the ${m.nameEN} which has ${m.n} sides and ${m.n} vertices.`,
+              `Step 2: Count the vertices (red corner dots) on the first base: ${m.n} vertices.`,
+              `Step 3: Count the vertices on the opposite matching base: ${m.n} more vertices.`,
+              `Step 4 (Final Answer): Total vertices = ${m.n} + ${m.n} = ${m.vertices}.`
+            ]
+          : (propType === 'edges'
+            ? [
+                `Step 1: Identify the base of the ${m.nameEN} with ${m.n} straight sides.`,
+                `Step 2: Count straight edges on the top base (${m.n}) and bottom base (${m.n}).`,
+                `Step 3: Count the vertical straight edges connecting both bases (${m.n} more).`,
+                `Step 4 (Final Answer): Total straight edges = ${m.n} + ${m.n} + ${m.n} = ${m.edges}.`
+              ]
+            : [
+                `Step 1: Identify the base of the ${m.nameEN} (${m.baseEN}, ${m.n} sides).`,
+                `Step 2: Flat surfaces = 2 bases + ${m.sideFaces} side faces = ${m.faces}.`,
+                `Step 3: Vertices = ${m.n} top + ${m.n} bottom = ${m.vertices}.`,
+                `Step 4 (Final Answer): Straight edges = ${m.n} + ${m.n} + ${m.n} = ${m.edges} (${m.faces} flat surfaces, ${m.vertices} vertices, ${m.edges} straight edges).`
+              ]));
+
+      return {
+        id, cat: 'prism_props', requiresDiagram: true, challengePriority,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Ciri-Ciri Prisma',
+          prompt: promptBM,
+          correctMsg: `Syabas! Jawapan yang tepat ialah ${ansBM}.`,
+          m1: m1StepsBM,
+          m2: [
+            `Langkah 1: Guna formula sisi tapak! Tapak ${m.nameBM} ada n = ${m.n} sisi lurus.`,
+            `Langkah 2: Permukaan rata = 2 + n → 2 + ${m.n} = ${m.faces}.`,
+            `Langkah 3: Bucu = 2 × n → 2 × ${m.n} = ${m.vertices}.`,
+            `Langkah 4 (Jawapan Akhir): Sisi lurus = 3 × n → 3 × ${m.n} = ${m.edges}. Jadi jawapannya ialah ${ansBM}.`
+          ]
+        },
+        en: {
+          catName: 'Prism Properties',
+          prompt: promptEN,
+          correctMsg: `Well done! The correct answer is ${ansEN}.`,
+          m1: m1StepsEN,
+          m2: [
+            `Step 1: Use the base-side formula! The ${m.nameEN} base has n = ${m.n} straight sides.`,
+            `Step 2: Flat surfaces = 2 + n → 2 + ${m.n} = ${m.faces}.`,
+            `Step 3: Vertices = 2 × n → 2 × ${m.n} = ${m.vertices}.`,
+            `Step 4 (Final Answer): Straight edges = 3 × n → 3 × ${m.n} = ${m.edges}. So the answer is ${ansEN}.`
+          ]
+        },
+        ansBM, ansEN, distractorsBM, distractorsEN,
+        renderQ: (lang) => renderPrismQuestionOrStepSVG(type, lang, 0, propType),
+        renderStepM1: (step, lang) => renderPrismQuestionOrStepSVG(type, lang, step, propType),
+        renderStepM2: (step, lang) => renderPrismFormulaM2SVG(type, lang, step, propType)
+      };
+    }
+
+    function makePolygonCard(id, sides, promptBM, promptEN, distractorsBM, distractorsEN, challengePriority = false) {
+      const m = POLY_META[sides];
+      return {
+        id, cat: 'poly_name', requiresDiagram: true, challengePriority,
+        scratchTemplate: { type: 'poly_trace' },
+        bm: {
+          catName: 'Poligon Sekata',
+          prompt: promptBM,
+          correctMsg: `Betul! Poligon sekata dengan ${sides} sisi lurus sama panjang dan ${sides} bucu ialah ${m.nameBM}.`,
+          m1: [
+            'Langkah 1: Pastikan bentuk ini ialah bentuk 2D tertutup dengan semua sisi lurus sahaja (tiada garisan melengkung).',
+            `Langkah 2: Tandakan dan bilang separuh sisi lurus dahulu sambil bergerak mengikut pusingan jam.`,
+            `Langkah 3: Lengkapkan kiraan — jumlahnya ialah ${sides} sisi lurus yang sama panjang dan ${sides} bucu.`,
+            `Langkah 4 (Jawapan Akhir): Poligon sekata yang mempunyai ${sides} sisi lurus dinamakan ${m.nameBM}.`
+          ],
+          m2: [
+            'Langkah 1: Semak jadual awalan nama poligon sekata Tahun 3 (Penta=5, Heksa=6, Hepta=7, Okta=8).',
+            `Langkah 2: Kira bilangan bucu dan sisi lurus pada rajah: terdapat ${sides}.`,
+            `Langkah 3: Padankan angka ${sides} pada jadual (${m.prefixBM}).`,
+            `Langkah 4 (Jawapan Akhir): Jawapan tepat ialah ${m.nameBM}.`
+          ]
+        },
+        en: {
+          catName: 'Regular Polygons',
+          prompt: promptEN,
+          correctMsg: `Correct! A regular polygon with ${sides} equal straight sides and ${sides} vertices is a ${m.nameEN}.`,
+          m1: [
+            'Step 1: Confirm this is a closed 2D shape made of straight sides only (no curved lines).',
+            'Step 2: Mark and count the first half of the straight sides clockwise.',
+            `Step 3: Finish counting around the shape — there are ${sides} equal straight sides and ${sides} vertices.`,
+            `Step 4 (Final Answer): A regular polygon with ${sides} straight sides is called a ${m.nameEN}.`
+          ],
+          m2: [
+            'Step 1: Recall the Year 3 regular polygon prefix table (Penta=5, Hexa=6, Hepta=7, Octa=8).',
+            `Step 2: Count the vertices and straight sides on the diagram: ${sides}.`,
+            `Step 3: Match ${sides} in the table (${m.prefixEN}).`,
+            `Step 4 (Final Answer): The exact name is ${m.nameEN}.`
+          ]
+        },
+        ansBM: m.nameBM, ansEN: m.nameEN,
+        distractorsBM, distractorsEN,
+        renderQ: (lang) => renderPolygonQuestionOrStepSVG(sides, lang, 0, 'count'),
+        renderStepM1: (step, lang) => renderPolygonQuestionOrStepSVG(sides, lang, step, 'count'),
+        renderStepM2: (step, lang) => renderPolygonQuestionOrStepSVG(sides, lang, step, 'prefix_table')
+      };
+    }
+
+    const FULL_DECK = [
+      // --- Category 1: Mengenal & Menamakan Prisma (6 cards) ---
+      makeIdentifyPrismCard('p_name_tri', 'tri_prism', ['Piramid segi tiga', 'Prisma segi empat sama', 'Kon'], ['Triangular pyramid', 'Square prism', 'Cone'], false),
+      makeIdentifyPrismCard('p_name_sq', 'sq_prism', ['Prisma segi tiga', 'Piramid segi empat', 'Silinder'], ['Triangular prism', 'Square pyramid', 'Cylinder'], false),
+      makeIdentifyPrismCard('p_name_rect', 'rect_prism', ['Prisma segi tiga', 'Prisma pentagon', 'Silinder'], ['Triangular prism', 'Pentagonal prism', 'Cylinder'], false),
+      makeIdentifyPrismCard('p_name_pent', 'pent_prism', ['Prisma heksagon', 'Prisma segi empat tepat', 'Piramid pentagon'], ['Hexagonal prism', 'Rectangular prism', 'Pentagonal pyramid'], true),
+      makeIdentifyPrismCard('p_name_hex', 'hex_prism', ['Prisma pentagon', 'Prisma segi empat sama', 'Oktagon'], ['Pentagonal prism', 'Square prism', 'Octagon'], true),
+      {
+        id: 'p_name_riddle', cat: 'prism_name', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Mengenal Prisma',
+          prompt: 'Sebuah prisma terbina daripada 2 permukaan rata segi empat sama yang sama saiz dan 4 permukaan rata segi empat tepat. Namakan prisma itu.',
+          correctMsg: 'Hebat! 2 tapak segi empat sama dan 4 muka segi empat tepat membentuk Prisma segi empat sama.',
+          m1: [
+            'Langkah 1: Ingat ciri asas prisma — dua permukaan yang sama bentuk & saiz ialah tapak prisma.',
+            'Langkah 2: Di sebelah kiri rajah, dua tapaknya berbentuk segi empat sama.',
+            'Langkah 3: Di sebelah kanan rajah, 4 muka sisi segi empat tepat menyambungkan kedua-dua tapak.',
+            'Langkah 4 (Jawapan Akhir): Namakan ikut bentuk tapaknya → Prisma segi empat sama.'
+          ],
+          m2: [
+            'Langkah 1: Kenal pasti bentuk unik bagi tapak bertentangan (bukan muka sisi segi empat tepat).',
+            'Langkah 2: Bilangan muka sisi = 4, bermakna tapaknya mempunyai 4 sisi yang sama panjang (segi empat sama).',
+            'Langkah 3: Gabungan 2 + 4 = 6 permukaan rata tanpa lengkungan.',
+            'Langkah 4 (Jawapan Akhir): Bentuk itu ialah Prisma segi empat sama.'
+          ]
+        },
+        en: {
+          catName: 'Identify Prism',
+          prompt: 'A prism is made of 2 identical flat square surfaces and 4 flat rectangular surfaces. Name this prism.',
+          correctMsg: 'Great! 2 square bases and 4 rectangular faces form a Square prism.',
+          m1: [
+            'Step 1: Remember the prism rule — the two matching opposite faces are the bases.',
+            'Step 2: On the left, the two equal bases are squares.',
+            'Step 3: On the right, 4 rectangular side faces connect both square bases.',
+            'Step 4 (Final Answer): Named after its square base → Square prism.'
+          ],
+          m2: [
+            'Step 1: Identify the matching opposite base shape (squares).',
+            'Step 2: 4 rectangular side faces match a 4-sided square base.',
+            'Step 3: Total 2 + 4 = 6 flat surfaces with no curves.',
+            'Step 4 (Final Answer): The shape is a Square prism.'
+          ]
+        },
+        ansBM: 'Prisma segi empat sama', ansEN: 'Square prism',
+        distractorsBM: ['Prisma segi tiga', 'Prisma pentagon', 'Piramid segi empat'],
+        distractorsEN: ['Triangular prism', 'Pentagonal prism', 'Square pyramid'],
+        renderQ: (lang) => renderBaseNetClueSVG('square', 4, lang, 0),
+        renderStepM1: (step, lang) => renderBaseNetClueSVG('square', 4, lang, step),
+        renderStepM2: (step, lang) => renderPrismQuestionOrStepSVG('sq_prism', lang, step, 'identify')
+      },
+
+      // --- Category 2: Prisma vs Bukan Prisma (7 cards) ---
+      {
+        id: 'np_which_prism', cat: 'prism_vs_non', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Prisma vs Bukan Prisma',
+          prompt: 'Perhatikan rajah P, Q, R dan S. Bentuk manakah merupakan sebuah PRISMA?',
+          correctMsg: 'Tepat! Rajah R ialah prisma segi tiga kerana semua permukaannya rata dan ada 2 tapak segi tiga yang sama.',
+          m1: [
+            'Langkah 1: Ingat syarat prisma — semua permukaan rata, ada 2 tapak bertentangan sama bentuk, dan muka sisi segi empat.',
+            'Langkah 2: Semak P (kon) dan Q (silinder) — kedua-duanya ada permukaan melengkung (bukan prisma).',
+            'Langkah 3: Semak S (piramid) — hanya ada 1 tapak dan bertemu pada 1 puncak (bukan prisma).',
+            'Langkah 4 (Jawapan Akhir): Rajah R memenuhi semua syarat prisma → Bentuk R.'
+          ],
+          m2: [
+            'Langkah 1: Singkirkan semua bentuk yang ada permukaan melengkung (P dan Q).',
+            'Langkah 2: Bandingkan R dan S yang hanya ada permukaan rata.',
+            'Langkah 3: R mempunyai 2 tapak segi tiga bertentangan yang sama saiz; S hanya ada 1 tapak.',
+            'Langkah 4 (Jawapan Akhir): Jawapan yang tepat ialah Bentuk R.'
+          ]
+        },
+        en: {
+          catName: 'Prism vs Non-Prism',
+          prompt: 'Observe diagrams P, Q, R and S. Which shape is a PRISM?',
+          correctMsg: 'Correct! Diagram R is a triangular prism with all flat faces and 2 matching triangular bases.',
+          m1: [
+            'Step 1: Recall prism rules — all flat faces, 2 matching opposite bases, and rectangular side faces.',
+            'Step 2: Check P (cone) and Q (cylinder) — both have curved surfaces (not prisms).',
+            'Step 3: Check S (pyramid) — has only 1 base meeting at an apex (not a prism).',
+            'Step 4 (Final Answer): Diagram R meets every prism condition → Shape R.'
+          ],
+          m2: [
+            'Step 1: Eliminate any shape with curved surfaces (P and Q).',
+            'Step 2: Compare R and S which have flat faces only.',
+            'Step 3: R has 2 identical opposite triangular bases; S has only 1 base.',
+            'Step 4 (Final Answer): The prism is Shape R.'
+          ]
+        },
+        ansBM: 'Bentuk R', ansEN: 'Shape R',
+        distractorsBM: ['Bentuk P', 'Bentuk Q', 'Bentuk S'],
+        distractorsEN: ['Shape P', 'Shape Q', 'Shape S'],
+        _items: [
+          { kind: 'nonprism', shape: 'cone', ok: false, tagBM: 'Melengkung', tagEN: 'Curved' },
+          { kind: 'nonprism', shape: 'cylinder', ok: false, tagBM: 'Melengkung', tagEN: 'Curved' },
+          { kind: 'prism', shape: 'tri_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' },
+          { kind: 'nonprism', shape: 'sq_pyramid', ok: false, tagBM: '1 Tapak', tagEN: '1 Base' }
+        ],
+        renderQ(lang) { return renderFourPanelPQRS_SVG(this._items, lang, 0, 2); },
+        renderStepM1(step, lang) { return renderFourPanelPQRS_SVG(this._items, lang, step, 2, 'R mempunyai semua permukaan rata & 2 tapak sama', 'R has all flat faces & 2 matching bases'); },
+        renderStepM2(step, lang) { return renderPrismQuestionOrStepSVG('tri_prism', lang, step, 'identify'); }
+      },
+      {
+        id: 'np_not_prism_piramid', cat: 'prism_vs_non', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Prisma vs Bukan Prisma',
+          prompt: 'Antara bentuk P, Q, R dan S berikut, yang manakah BUKAN prisma?',
+          correctMsg: 'Betul! Bentuk R ialah piramid — ia bukan prisma kerana hanya ada satu tapak dan muka sisi segi tiga.',
+          m1: [
+            'Langkah 1: Ciri wajib prisma ialah mempunyai 2 tapak sama bentuk & muka sisi segi empat.',
+            'Langkah 2: P (prisma segi tiga), Q (prisma segi empat sama) dan S (prisma segi empat tepat) mempunyai 2 tapak sama.',
+            'Langkah 3: Bentuk R ialah piramid — semua muka sisinya segi tiga dan bertemu di satu puncak tajam.',
+            'Langkah 4 (Jawapan Akhir): Bentuk yang BUKAN prisma ialah Bentuk R.'
+          ],
+          m2: [
+            'Langkah 1: Periksa bahagian atas dan bawah setiap bentuk.',
+            'Langkah 2: P, Q dan S mempunyai muka atas dan muka bawah yang sama bentuk.',
+            'Langkah 3: R tiada muka atas yang sama dengan tapaknya (berbucu satu puncak di atas).',
+            'Langkah 4 (Jawapan Akhir): Jadi Bentuk R bukan prisma.'
+          ]
+        },
+        en: {
+          catName: 'Prism vs Non-Prism',
+          prompt: 'Among shapes P, Q, R and S below, which one is NOT a prism?',
+          correctMsg: 'Right! Shape R is a pyramid — not a prism because it has only one base and triangular side faces.',
+          m1: [
+            'Step 1: Every prism must have 2 matching opposite bases and rectangular side faces.',
+            'Step 2: P, Q and S all have 2 matching opposite bases.',
+            'Step 3: Shape R is a pyramid — its side faces are triangles meeting at a single apex.',
+            'Step 4 (Final Answer): The non-prism is Shape R.'
+          ],
+          m2: [
+            'Step 1: Compare the top and bottom of each 3D shape.',
+            'Step 2: P, Q and S have matching top and bottom faces.',
+            'Step 3: R tapers to one sharp point at the top instead of a matching base.',
+            'Step 4 (Final Answer): Therefore Shape R is not a prism.'
+          ]
+        },
+        ansBM: 'Bentuk R', ansEN: 'Shape R',
+        distractorsBM: ['Bentuk P', 'Bentuk Q', 'Bentuk S'],
+        distractorsEN: ['Shape P', 'Shape Q', 'Shape S'],
+        _items: [
+          { kind: 'prism', shape: 'tri_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' },
+          { kind: 'prism', shape: 'sq_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' },
+          { kind: 'nonprism', shape: 'sq_pyramid', ok: false, tagBM: 'Piramid', tagEN: 'Pyramid' },
+          { kind: 'prism', shape: 'rect_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' }
+        ],
+        renderQ(lang) { return renderFourPanelPQRS_SVG(this._items, lang, 0, 2); },
+        renderStepM1(step, lang) { return renderFourPanelPQRS_SVG(this._items, lang, step, 2, 'R ialah piramid (hanya 1 tapak & muka segi tiga)', 'R is a pyramid (1 base & triangular faces)'); },
+        renderStepM2(step, lang) { return renderNonPrismCheckSVG('sq_pyramid', lang, step); }
+      },
+      {
+        id: 'np_not_prism_cyl', cat: 'prism_vs_non', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Prisma vs Bukan Prisma',
+          prompt: 'Antara rajah P, Q, R dan S, bentuk manakah yang BUKAN prisma?',
+          correctMsg: 'Tepat! Bentuk Q ialah silinder — walaupun ada 2 tapak bulatan sama, ia mempunyai permukaan melengkung.',
+          m1: [
+            'Langkah 1: Prisma mesti mempunyai SEMUA permukaan rata (tiada permukaan melengkung).',
+            'Langkah 2: P (prisma heksagon), R (prisma pentagon) dan S (prisma segi tiga) mempunyai permukaan rata sahaja.',
+            'Langkah 3: Bentuk Q ialah silinder yang mempunyai permukaan melengkung di kelilingnya.',
+            'Langkah 4 (Jawapan Akhir): Jadi Bentuk Q BUKAN sebuah prisma.'
+          ],
+          m2: [
+            'Langkah 1: Cari bentuk yang mempunyai sisi atau badan melengkung.',
+            'Langkah 2: Tapak Q berbentuk bulatan (bukan poligon) dan badannya melengkung.',
+            'Langkah 3: P, R dan S semuanya bertapak poligon dan mempunyai muka sisi segi empat tepat.',
+            'Langkah 4 (Jawapan Akhir): Jawapan tepat ialah Bentuk Q.'
+          ]
+        },
+        en: {
+          catName: 'Prism vs Non-Prism',
+          prompt: 'Among diagrams P, Q, R and S, which shape is NOT a prism?',
+          correctMsg: 'Spot on! Shape Q is a cylinder — even with 2 circular ends, it has a curved surface.',
+          m1: [
+            'Step 1: A prism must have ALL flat surfaces (zero curved surfaces).',
+            'Step 2: P, R and S only have flat polygonal and rectangular surfaces.',
+            'Step 3: Shape Q is a cylinder, which has a curved surface around its body.',
+            'Step 4 (Final Answer): Therefore Shape Q is NOT a prism.'
+          ],
+          m2: [
+            'Step 1: Look for the shape with curved sides or a curved body.',
+            'Step 2: Q has circular ends (not polygons) and a curved wrap-around surface.',
+            'Step 3: P, R and S all have polygon bases and flat rectangular faces.',
+            'Step 4 (Final Answer): The non-prism is Shape Q.'
+          ]
+        },
+        ansBM: 'Bentuk Q', ansEN: 'Shape Q',
+        distractorsBM: ['Bentuk P', 'Bentuk R', 'Bentuk S'],
+        distractorsEN: ['Shape P', 'Shape R', 'Shape S'],
+        _items: [
+          { kind: 'prism', shape: 'hex_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' },
+          { kind: 'nonprism', shape: 'cylinder', ok: false, tagBM: 'Melengkung', tagEN: 'Curved' },
+          { kind: 'prism', shape: 'pent_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' },
+          { kind: 'prism', shape: 'tri_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' }
+        ],
+        renderQ(lang) { return renderFourPanelPQRS_SVG(this._items, lang, 0, 1); },
+        renderStepM1(step, lang) { return renderFourPanelPQRS_SVG(this._items, lang, step, 1, 'Q ialah silinder (mempunyai permukaan melengkung)', 'Q is a cylinder (has a curved surface)'); },
+        renderStepM2(step, lang) { return renderNonPrismCheckSVG('cylinder', lang, step); }
+      },
+      {
+        id: 'np_why_cylinder', cat: 'prism_vs_non', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'blank' },
+        bm: {
+          catName: 'Prisma vs Bukan Prisma',
+          prompt: 'Mengapakah silinder seperti rajah di bawah BUKAN sebuah prisma?',
+          correctMsg: 'Betul! Silinder bukan prisma kerana ia mempunyai permukaan melengkung.',
+          m1: [
+            'Langkah 1: Perhatikan rajah silinder — bahagian atas dan bawahnya ialah dua bulatan yang sama saiz.',
+            'Langkah 2: Namun, syarat prisma ialah TIADA permukaan melengkung dan tapaknya mesti poligon (sisi lurus).',
+            'Langkah 3: Badan silinder di bahagian tengah adalah satu permukaan melengkung.',
+            'Langkah 4 (Jawapan Akhir): Silinder bukan prisma kerana mempunyai permukaan melengkung.'
+          ],
+          m2: [
+            'Langkah 1: Jalankan ujian 3 syarat prisma pada silinder.',
+            'Langkah 2: Syarat 1 (Tiada permukaan melengkung) → GAGAL (✗), kerana badannya melengkung.',
+            'Langkah 3: Syarat 3 (Muka sisi berbentuk segi empat) → GAGAL (✗).',
+            'Langkah 4 (Jawapan Akhir): Sebab utama ialah ia mempunyai permukaan melengkung.'
+          ]
+        },
+        en: {
+          catName: 'Prism vs Non-Prism',
+          prompt: 'Why is a cylinder like the diagram below NOT a prism?',
+          correctMsg: 'Correct! A cylinder is not a prism because it has a curved surface.',
+          m1: [
+            'Step 1: Look at the cylinder — its top and bottom are two equal circles.',
+            'Step 2: However, a prism must have NO curved surfaces and must have straight-sided polygon bases.',
+            'Step 3: The side body of the cylinder is one curved surface.',
+            'Step 4 (Final Answer): It is not a prism because it has a curved surface.'
+          ],
+          m2: [
+            'Step 1: Run the 3-condition prism test on the cylinder.',
+            'Step 2: Test 1 (No curved surface) → FAILS (✗), because its body curves.',
+            'Step 3: Test 3 (Rectangular side faces) → FAILS (✗).',
+            'Step 4 (Final Answer): It has a curved surface.'
+          ]
+        },
+        ansBM: 'Mempunyai permukaan melengkung', ansEN: 'Has a curved surface',
+        distractorsBM: ['Mempunyai 2 permukaan rata sama', 'Mempunyai 8 bucu', 'Semua permukaannya segi empat'],
+        distractorsEN: ['Has 2 equal flat surfaces', 'Has 8 vertices', 'All its faces are rectangles'],
+        renderQ: (lang) => renderNonPrismCheckSVG('cylinder', lang, 0),
+        renderStepM1: (step, lang) => renderNonPrismCheckSVG('cylinder', lang, step),
+        renderStepM2: (step, lang) => renderNonPrismCheckSVG('cylinder', lang, step)
+      },
+      {
+        id: 'np_why_pyramid', cat: 'prism_vs_non', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'blank' },
+        bm: {
+          catName: 'Prisma vs Bukan Prisma',
+          prompt: 'Mengapakah piramid ini BUKAN sebuah prisma walaupun semua permukaannya rata?',
+          correctMsg: 'Syabas! Piramid bukan prisma kerana hanya ada satu tapak dan muka sisinya berbentuk segi tiga.',
+          m1: [
+            'Langkah 1: Piramid memang tiada permukaan melengkung (semua permukaannya rata).',
+            'Langkah 2: Namun, piramid hanya mempunyai SATU tapak di bawah dan tiada tapak kedua yang sama di atas.',
+            'Langkah 3: Muka sisinya pula berbentuk segi tiga yang bertemu pada satu puncak tajam (bukan segi empat).',
+            'Langkah 4 (Jawapan Akhir): Piramid bukan prisma kerana hanya ada satu tapak dan muka sisi segi tiga.'
+          ],
+          m2: [
+            'Langkah 1: Semak jadual ujian prisma pada piramid.',
+            'Langkah 2: Syarat 2 (Ada 2 tapak sama bentuk bertentangan) → GAGAL (✗).',
+            'Langkah 3: Syarat 3 (Muka sisi berbentuk segi empat) → GAGAL (✗), kerana muka sisinya segi tiga.',
+            'Langkah 4 (Jawapan Akhir): Hanya ada satu tapak dan muka sisi segi tiga.'
+          ]
+        },
+        en: {
+          catName: 'Prism vs Non-Prism',
+          prompt: 'Why is this pyramid NOT a prism even though all its surfaces are flat?',
+          correctMsg: 'Well done! A pyramid is not a prism because it has only one base and triangular side faces.',
+          m1: [
+            'Step 1: A pyramid has no curved surfaces (all faces are flat).',
+            'Step 2: However, it has only ONE base at the bottom and no matching opposite base on top.',
+            'Step 3: Its side faces are triangles meeting at an apex (not rectangles).',
+            'Step 4 (Final Answer): It has only one base and triangular side faces.'
+          ],
+          m2: [
+            'Step 1: Run the 3-condition prism checklist on the pyramid.',
+            'Step 2: Test 2 (2 matching opposite bases) → FAILS (✗).',
+            'Step 3: Test 3 (Rectangular side faces) → FAILS (✗), since side faces are triangles.',
+            'Step 4 (Final Answer): Has only one base and triangular side faces.'
+          ]
+        },
+        ansBM: 'Hanya ada satu tapak dan muka sisi segi tiga', ansEN: 'Has only one base and triangular side faces',
+        distractorsBM: ['Mempunyai permukaan melengkung', 'Mempunyai 12 sisi lurus', 'Tiada sebarang bucu'],
+        distractorsEN: ['Has a curved surface', 'Has 12 straight edges', 'Has no vertices at all'],
+        renderQ: (lang) => renderNonPrismCheckSVG('sq_pyramid', lang, 0),
+        renderStepM1: (step, lang) => renderNonPrismCheckSVG('sq_pyramid', lang, step),
+        renderStepM2: (step, lang) => renderNonPrismCheckSVG('sq_pyramid', lang, step)
+      },
+      {
+        id: 'np_real_object', cat: 'prism_vs_non', requiresDiagram: true, challengePriority: false,
+        scratchTemplate: { type: 'blank' },
+        bm: {
+          catName: 'Prisma vs Bukan Prisma',
+          prompt: 'Antara objek harian P, Q, R dan S di bawah, yang manakah berbentuk seperti sebuah PRISMA?',
+          correctMsg: 'Betul! Kotak ubat gigi (Objek P) berbentuk prisma segi empat tepat (kuboid).',
+          m1: [
+            'Langkah 1: Kenal pasti bentuk 3D bagi setiap objek harian itu.',
+            'Langkah 2: Q ialah tin minuman (silinder), R ialah kon jalan raya (kon) dan S ialah bola (sfera) — semuanya ada permukaan melengkung.',
+            'Langkah 3: P ialah kotak ubat gigi yang semua permukaannya rata dengan 2 tapak bertentangan sama saiz.',
+            'Langkah 4 (Jawapan Akhir): Objek berbentuk prisma ialah Objek P.'
+          ],
+          m2: [
+            'Langkah 1: Bayangkan jika objek digolekkan di atas lantai rata.',
+            'Langkah 2: Tin (Q), kon (R) dan bola (S) boleh bergolek kerana ada permukaan melengkung.',
+            'Langkah 3: Kotak (P) tidak bergolek kerana hanya ada permukaan rata berbentuk segi empat.',
+            'Langkah 4 (Jawapan Akhir): Jadi Objek P ialah sebuah prisma.'
+          ]
+        },
+        en: {
+          catName: 'Prism vs Non-Prism',
+          prompt: 'Among everyday objects P, Q, R and S below, which one is shaped like a PRISM?',
+          correctMsg: 'Correct! The toothpaste box (Object P) is shaped like a rectangular prism (cuboid).',
+          m1: [
+            'Step 1: Identify the 3D shape of each everyday object.',
+            'Step 2: Q is a drink can (cylinder), R is a traffic cone (cone), and S is a ball (sphere) — all have curved surfaces.',
+            'Step 3: P is a rectangular box with all flat faces and 2 matching opposite bases.',
+            'Step 4 (Final Answer): The prism-shaped object is Object P.'
+          ],
+          m2: [
+            'Step 1: Imagine rolling each object on a flat floor.',
+            'Step 2: The can (Q), cone (R) and ball (S) can roll due to curved surfaces.',
+            'Step 3: The box (P) rests flat on all sides with rectangular faces.',
+            'Step 4 (Final Answer): Therefore Object P is a prism.'
+          ]
+        },
+        ansBM: 'Objek P', ansEN: 'Object P',
+        distractorsBM: ['Objek Q', 'Objek R', 'Objek S'],
+        distractorsEN: ['Object Q', 'Object R', 'Object S'],
+        _items: [
+          { kind: 'obj', shape: 'box', ok: true, tagBM: 'Kuboid', tagEN: 'Cuboid' },
+          { kind: 'obj', shape: 'tin', ok: false, tagBM: 'Silinder', tagEN: 'Cylinder' },
+          { kind: 'obj', shape: 'cone_obj', ok: false, tagBM: 'Kon', tagEN: 'Cone' },
+          { kind: 'obj', shape: 'ball', ok: false, tagBM: 'Sfera', tagEN: 'Sphere' }
+        ],
+        renderQ(lang) { return renderFourPanelPQRS_SVG(this._items, lang, 0, 0); },
+        renderStepM1(step, lang) { return renderFourPanelPQRS_SVG(this._items, lang, step, 0, 'Objek P berbentuk prisma segi empat tepat', 'Object P is a rectangular prism'); },
+        renderStepM2(step, lang) { return renderPrismQuestionOrStepSVG('rect_prism', lang, step, 'identify'); }
+      },
+      {
+        id: 'np_opposite_bases', cat: 'prism_vs_non', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Ciri Asas Prisma',
+          prompt: 'Apakah ciri khas dua permukaan rata bertentangan (tapak atas dan tapak bawah) bagi setiap prisma?',
+          correctMsg: 'Tepat! Dua permukaan bertentangan (tapak) bagi setiap prisma sentiasa sama bentuk dan sama saiz.',
+          m1: [
+            'Langkah 1: Perhatikan tapak atas dan tapak bawah yang disorot hijau pada prisma.',
+            'Langkah 2: Tapak atas berbentuk pentagon dengan saiz tertentu.',
+            'Langkah 3: Tapak bawahnya juga berbentuk pentagon dengan ukuran yang betul-betul sama.',
+            'Langkah 4 (Jawapan Akhir): Dua tapak bertentangan sentiasa sama bentuk dan sama saiz.'
+          ],
+          m2: [
+            'Langkah 1: Bayangkan memotong sebatang roti atau kek prisma secara melintang (keratan rentas seragam).',
+            'Langkah 2: Setiap potongan mempunyai bentuk dan saiz yang sama dari hujung ke hujung.',
+            'Langkah 3: Jika kedua-dua hujung berbeza saiz, ia bukan prisma.',
+            'Langkah 4 (Jawapan Akhir): Ciri khas tapak bertentangan ialah sama bentuk dan sama saiz.'
+          ]
+        },
+        en: {
+          catName: 'Core Prism Feature',
+          prompt: 'What is the special feature of the two opposite flat faces (top and bottom bases) of every prism?',
+          correctMsg: 'Spot on! The two opposite bases of every prism always have the same shape and same size.',
+          m1: [
+            'Step 1: Look at the green-highlighted top and bottom bases of the prism.',
+            'Step 2: The top base is a pentagon of a fixed size.',
+            'Step 3: The bottom base is an identical pentagon of the exact same size.',
+            'Step 4 (Final Answer): Both opposite bases always have the same shape and same size.'
+          ],
+          m2: [
+            'Step 1: Imagine slicing a prism-shaped loaf evenly (uniform cross-section).',
+            'Step 2: Every slice has the exact same shape and size from one end to the other.',
+            'Step 3: If the two ends differ in size, it is not a prism.',
+            'Step 4 (Final Answer): Opposite bases have the same shape and same size.'
+          ]
+        },
+        ansBM: 'Sama bentuk dan sama saiz', ansEN: 'Same shape and same size',
+        distractorsBM: ['Sentiasa berbentuk bulatan', 'Berlainan saiz dan bentuk', 'Sentiasa melengkung ke dalam'],
+        distractorsEN: ['Always shaped like circles', 'Different shapes and sizes', 'Always curved inwards'],
+        renderQ: (lang) => renderOppositeBasesConceptSVG(lang, 0),
+        renderStepM1: (step, lang) => renderOppositeBasesConceptSVG(lang, step),
+        renderStepM2: (step, lang) => renderPrismQuestionOrStepSVG('pent_prism', lang, step, 'identify')
+      },
+
+      // --- Category 3: Ciri-Ciri Prisma (7 cards) ---
+      makePrismPropCard('prop_tri_faces', 'tri_prism', 'faces',
+        'Berapakah jumlah permukaan rata bagi sebuah prisma segi tiga?',
+        'How many flat surfaces does a triangular prism have?',
+        '5', '5', ['4', '6', '9'], ['4', '6', '9'], false),
+      makePrismPropCard('prop_tri_vertices', 'tri_prism', 'vertices',
+        'Berapakah bilangan bucu bagi prisma segi tiga dalam rajah ini?',
+        'How many vertices does the triangular prism in this diagram have?',
+        '6', '6', ['5', '8', '9'], ['5', '8', '9'], true),
+      makePrismPropCard('prop_tri_edges', 'tri_prism', 'edges',
+        'Berapakah bilangan sisi lurus bagi sebuah prisma segi tiga?',
+        'How many straight edges does a triangular prism have?',
+        '9', '9', ['6', '8', '12'], ['6', '8', '12'], true),
+      makePrismPropCard('prop_sq_all', 'sq_prism', 'all',
+        'Nyatakan bilangan permukaan rata, bucu dan sisi lurus bagi prisma segi empat sama.',
+        'State the number of flat surfaces, vertices and straight edges of a square prism.',
+        '6 permukaan rata, 8 bucu, 12 sisi lurus', '6 flat surfaces, 8 vertices, 12 straight edges',
+        ['5 permukaan rata, 6 bucu, 9 sisi lurus', '6 permukaan rata, 10 bucu, 12 sisi lurus', '8 permukaan rata, 6 bucu, 12 sisi lurus'],
+        ['5 flat surfaces, 6 vertices, 9 straight edges', '6 flat surfaces, 10 vertices, 12 straight edges', '8 flat surfaces, 6 vertices, 12 straight edges'], true),
+      makePrismPropCard('prop_rect_edges', 'rect_prism', 'edges',
+        'Berapakah bilangan sisi lurus bagi prisma segi empat tepat ini?',
+        'How many straight edges does this rectangular prism have?',
+        '12', '12', ['6', '8', '10'], ['6', '8', '10'], true),
+      makePrismPropCard('prop_pent_vertices', 'pent_prism', 'vertices',
+        'Berapakah bilangan bucu bagi sebuah prisma pentagon?',
+        'How many vertices does a pentagonal prism have?',
+        '10', '10', ['7', '12', '15'], ['7', '12', '15'], true),
+      makePrismPropCard('prop_hex_faces', 'hex_prism', 'faces',
+        'Berapakah jumlah permukaan rata bagi sebuah prisma heksagon?',
+        'How many flat surfaces does a hexagonal prism have?',
+        '8', '8', ['6', '12', '18'], ['6', '12', '18'], true),
+
+      // --- Category 4: Mengenal & Menamakan Poligon Sekata (6 cards) ---
+      makePolygonCard('poly_pentagon', 5,
+        'Apakah nama poligon sekata yang ditunjukkan dalam rajah ini?',
+        'What is the name of the regular polygon shown in this diagram?',
+        ['Heksagon', 'Heptagon', 'Oktagon'], ['Hexagon', 'Heptagon', 'Octagon'], false),
+      makePolygonCard('poly_hexagon', 6,
+        'Bilang sisi lurus sama panjang dan bucu pada rajah. Apakah nama poligon sekata ini?',
+        'Count the equal straight sides and vertices in the diagram. What is this regular polygon called?',
+        ['Pentagon', 'Heptagon', 'Oktagon'], ['Pentagon', 'Heptagon', 'Octagon'], false),
+      makePolygonCard('poly_heptagon', 7,
+        'Bilang setiap sisi lurus sama panjang pada rajah dan namakan poligon sekata ini.',
+        'Count every equal straight side on the diagram and name this regular polygon.',
+        ['Pentagon', 'Heksagon', 'Oktagon'], ['Pentagon', 'Hexagon', 'Octagon'], true),
+      makePolygonCard('poly_octagon', 8,
+        'Apakah nama poligon sekata yang mempunyai bilangan sisi lurus seperti dalam rajah ini?',
+        'What is the name of the regular polygon with the number of straight sides shown here?',
+        ['Heksagon', 'Heptagon', 'Pentagon'], ['Hexagon', 'Heptagon', 'Pentagon'], true),
+      {
+        id: 'poly_hept_props', cat: 'poly_name', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'poly_trace' },
+        bm: {
+          catName: 'Poligon Sekata',
+          prompt: 'Sebuah heptagon sekata mempunyai berapa sisi lurus dan berapa bucu?',
+          correctMsg: 'Betul! Heptagon (Hepta = 7) mempunyai 7 sisi lurus sama panjang dan 7 bucu.',
+          m1: [
+            'Langkah 1: Dalam poligon sekata, bilangan sisi lurus sentiasa SAMA dengan bilangan bucu.',
+            'Langkah 2: Ingat urutan poligon Tahun 3: Pentagon (5), Heksagon (6), Heptagon (7), Oktagon (8).',
+            'Langkah 3: Bilang sisi lurus pada rajah heptagon di sebelah: 1, 2, 3, 4, 5, 6, 7.',
+            'Langkah 4 (Jawapan Akhir): Heptagon sekata ada 7 sisi lurus, 7 bucu.'
+          ],
+          m2: [
+            'Langkah 1: Rujuk jadual awalan poligon sekata di sebelah kanan.',
+            'Langkah 2: Awalan "Hepta" bermaksud tujuh (7).',
+            'Langkah 3: Kerana ia poligon tertutup, jumlah bucu juga ialah 7.',
+            'Langkah 4 (Jawapan Akhir): 7 sisi lurus, 7 bucu.'
+          ]
+        },
+        en: {
+          catName: 'Regular Polygons',
+          prompt: 'How many straight sides and vertices does a regular heptagon have?',
+          correctMsg: 'Correct! A heptagon (Hepta = 7) has 7 equal straight sides and 7 vertices.',
+          m1: [
+            'Step 1: In any regular polygon, the number of straight sides ALWAYS equals the number of vertices.',
+            'Step 2: Recall the Year 3 polygon sequence: Pentagon (5), Hexagon (6), Heptagon (7), Octagon (8).',
+            'Step 3: Count the straight sides on the heptagon diagram: 1, 2, 3, 4, 5, 6, 7.',
+            'Step 4 (Final Answer): A regular heptagon has 7 straight sides, 7 vertices.'
+          ],
+          m2: [
+            'Step 1: Look at the regular polygon prefix table on the right.',
+            'Step 2: The prefix "Hepta" means seven (7).',
+            'Step 3: Because it is a closed polygon, it also has 7 vertices.',
+            'Step 4 (Final Answer): 7 straight sides, 7 vertices.'
+          ]
+        },
+        ansBM: '7 sisi lurus, 7 bucu', ansEN: '7 straight sides, 7 vertices',
+        distractorsBM: ['6 sisi lurus, 6 bucu', '8 sisi lurus, 8 bucu', '5 sisi lurus, 5 bucu'],
+        distractorsEN: ['6 straight sides, 6 vertices', '8 straight sides, 8 vertices', '5 straight sides, 5 vertices'],
+        renderQ: (lang) => renderPolygonQuestionOrStepSVG(7, lang, 0, 'count'),
+        renderStepM1: (step, lang) => renderPolygonQuestionOrStepSVG(7, lang, step, 'count'),
+        renderStepM2: (step, lang) => renderPolygonQuestionOrStepSVG(7, lang, step, 'prefix_table')
+      },
+      {
+        id: 'poly_vs_non', cat: 'poly_name', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'poly_trace' },
+        bm: {
+          catName: 'Poligon vs Bukan Poligon',
+          prompt: 'Antara bentuk P, Q, R dan S di bawah, yang manakah merupakan sebuah POLIGON SEKATA?',
+          correctMsg: 'Tepat! Bentuk R ialah poligon sekata (oktagon) kerana ia tertutup dan semua sisinya lurus sama panjang.',
+          m1: [
+            'Langkah 1: Syarat poligon ialah bentuk 2D TERTUTUP dengan SEMUA SISI LURUS (tiada lengkung).',
+            'Langkah 2: Bentuk P (separa bulatan) dan Bentuk S (bujur) mempunyai sisi melengkung → bukan poligon.',
+            'Langkah 3: Bentuk Q pula terbuka (garisan tidak bercantum) → bukan poligon.',
+            'Langkah 4 (Jawapan Akhir): Hanya Bentuk R tertutup dengan 8 sisi lurus sama panjang.'
+          ],
+          m2: [
+            'Langkah 1: Buang bentuk yang ada sisi melengkung terlebih dahulu (P dan S).',
+            'Langkah 2: Periksa bentuk berbaki (Q dan R): pastikan tiada ruang terbuka.',
+            'Langkah 3: Q terbuka di bahagian bawah; R tertutup kemas dengan 8 sisi lurus.',
+            'Langkah 4 (Jawapan Akhir): Jawapan tepat ialah Bentuk R.'
+          ]
+        },
+        en: {
+          catName: 'Polygon vs Non-Polygon',
+          prompt: 'Among shapes P, Q, R and S below, which one is a REGULAR POLYGON?',
+          correctMsg: 'Spot on! Shape R is a regular polygon (octagon) because it is closed with all equal straight sides.',
+          m1: [
+            'Step 1: A polygon must be a CLOSED 2D shape with STRAIGHT SIDES ONLY (no curves).',
+            'Step 2: Shape P (semicircle) and Shape S (oval) have curved sides → not polygons.',
+            'Step 3: Shape Q is an open figure (its lines do not close) → not a polygon.',
+            'Step 4 (Final Answer): Only Shape R is closed with 8 equal straight sides.'
+          ],
+          m2: [
+            'Step 1: Eliminate shapes with curved sides first (P and S).',
+            'Step 2: Check the remaining shapes (Q and R) to see if they are completely closed.',
+            'Step 3: Q has an open gap at the bottom; R is completely closed with 8 straight sides.',
+            'Step 4 (Final Answer): The regular polygon is Shape R.'
+          ]
+        },
+        ansBM: 'Bentuk R', ansEN: 'Shape R',
+        distractorsBM: ['Bentuk P', 'Bentuk Q', 'Bentuk S'],
+        distractorsEN: ['Shape P', 'Shape Q', 'Shape S'],
+        _items: [
+          { kind: 'nonpoly', shape: 'semicircle', ok: false, tagBM: 'Melengkung', tagEN: 'Curved' },
+          { kind: 'nonpoly', shape: 'open_shape', ok: false, tagBM: 'Terbuka', tagEN: 'Open' },
+          { kind: 'poly', shape: 8, ok: true, tagBM: 'Poligon', tagEN: 'Polygon' },
+          { kind: 'nonpoly', shape: 'oval', ok: false, tagBM: 'Melengkung', tagEN: 'Curved' }
+        ],
+        renderQ(lang) { return renderFourPanelPQRS_SVG(this._items, lang, 0, 2); },
+        renderStepM1(step, lang) { return renderFourPanelPQRS_SVG(this._items, lang, step, 2, 'R tertutup & semua 8 sisi lurus sama panjang', 'R is closed & all 8 straight sides are equal'); },
+        renderStepM2(step, lang) { return renderPolygonQuestionOrStepSVG(8, lang, step, 'prefix_table'); }
+      },
+
+      // --- Category 5: Penyelesaian Masalah Harian Tahun 3 (5 cards) ---
+      {
+        id: 'prob_road_sign', cat: 'prob', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'poly_trace' },
+        bm: {
+          catName: 'Penyelesaian Masalah',
+          prompt: 'Papan tanda jalan raya di simpang sekolah berbentuk poligon sekata dengan 8 sisi lurus sama panjang. Apakah nama bentuk papan tanda itu?',
+          correctMsg: 'Betul! Papan tanda 8 sisi lurus sama panjang berbentuk Oktagon.',
+          m1: [
+            'Langkah 1: Fahami soalan — papan tanda ialah bentuk 2D tertutup dengan 8 sisi lurus sama panjang.',
+            'Langkah 2: Bilang setiap sisi lurus pada bingkai papan tanda merah: 1 hingga 8.',
+            'Langkah 3: Poligon sekata dengan 8 sisi lurus mempunyai 8 bucu.',
+            'Langkah 4 (Jawapan Akhir): Bentuk 8 sisi lurus ialah Oktagon.'
+          ],
+          m2: [
+            'Langkah 1: Guna jadual awalan poligon sekata Tahun 3.',
+            'Langkah 2: 5 = Pentagon, 6 = Heksagon, 7 = Heptagon, 8 = Oktagon.',
+            'Langkah 3: Papan tanda mempunyai 8 sisi lurus → padankan dengan Okta (8).',
+            'Langkah 4 (Jawapan Akhir): Jawapan tepat ialah Oktagon.'
+          ]
+        },
+        en: {
+          catName: 'Problem Solving',
+          prompt: 'A road sign at the school junction is shaped like a regular polygon with 8 equal straight sides. What is the name of this shape?',
+          correctMsg: 'Right! A road sign with 8 equal straight sides is an Octagon.',
+          m1: [
+            'Step 1: Understand the clue — the sign is a closed 2D shape with 8 equal straight sides.',
+            'Step 2: Count each straight side on the red road sign frame: 1 through 8.',
+            'Step 3: An 8-sided regular polygon also has 8 vertices.',
+            'Step 4 (Final Answer): The 8-sided shape is an Octagon.'
+          ],
+          m2: [
+            'Step 1: Use the Year 3 regular polygon prefix table.',
+            'Step 2: 5 = Pentagon, 6 = Hexagon, 7 = Heptagon, 8 = Octagon.',
+            'Step 3: 8 straight sides matches "Octa" (8).',
+            'Step 4 (Final Answer): The shape is an Octagon.'
+          ]
+        },
+        ansBM: 'Oktagon', ansEN: 'Octagon',
+        distractorsBM: ['Heptagon', 'Heksagon', 'Pentagon'],
+        distractorsEN: ['Heptagon', 'Hexagon', 'Pentagon'],
+        renderQ: (lang) => renderScenarioGeometrySVG('road_sign', lang, 0),
+        renderStepM1: (step, lang) => renderScenarioGeometrySVG('road_sign', lang, step),
+        renderStepM2: (step, lang) => renderPolygonQuestionOrStepSVG(8, lang, step, 'prefix_table')
+      },
+      {
+        id: 'prob_honeycomb', cat: 'prob', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'poly_trace' },
+        bm: {
+          catName: 'Penyelesaian Masalah',
+          prompt: 'Setiap sel pada sarang lebah mempunyai 6 sisi lurus sama panjang dan 6 bucu. Apakah nama poligon sekata bagi satu sel sarang lebah?',
+          correctMsg: 'Syabas! Setiap sel sarang lebah dengan 6 sisi lurus ialah Heksagon.',
+          m1: [
+            'Langkah 1: Fokus pada satu sel sarang lebah berwarna kuning terang.',
+            'Langkah 2: Tandakan dan bilang sisi lurusnya: 1, 2, 3, 4, 5, 6.',
+            'Langkah 3: Bilangan bucunya juga 6.',
+            'Langkah 4 (Jawapan Akhir): Poligon sekata dengan 6 sisi lurus ialah Heksagon.'
+          ],
+          m2: [
+            'Langkah 1: Rujuk jadual awalan poligon sekata.',
+            'Langkah 2: Awalan "Heksa" bermaksud enam (6).',
+            'Langkah 3: Pastikan semua 6 sisi adalah lurus dan tertutup.',
+            'Langkah 4 (Jawapan Akhir): Nama sel sarang lebah itu ialah Heksagon.'
+          ]
+        },
+        en: {
+          catName: 'Problem Solving',
+          prompt: 'Each cell of a honeycomb has 6 equal straight sides and 6 vertices. What is the regular polygon name of one cell?',
+          correctMsg: 'Great job! Each 6-sided honeycomb cell is a Hexagon.',
+          m1: [
+            'Step 1: Focus on one bright yellow honeycomb cell.',
+            'Step 2: Mark and count its straight sides: 1, 2, 3, 4, 5, 6.',
+            'Step 3: Its vertex count is also 6.',
+            'Step 4 (Final Answer): A 6-sided regular polygon is a Hexagon.'
+          ],
+          m2: [
+            'Step 1: Check the regular polygon prefix table.',
+            'Step 2: The prefix "Hexa" means six (6).',
+            'Step 3: All 6 sides are straight and form a closed shape.',
+            'Step 4 (Final Answer): One honeycomb cell is a Hexagon.'
+          ]
+        },
+        ansBM: 'Heksagon', ansEN: 'Hexagon',
+        distractorsBM: ['Pentagon', 'Heptagon', 'Oktagon'],
+        distractorsEN: ['Pentagon', 'Heptagon', 'Octagon'],
+        renderQ: (lang) => renderScenarioGeometrySVG('honeycomb', lang, 0),
+        renderStepM1: (step, lang) => renderScenarioGeometrySVG('honeycomb', lang, step),
+        renderStepM2: (step, lang) => renderPolygonQuestionOrStepSVG(6, lang, step, 'prefix_table')
+      },
+      {
+        id: 'prob_tent_prism', cat: 'prob', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Penyelesaian Masalah',
+          prompt: 'Khemah perkhemahan Ali berbentuk seperti rajah di bawah. Apakah nama prisma itu dan berapakah bilangan bucunya?',
+          correctMsg: 'Tepat! Khemah itu berbentuk Prisma segi tiga dan mempunyai 6 bucu.',
+          m1: [
+            'Langkah 1: Perhatikan dua hujung bertentangan khemah — kedua-duanya berbentuk segi tiga yang sama saiz.',
+            'Langkah 2: Muka sisi khemah berbentuk segi empat tepat, maka ia ialah Prisma segi tiga.',
+            'Langkah 3: Bilang bucu pada segi tiga depan (3) dan segi tiga belakang (3).',
+            'Langkah 4 (Jawapan Akhir): 3 + 3 = 6 bucu → Prisma segi tiga, 6 bucu.'
+          ],
+          m2: [
+            'Langkah 1: Tapak khemah ialah segi tiga (n = 3 sisi).',
+            'Langkah 2: Namakan prisma ikut tapak: Prisma segi tiga.',
+            'Langkah 3: Guna formula bucu prisma = 2 × n = 2 × 3 = 6.',
+            'Langkah 4 (Jawapan Akhir): Jawapan tepat ialah Prisma segi tiga, 6 bucu.'
+          ]
+        },
+        en: {
+          catName: 'Problem Solving',
+          prompt: "Ali's camping tent is shaped like the diagram below. What prism is it, and how many vertices does it have?",
+          correctMsg: 'Spot on! The tent is a Triangular prism and has 6 vertices.',
+          m1: [
+            'Step 1: Look at the two opposite ends of the tent — both are identical triangles.',
+            'Step 2: Its side walls are rectangles, so it is a Triangular prism.',
+            'Step 3: Count the vertices on the front triangle (3) and back triangle (3).',
+            'Step 4 (Final Answer): 3 + 3 = 6 vertices → Triangular prism, 6 vertices.'
+          ],
+          m2: [
+            'Step 1: The tent base is a triangle (n = 3 sides).',
+            'Step 2: Name the prism by its base: Triangular prism.',
+            'Step 3: Use the prism vertex formula = 2 × n = 2 × 3 = 6.',
+            'Step 4 (Final Answer): Triangular prism, 6 vertices.'
+          ]
+        },
+        ansBM: 'Prisma segi tiga, 6 bucu', ansEN: 'Triangular prism, 6 vertices',
+        distractorsBM: ['Prisma segi tiga, 5 bucu', 'Piramid segi tiga, 4 bucu', 'Prisma segi empat sama, 8 bucu'],
+        distractorsEN: ['Triangular prism, 5 vertices', 'Triangular pyramid, 4 vertices', 'Square prism, 8 vertices'],
+        renderQ: (lang) => renderScenarioGeometrySVG('tent', lang, 0),
+        renderStepM1: (step, lang) => renderScenarioGeometrySVG('tent', lang, step),
+        renderStepM2: (step, lang) => renderPrismFormulaM2SVG('tri_prism', lang, step, 'vertices')
+      },
+      {
+        id: 'prob_straw_edges', cat: 'prob', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'prism_table' },
+        bm: {
+          catName: 'Penyelesaian Masalah',
+          prompt: 'Aina membina rangka sebuah prisma segi empat tepat menggunakan penyedut minuman sebagai sisi lurus dan bebola plastisin sebagai bucu. Berapakah bahan yang diperlukannya?',
+          correctMsg: 'Cemerlang! Prisma segi empat tepat ada 12 sisi lurus (penyedut) dan 8 bucu (bebola plastisin).',
+          m1: [
+            'Langkah 1: Kenal pasti maksud bahan: penyedut minuman = sisi lurus, bebola plastisin = bucu.',
+            'Langkah 2: Bilang sisi lurus pada tapak atas (4), tapak bawah (4) dan sisi tegak (4) = 12 sisi lurus.',
+            'Langkah 3: Bilang bucu (sudut penyambung) di atas (4) dan di bawah (4) = 8 bucu.',
+            'Langkah 4 (Jawapan Akhir): Aina perlukan 12 penyedut minuman, 8 bebola plastisin.'
+          ],
+          m2: [
+            'Langkah 1: Tapak prisma segi empat tepat mempunyai n = 4 sisi.',
+            'Langkah 2: Sisi lurus (penyedut minuman) = 3 × n = 3 × 4 = 12.',
+            'Langkah 3: Bucu (bebola plastisin) = 2 × n = 2 × 4 = 8.',
+            'Langkah 4 (Jawapan Akhir): 12 penyedut minuman, 8 bebola plastisin.'
+          ]
+        },
+        en: {
+          catName: 'Problem Solving',
+          prompt: 'Aina builds a rectangular prism frame using straws as straight edges and clay balls as vertices. How many of each does she need?',
+          correctMsg: 'Awesome! A rectangular prism has 12 straight edges (straws) and 8 vertices (clay balls).',
+          m1: [
+            'Step 1: Match each material: straws = straight edges, clay balls = vertices.',
+            'Step 2: Count straight edges on top (4), bottom (4), and vertical pillars (4) = 12 edges.',
+            'Step 3: Count vertices (corner joints) on top (4) and bottom (4) = 8 vertices.',
+            'Step 4 (Final Answer): She needs 12 straws, 8 clay balls.'
+          ],
+          m2: [
+            'Step 1: A rectangular prism base has n = 4 sides.',
+            'Step 2: Straight edges (straws) = 3 × n = 3 × 4 = 12.',
+            'Step 3: Vertices (clay balls) = 2 × n = 2 × 4 = 8.',
+            'Step 4 (Final Answer): 12 straws, 8 clay balls.'
+          ]
+        },
+        ansBM: '12 penyedut minuman, 8 bebola plastisin', ansEN: '12 straws, 8 clay balls',
+        distractorsBM: ['8 penyedut minuman, 12 bebola plastisin', '9 penyedut minuman, 6 bebola plastisin', '6 penyedut minuman, 8 bebola plastisin'],
+        distractorsEN: ['8 straws, 12 clay balls', '9 straws, 6 clay balls', '6 straws, 8 clay balls'],
+        renderQ: (lang) => renderScenarioGeometrySVG('straw', lang, 0),
+        renderStepM1: (step, lang) => renderScenarioGeometrySVG('straw', lang, step),
+        renderStepM2: (step, lang) => renderPrismFormulaM2SVG('rect_prism', lang, step, 'all')
+      },
+      {
+        id: 'prob_compare_diff', cat: 'prob', requiresDiagram: true, challengePriority: true,
+        scratchTemplate: { type: 'compare_shapes' },
+        bm: {
+          catName: 'Penyelesaian Masalah',
+          prompt: 'Hitung beza bilangan sisi lurus antara sebuah oktagon sekata dengan sebuah pentagon sekata.',
+          correctMsg: 'Tepat! Oktagon ada 8 sisi lurus dan pentagon ada 5 sisi lurus, jadi 8 − 5 = 3.',
+          m1: [
+            'Langkah 1: Kenal pasti bilangan sisi lurus bagi setiap poligon sekata dahulu.',
+            'Langkah 2: Bilang sisi lurus pada rajah oktagon di kiri: 8 sisi lurus.',
+            'Langkah 3: Bilang sisi lurus pada rajah pentagon di kanan: 5 sisi lurus.',
+            'Langkah 4 (Jawapan Akhir): Cari beza dengan operasi tolak: 8 − 5 = 3.'
+          ],
+          m2: [
+            'Langkah 1: Guna jadual nama poligon: Okta = 8 sisi, Penta = 5 sisi.',
+            'Langkah 2: "Beza" bermaksud tolak nilai kecil daripada nilai besar.',
+            'Langkah 3: Kiraan pantas: 8 − 5 = 3.',
+            'Langkah 4 (Jawapan Akhir): Bezanya ialah 3.'
+          ]
+        },
+        en: {
+          catName: 'Problem Solving',
+          prompt: 'Find the difference in the number of straight sides between a regular octagon and a regular pentagon.',
+          correctMsg: 'Correct! An octagon has 8 straight sides and a pentagon has 5, so 8 − 5 = 3.',
+          m1: [
+            'Step 1: Find the number of straight sides for each regular polygon first.',
+            'Step 2: Count the straight sides on the octagon (left): 8 straight sides.',
+            'Step 3: Count the straight sides on the pentagon (right): 5 straight sides.',
+            'Step 4 (Final Answer): Subtract to find the difference: 8 − 5 = 3.'
+          ],
+          m2: [
+            'Step 1: Use polygon prefixes: Octa = 8 sides, Penta = 5 sides.',
+            'Step 2: "Difference" means subtract the smaller number from the larger one.',
+            'Step 3: Quick calculation: 8 − 5 = 3.',
+            'Step 4 (Final Answer): The difference is 3.'
+          ]
+        },
+        ansBM: '3', ansEN: '3',
+        distractorsBM: ['2', '4', '13'],
+        distractorsEN: ['2', '4', '13'],
+        renderQ: (lang) => renderScenarioGeometrySVG('compare', lang, 0),
+        renderStepM1: (step, lang) => renderScenarioGeometrySVG('compare', lang, step),
+        renderStepM2: (step, lang) => renderPolygonQuestionOrStepSVG(8, lang, step, 'prefix_table')
+      }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES, SET() & A/B/C/D POSITION BALANCER
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildUniqueOptions(card) {
+      const correctBM = card.ansBM;
+      const correctEN = card.ansEN;
+      const distBM = card.distractorsBM || [];
+      const distEN = card.distractorsEN || [];
+      const seenBM = new Set([correctBM]);
+      const seenEN = new Set([correctEN]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+
+      for (let i = 0; i < distBM.length; i++) {
+        const bmVal = distBM[i], enVal = distEN[i] || bmVal;
+        if (!seenBM.has(bmVal) && !seenEN.has(enVal) && pool.length < 4) {
+          seenBM.add(bmVal); seenEN.add(enVal);
+          pool.push({ bm: bmVal, en: enVal, isCorrect: false });
+        }
+      }
+
+      const shuffled = fisherYatesShuffle(pool);
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currIdx = shuffled.findIndex(o => o.isCorrect);
+        if (currIdx === forbiddenIdx && shuffled.length > 1) {
+          const swapIdx = safeIndex(currIdx + 1, shuffled.length);
+          [shuffled[currIdx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currIdx]];
+        }
+      }
+      prevCorrectPositions.push(shuffled.findIndex(o => o.isCorrect));
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ ENGINE
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers(); closeCorrectionModal(); closeNotesModal();
+      score = 0; currentIdx = 0; answersHistory = []; prevCorrectPositions = [];
+      sessionStartTime = Date.now(); lastDurationSeconds = 5;
+      lastScratchQuestionKey = '';
+      clearScratchpad();
+
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority));
+        orderedPool = fisherYatesShuffle([...hardCards, ...normCards].slice(0, 20));
+      } else {
+        orderedPool = fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      }
+
+      sessionDeck = orderedPool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.remove('hidden');
+      if (resSec) resSec.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+
+    function switchMode(mode) {
+      if (currentMode === mode) return;
+      clearChallengeTimer(); clearAllModalTimers();
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm';
+      localStorage.setItem('ds_lang', currentLang);
+      updateStaticUIText();
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec && !quizSec.classList.contains('hidden')) renderQuestion(true);
+      else renderResultScreen(lastDurationSeconds);
+      const notesModal = document.getElementById('notesModal');
+      if (notesModal && !notesModal.classList.contains('hidden')) renderNotesContent();
+      const corrModal = document.getElementById('correctionModal');
+      if (corrModal && !corrModal.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      document.title = isBM
+        ? 'DigiSchool.my — Matematik Tahun 3: Ruang (Prisma & Poligon)'
+        : 'DigiSchool.my — Year 3 Maths: Space (Prisms & Polygons)';
+      const backLink = document.getElementById('backLink');
+      if (backLink) backLink.title = isBM ? 'Kembali ke Lobi Sekolah' : 'Back to School Lobby';
+      const pP = document.getElementById('btnPenPurple'), pR = document.getElementById('btnPenRed'), pK = document.getElementById('btnPenBlack');
+      if (pP) pP.title = isBM ? 'Ungu' : 'Purple';
+      if (pR) pR.title = isBM ? 'Merah' : 'Red';
+      if (pK) pK.title = isBM ? 'Hitam' : 'Black';
+
+      const btnBM = document.getElementById('btnLangBM'), btnEN = document.getElementById('btnLangEN');
+      if (btnBM) btnBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+      if (btnEN) btnEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 3: Ruang (Prisma & Poligon)' : 'Year 3 Maths Quiz: Space (Prisms & Polygons)');
+      setHtmlFormatted('hdrSub', isBM
+        ? 'KSSR Semakan Tahun 3 • Bab 7: Mengenal Prisma, Ciri Prisma & Poligon Sekata'
+        : 'KSSR Revised Year 3 • Ch. 7: Prisms, Prism Properties & Regular Polygons');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 3 • BAB 7' : 'YEAR 3 MATHEMATICS • CHAPTER 7');
+      setHtmlFormatted('heroHeading', isBM
+        ? 'Jom Kuasai Ruang: Prisma & Poligon Tahun 3!'
+        : "Let's Master Space: Year 3 Prisms & Polygons!");
+      setHtmlFormatted('heroDesc', isBM
+        ? 'Kenali prisma dan bukan prisma, bilang permukaan rata, bucu & sisi lurus, serta kuasai poligon sekata (pentagon, heksagon, heptagon, oktagon)!'
+        : 'Identify prisms vs non-prisms, count flat surfaces, vertices & straight edges, and master regular polygons (pentagon, hexagon, heptagon, octagon)!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const btnNotes = document.getElementById('btnNotes'), timerBadge = document.getElementById('challengeTimerBadge'), btnP = document.getElementById('btnModePractice'), btnC = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (btnNotes) { btnNotes.disabled = false; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (timerBadge) timerBadge.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (btnNotes) { btnNotes.disabled = true; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (timerBadge) timerBadge.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Jadual Ciri & Lakaran Bentuk)' : '✏️ Scratchpad (Properties Table & Shape Sketch)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+      setText('scratchScrollNote', isBM ? '↕ Skrol di jalur tepi kanan untuk ruang bawah' : '↕ Scroll via right rail for downward space');
+      setText('btnScratchTop', isBM ? '↑ Atas' : '↑ Top');
+      setText('btnScratchBottom', isBM ? '↓ Bawah' : '↓ Bottom');
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        dot.className = 'h-2.5 rounded-full transition-all ' + (ansObj ? (ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-violet-100'));
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText(); renderProgressStrip();
+      setHtmlFormatted('qCategoryBadge', content.catName);
+      setHtmlFormatted('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const clueBox = document.getElementById('practiceClueBox');
+      if (clueBox) {
+        if (currentMode === 'practice') {
+          const clueMapBM = {
+            prism_name: '💡 Petunjuk: Cari dua permukaan bertentangan yang sama bentuk & saiz (tapak), kemudian namakan prisma mengikut bentuk tapak itu.',
+            prism_vs_non: '💡 Petunjuk: Prisma mesti ada semua permukaan rata (tiada lengkung), 2 tapak yang sama, dan muka sisi segi empat.',
+            prism_props: '💡 Petunjuk: Bilang sisi lurus pada tapak (n). Permukaan rata = 2 + n, Bucu = 2 × n, dan Sisi lurus = 3 × n.',
+            poly_name: '💡 Petunjuk: Poligon sekata mesti tertutup dan semua sisinya lurus sama panjang (5=Pentagon, 6=Heksagon, 7=Heptagon, 8=Oktagon).',
+            prob: '💡 Petunjuk: Tukarkan objek atau situasi harian kepada bentuk prisma atau poligon, lalu bilang atau bandingkan cirinya.'
+          };
+          const clueMapEN = {
+            prism_name: '💡 Hint: Look for two opposite faces with the same shape & size (bases), then name the prism after that base shape.',
+            prism_vs_non: '💡 Hint: A prism must have all flat surfaces (no curves), 2 matching opposite bases, and rectangular side faces.',
+            prism_props: '💡 Hint: Count the sides of one base (n). Flat surfaces = 2 + n, Vertices = 2 × n, and Straight edges = 3 × n.',
+            poly_name: '💡 Hint: Regular polygons are closed 2D shapes with equal straight sides (5=Pentagon, 6=Hexagon, 7=Heptagon, 8=Octagon).',
+            prob: '💡 Hint: Match the daily object or situation to its prism or polygon shape, then count or compare its properties.'
+          };
+          clueBox.innerHTML = formatLitreHTML((isBM ? clueMapBM[card.cat] : clueMapEN[card.cat]) || '');
+          clueBox.classList.remove('hidden');
+        } else {
+          clueBox.classList.add('hidden');
+        }
+      }
+
+      const visBox = document.getElementById('visualContainer');
+      if (visBox) {
+        if (currentMode === 'practice' || card.requiresDiagram) {
+          visBox.innerHTML = card.renderQ(currentLang);
+        } else {
+          visBox.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tahap Ujian' : 'Challenge Mode: Exam Level'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong untuk lakaran atau kiraan kamu.' : 'Use the blank grid scratchpad for your sketching or working.'}</p></div>`;
+        }
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-violet-100 text-violet-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${formatLitreHTML(isBM ? opt.bm : opt.en)}</span>`;
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!existingAns) {
+          fb.classList.add('hidden');
+          questionStartTime = Date.now();
+          if (currentMode === 'challenge') startChallengeTimer();
+        } else if (preserveAnsweredState) {
+          showFeedbackBanner(existingAns.isCorrect);
+        }
+      }
+      if (!preserveAnsweredState) {
+        const vp = document.getElementById('scratchViewport');
+        if (vp) vp.scrollTop = 0;
+        clearScratchpad();
+        lastScratchQuestionKey = `${sessionStartTime}_${currentIdx}`;
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge'), txt = document.getElementById('timerText');
+      if (badge) badge.classList.remove('timer-danger');
+      if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && badge) badge.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      clearChallengeTimer();
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timedOut: selectedIdx === -1, timeTaken });
+      document.querySelectorAll('#optionsGrid .option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (currentMode === 'practice' && !isCorrect) openCorrectionModal(currentIdx);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner'), fbText = document.getElementById('feedbackText'), btnSteps = document.getElementById('btnOpenSteps'), btnNext = document.getElementById('btnNextQ');
+      if (!fb || !fbText || !btnSteps || !btnNext) return;
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbText.innerHTML = formatLitreHTML(`✅ ${content.correctMsg}`);
+        btnSteps.classList.add('hidden');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? card.ansBM : card.ansEN;
+        fbText.innerHTML = formatLitreHTML(isBM ? `❌ Jawapan tepat ialah ${ansStr}.` : `❌ The correct answer is ${ansStr}.`);
+        if (currentMode === 'practice') {
+          btnSteps.classList.remove('hidden');
+          btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution';
+        } else {
+          btnSteps.classList.add('hidden');
+        }
+      }
+      btnNext.textContent = currentIdx >= 19 ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆') : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() {
+      clearChallengeTimer(); clearAllModalTimers();
+      if (currentIdx < 19) { currentIdx++; renderQuestion(); }
+      else finishSession();
+    }
+
+    // =========================================================================
+    // 6. RESULT SCREEN & LOCALSTORAGE (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      lastDurationSeconds = totalSeconds;
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: 'prisma-poligon-t3',
+          grade_level: 'Tahun 3',
+          mode: currentMode,
+          score,
+          total: 20,
+          duration_seconds: totalSeconds,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) { console.warn('Could not save ds_attempts:', e); }
+
+      const quizSec = document.getElementById('quizSection'), resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.add('hidden');
+      if (resSec) resSec.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(forcedSeconds) {
+      const isBM = currentLang === 'bm';
+      const totalSeconds = forcedSeconds || lastDurationSeconds || Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      const avgSec = totalSeconds / 20;
+      const isHigh = score >= 16;
+      const hasSpeedBonus = currentMode === 'challenge' && isHigh && avgSec < 15;
+
+      const trophyBox = document.getElementById('trophyContainer');
+      if (trophyBox) { trophyBox.classList.remove('spring-pop'); void trophyBox.offsetWidth; trophyBox.classList.add('spring-pop'); }
+      setText('trophyEmoji', currentMode === 'challenge' ? (isHigh ? '🏆' : '🎖️') : (isHigh ? '🌟' : '👏'));
+
+      const speedBadge = document.getElementById('speedBadge');
+      if (speedBadge) {
+        if (hasSpeedBonus) { speedBadge.classList.remove('hidden'); speedBadge.textContent = isBM ? '⚡ Lencana Bonus Laju (< 15s / soalan)' : '⚡ Speed Bonus Badge (< 15s / question)'; }
+        else speedBadge.classList.add('hidden');
+      }
+
+      setText('resTitle', isBM ? (isHigh ? 'Cemerlang! Pakar Prisma & Poligon Tahun 3!' : 'Tahniah! Sesi Latihan Selesai!') : (isHigh ? 'Excellent! Year 3 Prisms & Polygons Master!' : 'Well Done! Session Complete!'));
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM ? `Kamu menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.` : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+
+      setText('lblResScore', isBM ? 'Skor Akhir' : 'Final Score');
+      setText('lblResTime', isBM ? 'Masa Diambil' : 'Time Taken');
+      setText('lblResBonus', isBM ? 'Status Lencana' : 'Badge Status');
+      setText('resScoreVal', `${score} / 20`);
+      setText('resTimeVal', `${totalSeconds}s`);
+      setText('resBonusVal', hasSpeedBonus ? (isBM ? '⚡ Bonus Pantas!' : '⚡ Speed Bonus!') : (isHigh ? (isBM ? '🏅 Bintang Emas' : '🏅 Gold Star') : (isBM ? '🌱 Pelajar Gigih' : '🌱 Steady Learner')));
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect);
+      const revBox = document.getElementById('reviewMistakesBox'), revList = document.getElementById('reviewMistakesList');
+      if (revBox && revList) {
+        if (mistakes.length > 0) {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)` : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`);
+          revList.innerHTML = '';
+          mistakes.forEach(m => {
+            const c = sessionDeck[m.qIndex]; if (!c) return;
+            const txt = isBM ? c.bm.prompt : c.en.prompt;
+            const ans = isBM ? c.ansBM : c.ansEN;
+            const userAns = m.selectedIdx >= 0 ? (isBM ? c.options[m.selectedIdx].bm : c.options[m.selectedIdx].en) : (isBM ? 'Masa Tamat' : 'Time Out');
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            itemBtn.innerHTML = `<div class="space-y-0.5"><p class="font-extrabold text-slate-800">${m.qIndex + 1}. ${formatLitreHTML(txt)}</p><p class="text-xs font-semibold text-rose-700">${isBM ? 'Jawapan kamu' : 'Your answer'}: ${formatLitreHTML(userAns)} • <span class="text-emerald-700 font-extrabold">${isBM ? 'Tepat' : 'Correct'}: ${formatLitreHTML(ans)}</span></p></div><span class="px-2.5 py-1 rounded-lg bg-violet-100 text-violet-900 text-xs font-extrabold shrink-0">💡 ${isBM ? '2 Kaedah →' : '2 Methods →'}</span>`;
+            itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+            revList.appendChild(itemBtn);
+          });
+        } else {
+          revBox.classList.add('hidden');
+        }
+      }
+
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share on WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnSwitchOtherMode', currentMode === 'practice' ? (isBM ? '🔥 Cuba Mod Cabaran' : '🔥 Try Challenge Mode') : (isBM ? '🌱 Cuba Mod Latihan' : '🌱 Try Practice Mode'));
+      setText('btnBackDashEnd', isBM ? '🏠 Lobi Sekolah' : '🏠 School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const modeName = currentMode === 'challenge' ? (isBM ? 'Mod Cabaran' : 'Challenge Mode') : (isBM ? 'Mod Latihan' : 'Practice Mode');
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 3 — Ruang: Prisma & Poligon [${modeName}] di DigiSchool.my dengan skor ${score}/20 (${lastDurationSeconds}s)!`
+        : `Mom/Dad, I just completed Year 3 Maths Quiz — Space: Prisms & Polygons [${modeName}] on DigiSchool.my with a score of ${score}/20 (${lastDurationSeconds}s)!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. 2-METHOD CORRECTION MODAL ENGINE (STOPS ON LAST STEP, NO AUTO-ADVANCE)
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalQuestionIdx = safeIndex(qIdx, sessionDeck.length);
+      modalCardObj = sessionDeck[modalQuestionIdx];
+      if (!modalCardObj) return;
+      modalMethod = 1; modalStepIdx = 0; isTypewriterPaused = false;
+      const m = document.getElementById('correctionModal');
+      if (m) m.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const m = document.getElementById('correctionModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function selectModalMethod(m) {
+      clearAllModalTimers();
+      modalMethod = m === 2 ? 2 : 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayAllSteps() {
+      clearAllModalTimers();
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayCurrentStep() {
+      clearAllModalTimers();
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      if (isTypewriterPaused) {
+        clearAllModalTimers();
+      } else {
+        if (currentTypedCharIdx < currentFullStepText.length) startTypewriterInterval();
+        else scheduleAutoNextStep();
+      }
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      currentTypedCharIdx = currentFullStepText.length;
+      const out = document.getElementById('modalTypewriterText');
+      if (out) out.innerHTML = formatLitreHTML(currentFullStepText);
+      if (!isTypewriterPaused) scheduleAutoNextStep();
+    }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (!stepsArr || stepsArr.length === 0) return;
+      modalStepIdx = Math.max(0, Math.min(modalStepIdx, stepsArr.length - 1));
+
+      setText('modalErrBadge', isBM ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah' : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Tutup' : 'Got It, Close');
+
+      const ctxBox = document.getElementById('modalQuestionContext');
+      if (ctxBox) {
+        const content = isBM ? modalCardObj.bm : modalCardObj.en;
+        const ansEntry = answersHistory.find(a => a.qIndex === modalQuestionIdx);
+        let userAnsHtml = '';
+        if (ansEntry) {
+          const pickedTxt = ansEntry.selectedIdx >= 0 && modalCardObj.options[ansEntry.selectedIdx]
+            ? (isBM ? modalCardObj.options[ansEntry.selectedIdx].bm : modalCardObj.options[ansEntry.selectedIdx].en)
+            : (isBM ? 'Masa Tamat' : 'Time Out');
+          userAnsHtml = `<p class="text-[11px] font-bold text-rose-700">${isBM ? 'Jawapan dipilih' : 'Selected answer'}: <span class="underline">${formatLitreHTML(pickedTxt)}</span></p>`;
+        }
+        ctxBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-extrabold text-violet-900">${isBM ? `Soalan Asal #${modalQuestionIdx + 1}` : `Original Question #${modalQuestionIdx + 1}`} • ${formatLitreHTML(content.catName)}</span>
+            ${userAnsHtml}
+          </div>
+          <p class="font-bold text-slate-800 leading-snug">${formatLitreHTML(content.prompt)}</p>
+        `;
+      }
+
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        const cat = modalCardObj.cat;
+        if (cat === 'prism_name') {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Kenal Pasti Tapak Prisma' : '🎨 Method 1: Identify Prism Bases');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Bilang Sisi Tapak (n)' : '⚡ Method 2: Count Base Sides (n)');
+        } else if (cat === 'prism_vs_non') {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Ujian 3 Syarat Prisma' : '🎨 Method 1: 3-Rule Prism Check');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Banding Visual Bentuk' : '⚡ Method 2: Visual Shape Comparison');
+        } else if (cat === 'prism_props') {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Bilang Pada Rajah 3D' : '🎨 Method 1: Count on 3D Diagram');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Formula Tapak (n)' : '⚡ Method 2: Base Formula (n)');
+        } else if (cat === 'poly_name') {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Tandakan & Bilang Sisi' : '🎨 Method 1: Mark & Count Sides');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Jadual Awalan Poligon' : '⚡ Method 2: Polygon Prefix Table');
+        } else {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Model Visual Situasi' : '🎨 Method 1: Visual Situation Model');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Formula & Jadual Ciri' : '⚡ Method 2: Formula & Table Check');
+        }
+        t1.className = modalMethod === 1 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition';
+        t2.className = modalMethod === 2 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition';
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${idx === modalStepIdx ? 'active' : 'bg-violet-50 text-violet-900 border-violet-200 hover:bg-violet-100'}`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.onclick = () => { clearAllModalTimers(); modalStepIdx = idx; isTypewriterPaused = false; renderModalStep(false); };
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stage = document.getElementById('modalSvgStage');
+      if (stage) {
+        stage.innerHTML = modalMethod === 1
+          ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang)
+          : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      }
+
+      setText('activeStepTitle', isBM ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}` : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+      currentFullStepText = stepsArr[modalStepIdx] || '';
+      const out = document.getElementById('modalTypewriterText');
+      if (!out) return;
+      if (instantText) {
+        currentTypedCharIdx = currentFullStepText.length;
+        out.innerHTML = formatLitreHTML(currentFullStepText);
+        return;
+      }
+      currentTypedCharIdx = 0;
+      out.innerHTML = `<span class="cursor-blink"></span>`;
+      if (!isTypewriterPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        const out = document.getElementById('modalTypewriterText');
+        if (!out) return;
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          out.innerHTML = `${formatLitreHTML(currentFullStepText.slice(0, currentTypedCharIdx))}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.innerHTML = formatLitreHTML(currentFullStepText);
+          scheduleAutoNextStep();
+        }
+      }, 22);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (!modalCardObj || isTypewriterPaused) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (stepsArr && modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2300);
+      }
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER SCROLLABLE SCRATCHPAD ENGINE (CHILD-FRIENDLY GUIDANCE)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const d = document.getElementById('scratchpadDrawer');
+      if (!d) return;
+      if (scratchOpen) {
+        d.classList.remove('hidden');
+        const curKey = `${sessionStartTime}_${currentIdx}`;
+        const isNewQ = lastScratchQuestionKey !== curKey;
+        lastScratchQuestionKey = curKey;
+        requestAnimationFrame(() => setupTwoLayerScratchpad(isNewQ));
+      } else {
+        d.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+
+    function scrollScratchpadTo(pos) {
+      const vp = document.getElementById('scratchViewport');
+      if (!vp) return;
+      vp.scrollTo({ top: pos === 'bottom' ? vp.scrollHeight : 0, behavior: 'smooth' });
+    }
+
+    function setPenColor(color, eraser = false) {
+      penColor = color; isEraser = eraser;
+      const p = document.getElementById('btnPenPurple'), r = document.getElementById('btnPenRed'), k = document.getElementById('btnPenBlack'), er = document.getElementById('btnEraser');
+      [p, r, k].forEach(el => { if (el) el.classList.remove('ring-2', 'ring-offset-1', 'ring-violet-600', 'ring-rose-600', 'ring-slate-900', 'scale-110'); });
+      if (er) er.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      if (eraser && er) er.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      else if (color === '#7c3aed' && p) p.classList.add('ring-2', 'ring-offset-1', 'ring-violet-600', 'scale-110');
+      else if (color === '#e11d48' && r) r.classList.add('ring-2', 'ring-offset-1', 'ring-rose-600', 'scale-110');
+      else if (k) k.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+    }
+
+    function clearScratchpad() {
+      const d = document.getElementById('drawCanvas');
+      if (!d) return;
+      const c = d.getContext('2d');
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, d.width, d.height);
+      c.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const vp = document.getElementById('scratchViewport'), stage = document.getElementById('scratchStage'), tplCanvas = document.getElementById('templateCanvas'), drawCanvas = document.getElementById('drawCanvas'), drawer = document.getElementById('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+      const stageHeight = 640;
+      stage.style.height = `${stageHeight}px`;
+      const rail = document.getElementById('scratchScrollRail');
+      if (rail) rail.style.height = `${stageHeight}px`;
+      const cssW = Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      let savedCssW = cssW;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        const prevDpr = parseFloat(drawCanvas.dataset.dpr || String(dpr)) || dpr;
+        savedCssW = drawCanvas.width / prevDpr;
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr; tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr; drawCanvas.height = cssH * dpr;
+      drawCanvas.dataset.dpr = String(dpr);
+      const tCtx = tplCanvas.getContext('2d'); tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dCtx = drawCanvas.getContext('2d'); dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (savedInk) dCtx.drawImage(savedInk, 0, 0, savedCssW, cssH);
+      if (clearUserInk && vp) vp.scrollTop = 0;
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const { fill = '#ffffff', stroke = '#64748b', lineWidth = 1.8, dashed = false, text = '', textColor = '#0f172a', font = '800 13px "Quicksand", sans-serif' } = options;
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 8); else ctx.rect(x, y, w, h);
+      ctx.fill(); ctx.stroke();
+      if (text !== '') {
+        ctx.setLineDash([]);
+        ctx.fillStyle = textColor; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(text), x + w / 2, y + h / 2 + 1, Math.max(18, w - 10));
+      }
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas'), stage = document.getElementById('scratchStage');
+      if (!tplCanvas || !stage) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '640', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke(); }
+      for (let y = 24; y < cssH; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke(); }
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      const isBM = currentLang === 'bm';
+      const hintEl = document.getElementById('scratchHint');
+
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate || card.scratchTemplate.type === 'blank') {
+        if (hintEl) hintEl.textContent = currentMode === 'challenge'
+          ? (isBM ? 'Mod Cabaran: Petak grid kosong sahaja — lakar bentuk atau catat kiraan kamu sendiri.' : 'Challenge Mode: Blank grid paper only — sketch shapes or write your own working.')
+          : (isBM ? 'Kertas Conteng Bebas: Lakar bentuk 3D atau tulis pemerhatian kamu di bawah.' : 'Free Grid Scratchpad: Sketch 3D shapes or jot down your observations below.');
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+      if (tpl.type === 'prism_table') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Templat Jadual Ciri Prisma: Lakar bentuk tapak di petak atas, kemudian tulis bilangan permukaan rata, bucu dan sisi lurus.'
+          : 'Prism Properties Template: Sketch the base shape at the top, then record the flat surfaces, vertices and straight edges.';
+        const boxW = Math.min(280, cssW - 44);
+        const x0 = (cssW - boxW) / 2;
+        drawBoxCell(ctx, x0, 22, boxW, 28, { fill: '#ede9fe', stroke: '#7c3aed', text: isBM ? 'Lakar Bentuk Tapak Prisma' : 'Sketch Prism Base Shape', textColor: '#4c1d95', font: '800 12px "Quicksand", sans-serif' });
+        drawBoxCell(ctx, x0, 56, boxW, 96, { fill: '#ffffff', stroke: '#7c3aed', dashed: true });
+
+        const rows = isBM
+          ? ['Permukaan Rata (2 + n)', 'Bucu (2 × n)', 'Sisi Lurus (3 × n)']
+          : ['Flat Surfaces (2 + n)', 'Vertices (2 × n)', 'Straight Edges (3 × n)'];
+        const lblW = Math.floor(boxW * 0.64), valW = boxW - lblW - 8;
+        rows.forEach((r, idx) => {
+          const ry = 170 + idx * 48;
+          drawBoxCell(ctx, x0, ry, lblW, 40, { fill: '#f5f3ff', stroke: '#a78bfa', text: r, textColor: '#4c1d95', font: '800 11.5px "Quicksand", sans-serif' });
+          drawBoxCell(ctx, x0 + lblW + 8, ry, valW, 40, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        });
+        drawBoxCell(ctx, x0, 330, boxW, 250, { fill: '#ffffff', stroke: '#cbd5e1', dashed: true, text: '', textColor: '#64748b' });
+      } else if (tpl.type === 'poly_trace') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Templat Kiraan Poligon: Lakar poligon dan nomborkan setiap sisi lurus, kemudian isi petak kiraan di bawah.'
+          : 'Polygon Counting Template: Sketch the polygon and number each straight side, then fill in the boxes below.';
+        const boxW = Math.min(280, cssW - 44);
+        const x0 = (cssW - boxW) / 2;
+        drawBoxCell(ctx, x0, 24, boxW, 28, { fill: '#ede9fe', stroke: '#7c3aed', text: isBM ? 'Lakar & Nomborkan Sisi Lurus' : 'Sketch & Number Straight Sides', textColor: '#4c1d95', font: '800 12px "Quicksand", sans-serif' });
+        drawBoxCell(ctx, x0, 58, boxW, 180, { fill: '#ffffff', stroke: '#7c3aed', dashed: true });
+        const halfW = Math.floor((boxW - 10) / 2);
+        drawBoxCell(ctx, x0, 254, halfW, 30, { fill: '#e0f2fe', stroke: '#0284c7', text: isBM ? 'Bilangan Sisi Lurus' : 'Straight Sides', textColor: '#0369a1', font: '800 11.5px "Quicksand", sans-serif' });
+        drawBoxCell(ctx, x0 + halfW + 10, 254, halfW, 30, { fill: '#ffe4e6', stroke: '#e11d48', text: isBM ? 'Bilangan Bucu' : 'Vertices', textColor: '#9f1239', font: '800 11.5px "Quicksand", sans-serif' });
+        drawBoxCell(ctx, x0, 290, halfW, 56, { fill: '#ffffff', stroke: '#0284c7', dashed: true });
+        drawBoxCell(ctx, x0 + halfW + 10, 290, halfW, 56, { fill: '#ffffff', stroke: '#e11d48', dashed: true });
+        drawBoxCell(ctx, x0, 364, boxW, 210, { fill: '#ffffff', stroke: '#cbd5e1', dashed: true });
+      } else if (tpl.type === 'compare_shapes') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Templat Banding 2 Bentuk: Catat ciri Bentuk 1 di kiri dan Bentuk 2 di kanan, kemudian buat kiraan beza di bawah.'
+          : 'Compare 2 Shapes Template: Record Shape 1 on the left and Shape 2 on the right, then calculate the difference below.';
+        const boxW = Math.min(280, cssW - 44);
+        const x0 = (cssW - boxW) / 2;
+        const halfW = Math.floor((boxW - 10) / 2);
+        drawBoxCell(ctx, x0, 24, halfW, 30, { fill: '#ede9fe', stroke: '#7c3aed', text: isBM ? 'Bentuk 1' : 'Shape 1', textColor: '#4c1d95' });
+        drawBoxCell(ctx, x0 + halfW + 10, 24, halfW, 30, { fill: '#fef3c7', stroke: '#f59e0b', text: isBM ? 'Bentuk 2' : 'Shape 2', textColor: '#92400e' });
+        drawBoxCell(ctx, x0, 62, halfW, 120, { fill: '#ffffff', stroke: '#7c3aed', dashed: true });
+        drawBoxCell(ctx, x0 + halfW + 10, 62, halfW, 120, { fill: '#ffffff', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, x0, 200, boxW, 30, { fill: '#ecfdf5', stroke: '#059669', text: isBM ? 'Kiraan Beza / Perbandingan' : 'Difference / Comparison Working', textColor: '#065f46', font: '800 11.5px "Quicksand", sans-serif' });
+        drawBoxCell(ctx, x0, 238, boxW, 330, { fill: '#ffffff', stroke: '#059669', dashed: true });
+      }
+
+      ctx.save();
+      ctx.fillStyle = '#64748b'; ctx.font = '700 11px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isBM ? 'Ruang kerja tambahan di bawah — skrol jalur tepi jika perlu' : 'Extra work space below — scroll via right rail if needed', cssW / 2, cssH - 18, cssW - 32);
+      ctx.restore();
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+      function getCoords(e) {
+        const r = drawCanvas.getBoundingClientRect();
+        const dpr = parseFloat(drawCanvas.dataset.dpr || '1') || 1;
+        const logicalW = drawCanvas.width / dpr;
+        const logicalH = drawCanvas.height / dpr;
+        return {
+          x: (e.clientX - r.left) * (logicalW / Math.max(1, r.width)),
+          y: (e.clientY - r.top) * (logicalH / Math.max(1, r.height))
+        };
+      }
+      drawCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        if (drawCanvas.setPointerCapture) drawCanvas.setPointerCapture(e.pointerId);
+        const p = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+      drawCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const p = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = penColor;
+        }
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        drawCanvas.addEventListener(ev, () => {
+          isDrawing = false;
+          ctx.globalCompositeOperation = 'source-over';
+        });
+      });
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL (YEAR 3 CH. 7 COMPLETE)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentMode === 'challenge') return;
+      renderNotesContent();
+      const m = document.getElementById('notesModal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const m = document.getElementById('notesModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setHtmlFormatted('notesHeaderBadge', isBM
+        ? '📖 Nota Konsep Bergambar: Ruang (Prisma & Poligon) Tahun 3'
+        : '📖 Illustrated Concept Notes: Year 3 Space (Prisms & Polygons)');
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+      const body = document.getElementById('notesCardsBody');
+      if (!body) return;
+
+      body.innerHTML = formatLitreRichHTML(`
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">${isBM ? '📌 Syarat Wajib Prisma & Poligon Sekata' : '📌 Essential Rules of Prisms & Regular Polygons'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
+            <div class="bg-white border border-violet-200 rounded-xl px-3.5 py-2.5 space-y-1">
+              <p class="text-xs font-extrabold text-violet-800">${isBM ? '🔷 3 Syarat Sebuah Prisma' : '🔷 3 Rules of a Prism'}</p>
+              <p class="text-xs font-semibold text-slate-700">${isBM
+                ? '1) Mempunyai <strong>5 atau lebih permukaan rata</strong> (tiada lengkung).<br>2) Ada <strong>2 tapak bertentangan yang sama bentuk & saiz</strong>.<br>3) Muka sisi penghubung berbentuk <strong>segi empat</strong>.'
+                : '1) Has <strong>5 or more flat surfaces</strong> (no curves).<br>2) Has <strong>2 opposite bases of the same shape & size</strong>.<br>3) Side faces are <strong>rectangles</strong>.'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl px-3.5 py-2.5 space-y-1">
+              <p class="text-xs font-extrabold text-emerald-800">${isBM ? '⬡ Ciri Poligon Sekata' : '⬡ Regular Polygon Features'}</p>
+              <p class="text-xs font-semibold text-slate-700">${isBM
+                ? '1) Bentuk 2D <strong>tertutup</strong>.<br>2) Semua sisi ialah <strong>sisi lurus</strong> yang <strong>sama panjang</strong>.<br>3) Bilangan sisi lurus = bilangan bucu.'
+                : '1) <strong>Closed</strong> 2D shape.<br>2) All sides are <strong>straight</strong> and of <strong>equal length</strong>.<br>3) Number of straight sides = number of vertices.'}</p>
+            </div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            ⚠️ <strong class="bg-yellow-200 px-1 rounded">${isBM ? 'PETUA & AMARAN PENTING:' : 'IMPORTANT TIP & WARNING:'}</strong>
+            <strong>${isBM
+              ? 'Piramid, Silinder, Kon dan Sfera BUKAN Prisma! Piramid hanya ada 1 tapak dan muka sisi segi tiga (bertemu di 1 puncak), manakala Silinder, Kon & Sfera mempunyai permukaan melengkung. Bulatan atau bentuk terbuka pula BUKAN poligon!'
+              : 'Pyramids, Cylinders, Cones and Spheres are NOT Prisms! A pyramid has only 1 base and triangular side faces (meeting at 1 apex), while Cylinders, Cones & Spheres have curved surfaces. Circles or open shapes are NOT polygons!'}</strong>
+          </div>
+        </div>
+
+        <div class="bg-violet-50/80 border-2 border-violet-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-violet-950">${isBM ? '1. Mengenal Bahagian Prisma & Jenis Prisma Tahun 3' : '1. Parts of a Prism & Year 3 Prism Types'}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-white border border-violet-200 rounded-xl p-3 space-y-2">
+              <p class="text-xs font-extrabold text-violet-900">${isBM ? 'Bahagian Prisma: Tapak Sama, Permukaan Rata, Bucu & Sisi Lurus' : 'Prism Parts: Equal Bases, Flat Faces, Vertices & Edges'}</p>
+              ${renderOppositeBasesConceptSVG(currentLang, 4)}
+              <p class="text-xs text-slate-700 leading-relaxed">${isBM
+                ? '<strong class="bg-yellow-200 px-1 rounded">Petua Formula:</strong> Jika tapak ada <strong>n</strong> sisi → Permukaan rata = <strong>2 + n</strong>, Bucu = <strong>2 × n</strong>, Sisi lurus = <strong>3 × n</strong>.'
+                : '<strong class="bg-yellow-200 px-1 rounded">Formula Tip:</strong> If the base has <strong>n</strong> sides → Flat surfaces = <strong>2 + n</strong>, Vertices = <strong>2 × n</strong>, Straight edges = <strong>3 × n</strong>.'}</p>
+            </div>
+            <div class="bg-white border border-violet-200 rounded-xl p-3 space-y-2">
+              <p class="text-xs font-extrabold text-violet-900">${isBM ? 'Bandingkan Prisma vs Bukan Prisma' : 'Compare Prisms vs Non-Prisms'}</p>
+              ${renderFourPanelPQRS_SVG([
+                { kind: 'prism', shape: 'tri_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' },
+                { kind: 'prism', shape: 'sq_prism', ok: true, tagBM: 'Prisma', tagEN: 'Prism' },
+                { kind: 'nonprism', shape: 'sq_pyramid', ok: false, tagBM: 'Piramid', tagEN: 'Pyramid' },
+                { kind: 'nonprism', shape: 'cylinder', ok: false, tagBM: 'Silinder', tagEN: 'Cylinder' }
+              ], currentLang, 4, 0, 'Prisma tiada lengkung & ada 2 tapak sama', 'Prisms have no curves & 2 matching bases')}
+              <p class="text-xs text-slate-700 leading-relaxed">${isBM
+                ? '<strong>Piramid</strong> ada 1 tapak sahaja; <strong>Silinder</strong> ada permukaan melengkung.'
+                : '<strong>Pyramids</strong> have only 1 base; <strong>Cylinders</strong> have a curved surface.'}</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-white border border-violet-200 rounded-xl p-2">
+            <table class="w-full text-xs text-center">
+              <thead>
+                <tr class="bg-violet-100 text-violet-950 font-extrabold">
+                  <th class="p-2 rounded-l-lg text-left">${isBM ? 'Jenis Prisma' : 'Prism Type'}</th>
+                  <th class="p-2">${isBM ? 'Tapak Sama (2)' : 'Equal Bases (2)'}</th>
+                  <th class="p-2">${isBM ? 'Permukaan Rata' : 'Flat Surfaces'}</th>
+                  <th class="p-2">${isBM ? 'Bucu' : 'Vertices'}</th>
+                  <th class="p-2 rounded-r-lg">${isBM ? 'Sisi Lurus' : 'Straight Edges'}</th>
+                </tr>
+              </thead>
+              <tbody class="font-bold text-slate-800 divide-y divide-violet-100">
+                <tr><td class="p-2 text-left text-violet-900">${isBM ? 'Prisma segi tiga' : 'Triangular prism'}</td><td>${isBM ? 'Segi tiga' : 'Triangle'}</td><td>5</td><td>6</td><td>9</td></tr>
+                <tr><td class="p-2 text-left text-violet-900">${isBM ? 'Prisma segi empat sama' : 'Square prism'}</td><td>${isBM ? 'Segi empat sama' : 'Square'}</td><td>6</td><td>8</td><td>12</td></tr>
+                <tr><td class="p-2 text-left text-violet-900">${isBM ? 'Prisma segi empat tepat' : 'Rectangular prism'}</td><td>${isBM ? 'Segi empat tepat' : 'Rectangle'}</td><td>6</td><td>8</td><td>12</td></tr>
+                <tr><td class="p-2 text-left text-violet-900">${isBM ? 'Prisma pentagon' : 'Pentagonal prism'}</td><td>Pentagon (5)</td><td>7</td><td>10</td><td>15</td></tr>
+                <tr><td class="p-2 text-left text-violet-900">${isBM ? 'Prisma heksagon' : 'Hexagonal prism'}</td><td>${isBM ? 'Heksagon (6)' : 'Hexagon (6)'}</td><td>8</td><td>12</td><td>18</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-emerald-950">${isBM ? '2. Poligon Sekata (5, 6, 7, 8 Sisi Lurus) & Bukan Poligon' : '2. Regular Polygons (5, 6, 7, 8 Straight Sides) & Non-Polygons'}</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">
+            ${[5, 6, 7, 8].map(n => {
+              const m = POLY_META[n];
+              return `<div class="bg-white border border-emerald-200 rounded-xl p-2.5 space-y-1">
+                <svg viewBox="0 0 100 84" class="w-24 h-20 mx-auto">${svgPolygonArtwork(n, 50, 42, 30, { showVertices: true })}</svg>
+                <p class="font-extrabold text-emerald-950">${isBM ? m.nameBM : m.nameEN}</p>
+                <p class="font-bold text-slate-600">${n} ${isBM ? 'sisi lurus' : 'sides'} • ${n} ${isBM ? 'bucu' : 'vertices'}</p>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+            <p class="text-xs font-extrabold text-emerald-900">${isBM ? 'Kenali Perbezaan Poligon vs Bukan Poligon' : 'Spot the Difference: Polygon vs Non-Polygon'}</p>
+            ${renderFourPanelPQRS_SVG([
+              { kind: 'nonpoly', shape: 'semicircle', ok: false, tagBM: 'Melengkung', tagEN: 'Curved' },
+              { kind: 'nonpoly', shape: 'open_shape', ok: false, tagBM: 'Terbuka', tagEN: 'Open' },
+              { kind: 'poly', shape: 6, ok: true, tagBM: 'Poligon', tagEN: 'Polygon' },
+              { kind: 'nonpoly', shape: 'oval', ok: false, tagBM: 'Melengkung', tagEN: 'Curved' }
+            ], currentLang, 4, 2, 'Heksagon ialah poligon tertutup bersisi lurus sahaja', 'Hexagon is a closed straight-sided polygon')}
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 10. SAFE DOMCONTENTLOADED BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindCanvasEvents();
+      setPenColor('#7c3aed', false);
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 3: Panjang (m &amp; cm) — Tukaran Unit &amp; Empat Operasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f5f3ff;
+      background-image: radial-gradient(#c4b5fd 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #ddd6fe;
+    }
+    .gold-pill {
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      color: #854d0e;
+      font-weight: 800;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+    }
+    .hero-card {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.08);
+    }
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #ddd6fe;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(76, 29, 149, 0.08);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 18px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      background: #ffe4e6 !important;
+      color: #881337 !important;
+    }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #a78bfa;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+    }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+    }
+    .scratch-viewport {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #a78bfa;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: flex-start;
+    }
+    .scratch-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 640px;
+      background: #ffffff;
+    }
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .scratch-scroll-rail {
+      width: 28px;
+      height: 640px;
+      flex: 0 0 28px;
+      background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 50%, #f5f3ff 100%);
+      border-left: 1.5px dashed #c4b5fd;
+      touch-action: pan-y;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 2px;
+      user-select: none;
+      color: #6d28d9;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-extrabold flex items-center justify-center text-lg border border-violet-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="10" rx="2" />
+            <path d="M6 7v4M10 7v2.5M14 7v4M18 7v2.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-violet-950 leading-tight">Kuiz Matematik Tahun 3: Panjang (m &amp; cm)</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-violet-700 leading-snug">KSSR Semakan Tahun 3 • Bab 6A: Tukaran Unit (1 m = 100 cm) &amp; Empat Operasi</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-violet-100 p-1 border border-violet-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-violet-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 3 • BAB 6A</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-violet-950 mb-1">Jom Kuasai Panjang (m &amp; cm) Tahun 3!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-violet-900/90 font-medium leading-relaxed mb-4">
+        Kuasai perkaitan 1 m = 100 cm, tukaran unit, bacaan pembaris, operasi tambah, tolak, darab dan bahagi panjang, serta masalah harian Tahun 3!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-violet-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-violet-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-violet-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-violet-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-extrabold">Panjang (m &amp; cm)</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 border-2 border-violet-300 text-violet-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+
+      <h3 id="qPromptText" class="font-kids text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Memuatkan soalan...</h3>
+
+      <div id="practiceClueBox" class="hidden rounded-2xl bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-amber-950"></div>
+
+      <!-- Canonical DOM Order: #visualContainer -> #optionsGrid -> #feedbackBanner -> #scratchpadDrawer -->
+      <div id="visualContainer" class="w-full bg-violet-50/70 border-2 border-violet-100 rounded-2xl p-3 sm:p-4 flex items-center justify-center min-h-[145px] overflow-x-auto"></div>
+
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">🔍 Lihat Jalan Kira 2 Kaedah</button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">Soalan Seterusnya →</button>
+        </div>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-violet-50/95 border-2 border-violet-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-violet-950">✏️ Kertas Conteng (Lajur m &amp; cm dan Kiraan Panjang)</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenPurple" onclick="setPenColor('#7c3aed', false)" class="w-8 h-8 rounded-full bg-violet-600 border-2 border-white ring-2 ring-violet-600 shadow transition" title="Ungu"></button>
+            <button type="button" id="btnPenRed" onclick="setPenColor('#e11d48', false)" class="w-8 h-8 rounded-full bg-rose-600 border-2 border-white shadow transition" title="Merah"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition" title="Hitam"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()" class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">Padam Contengan</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-violet-900 leading-relaxed"></p>
+          <div class="flex items-center gap-1.5 ml-auto shrink-0">
+            <span id="scratchScrollNote" class="text-[11px] font-bold text-violet-700">↕ Skrol di jalur tepi kanan untuk ruang bawah</span>
+            <button type="button" id="btnScratchTop" onclick="scrollScratchpadTo('top')" class="px-2 py-1 rounded-lg bg-white border border-violet-300 text-[11px] font-extrabold text-violet-800 hover:bg-violet-100 transition">↑ Atas</button>
+            <button type="button" id="btnScratchBottom" onclick="scrollScratchpadTo('bottom')" class="px-2 py-1 rounded-lg bg-white border border-violet-300 text-[11px] font-extrabold text-violet-800 hover:bg-violet-100 transition">↓ Bawah</button>
+          </div>
+        </div>
+        <div id="scratchViewport" class="scratch-viewport shadow-inner">
+          <div id="scratchStage" class="scratch-stage">
+            <canvas id="templateCanvas"></canvas>
+            <canvas id="drawCanvas"></canvas>
+          </div>
+          <div id="scratchScrollRail" class="scratch-scroll-rail" aria-hidden="true">
+            <span>▲</span>
+            <span>↕</span>
+            <span>↕</span>
+            <span>▼</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">⚡ Lencana Bonus Laju (&lt; 15s / soalan)</span>
+      </div>
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-violet-950">Tahniah! Sesi Tamat!</h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-violet-600">0 / 20</p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+        <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-3.5">
+          <p id="lblResScore" class="text-xs font-bold text-violet-700 uppercase">Skor Akhir</p>
+          <p id="resScoreVal" class="font-kids text-2xl font-bold text-violet-950 mt-1">0 / 20</p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
+          <p id="lblResTime" class="text-xs font-bold text-amber-700 uppercase">Masa Diambil</p>
+          <p id="resTimeVal" class="font-kids text-2xl font-bold text-amber-900 mt-1">0s</p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5">
+          <p id="lblResBonus" class="text-xs font-bold text-emerald-700 uppercase">Status Lencana</p>
+          <p id="resBonusVal" class="font-kids text-base font-bold text-emerald-900 mt-2">🌟 Hebat!</p>
+        </div>
+      </div>
+
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">📋 Semak Kesilapan</h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">📲 Kongsi ke WhatsApp</button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow transition">↻ Main Semula (20 Soalan Baharu)</button>
+        <button type="button" id="btnSwitchOtherMode" onclick="switchMode(currentMode === 'practice' ? 'challenge' : 'practice')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow transition">🔥 Cuba Mod Cabaran</button>
+        <a href="../dashboard.html" id="btnBackDashEnd" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">🏠 Lobi Sekolah</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-violet-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 text-xs font-extrabold transition">↻ Ulang Animasi</button>
+          <button type="button" onclick="closeCorrectionModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)" class="px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition">🎨 Kaedah 1: Bentuk Lazim / Visual</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)" class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition">⚡ Kaedah 2: Tukar Unit / Garis Nombor</button>
+      </div>
+
+      <div id="modalQuestionContext" class="bg-violet-50/90 border border-violet-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm space-y-1"></div>
+
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <div id="modalSvgStage" class="w-full bg-violet-50/70 border-2 border-violet-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto min-h-[195px]"></div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-violet-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">⏸ Jeda</button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">↻ Ulang Langkah</button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">⏭ Langkau Teks</button>
+          </div>
+        </div>
+        <p id="modalTypewriterText" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[78px]"></p>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">📖 Nota Konsep Bergambar: Panjang (m &amp; cm) Tahun 3</span>
+        <button type="button" onclick="closeNotesModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+      </div>
+      <div id="notesCardsBody" class="space-y-4"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Mula Latihan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE, DOM HELPERS & TIMER MANAGEMENT
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+    let lastDurationSeconds = 5;
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalQuestionIdx = 0;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    let scratchOpen = false;
+    let lastScratchQuestionKey = '';
+    let isDrawing = false;
+    let penColor = '#7c3aed';
+    let isEraser = false;
+
+    function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+    function safeIndex(idx, len) { return (!len || len <= 0) ? 0 : ((idx % len) + len) % len; }
+    function clearAllModalTimers() {
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceStepTimer) { clearTimeout(autoAdvanceStepTimer); autoAdvanceStepTimer = null; }
+    }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+
+    // =========================================================================
+    // 2. YEAR 3 LENGTH (m & cm) SVG ENGINE (CENTERED, ZERO ANSWER LEAK)
+    // =========================================================================
+    function renderUnitBlocksLengthSVG(mQty, cmQty, lang, stepState = 0, convMode = 'm2cm') {
+      const isBM = lang === 'bm';
+      const w = 440, h = 198;
+      const blocks = Math.min(4, Math.max(1, mQty));
+      const isMany = mQty > 4;
+      const hasExtra = cmQty > 0;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <rect x="112" y="18" width="216" height="24" rx="12" fill="${stepState >= 1 ? '#fef3c7' : '#ede9fe'}" stroke="${stepState >= 1 ? '#f59e0b' : '#a78bfa'}" stroke-width="1.5" />
+        <text x="220" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="${stepState >= 1 ? '#92400e' : '#5b21b6'}">1 m = 100 cm</text>`;
+
+      if (convMode === 'cm2m') {
+        const totalCm = mQty * 100 + cmQty;
+        const showSplit = stepState >= 2;
+        const showM = stepState >= 3;
+        svg += `<rect x="46" y="58" width="128" height="66" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+          <text x="110" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">${isBM ? 'Nilai Asal' : 'Original Value'}</text>
+          <text x="110" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#1e1b4b">${totalCm} cm</text>
+          <text x="190" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#7c3aed">→</text>
+          <rect x="206" y="58" width="96" height="66" rx="12" fill="${showM ? '#d1fae5' : '#f8fafc'}" stroke="${showM ? '#059669' : '#94a3b8'}" stroke-width="1.8" />
+          <text x="254" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">${showSplit ? `${mQty * 100} cm` : '? cm'}</text>
+          <text x="254" y="106" text-anchor="middle" font-size="16" font-weight="800" fill="${showM ? '#047857' : '#64748b'}">${showM ? `${mQty} m` : '? m'}</text>
+          <text x="314" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#7c3aed">+</text>
+          <rect x="326" y="58" width="76" height="66" rx="12" fill="${showSplit ? '#e0f2fe' : '#f8fafc'}" stroke="#0284c7" stroke-width="1.8" />
+          <text x="364" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">${isBM ? 'Baki' : 'Remain'}</text>
+          <text x="364" y="106" text-anchor="middle" font-size="15" font-weight="800" fill="#075985">${showSplit ? `${cmQty} cm` : '? cm'}</text>`;
+        const ansStr = cmQty > 0 ? `${mQty} m ${cmQty} cm` : `${mQty} m`;
+        const cap = stepState >= 4 ? `${totalCm} cm = ${ansStr}` : (isBM ? 'Asingkan ratusan (m) dan baki (cm)' : 'Split hundreds (m) and remainder (cm)');
+        svg += `<rect x="44" y="144" width="352" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+          <text x="220" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+        return svg;
+      }
+
+      if (isMany) {
+        const showVal = stepState >= 2;
+        svg += `<rect x="${hasExtra ? 48 : 110}" y="58" width="166" height="68" rx="12" fill="${showVal ? '#ecfdf5' : '#f8fafc'}" stroke="${showVal ? '#059669' : '#94a3b8'}" stroke-width="1.8" />
+          <text x="${hasExtra ? 131 : 193}" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">${mQty} × 1 m</text>
+          <text x="${hasExtra ? 131 : 193}" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="${showVal ? '#047857' : '#64748b'}">${showVal ? `${mQty} × 100 = ${mQty * 100} cm` : `${mQty} × ? cm`}</text>`;
+        if (hasExtra) {
+          svg += `<text x="234" y="98" text-anchor="middle" font-size="18" font-weight="800" fill="#7c3aed">+</text>
+            <rect x="252" y="58" width="136" height="68" rx="12" fill="${stepState >= 3 ? '#e0f2fe' : '#f8fafc'}" stroke="#0284c7" stroke-width="1.8" />
+            <text x="320" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">${isBM ? 'Tambah cm' : 'Add cm'}</text>
+            <text x="320" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#075985">${cmQty} cm</text>`;
+        }
+      } else {
+        const boxW = blocks <= 2 ? 96 : 70;
+        const gap = 8;
+        const extraW = hasExtra ? 74 : 0;
+        const totalW = blocks * boxW + (blocks - 1) * gap + (hasExtra ? gap + 12 + extraW : 0);
+        const x0 = Math.max(20, (w - totalW) / 2);
+        for (let i = 0; i < blocks; i++) {
+          const bx = x0 + i * (boxW + gap);
+          const showVal = stepState >= 2;
+          svg += `<rect x="${bx}" y="58" width="${boxW}" height="68" rx="12" fill="${showVal ? '#ecfdf5' : '#f8fafc'}" stroke="${showVal ? '#059669' : '#94a3b8'}" stroke-width="1.8" />
+            <text x="${bx + boxW / 2}" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">1 m</text>
+            <text x="${bx + boxW / 2}" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="${showVal ? '#047857' : '#64748b'}">${showVal ? '100 cm' : '? cm'}</text>`;
+        }
+        if (hasExtra) {
+          const sx = x0 + blocks * (boxW + gap) + 12;
+          svg += `<text x="${sx - 10}" y="98" text-anchor="middle" font-size="18" font-weight="800" fill="#7c3aed">+</text>
+            <rect x="${sx}" y="58" width="${extraW}" height="68" rx="12" fill="${stepState >= 3 ? '#e0f2fe' : '#f8fafc'}" stroke="#0284c7" stroke-width="1.8" />
+            <text x="${sx + extraW / 2}" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? 'Baki' : 'Extra'}</text>
+            <text x="${sx + extraW / 2}" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#075985">${cmQty} cm</text>`;
+        }
+      }
+
+      const totalAns = mQty * 100 + cmQty;
+      const cap = stepState >= 4
+        ? `${hasExtra ? `${mQty} m ${cmQty} cm` : `${mQty} m`} = ${totalAns} cm`
+        : (stepState === 3 ? `${mQty * 100}${hasExtra ? ` + ${cmQty}` : ''} = ${totalAns} cm` : (isBM ? 'Tukarkan setiap 1 m kepada 100 cm' : 'Convert each 1 m to 100 cm'));
+      svg += `<rect x="44" y="144" width="352" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return svg;
+    }
+
+    function renderPlaceValue100RuleSVG(mVal, cmVal, dir, lang, stepState = 4) {
+      // dir: 'mul100' (m/m&cm -> cm) | 'div100' (cm -> m/m&cm)
+      const isBM = lang === 'bm';
+      const totalCm = mVal * 100 + cmVal;
+      const cmPad = String(cmVal).padStart(2, '0');
+      let svg = `<svg viewBox="0 0 440 176" class="w-full max-w-md mx-auto">
+        <rect x="14" y="8" width="412" height="160" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">${dir === 'mul100' ? (isBM ? 'Kaedah Pantas: Darab 100 (+00) & Gabung 2 Digit cm' : 'Quick Method: Multiply 100 (+00) & Place 2-Digit cm') : (isBM ? 'Kaedah Pantas: Pisahkan 2 Digit Kanan untuk cm' : 'Quick Method: Split Last 2 Digits for cm')}</text>`;
+
+      if (dir === 'mul100') {
+        const showZeros = stepState >= 2;
+        const showFill = stepState >= 3;
+        const showFinal = stepState >= 4;
+        svg += `<rect x="34" y="48" width="114" height="62" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+          <text x="91" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${isBM ? 'Nilai Awal' : 'Start Value'}</text>
+          <text x="91" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#1e1b4b">${cmVal > 0 ? `${mVal} m ${cmVal} cm` : `${mVal} m`}</text>
+          <path d="M 156 79 L 210 79" stroke="#0284c7" stroke-width="2.6" />
+          <polygon points="214,79 204,73 204,85" fill="#0284c7" />
+          <rect x="160" y="52" width="46" height="20" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
+          <text x="183" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">× 100</text>
+          <rect x="222" y="48" width="184" height="62" rx="12" fill="${showFinal ? '#d1fae5' : '#fef9c3'}" stroke="${showFinal ? '#059669' : '#f59e0b'}" stroke-width="1.8" />
+          <text x="272" y="70" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">${isBM ? 'Ratus (m)' : 'Hundreds (m)'}</text>
+          <text x="272" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#4c1d95">${showZeros ? mVal : '?'}</text>
+          <line x1="316" y1="54" x2="316" y2="104" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+          <text x="360" y="70" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? '2 Digit cm' : '2-Digit cm'}</text>
+          <text x="360" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#047857">${showFill ? cmPad : (showZeros ? '00' : '??')}</text>`;
+        const cap = showFinal ? `${totalCm} cm (${isBM ? 'sentiasa 2 digit bagi cm!' : 'always 2 digits for cm!'})` : (isBM ? 'Ingat: 1 m = 100 cm mempunyai 2 sifar!' : 'Remember: 1 m = 100 cm has 2 zeros!');
+        svg += `<text x="220" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="${showFinal ? '#047857' : '#5b21b6'}">${cap}</text></svg>`;
+      } else {
+        const showSplit = stepState >= 2;
+        const showFinal = stepState >= 4;
+        svg += `<rect x="34" y="48" width="124" height="62" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+          <text x="96" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${isBM ? 'Nilai cm' : 'Value in cm'}</text>
+          <text x="96" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#1e1b4b">${totalCm} cm</text>
+          <path d="M 164 79 L 214 79" stroke="#059669" stroke-width="2.6" />
+          <polygon points="218,79 208,73 208,85" fill="#059669" />
+          <rect x="166" y="52" width="46" height="20" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+          <text x="189" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">÷ 100</text>
+          <rect x="226" y="48" width="84" height="62" rx="12" fill="${showSplit ? '#d1fae5' : '#f8fafc'}" stroke="#059669" stroke-width="1.8" />
+          <text x="268" y="70" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">${isBM ? 'Digit Kiri' : 'Left Digit'}</text>
+          <text x="268" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#047857">${showSplit ? `${mVal} m` : '? m'}</text>
+          <rect x="322" y="48" width="84" height="62" rx="12" fill="${stepState >= 3 ? '#e0f2fe' : '#f8fafc'}" stroke="#0284c7" stroke-width="1.8" />
+          <text x="364" y="70" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">${isBM ? '2 Digit Kanan' : 'Last 2 Digits'}</text>
+          <text x="364" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#075985">${stepState >= 3 ? `${cmVal} cm` : '? cm'}</text>`;
+        const resTxt = cmVal > 0 ? `${mVal} m ${cmVal} cm` : `${mVal} m`;
+        svg += `<text x="220" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="${showFinal ? '#047857' : '#5b21b6'}">${showFinal ? `${totalCm} cm = ${resTxt}` : (isBM ? '100 cm = 1 m (bahagi 100)' : '100 cm = 1 m (divide by 100)')}</text></svg>`;
+      }
+      return svg;
+    }
+
+    function renderRulerSVG(startCm, endCm, objBM, objEN, objColor, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const maxCm = 15;
+      const w = 440, h = 196;
+      const x0 = 40, x1 = 400, rulerY = 98;
+      const unitW = (x1 - x0) / maxCm;
+      const objX = x0 + startCm * unitW;
+      const objW = (endCm - startCm) * unitW;
+      const ansLen = endCm - startCm;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${isBM ? `Ukur Panjang: ${objBM}` : `Measure Length: ${objEN}`}</text>`;
+
+      // Object bar above ruler
+      svg += `<rect x="${objX.toFixed(1)}" y="46" width="${objW.toFixed(1)}" height="28" rx="7" fill="${objColor}" stroke="#1e1b4b" stroke-width="1.8" />
+        <text x="${(objX + objW / 2).toFixed(1)}" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${isBM ? objBM : objEN}</text>`;
+
+      // Dashed alignment guides ONLY in modal steps (stepState >= 2), never on question card
+      if (stepState >= 2) {
+        svg += `<line x1="${objX.toFixed(1)}" y1="74" x2="${objX.toFixed(1)}" y2="${rulerY}" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+          <circle cx="${objX.toFixed(1)}" cy="${rulerY}" r="4.5" fill="#dc2626" />`;
+      }
+      if (stepState >= 3) {
+        const endX = x0 + endCm * unitW;
+        svg += `<line x1="${endX.toFixed(1)}" y1="74" x2="${endX.toFixed(1)}" y2="${rulerY}" stroke="#059669" stroke-width="2" stroke-dasharray="4,3" />
+          <circle cx="${endX.toFixed(1)}" cy="${rulerY}" r="4.5" fill="#059669" />`;
+      }
+
+      // Ruler body
+      svg += `<rect x="${x0 - 14}" y="${rulerY}" width="${(x1 - x0) + 28}" height="46" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8" />`;
+      for (let i = 0; i <= maxCm; i++) {
+        const tx = x0 + i * unitW;
+        svg += `<line x1="${tx.toFixed(1)}" y1="${rulerY}" x2="${tx.toFixed(1)}" y2="${rulerY + 18}" stroke="#713f12" stroke-width="1.8" />
+          <text x="${tx.toFixed(1)}" y="${rulerY + 34}" text-anchor="middle" font-size="10" font-weight="800" fill="#713f12">${i}</text>`;
+        if (i < maxCm) {
+          const hx = tx + unitW / 2;
+          svg += `<line x1="${hx.toFixed(1)}" y1="${rulerY}" x2="${hx.toFixed(1)}" y2="${rulerY + 10}" stroke="#a16207" stroke-width="1.2" />`;
+        }
+      }
+      svg += `<text x="${x1 + 4}" y="${rulerY + 38}" text-anchor="end" font-size="9" font-weight="800" fill="#854d0e">cm</text>`;
+
+      let cap = isBM ? 'Perhatikan tanda mula dan tanda tamat pada pembaris (cm)' : 'Observe the start and end marks on the ruler (cm)';
+      if (stepState === 1) cap = isBM ? '1 m = 100 cm • Skala pembaris ini dalam sentimeter (cm)' : '1 m = 100 cm • This ruler scale is in centimetres (cm)';
+      else if (stepState === 2) cap = isBM ? `Hujung kiri berada pada ${startCm} cm` : `Left end sits at ${startCm} cm`;
+      else if (stepState === 3) cap = startCm === 0 ? (isBM ? `Hujung kanan berada pada ${endCm} cm` : `Right end sits at ${endCm} cm`) : (isBM ? `Hujung kanan di ${endCm} cm → ${endCm} − ${startCm}` : `Right end at ${endCm} cm → ${endCm} − ${startCm}`);
+      else if (stepState >= 4) cap = isBM ? `Panjang sebenar = ${ansLen} cm` : `Actual length = ${ansLen} cm`;
+
+      svg += `<text x="220" y="170" text-anchor="middle" font-size="11.5" font-weight="800" fill="${stepState >= 4 ? '#047857' : '#5b21b6'}">${cap}</text></svg>`;
+      return svg;
+    }
+
+    function renderVerticalLengthSVG(op, topM, topCm, botM, botCm, lang, stepState = 0, thirdM = 0, thirdCm = 0) {
+      const isBM = lang === 'bm';
+      const hasThird = thirdM > 0 || thirdCm > 0;
+      const w = 440, h = hasThird ? 260 : 236;
+      const rawCmSum = op === 'add' ? (topCm + botCm + thirdCm) : (topCm - botCm);
+      const carry = op === 'add' && rawCmSum >= 100 ? Math.floor(rawCmSum / 100) : 0;
+      const borrow = op === 'sub' && topCm < botCm ? 1 : 0;
+      const ansCm = op === 'add' ? (rawCmSum % 100) : (borrow ? (topCm + 100 - botCm) : (topCm - botCm));
+      const ansM = op === 'add' ? (topM + botM + thirdM + carry) : (topM - borrow - botM);
+      const padCm = (v) => String(v).padStart(2, '0');
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="26" y="8" width="388" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="172" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#5b21b6">m</text>
+        <text x="284" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">cm</text>
+        <line x1="228" y1="18" x2="228" y2="${h - 54}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3" />`;
+
+      const rowShift = hasThird ? 28 : 0;
+      if (stepState === 2) svg += `<rect x="236" y="38" width="96" height="${138 + rowShift}" rx="10" fill="#fef9c3" fill-opacity="0.72" />`;
+      else if (stepState === 3) svg += `<rect x="124" y="38" width="96" height="${138 + rowShift}" rx="10" fill="#d1fae5" fill-opacity="0.72" />`;
+      else if (stepState >= 4) svg += `<rect x="124" y="${142 + rowShift}" width="208" height="36" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />`;
+
+      if (stepState >= 2 && carry > 0) {
+        svg += `<rect x="142" y="42" width="60" height="22" rx="10" fill="#dc2626" />
+          <text x="172" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">+${carry} m</text>
+          <text x="284" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">${rawCmSum}−${carry * 100}=${ansCm}</text>`;
+      }
+      if (stepState >= 2 && borrow === 1) {
+        svg += `<line x1="154" y1="88" x2="190" y2="70" stroke="#dc2626" stroke-width="2.5" />
+          <text x="172" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">${topM - 1}</text>
+          <rect x="238" y="40" width="92" height="21" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+          <text x="284" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">${topCm}+100=${topCm + 100}</text>`;
+      }
+
+      svg += `<text x="172" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${topM}</text>
+        <text x="284" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${padCm(topCm)}</text>`;
+
+      const sym = op === 'add' ? '+' : '−';
+      svg += `<text x="110" y="124" text-anchor="middle" font-size="24" font-weight="800" fill="${op === 'add' ? '#059669' : '#dc2626'}">${sym}</text>
+        <text x="172" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${botM}</text>
+        <text x="284" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${padCm(botCm)}</text>`;
+
+      if (hasThird) {
+        svg += `<text x="110" y="152" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">+</text>
+          <text x="172" y="152" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${thirdM}</text>
+          <text x="284" y="152" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${padCm(thirdCm)}</text>`;
+      }
+
+      const lineY = 138 + rowShift;
+      svg += `<line x1="96" y1="${lineY}" x2="342" y2="${lineY}" stroke="#0f172a" stroke-width="2.4" />
+        <line x1="96" y1="${lineY + 42}" x2="342" y2="${lineY + 42}" stroke="#0f172a" stroke-width="2.4" />`;
+
+      if (stepState <= 1) {
+        svg += `<text x="228" y="${lineY + 28}" text-anchor="middle" font-size="18" font-weight="800" fill="#94a3b8">?</text>`;
+      } else if (stepState === 2) {
+        svg += `<text x="284" y="${lineY + 29}" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">${padCm(ansCm)}</text>`;
+      } else {
+        svg += `<text x="172" y="${lineY + 29}" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${ansM}</text>
+          <text x="284" y="${lineY + 29}" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${padCm(ansCm)}</text>`;
+      }
+
+      const ruleCap = isBM ? 'Hubungan asas: 1 m = 100 cm • Kira lajur cm (kanan) dahulu' : 'Base relation: 1 m = 100 cm • Calculate cm column (right) first';
+      svg += `<text x="220" y="${h - 18}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#5b21b6">${ruleCap}</text></svg>`;
+      return svg;
+    }
+
+    function renderTwoStageSubLengthSVG(s1TopM, s1TopCm, s1BotM, s1BotCm, s2BotM, s2BotCm, lang, stepState = 1) {
+      const isBM = lang === 'bm';
+      const pad = (v) => String(v).padStart(2, '0');
+      const b1 = s1TopCm < s1BotCm ? 1 : 0;
+      const midCm = b1 ? s1TopCm + 100 - s1BotCm : s1TopCm - s1BotCm;
+      const midM = s1TopM - b1 - s1BotM;
+
+      const b2 = midCm < s2BotCm ? 1 : 0;
+      const finCm = b2 ? midCm + 100 - s2BotCm : midCm - s2BotCm;
+      const finM = midM - b2 - s2BotM;
+
+      const w = 440, h = 228;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${isBM ? 'Tolak Berturut-turut (2 Peringkat • 1 m = 100 cm)' : 'Sequential Subtraction (2 Stages • 1 m = 100 cm)'}</text>`;
+
+      svg += `<rect x="24" y="36" width="186" height="150" rx="12" fill="${stepState <= 3 ? '#f5f3ff' : '#f8fafc'}" stroke="${stepState <= 3 ? '#7c3aed' : '#cbd5e1'}" stroke-width="1.8" />
+        <text x="117" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">${isBM ? 'Peringkat 1' : 'Stage 1'}</text>
+        <text x="90" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">m</text>
+        <text x="148" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">cm</text>`;
+      if (stepState >= 2 && b1) {
+        svg += `<text x="90" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">${s1TopM - 1}</text>
+          <text x="148" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">${s1TopCm + 100}</text>`;
+      }
+      svg += `<text x="90" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${s1TopM}</text>
+        <text x="148" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${pad(s1TopCm)}</text>
+        <text x="54" y="132" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">−</text>
+        <text x="90" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${s1BotM}</text>
+        <text x="148" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${pad(s1BotCm)}</text>
+        <line x1="46" y1="142" x2="184" y2="142" stroke="#0f172a" stroke-width="2" />
+        <text x="117" y="166" text-anchor="middle" font-size="14" font-weight="800" fill="${stepState >= 3 ? '#047857' : '#94a3b8'}">${stepState >= 3 ? `${midM} m ${pad(midCm)} cm` : '?'}</text>`;
+
+      svg += `<path d="M 213 112 L 226 112" stroke="#7c3aed" stroke-width="2.4" />`;
+
+      svg += `<rect x="230" y="36" width="186" height="150" rx="12" fill="${stepState >= 4 ? '#ecfdf5' : '#f8fafc'}" stroke="${stepState >= 4 ? '#059669' : '#cbd5e1'}" stroke-width="1.8" />
+        <text x="323" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${isBM ? 'Peringkat 2' : 'Stage 2'}</text>
+        <text x="296" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">m</text>
+        <text x="354" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">cm</text>`;
+      if (stepState >= 4 && b2) {
+        svg += `<text x="296" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">${midM - 1}</text>
+          <text x="354" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">${midCm + 100}</text>`;
+      }
+      svg += `<text x="296" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="${stepState >= 3 ? '#0f172a' : '#94a3b8'}">${stepState >= 3 ? midM : '?'}</text>
+        <text x="354" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="${stepState >= 3 ? '#0f172a' : '#94a3b8'}">${stepState >= 3 ? pad(midCm) : '?'}</text>
+        <text x="260" y="132" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">−</text>
+        <text x="296" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${s2BotM}</text>
+        <text x="354" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${pad(s2BotCm)}</text>
+        <line x1="252" y1="142" x2="390" y2="142" stroke="#0f172a" stroke-width="2" />
+        <text x="323" y="166" text-anchor="middle" font-size="14" font-weight="800" fill="${stepState >= 5 ? '#047857' : '#94a3b8'}">${stepState >= 5 ? `${finM} m ${pad(finCm)} cm` : '?'}</text>`;
+
+      const cap = stepState >= 5
+        ? (isBM ? `Jawapan akhir: ${finM} m ${finCm} cm` : `Final answer: ${finM} m ${finCm} cm`)
+        : (isBM ? 'Tolak dua ukuran pertama dahulu, kemudian tolak ukuran ketiga' : 'Subtract the first two lengths, then subtract the third');
+      svg += `<text x="220" y="207" text-anchor="middle" font-size="10.8" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      return svg;
+    }
+
+    function renderVerticalMulLengthSVG(mVal, cmVal, mult, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const rawCm = cmVal * mult;
+      const carry = Math.floor(rawCm / 100);
+      const ansCm = rawCm % 100;
+      const ansM = mVal * mult + carry;
+      const pad = (v) => String(v).padStart(2, '0');
+      const w = 440, h = 236;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="26" y="8" width="388" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="172" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#5b21b6">m</text>
+        <text x="284" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">cm</text>
+        <line x1="228" y1="18" x2="228" y2="${h - 54}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3" />`;
+
+      if (stepState === 2 || (stepState === 3 && carry > 0)) svg += `<rect x="236" y="38" width="96" height="138" rx="10" fill="#fef9c3" fill-opacity="0.72" />`;
+      else if (stepState === 4 || (stepState === 3 && carry === 0)) svg += `<rect x="124" y="38" width="96" height="138" rx="10" fill="#d1fae5" fill-opacity="0.72" />`;
+      else if (stepState >= 5) svg += `<rect x="124" y="142" width="208" height="36" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />`;
+
+      if (stepState >= 3 && carry > 0) {
+        svg += `<rect x="142" y="42" width="60" height="22" rx="10" fill="#dc2626" />
+          <text x="172" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">+${carry} m</text>
+          <text x="284" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">${rawCm}−${carry * 100}=${ansCm}</text>`;
+      }
+
+      svg += `<text x="172" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${mVal}</text>
+        <text x="284" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${pad(cmVal)}</text>
+        <text x="110" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#7c3aed">×</text>
+        <text x="284" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${mult}</text>
+        <line x1="96" y1="138" x2="342" y2="138" stroke="#0f172a" stroke-width="2.4" />
+        <line x1="96" y1="180" x2="342" y2="180" stroke="#0f172a" stroke-width="2.4" />`;
+
+      if (stepState <= 1) {
+        svg += `<text x="228" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#94a3b8">?</text>`;
+      } else if (stepState === 2) {
+        svg += `<text x="284" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#0369a1">${rawCm}</text>`;
+      } else if (stepState === 3 && carry > 0) {
+        svg += `<text x="284" y="167" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">${pad(ansCm)}</text>`;
+      } else {
+        svg += `<text x="172" y="167" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${ansM}</text>
+          <text x="284" y="167" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${pad(ansCm)}</text>`;
+      }
+
+      const cap = stepState >= 4
+        ? `${mult} × ${mVal} m ${cmVal} cm = ${ansCm > 0 ? `${ansM} m ${ansCm} cm` : `${ansM} m`}`
+        : (isBM ? '1 m = 100 cm • Darab lajur cm dahulu, kemudian kumpul semula' : '1 m = 100 cm • Multiply cm column first, then regroup');
+      svg += `<text x="220" y="212" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      return svg;
+    }
+
+    function renderLongDivLengthSVG(mVal, cmVal, divisor, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const qM = Math.floor(mVal / divisor);
+      const remM = mVal % divisor;
+      const carryCm = remM * 100;
+      const newCm = cmVal + carryCm;
+      const qCm = Math.floor(newCm / divisor);
+      const pad = (v) => String(v).padStart(2, '0');
+      const w = 440, h = 236;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="20" y="8" width="400" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${isBM ? 'Bahagi Bentuk Lazim (1 m = 100 cm)' : 'Long Division (1 m = 100 cm)'}</text>`;
+
+      // Quotient row
+      svg += `<text x="178" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="${stepState >= 2 ? '#047857' : '#94a3b8'}">${stepState >= 2 ? `${qM} m` : '? m'}</text>
+        <text x="292" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="${stepState >= 4 ? '#047857' : '#94a3b8'}">${stepState >= 4 ? `${pad(qCm)} cm` : '? cm'}</text>`;
+
+      // Bracket
+      svg += `<path d="M 118 76 L 352 76" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 118 76 Q 108 98 118 118" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
+        <text x="86" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="#7c3aed">${divisor}</text>
+        <text x="178" y="104" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">${mVal} m</text>
+        <text x="292" y="104" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">${pad(cmVal)} cm</text>`;
+
+      // Step 2: subtract qM * divisor
+      if (stepState >= 2) {
+        svg += `<text x="148" y="128" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">−</text>
+          <text x="178" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#dc2626">${qM * divisor}</text>
+          <line x1="146" y1="136" x2="210" y2="136" stroke="#0f172a" stroke-width="1.8" />
+          <text x="178" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#7c3aed">${remM} m</text>`;
+      }
+
+      // Step 3: carry remainder m -> +100*remM cm (or bring down cm when remM === 0)
+      if (stepState >= 3) {
+        if (remM > 0) {
+          svg += `<path d="M 198 150 Q 230 132 254 128" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3" />
+            <rect x="242" y="114" width="102" height="22" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
+            <text x="293" y="129" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">+ ${carryCm} cm</text>
+            <text x="292" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#075985">${newCm} cm</text>`;
+        } else {
+          svg += `<path d="M 292 114 L 292 136" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="292" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#075985">${newCm} cm</text>`;
+        }
+      }
+
+      // Step 4: subtract qCm * divisor -> 0
+      if (stepState >= 4) {
+        svg += `<text x="244" y="176" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">−</text>
+          <text x="292" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">${newCm}</text>
+          <line x1="252" y1="183" x2="332" y2="183" stroke="#0f172a" stroke-width="1.8" />
+          <text x="292" y="198" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">0</text>`;
+      }
+
+      const cap = stepState >= 5
+        ? `${mVal} m ${cmVal} cm ÷ ${divisor} = ${qM} m ${qCm} cm`
+        : (isBM ? 'Bahagi m dahulu; jika ada baki, tukar ke cm (× 100)' : 'Divide m first; convert any remainder to cm (× 100)');
+      svg += `<text x="220" y="216" text-anchor="middle" font-size="10.8" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      return svg;
+    }
+
+    function renderLengthLineJumpSVG(titleBM, titleEN, nodes, jumps, isBackward, lang, stepState = 4) {
+      const isBM = lang === 'bm';
+      const w = 440, h = 166;
+      const x0 = 48, x1 = 392, lineY = 98;
+      const count = nodes.length;
+      const stepW = (x1 - x0) / Math.max(1, count - 1);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="28" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">${isBM ? titleBM : titleEN}</text>
+        <line x1="${x0}" y1="${lineY}" x2="${x1}" y2="${lineY}" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />`;
+
+      const badgeW = jumps.length >= 4 ? 54 : 68;
+      for (let i = 0; i < jumps.length; i++) {
+        if (stepState >= 4 || stepState >= i + 2) {
+          const ax = isBackward ? x0 + (count - 1 - i) * stepW : x0 + i * stepW;
+          const bx = isBackward ? x0 + (count - 2 - i) * stepW : x0 + (i + 1) * stepW;
+          const mx = (ax + bx) / 2;
+          const col = i % 2 === 0 ? '#7c3aed' : '#059669';
+          svg += `<path d="M ${ax.toFixed(1)} ${lineY - 4} Q ${mx.toFixed(1)} 40 ${bx.toFixed(1)} ${lineY - 4}" fill="none" stroke="${col}" stroke-width="2.4" stroke-dasharray="5,3" />
+            <rect x="${(mx - badgeW / 2).toFixed(1)}" y="44" width="${badgeW}" height="20" rx="8" fill="#f5f3ff" stroke="${col}" stroke-width="1.2" />
+            <text x="${mx.toFixed(1)}" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="${col}">${jumps[i]}</text>`;
+        }
+      }
+
+      for (let i = 0; i < count; i++) {
+        const px = isBackward ? x0 + (count - 1 - i) * stepW : x0 + i * stepW;
+        const showNode = i === 0 || stepState >= 4 || stepState >= i + 1;
+        const isLast = i === count - 1;
+        const col = i === 0 ? '#0f172a' : (isLast && showNode ? '#059669' : '#7c3aed');
+        svg += `<circle cx="${px.toFixed(1)}" cy="${lineY}" r="6.5" fill="${showNode ? col : '#cbd5e1'}" stroke="#ffffff" stroke-width="2" />`;
+        svg += `<text x="${px.toFixed(1)}" y="${lineY + 24}" text-anchor="middle" font-size="${count >= 4 ? '10' : '11.2'}" font-weight="800" fill="${showNode ? col : '#94a3b8'}">${showNode ? nodes[i] : '?'}</text>`;
+      }
+
+      const cap = stepState >= 4
+        ? (isBM ? `Hasil pada garis ukuran: ${nodes[count - 1]}` : `Result on measurement line: ${nodes[count - 1]}`)
+        : (isBM ? 'Ikuti lompatan ukuran langkah demi langkah' : 'Follow the length jumps step by step');
+      svg += `<text x="220" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      return svg;
+    }
+
+    function renderRepeatedBarSVG(count, partLabel, totalLabel, mode, lang, stepState = 4) {
+      const isBM = lang === 'bm';
+      const w = 440, h = 178;
+      const barW = 360, x0 = 40, barY = 58, barH = 48;
+      const cw = barW / count;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="28" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">${mode === 'mul' ? (isBM ? `Model Bar: ${count} Kumpulan Sama Panjang` : `Bar Model: ${count} Equal Lengths`) : (isBM ? `Model Bar: Bahagi Sama Panjang kepada ${count} Bahagian` : `Bar Model: Split Equally into ${count} Parts`)}</text>`;
+
+      for (let i = 0; i < count; i++) {
+        const bx = x0 + i * cw;
+        const fill = stepState >= 2 ? (i % 2 === 0 ? '#ede9fe' : '#e0f2fe') : '#f8fafc';
+        svg += `<rect x="${bx}" y="${barY}" width="${cw}" height="${barH}" fill="${fill}" stroke="#1e1b4b" stroke-width="1.8" />`;
+        const showTxt = mode === 'mul' ? (stepState >= 2) : (stepState >= 4);
+        svg += `<text x="${bx + cw / 2}" y="${barY + 29}" text-anchor="middle" font-size="${count >= 5 ? '10' : '11.5'}" font-weight="800" fill="#1e1b4b">${showTxt ? partLabel : '?'}</text>`;
+      }
+      svg += `<rect x="${x0}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="none" stroke="#1e1b4b" stroke-width="2.2" />`;
+
+      const showBot = mode === 'mul' ? (stepState >= 4) : true;
+      svg += `<rect x="115" y="122" width="210" height="28" rx="10" fill="${stepState >= 4 ? '#d1fae5' : '#fef3c7'}" stroke="${stepState >= 4 ? '#059669' : '#f59e0b'}" stroke-width="1.5" />
+        <text x="220" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#92400e'}">${showBot ? `${isBM ? 'Jumlah' : 'Total'}: ${totalLabel}` : (isBM ? 'Gabungkan semua bahagian' : 'Combine all parts')}</text></svg>`;
+      return svg;
+    }
+
+    function renderScenarioBannerSVG(badgeBM, badgeEN, leftLblBM, leftLblEN, leftValBM, leftValEN, rightLblBM, rightLblEN, rightValBM, rightValEN, lang, thirdLblBM = '', thirdLblEN = '', thirdValBM = '', thirdValEN = '') {
+      const isBM = lang === 'bm';
+      const hasThird = thirdValBM !== '';
+      let svg = `<svg viewBox="0 0 440 124" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="108" rx="18" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <rect x="96" y="16" width="248" height="24" rx="12" fill="#ede9fe" />
+        <text x="220" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${isBM ? badgeBM : badgeEN}</text>`;
+
+      if (!hasThird) {
+        svg += `<rect x="28" y="48" width="182" height="52" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5" />
+          <text x="119" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">${isBM ? leftLblBM : leftLblEN}</text>
+          <text x="119" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#1e1b4b">${isBM ? leftValBM : leftValEN}</text>
+          <rect x="230" y="48" width="182" height="52" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="1.5" />
+          <text x="321" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">${isBM ? rightLblBM : rightLblEN}</text>
+          <text x="321" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${isBM ? rightValBM : rightValEN}</text>`;
+      } else {
+        svg += `<rect x="24" y="48" width="124" height="52" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5" />
+          <text x="86" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">${isBM ? leftLblBM : leftLblEN}</text>
+          <text x="86" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e1b4b">${isBM ? leftValBM : leftValEN}</text>
+          <rect x="158" y="48" width="124" height="52" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="220" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">${isBM ? rightLblBM : rightLblEN}</text>
+          <text x="220" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0c4a6e">${isBM ? rightValBM : rightValEN}</text>
+          <rect x="292" y="48" width="124" height="52" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="1.5" />
+          <text x="354" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">${isBM ? thirdLblBM : thirdLblEN}</text>
+          <text x="354" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${isBM ? thirdValBM : thirdValEN}</text>`;
+      }
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // =========================================================================
+    // 3. BANK OF 30 UNIQUE CARDS (YEAR 3 LENGTH: m & cm)
+    // =========================================================================
+    function makeConvCard(id, convMode, mVal, cmVal, ans, distractors, priority, promptBM, promptEN, catBM, catEN) {
+      const totalCm = mVal * 100 + cmVal;
+      const mText = cmVal > 0 ? `${mVal} m ${cmVal} cm` : `${mVal} m`;
+      const m1BM = convMode === 'm2cm' ? [
+        `Langkah 1: Nyatakan perkaitan asas unit panjang dahulu: 1 m = 100 cm.`,
+        `Langkah 2: Tukar meter kepada sentimeter: ${mVal} m = ${mVal} × 100 = ${mVal * 100} cm.`,
+        cmVal > 0 ? `Langkah 3: Tambahkan baki sentimeter: ${mVal * 100} cm + ${cmVal} cm = ${totalCm} cm.` : `Langkah 3: Semak sifar pada 100 (ada 2 sifar) → ${mVal} m = ${totalCm} cm.`,
+        `Langkah 4 (Jawapan Akhir): ${mText} = ${ans}.`
+      ] : [
+        `Langkah 1: Nyatakan perkaitan asas unit panjang dahulu: 1 m = 100 cm.`,
+        `Langkah 2: Pisahkan nilai ratusan (${mVal * 100} cm) daripada baki (${cmVal} cm).`,
+        `Langkah 3: Bahagi ${mVal * 100} ÷ 100 = ${mVal} m${cmVal > 0 ? `, baki ${cmVal} cm kekal sebagai cm` : ''}.`,
+        `Langkah 4 (Jawapan Akhir): ${totalCm} cm = ${ans}.`
+      ];
+      const m1EN = convMode === 'm2cm' ? [
+        `Step 1: State the base length unit relation first: 1 m = 100 cm.`,
+        `Step 2: Convert metres to centimetres: ${mVal} m = ${mVal} × 100 = ${mVal * 100} cm.`,
+        cmVal > 0 ? `Step 3: Add the remaining centimetres: ${mVal * 100} cm + ${cmVal} cm = ${totalCm} cm.` : `Step 3: Check the 2 zeros in 100 → ${mVal} m = ${totalCm} cm.`,
+        `Step 4 (Final Answer): ${mText} = ${ans}.`
+      ] : [
+        `Step 1: State the base length unit relation first: 1 m = 100 cm.`,
+        `Step 2: Separate the hundreds (${mVal * 100} cm) from the remainder (${cmVal} cm).`,
+        `Step 3: Divide ${mVal * 100} ÷ 100 = ${mVal} m${cmVal > 0 ? `, keeping ${cmVal} cm as cm` : ''}.`,
+        `Step 4 (Final Answer): ${totalCm} cm = ${ans}.`
+      ];
+
+      const m2BM = convMode === 'm2cm' ? [
+        `Langkah 1: Guna kaedah pantas nilai tempat (1 m = 100 cm → 2 digit di belakang untuk cm).`,
+        `Langkah 2: Letak ${mVal} di tempat ratus.`,
+        `Langkah 3: Isi 2 digit cm di belakang (${String(cmVal).padStart(2, '0')})${cmVal > 0 && cmVal < 10 ? ' — jangan lupa sifar di tengah!' : '.'}`,
+        `Langkah 4 (Jawapan Akhir): Jawapan tepat ialah ${ans}.`
+      ] : [
+        `Langkah 1: Guna kaedah pantas ÷ 100 (1 m = 100 cm).`,
+        `Langkah 2: Ambil digit di kiri (${mVal}) sebagai meter (m).`,
+        `Langkah 3: Ambil 2 digit terakhir di kanan (${String(cmVal).padStart(2, '0')}) sebagai sentimeter (${cmVal} cm).`,
+        `Langkah 4 (Jawapan Akhir): ${totalCm} cm = ${ans}.`
+      ];
+      const m2EN = convMode === 'm2cm' ? [
+        `Step 1: Use the quick place-value shortcut (1 m = 100 cm → 2 digits on right for cm).`,
+        `Step 2: Place ${mVal} in the hundreds place.`,
+        `Step 3: Fill the 2-digit cm slots (${String(cmVal).padStart(2, '0')})${cmVal > 0 && cmVal < 10 ? ' — do not drop the middle zero!' : '.'}`,
+        `Step 4 (Final Answer): The exact answer is ${ans}.`
+      ] : [
+        `Step 1: Use the quick ÷ 100 shortcut (1 m = 100 cm).`,
+        `Step 2: Take the left digit (${mVal}) as metres (m).`,
+        `Step 3: Take the last 2 right digits (${String(cmVal).padStart(2, '0')}) as centimetres (${cmVal} cm).`,
+        `Step 4 (Final Answer): ${totalCm} cm = ${ans}.`
+      ];
+
+      return {
+        id, cat: 'conv', requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'convert' },
+        bm: { catName: catBM, prompt: promptBM, correctMsg: `Tepat! ${convMode === 'm2cm' ? mText : `${totalCm} cm`} = ${ans}.`, m1: m1BM, m2: m2BM },
+        en: { catName: catEN, prompt: promptEN, correctMsg: `Spot on! ${convMode === 'm2cm' ? mText : `${totalCm} cm`} = ${ans}.`, m1: m1EN, m2: m2EN },
+        ans, distractors,
+        renderQ: (lang) => renderScenarioBannerSVG(
+          'Tukaran Unit Panjang', 'Length Unit Conversion',
+          'Ukuran Diberi', 'Given Length', convMode === 'm2cm' ? mText : `${totalCm} cm`, convMode === 'm2cm' ? mText : `${totalCm} cm`,
+          'Tukar Kepada', 'Convert To', '[ ? ]', '[ ? ]', lang
+        ),
+        renderStepM1: (step, lang) => renderUnitBlocksLengthSVG(mVal, cmVal, lang, step, convMode),
+        renderStepM2: (step, lang) => renderPlaceValue100RuleSVG(mVal, cmVal, convMode === 'm2cm' ? 'mul100' : 'div100', lang, step)
+      };
+    }
+
+    function makeRulerCard(id, startCm, endCm, objBM, objEN, objColor, distractors, priority, promptBM, promptEN) {
+      const len = endCm - startCm;
+      const ans = `${len} cm`;
+      const m1BM = [
+        `Langkah 1: Kenal pasti skala pembaris dalam unit cm (ingatan asas: 1 m = 100 cm).`,
+        `Langkah 2: Baca kedudukan hujung kiri ${objBM.toLowerCase()} pada pembaris: tepat di ${startCm} cm.`,
+        `Langkah 3: Baca kedudukan hujung kanan pada ${endCm} cm. ${startCm === 0 ? `Kerana bermula di 0, baca terus = ${len} cm.` : `Tolak tanda tamat dengan tanda mula: ${endCm} − ${startCm} = ${len} cm.`}`,
+        `Langkah 4 (Jawapan Akhir): Panjang ${objBM.toLowerCase()} ialah ${ans}.`
+      ];
+      const m1EN = [
+        `Step 1: Identify the ruler scale in cm (base relation: 1 m = 100 cm).`,
+        `Step 2: Read the left end of the ${objEN.toLowerCase()} on the ruler: at ${startCm} cm.`,
+        `Step 3: Read the right end at ${endCm} cm. ${startCm === 0 ? `Since it starts at 0, read directly = ${len} cm.` : `Subtract start from end mark: ${endCm} − ${startCm} = ${len} cm.`}`,
+        `Step 4 (Final Answer): The length of the ${objEN.toLowerCase()} is ${ans}.`
+      ];
+      const m2BM = [
+        `Langkah 1: Mula di tanda ${startCm} cm pada garis ukuran.`,
+        `Langkah 2: Kira bilangan sela 1 cm dari ${startCm} cm ke ${endCm} cm.`,
+        `Langkah 3: Bilangan lompatan = ${len} sela (setiap sela = 1 cm).`,
+        `Langkah 4 (Jawapan Akhir): Panjangnya ialah ${ans}.`
+      ];
+      const m2EN = [
+        `Step 1: Start at the ${startCm} cm mark on the measurement line.`,
+        `Step 2: Count the 1 cm intervals from ${startCm} cm to ${endCm} cm.`,
+        `Step 3: Number of jumps = ${len} intervals (each step = 1 cm).`,
+        `Step 4 (Final Answer): The length is ${ans}.`
+      ];
+      const nodes = startCm === 0 ? ['0 cm', `${Math.floor(endCm / 2)} cm`, `${endCm} cm`] : [`${startCm} cm`, `${endCm} cm`, `${len} cm`];
+      const jumps = startCm === 0 ? [`+${Math.floor(endCm / 2)} cm`, `+${endCm - Math.floor(endCm / 2)} cm`] : [`+${len} cm`, `=${len} cm`];
+
+      return {
+        id, cat: 'scale', requiresDiagram: true, challengePriority: priority,
+        scratchTemplate: { type: 'blank' },
+        bm: { catName: 'Bacaan Skala Pembaris', prompt: promptBM, correctMsg: `Syabas! Panjang ${objBM.toLowerCase()} ialah ${ans}.`, m1: m1BM, m2: m2BM },
+        en: { catName: 'Ruler Scale Reading', prompt: promptEN, correctMsg: `Well done! The ${objEN.toLowerCase()} is ${ans} long.`, m1: m1EN, m2: m2EN },
+        ans, distractors,
+        renderQ: (lang) => renderRulerSVG(startCm, endCm, objBM, objEN, objColor, lang, 0),
+        renderStepM1: (step, lang) => renderRulerSVG(startCm, endCm, objBM, objEN, objColor, lang, step),
+        renderStepM2: (step, lang) => renderLengthLineJumpSVG('Kira Sela 1 cm pada Garis Ukuran', 'Count 1 cm Intervals on Line', nodes, jumps, false, lang, step)
+      };
+    }
+
+    function makeAddSubLengthCard(id, op, topM, topCm, botM, botCm, promptBM, promptEN, ans, distractors, priority = true, thirdM = 0, thirdCm = 0) {
+      const rawSum = topCm + botCm + thirdCm;
+      const carry = op === 'add' ? Math.floor(rawSum / 100) : 0;
+      const borrow = op === 'sub' && topCm < botCm ? 1 : 0;
+      const ansCm = op === 'add' ? (rawSum % 100) : (borrow ? topCm + 100 - botCm : topCm - botCm);
+      const ansM = op === 'add' ? (topM + botM + thirdM + carry) : (topM - borrow - botM);
+
+      const m1BM = op === 'add' ? [
+        `Langkah 1: Nyatakan perkaitan asas: 1 m = 100 cm. Susun nilai dalam lajur m | cm.`,
+        carry > 0
+          ? `Langkah 2: Tambah lajur cm (kanan) dahulu: ${topCm} + ${botCm}${thirdCm ? ` + ${thirdCm}` : ''} = ${rawSum} cm. Kerana ${rawSum} ≥ 100, tukar ${carry * 100} cm = +${carry} m, baki = ${rawSum} − ${carry * 100} = ${ansCm} cm.`
+          : `Langkah 2: Tambah lajur cm (kanan) dahulu: ${topCm} + ${botCm} = ${ansCm} cm (< 100, tiada bawa).`,
+        `Langkah 3: Tambah lajur m (kiri)${carry > 0 ? ` bersama +${carry} m yang dibawa` : ''}: ${topM} + ${botM}${thirdM ? ` + ${thirdM}` : ''}${carry > 0 ? ` + ${carry}` : ''} = ${ansM} m.`,
+        `Langkah 4 (Jawapan Akhir): Jumlah panjang ialah ${ans}.`
+      ] : [
+        `Langkah 1: Nyatakan perkaitan asas: 1 m = 100 cm. Susun ukuran terbesar di atas.`,
+        borrow === 1
+          ? `Langkah 2: Di lajur cm, ${topCm} < ${botCm}. Pinjam 1 m (= 100 cm) daripada ${topM} m → tinggal ${topM - 1} m, manakala cm menjadi ${topCm} + 100 = ${topCm + 100} cm.`
+          : `Langkah 2: Tolak lajur cm (kanan) dahulu: ${topCm} − ${botCm} = ${ansCm} cm.`,
+        borrow === 1
+          ? `Langkah 3: Tolak lajur cm: ${topCm + 100} − ${botCm} = ${ansCm} cm. Kemudian tolak lajur m: ${topM - 1} − ${botM} = ${ansM} m.`
+          : `Langkah 3: Tolak lajur m (kiri): ${topM} − ${botM} = ${ansM} m.`,
+        `Langkah 4 (Jawapan Akhir): Baki panjang ialah ${ans}.`
+      ];
+
+      const m1EN = op === 'add' ? [
+        `Step 1: State the base unit relation first: 1 m = 100 cm. Align values in m | cm columns.`,
+        carry > 0
+          ? `Step 2: Add the cm column (right) first: ${topCm} + ${botCm}${thirdCm ? ` + ${thirdCm}` : ''} = ${rawSum} cm. Since ${rawSum} ≥ 100, regroup ${carry * 100} cm = +${carry} m, leaving ${rawSum} − ${carry * 100} = ${ansCm} cm.`
+          : `Step 2: Add the cm column (right) first: ${topCm} + ${botCm} = ${ansCm} cm (< 100, no carry).`,
+        `Step 3: Add the m column (left)${carry > 0 ? ` plus carried +${carry} m` : ''}: ${topM} + ${botM}${thirdM ? ` + ${thirdM}` : ''}${carry > 0 ? ` + ${carry}` : ''} = ${ansM} m.`,
+        `Step 4 (Final Answer): The total length is ${ans}.`
+      ] : [
+        `Step 1: State the base unit relation first: 1 m = 100 cm. Place the larger length on top.`,
+        borrow === 1
+          ? `Step 2: In cm column, ${topCm} < ${botCm}. Borrow 1 m (= 100 cm) from ${topM} m → ${topM - 1} m left, and cm becomes ${topCm} + 100 = ${topCm + 100} cm.`
+          : `Step 2: Subtract the cm column (right) first: ${topCm} − ${botCm} = ${ansCm} cm.`,
+        borrow === 1
+          ? `Step 3: Subtract cm: ${topCm + 100} − ${botCm} = ${ansCm} cm. Then subtract m: ${topM - 1} − ${botM} = ${ansM} m.`
+          : `Step 3: Subtract the m column (left): ${topM} − ${botM} = ${ansM} m.`,
+        `Step 4 (Final Answer): The remaining length is ${ans}.`
+      ];
+
+      const tTop = topM * 100 + topCm;
+      const tBot = botM * 100 + botCm;
+      const tThird = thirdM * 100 + thirdCm;
+      const tRes = op === 'add' ? (tTop + tBot + tThird) : (tTop - tBot);
+
+      const m2BM = [
+        `Langkah 1: Tukar semua ukuran kepada cm guna 1 m = 100 cm.`,
+        `Langkah 2: Nilai 1 = ${tTop} cm; Nilai 2 = ${tBot} cm${thirdCm || thirdM ? `; Nilai 3 = ${tThird} cm` : ''}.`,
+        `Langkah 3: Kira dalam cm: ${tTop} ${op === 'add' ? '+' : '−'} ${tBot}${thirdCm || thirdM ? ` + ${tThird}` : ''} = ${tRes} cm.`,
+        `Langkah 4 (Jawapan Akhir): Tukar semula ${tRes} cm kepada m dan cm → ${ans}.`
+      ];
+      const m2EN = [
+        `Step 1: Convert all lengths to cm using 1 m = 100 cm.`,
+        `Step 2: 1st = ${tTop} cm; 2nd = ${tBot} cm${thirdCm || thirdM ? `; 3rd = ${tThird} cm` : ''}.`,
+        `Step 3: Compute in cm: ${tTop} ${op === 'add' ? '+' : '−'} ${tBot}${thirdCm || thirdM ? ` + ${tThird}` : ''} = ${tRes} cm.`,
+        `Step 4 (Final Answer): Convert ${tRes} cm back to m and cm → ${ans}.`
+      ];
+
+      const hasThird = thirdM > 0 || thirdCm > 0;
+      const tlNodes = hasThird
+        ? ['0 cm', `${tTop} cm`, `${tTop + tBot} cm`, `${tRes} cm`]
+        : ['0 cm', `${tTop} cm`, `${tRes} cm`];
+      const tlJumps = hasThird
+        ? [`+${tTop}`, `+${tBot}`, `+${tThird}`]
+        : [`+${tTop}`, `${op === 'add' ? `+${tBot}` : `−${tBot}`}`];
+
+      const fmtL = (m, c) => (m > 0 && c > 0) ? `${m} m ${c} cm` : (m > 0 ? `${m} m` : `${c} cm`);
+
+      return {
+        id, cat: op, requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'cols' },
+        bm: { catName: op === 'add' ? 'Tambah Panjang' : 'Tolak Panjang', prompt: promptBM, correctMsg: `Tepat! Jawapannya ialah ${ans}.`, m1: m1BM, m2: m2BM },
+        en: { catName: op === 'add' ? 'Add Length' : 'Subtract Length', prompt: promptEN, correctMsg: `Spot on! The answer is ${ans}.`, m1: m1EN, m2: m2EN },
+        ans, distractors,
+        renderQ: (lang) => renderScenarioBannerSVG(
+          op === 'add' ? 'Operasi Tambah Panjang' : 'Operasi Tolak Panjang',
+          op === 'add' ? 'Add Length Operation' : 'Subtract Length Operation',
+          'Ukuran 1', 'Length 1', fmtL(topM, topCm), fmtL(topM, topCm),
+          hasThird ? 'Ukuran 2' : (op === 'add' ? 'Tambah' : 'Tolak'), hasThird ? 'Length 2' : (op === 'add' ? 'Add' : 'Subtract'),
+          fmtL(botM, botCm), fmtL(botM, botCm), lang,
+          hasThird ? 'Tambah Lagi' : '', hasThird ? 'Add More' : '',
+          hasThird ? fmtL(thirdM, thirdCm) : '', hasThird ? fmtL(thirdM, thirdCm) : ''
+        ),
+        renderStepM1: (step, lang) => renderVerticalLengthSVG(op, topM, topCm, botM, botCm, lang, step, thirdM, thirdCm),
+        renderStepM2: (step, lang) => renderLengthLineJumpSVG('Kaedah Tukar ke cm (1 m = 100 cm)', 'Convert to cm (1 m = 100 cm)', tlNodes, tlJumps, false, lang, step)
+      };
+    }
+
+    function makeMulLengthCard(id, mVal, cmVal, mult, ans, distractors, priority, promptBM, promptEN) {
+      const rawCm = cmVal * mult;
+      const carry = Math.floor(rawCm / 100);
+      const remCm = rawCm % 100;
+      const ansM = mVal * mult + carry;
+      const unitStr = cmVal > 0 ? `${mVal} m ${cmVal} cm` : `${mVal} m`;
+
+      const m1BM = carry > 0 ? [
+        `Langkah 1: Nyatakan perkaitan asas: 1 m = 100 cm. Susun ${unitStr} × ${mult} dalam lajur m | cm.`,
+        `Langkah 2: Darab lajur cm (kanan) dahulu: ${cmVal} cm × ${mult} = ${rawCm} cm.`,
+        `Langkah 3: Kerana ${rawCm} ≥ 100, kumpul semula: ${carry * 100} cm = +${carry} m; baki = ${rawCm} − ${carry * 100} = ${remCm} cm.`,
+        `Langkah 4: Darab lajur m dan tambah +${carry} m yang dibawa: (${mVal} × ${mult}) + ${carry} = ${ansM} m.`,
+        `Langkah 5 (Jawapan Akhir): Hasil darab ialah ${ans}.`
+      ] : [
+        `Langkah 1: Nyatakan perkaitan asas: 1 m = 100 cm. Susun ${unitStr} × ${mult} dalam lajur m | cm.`,
+        `Langkah 2: Darab lajur cm (kanan) dahulu: ${cmVal} cm × ${mult} = ${rawCm} cm (< 100, tiada bawa).`,
+        `Langkah 3: Darab lajur m (kiri): ${mVal} m × ${mult} = ${ansM} m.`,
+        `Langkah 4 (Jawapan Akhir): Hasil darab ialah ${ans}.`
+      ];
+
+      const m1EN = carry > 0 ? [
+        `Step 1: State the base unit relation first: 1 m = 100 cm. Align ${unitStr} × ${mult} in m | cm columns.`,
+        `Step 2: Multiply the cm column (right) first: ${cmVal} cm × ${mult} = ${rawCm} cm.`,
+        `Step 3: Since ${rawCm} ≥ 100, regroup: ${carry * 100} cm = +${carry} m; remainder = ${rawCm} − ${carry * 100} = ${remCm} cm.`,
+        `Step 4: Multiply the m column and add carried +${carry} m: (${mVal} × ${mult}) + ${carry} = ${ansM} m.`,
+        `Step 5 (Final Answer): The product is ${ans}.`
+      ] : [
+        `Step 1: State the base unit relation first: 1 m = 100 cm. Align ${unitStr} × ${mult} in m | cm columns.`,
+        `Step 2: Multiply the cm column (right) first: ${cmVal} cm × ${mult} = ${rawCm} cm (< 100, no carry).`,
+        `Step 3: Multiply the m column (left): ${mVal} m × ${mult} = ${ansM} m.`,
+        `Step 4 (Final Answer): The product is ${ans}.`
+      ];
+
+      const m2BM = [
+        `Langkah 1: Cerakinkan ukuran (${unitStr}) dan darab secara berasingan dengan ${mult}.`,
+        `Langkah 2: Bahagian m: ${mult} × ${mVal} m = ${mVal * mult} m.`,
+        `Langkah 3: Bahagian cm: ${mult} × ${cmVal} cm = ${rawCm} cm${carry > 0 ? ` (= ${carry} m ${remCm} cm)` : ''}.`,
+        `Langkah 4 (Jawapan Akhir): Gabungkan kedua-duanya = ${ans}.`
+      ];
+      const m2EN = [
+        `Step 1: Partition (${unitStr}) and multiply each unit separately by ${mult}.`,
+        `Step 2: Metres part: ${mult} × ${mVal} m = ${mVal * mult} m.`,
+        `Step 3: Centimetres part: ${mult} × ${cmVal} cm = ${rawCm} cm${carry > 0 ? ` (= ${carry} m ${remCm} cm)` : ''}.`,
+        `Step 4 (Final Answer): Combine both parts = ${ans}.`
+      ];
+
+      return {
+        id, cat: 'mul', requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'mul' },
+        bm: { catName: 'Darab Panjang', prompt: promptBM, correctMsg: `Hebat! ${mult} × ${unitStr} = ${ans}.`, m1: m1BM, m2: m2BM },
+        en: { catName: 'Multiply Length', prompt: promptEN, correctMsg: `Awesome! ${mult} × ${unitStr} = ${ans}.`, m1: m1EN, m2: m2EN },
+        ans, distractors,
+        renderQ: (lang) => renderScenarioBannerSVG(
+          'Operasi Darab Panjang', 'Multiply Length Operation',
+          'Setiap Bahagian', 'Each Part', unitStr, unitStr,
+          'Bilangan Kumpulan', 'Groups', `× ${mult}`, `× ${mult}`, lang
+        ),
+        renderStepM1: (step, lang) => renderVerticalMulLengthSVG(mVal, cmVal, mult, lang, step),
+        renderStepM2: (step, lang) => renderRepeatedBarSVG(mult, unitStr, ans, 'mul', lang, step)
+      };
+    }
+
+    function makeDivLengthCard(id, mVal, cmVal, divisor, ans, distractors, priority, promptBM, promptEN) {
+      const qM = Math.floor(mVal / divisor);
+      const remM = mVal % divisor;
+      const carryCm = remM * 100;
+      const newCm = cmVal + carryCm;
+      const qCm = Math.floor(newCm / divisor);
+      const unitStr = `${mVal} m ${cmVal} cm`;
+
+      const m1BM = [
+        `Langkah 1: Nyatakan perkaitan asas: 1 m = 100 cm. Sediakan bentuk lazim bahagi ${unitStr} ÷ ${divisor}.`,
+        `Langkah 2: Bahagi meter dahulu: ${mVal} m ÷ ${divisor} = ${qM} m${remM > 0 ? `, baki ${remM} m` : ' (tiada baki)'}.`,
+        remM > 0
+          ? `Langkah 3: Tukar baki ${remM} m kepada cm (${remM} × 100 = ${carryCm} cm) dan tambah kepada ${cmVal} cm → ${newCm} cm.`
+          : `Langkah 3: Bawa turun ${cmVal} cm untuk dibahagi dengan ${divisor}.`,
+        `Langkah 4: Bahagi sentimeter: ${newCm} cm ÷ ${divisor} = ${qCm} cm.`,
+        `Langkah 5 (Jawapan Akhir): Setiap bahagian ialah ${ans}.`
+      ];
+      const m1EN = [
+        `Step 1: State the base unit relation first: 1 m = 100 cm. Set up long division for ${unitStr} ÷ ${divisor}.`,
+        `Step 2: Divide metres first: ${mVal} m ÷ ${divisor} = ${qM} m${remM > 0 ? `, remainder ${remM} m` : ' (no remainder)'}.`,
+        remM > 0
+          ? `Step 3: Convert remainder ${remM} m to cm (${remM} × 100 = ${carryCm} cm) and add to ${cmVal} cm → ${newCm} cm.`
+          : `Step 3: Bring down ${cmVal} cm to divide by ${divisor}.`,
+        `Step 4: Divide centimetres: ${newCm} cm ÷ ${divisor} = ${qCm} cm.`,
+        `Step 5 (Final Answer): Each part is ${ans}.`
+      ];
+
+      const totalCm = mVal * 100 + cmVal;
+      const eachCm = totalCm / divisor;
+      const m2BM = [
+        `Langkah 1: Tukar semua panjang kepada cm guna 1 m = 100 cm: ${unitStr} = ${totalCm} cm.`,
+        `Langkah 2: Bahagikan sama rata: ${totalCm} cm ÷ ${divisor} = ${eachCm} cm.`,
+        `Langkah 3: Tukar semula ${eachCm} cm kepada m dan cm (${qM * 100} cm + ${qCm} cm).`,
+        `Langkah 4 (Jawapan Akhir): Jawapan tepat ialah ${ans}.`
+      ];
+      const m2EN = [
+        `Step 1: Convert all length to cm using 1 m = 100 cm: ${unitStr} = ${totalCm} cm.`,
+        `Step 2: Share equally: ${totalCm} cm ÷ ${divisor} = ${eachCm} cm.`,
+        `Step 3: Convert ${eachCm} cm back to m and cm (${qM * 100} cm + ${qCm} cm).`,
+        `Step 4 (Final Answer): The exact answer is ${ans}.`
+      ];
+
+      return {
+        id, cat: 'div', requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'div' },
+        bm: { catName: 'Bahagi Panjang', prompt: promptBM, correctMsg: `Cemerlang! ${unitStr} ÷ ${divisor} = ${ans}.`, m1: m1BM, m2: m2BM },
+        en: { catName: 'Divide Length', prompt: promptEN, correctMsg: `Brilliant! ${unitStr} ÷ ${divisor} = ${ans}.`, m1: m1EN, m2: m2EN },
+        ans, distractors,
+        renderQ: (lang) => renderScenarioBannerSVG(
+          'Operasi Bahagi Panjang', 'Divide Length Operation',
+          'Jumlah Panjang', 'Total Length', unitStr, unitStr,
+          'Bahagi Sama Rata', 'Divide Equally', `÷ ${divisor}`, `÷ ${divisor}`, lang
+        ),
+        renderStepM1: (step, lang) => renderLongDivLengthSVG(mVal, cmVal, divisor, lang, step),
+        renderStepM2: (step, lang) => renderRepeatedBarSVG(divisor, ans, unitStr, 'div', lang, step)
+      };
+    }
+
+    const FULL_DECK = [
+      // --- A. PERKAITAN & TUKARAN UNIT 1 m = 100 cm (8 Cards) ---
+      makeConvCard('conv1', 'm2cm', 4, 0, '400 cm', ['40 cm', '4 000 cm', '140 cm'], false,
+        'Tukarkan 4 m kepada sentimeter (cm).', 'Convert 4 m to centimetres (cm).', 'Tukaran Unit (m → cm)', 'Unit Conversion (m → cm)'),
+      makeConvCard('conv2', 'cm2m', 7, 0, '7 m', ['70 m', '700 m', '17 m'], false,
+        '700 cm bersamaan dengan berapa meter (m)?', '700 cm is equal to how many metres (m)?', 'Tukaran Unit (cm → m)', 'Unit Conversion (cm → m)'),
+      makeConvCard('conv3', 'm2cm', 2, 45, '245 cm', ['2 045 cm', '65 cm', '254 cm'], true,
+        'Nyatakan 2 m 45 cm dalam sentimeter (cm).', 'State 2 m 45 cm in centimetres (cm).', 'Tukaran Unit (m & cm → cm)', 'Unit Conversion (m & cm → cm)'),
+      makeConvCard('conv4', 'm2cm', 3, 8, '308 cm', ['38 cm', '380 cm', '3 008 cm'], true,
+        'Tukarkan 3 m 8 cm kepada sentimeter (cm).', 'Convert 3 m 8 cm to centimetres (cm).', 'Tukaran Unit (m & cm → cm)', 'Unit Conversion (m & cm → cm)'),
+      makeConvCard('conv5', 'm2cm', 5, 60, '560 cm', ['506 cm', '56 cm', '650 cm'], true,
+        '5 m 60 cm = [ ? ] cm. Apakah nombor di dalam [ ? ]?', '5 m 60 cm = [ ? ] cm. What number belongs in [ ? ]?', 'Tukaran Unit (m & cm → cm)', 'Unit Conversion (m & cm → cm)'),
+      makeConvCard('conv6', 'cm2m', 4, 70, '4 m 70 cm', ['47 m', '4 m 7 cm', '40 m 70 cm'], true,
+        'Tukarkan 470 cm kepada meter dan sentimeter (m dan cm).', 'Convert 470 cm to metres and centimetres (m and cm).', 'Tukaran Unit (cm → m & cm)', 'Unit Conversion (cm → m & cm)'),
+      makeConvCard('conv7', 'cm2m', 6, 5, '6 m 5 cm', ['6 m 50 cm', '65 m', '60 m 5 cm'], true,
+        'Nyatakan 605 cm dalam unit m dan cm.', 'Express 605 cm in m and cm.', 'Tukaran Unit (cm → m & cm)', 'Unit Conversion (cm → m & cm)'),
+      makeConvCard('conv8', 'm2cm', 8, 35, '835 cm', ['115 cm', '8 035 cm', '358 cm'], true,
+        'Hitung: 8 m + 35 cm = [ ? ] cm.', 'Calculate: 8 m + 35 cm = [ ? ] cm.', 'Tukaran Unit (Gabungan)', 'Unit Conversion (Combined)'),
+
+      // --- B. BACAAN PEMBARIS & SKALA PANJANG (4 Cards) ---
+      makeRulerCard('scale1', 0, 11, 'Pensel', 'Pencil', '#7c3aed', ['10 cm', '12 cm', '9 cm'], false,
+        'Berdasarkan rajah pembaris, berapakah panjang pensel itu?', 'Based on the ruler diagram, what is the length of the pencil?'),
+      makeRulerCard('scale2', 2, 9, 'Krayon', 'Crayon', '#e11d48', ['9 cm', '8 cm', '11 cm'], true,
+        'Krayon diletakkan dari tanda 2 cm hingga 9 cm pada pembaris. Berapakah panjang krayon itu?', 'A crayon is placed from the 2 cm mark to the 9 cm mark. How long is the crayon?'),
+      makeRulerCard('scale3', 3, 14, 'Berus Lukisan', 'Paintbrush', '#0284c7', ['14 cm', '10 cm', '17 cm'], true,
+        'Berapakah panjang berus lukisan yang diukur pada pembaris di bawah?', 'What is the length of the paintbrush measured on the ruler below?'),
+      makeRulerCard('scale4', 1, 13, 'Reben Ungu', 'Purple Ribbon', '#059669', ['13 cm', '11 cm', '14 cm'], true,
+        'Hitung panjang reben ungu yang bermula pada 1 cm dan berakhir pada 13 cm.', 'Calculate the length of the purple ribbon starting at 1 cm and ending at 13 cm.'),
+
+      // --- C. TAMBAH & TOLAK PANJANG (8 Cards) ---
+      makeAddSubLengthCard('add1', 'add', 2, 30, 1, 45,
+        'Hitung: 2 m 30 cm + 1 m 45 cm =', 'Calculate: 2 m 30 cm + 1 m 45 cm =',
+        '3 m 75 cm', ['3 m 65 cm', '4 m 75 cm', '3 m 85 cm'], false),
+      makeAddSubLengthCard('add2', 'add', 1, 65, 2, 55,
+        'Kira: 1 m 65 cm + 2 m 55 cm =', 'Calculate: 1 m 65 cm + 2 m 55 cm =',
+        '4 m 20 cm', ['3 m 20 cm', '3 m 120 cm', '4 m 10 cm'], true),
+      makeAddSubLengthCard('add3', 'add', 2, 78, 1, 47,
+        'Hitung: 2 m 78 cm + 1 m 47 cm + 85 cm =', 'Calculate: 2 m 78 cm + 1 m 47 cm + 85 cm =',
+        '5 m 10 cm', ['4 m 10 cm', '5 m 20 cm', '6 m 10 cm'], true, 0, 85),
+      {
+        id: 'add4', cat: 'add', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'cols' },
+        bm: {
+          catName: 'Cari Nilai Anu (Tambah Panjang)',
+          prompt: '2 m 40 cm + [ ? ] = 5 m 15 cm. Apakah ukuran bagi [ ? ]?',
+          correctMsg: 'Betul! 5 m 15 cm − 2 m 40 cm = 2 m 75 cm.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan asas: 1 m = 100 cm. Untuk mencari [ ? ], tolak 2 m 40 cm daripada jumlah 5 m 15 cm.',
+            'Langkah 2: Di lajur cm, 15 < 40. Pinjam 1 m (= 100 cm) daripada 5 m → tinggal 4 m, manakala cm menjadi 15 + 100 = 115 cm.',
+            'Langkah 3: Tolak lajur cm: 115 − 40 = 75 cm. Tolak lajur m: 4 − 2 = 2 m.',
+            'Langkah 4 (Jawapan Akhir): Nilai [ ? ] ialah 2 m 75 cm.'
+          ],
+          m2: [
+            'Langkah 1: Mula dari 2 m 40 cm dan lompat ke hadapan hingga 5 m 15 cm (1 m = 100 cm).',
+            'Langkah 2: Lompat +60 cm untuk genapkan kepada 3 m 00 cm.',
+            'Langkah 3: Lompat +2 m 15 cm ke 5 m 15 cm. Gabungkan: 2 m + (60 + 15) cm = 2 m 75 cm.',
+            'Langkah 4 (Jawapan Akhir): Jawapan tepat ialah 2 m 75 cm.'
+          ]
+        },
+        en: {
+          catName: 'Find Missing Length (Addition)',
+          prompt: '2 m 40 cm + [ ? ] = 5 m 15 cm. What is the length of [ ? ]?',
+          correctMsg: 'Correct! 5 m 15 cm − 2 m 40 cm = 2 m 75 cm.',
+          m1: [
+            'Step 1: Recall 1 m = 100 cm. To find [ ? ], subtract 2 m 40 cm from the total 5 m 15 cm.',
+            'Step 2: In cm column, 15 < 40. Borrow 1 m (= 100 cm) from 5 m → 4 m left, and cm becomes 15 + 100 = 115 cm.',
+            'Step 3: Subtract cm: 115 − 40 = 75 cm. Subtract m: 4 − 2 = 2 m.',
+            'Step 4 (Final Answer): The value of [ ? ] is 2 m 75 cm.'
+          ],
+          m2: [
+            'Step 1: Start from 2 m 40 cm and jump forward to 5 m 15 cm (1 m = 100 cm).',
+            'Step 2: Jump +60 cm to reach a whole 3 m 00 cm.',
+            'Step 3: Jump +2 m 15 cm to reach 5 m 15 cm. Combine: 2 m + (60 + 15) cm = 2 m 75 cm.',
+            'Step 4 (Final Answer): The exact answer is 2 m 75 cm.'
+          ]
+        },
+        ans: '2 m 75 cm', distractors: ['3 m 25 cm', '2 m 25 cm', '3 m 75 cm'],
+        renderQ: (lang) => renderScenarioBannerSVG('Cari Nilai Hilang [ ? ]', 'Find Missing Value [ ? ]', 'Ukuran 1', 'Length 1', '2 m 40 cm', '2 m 40 cm', 'Ukuran 2', 'Length 2', '[ ? ]', '[ ? ]', lang, 'Jumlah', 'Total', '5 m 15 cm', '5 m 15 cm'),
+        renderStepM1: (step, lang) => renderVerticalLengthSVG('sub', 5, 15, 2, 40, lang, step),
+        renderStepM2: (step, lang) => renderLengthLineJumpSVG('Lompat ke Jumlah Panjang', 'Jump to Total Length', ['2m 40cm', '3m 00cm', '5m 15cm'], ['+60cm', '+2m 15cm'], false, lang, step)
+      },
+      makeAddSubLengthCard('sub1', 'sub', 6, 85, 2, 30,
+        'Hitung: 6 m 85 cm − 2 m 30 cm =', 'Calculate: 6 m 85 cm − 2 m 30 cm =',
+        '4 m 55 cm', ['4 m 45 cm', '3 m 55 cm', '4 m 65 cm'], false),
+      makeAddSubLengthCard('sub2', 'sub', 5, 20, 1, 75,
+        'Kira: 5 m 20 cm − 1 m 75 cm =', 'Calculate: 5 m 20 cm − 1 m 75 cm =',
+        '3 m 45 cm', ['4 m 55 cm', '3 m 55 cm', '4 m 45 cm'], true),
+      makeAddSubLengthCard('sub3', 'sub', 7, 0, 2, 38,
+        'Kira: 7 m − 2 m 38 cm =', 'Calculate: 7 m − 2 m 38 cm =',
+        '4 m 62 cm', ['5 m 38 cm', '4 m 72 cm', '5 m 62 cm'], true),
+      {
+        id: 'sub4', cat: 'sub', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'cols' },
+        bm: {
+          catName: 'Tolak Berturut-turut',
+          prompt: 'Hitung: 8 m 15 cm − 2 m 50 cm − 1 m 80 cm =',
+          correctMsg: 'Hebat! 8 m 15 cm − 2 m 50 cm = 5 m 65 cm; kemudian 5 m 65 cm − 1 m 80 cm = 3 m 85 cm.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan 1 m = 100 cm. Selesaikan penolakan dari kiri ke kanan dalam 2 peringkat.',
+            'Langkah 2 (Peringkat 1): Di lajur cm, 15 < 50. Pinjam 1 m (= 100 cm) daripada 8 m → jadi 7 m 115 cm.',
+            'Langkah 3 (Hasil Peringkat 1): 7 m 115 cm − 2 m 50 cm = 5 m 65 cm.',
+            'Langkah 4 (Peringkat 2): Untuk 5 m 65 cm − 1 m 80 cm, 65 < 80! Pinjam 1 m → 4 m 165 cm − 1 m 80 cm.',
+            'Langkah 5 (Jawapan Akhir): 165 − 80 = 85 cm, 4 − 1 = 3 m → baki akhir ialah 3 m 85 cm.'
+          ],
+          m2: [
+            'Langkah 1: Ingat 1 m = 100 cm. Gabungkan jumlah panjang yang ditolak dahulu: 2 m 50 cm + 1 m 80 cm.',
+            'Langkah 2: 50 + 80 = 130 cm (= 1 m 30 cm). Jumlah ditolak = 2 + 1 + 1 = 4 m 30 cm.',
+            'Langkah 3: Tolak daripada 8 m 15 cm (pinjam 1 m = 100 cm): 7 m 115 cm − 4 m 30 cm.',
+            'Langkah 4 (Jawapan Akhir): 115 − 30 = 85 cm, 7 − 4 = 3 m → 3 m 85 cm.'
+          ]
+        },
+        en: {
+          catName: 'Sequential Subtraction',
+          prompt: 'Calculate: 8 m 15 cm − 2 m 50 cm − 1 m 80 cm =',
+          correctMsg: 'Awesome! 8 m 15 cm − 2 m 50 cm = 5 m 65 cm; then 5 m 65 cm − 1 m 80 cm = 3 m 85 cm.',
+          m1: [
+            'Step 1: Recall 1 m = 100 cm. Solve the subtraction from left to right in 2 stages.',
+            'Step 2 (Stage 1): In cm, 15 < 50. Borrow 1 m (= 100 cm) from 8 m → becomes 7 m 115 cm.',
+            'Step 3 (Stage 1 Result): 7 m 115 cm − 2 m 50 cm = 5 m 65 cm.',
+            'Step 4 (Stage 2): For 5 m 65 cm − 1 m 80 cm, 65 < 80! Borrow 1 m → 4 m 165 cm − 1 m 80 cm.',
+            'Step 5 (Final Answer): 165 − 80 = 85 cm, 4 − 1 = 3 m → final balance is 3 m 85 cm.'
+          ],
+          m2: [
+            'Step 1: Recall 1 m = 100 cm. Add both subtracted lengths first: 2 m 50 cm + 1 m 80 cm.',
+            'Step 2: 50 + 80 = 130 cm (= 1 m 30 cm). Total subtracted = 2 + 1 + 1 = 4 m 30 cm.',
+            'Step 3: Subtract from 8 m 15 cm (borrow 1 m = 100 cm): 7 m 115 cm − 4 m 30 cm.',
+            'Step 4 (Final Answer): 115 − 30 = 85 cm, 7 − 4 = 3 m → 3 m 85 cm.'
+          ]
+        },
+        ans: '3 m 85 cm', distractors: ['4 m 85 cm', '3 m 75 cm', '4 m 15 cm'],
+        renderQ: (lang) => renderScenarioBannerSVG('Tolak Berturut-turut', 'Sequential Subtraction', 'Mula', 'Start', '8 m 15 cm', '8 m 15 cm', 'Tolak 1', 'Sub 1', '2 m 50 cm', '2 m 50 cm', lang, 'Tolak 2', 'Sub 2', '1 m 80 cm', '1 m 80 cm'),
+        renderStepM1: (step, lang) => renderTwoStageSubLengthSVG(8, 15, 2, 50, 1, 80, lang, step),
+        renderStepM2: (step, lang) => renderLengthLineJumpSVG('Undur dari 8 m 15 cm', 'Count Back from 8 m 15 cm', ['8m 15cm', '5m 65cm', '3m 85cm'], ['−2m 50cm', '−1m 80cm'], true, lang, step)
+      },
+
+      // --- D. DARAB & BAHAGI PANJANG (6 Cards) ---
+      makeMulLengthCard('mul1', 1, 20, 3, '3 m 60 cm', ['3 m 40 cm', '4 m 60 cm', '2 m 60 cm'], false,
+        'Hitung: 3 × 1 m 20 cm =', 'Calculate: 3 × 1 m 20 cm ='),
+      makeMulLengthCard('mul2', 2, 45, 3, '7 m 35 cm', ['6 m 35 cm', '6 m 135 cm', '7 m 45 cm'], true,
+        'Kira: 3 × 2 m 45 cm =', 'Calculate: 3 × 2 m 45 cm ='),
+      makeMulLengthCard('mul3', 1, 35, 4, '5 m 40 cm', ['4 m 40 cm', '5 m 20 cm', '4 m 140 cm'], true,
+        'Kira: 4 × 1 m 35 cm =', 'Calculate: 4 × 1 m 35 cm ='),
+      makeDivLengthCard('div1', 4, 80, 4, '1 m 20 cm', ['1 m 40 cm', '2 m 20 cm', '1 m 80 cm'], false,
+        'Hitung: 4 m 80 cm ÷ 4 =', 'Calculate: 4 m 80 cm ÷ 4 ='),
+      makeDivLengthCard('div2', 5, 40, 4, '1 m 35 cm', ['1 m 10 cm', '1 m 45 cm', '2 m 35 cm'], true,
+        'Kira: 5 m 40 cm ÷ 4 =', 'Calculate: 5 m 40 cm ÷ 4 ='),
+      makeDivLengthCard('div3', 7, 50, 3, '2 m 50 cm', ['2 m 15 cm', '2 m 30 cm', '3 m 50 cm'], true,
+        'Kira: 7 m 50 cm ÷ 3 =', 'Calculate: 7 m 50 cm ÷ 3 ='),
+
+      // --- E. PENYELESAIAN MASALAH HARIAN TAHUN 3 (4 Cards) ---
+      {
+        id: 'prob1', cat: 'prob', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'convert' },
+        bm: {
+          catName: 'Masalah Harian (Banding Panjang)',
+          prompt: 'Tali A panjangnya 2 m 8 cm, manakala Tali B panjangnya 280 cm. Tali manakah lebih panjang dan berapa cm bezanya?',
+          correctMsg: 'Hebat! 2 m 8 cm = 208 cm. 280 > 208, jadi Tali B lebih panjang 72 cm!',
+          m1: [
+            'Langkah 1: Samakan unit kedua-dua tali dahulu menggunakan 1 m = 100 cm.',
+            'Langkah 2: Tukar Tali A: 2 m 8 cm = 200 cm + 8 cm = 208 cm (bukan 28 cm atau 280 cm!).',
+            'Langkah 3: Bandingkan 280 cm (Tali B) dengan 208 cm (Tali A). Cari beza: 280 − 208 = 72 cm.',
+            'Langkah 4 (Jawapan Akhir): Tali B lebih panjang 72 cm.'
+          ],
+          m2: [
+            'Langkah 1: Tukar Tali B (280 cm) kepada m dan cm guna 1 m = 100 cm: 280 cm = 2 m 80 cm.',
+            'Langkah 2: Bandingkan Tali A (2 m 8 cm) dengan Tali B (2 m 80 cm).',
+            'Langkah 3: Nilai m sama (2 m), jadi tolak cm: 80 cm − 8 cm = 72 cm.',
+            'Langkah 4 (Jawapan Akhir): Tali B lebih panjang 72 cm.'
+          ]
+        },
+        en: {
+          catName: 'Daily Problem (Compare Lengths)',
+          prompt: 'Rope A is 2 m 8 cm long, while Rope B is 280 cm long. Which rope is longer and by how many cm?',
+          correctMsg: 'Awesome! 2 m 8 cm = 208 cm. 280 > 208, so Rope B is 72 cm longer!',
+          m1: [
+            'Step 1: Match the units of both ropes first using 1 m = 100 cm.',
+            'Step 2: Convert Rope A: 2 m 8 cm = 200 cm + 8 cm = 208 cm (not 28 cm or 280 cm!).',
+            'Step 3: Compare 280 cm (Rope B) with 208 cm (Rope A). Difference: 280 − 208 = 72 cm.',
+            'Step 4 (Final Answer): Rope B is 72 cm longer.'
+          ],
+          m2: [
+            'Step 1: Convert Rope B (280 cm) to m and cm using 1 m = 100 cm: 280 cm = 2 m 80 cm.',
+            'Step 2: Compare Rope A (2 m 8 cm) with Rope B (2 m 80 cm).',
+            'Step 3: Both have 2 m, so subtract cm: 80 cm − 8 cm = 72 cm.',
+            'Step 4 (Final Answer): Rope B is 72 cm longer.'
+          ]
+        },
+        ansBM: 'Tali B lebih panjang 72 cm', ansEN: 'Rope B is 72 cm longer',
+        distractorsBM: ['Tali A lebih panjang 72 cm', 'Tali B lebih panjang 20 cm', 'Kedua-dua tali sama panjang'],
+        distractorsEN: ['Rope A is 72 cm longer', 'Rope B is 20 cm longer', 'Both ropes have the same length'],
+        renderQ: (lang) => renderScenarioBannerSVG('Tali Manakah Lebih Panjang?', 'Which Rope Is Longer?', 'Tali A', 'Rope A', '2 m 8 cm', '2 m 8 cm', 'Tali B', 'Rope B', '280 cm', '280 cm', lang),
+        renderStepM1: (step, lang) => renderUnitBlocksLengthSVG(2, 8, lang, step, 'm2cm'),
+        renderStepM2: (step, lang) => renderLengthLineJumpSVG('Beza Panjang Tali (cm)', 'Rope Length Difference (cm)', ['208 cm (A)', '280 cm (B)', lang === 'bm' ? 'Beza 72 cm' : 'Diff 72 cm'], ['+72 cm', '= 72 cm'], false, lang, step)
+      },
+      {
+        id: 'prob2', cat: 'prob', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'cols' },
+        bm: {
+          catName: 'Masalah Harian (Baki Reben)',
+          prompt: 'Panjang asal segulung reben ialah 6 m. Kakak menggunakan 2 m 45 cm untuk hadiah pertama dan 1 m 80 cm untuk hadiah kedua. Berapakah baki panjang reben itu?',
+          correctMsg: 'Betul! Diguna = 2 m 45 cm + 1 m 80 cm = 4 m 25 cm. Baki = 6 m − 4 m 25 cm = 1 m 75 cm.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan 1 m = 100 cm. Jumlahkan reben yang diguna dahulu: 2 m 45 cm + 1 m 80 cm.',
+            'Langkah 2: 45 + 80 = 125 cm (= 1 m 25 cm), jadi jumlah diguna = 4 m 25 cm.',
+            'Langkah 3: Tolak daripada 6 m 00 cm. Pinjam 1 m (= 100 cm) daripada 6 m → jadi 5 m 100 cm − 4 m 25 cm.',
+            'Langkah 4 (Jawapan Akhir): 100 − 25 = 75 cm, 5 − 4 = 1 m → baki ialah 1 m 75 cm.'
+          ],
+          m2: [
+            'Langkah 1: Tukar 6 m kepada cm guna 1 m = 100 cm: 6 m = 600 cm.',
+            'Langkah 2: Tukar ukuran yang diguna: 245 cm + 180 cm = 425 cm.',
+            'Langkah 3: Tolak dalam cm: 600 − 425 = 175 cm.',
+            'Langkah 4 (Jawapan Akhir): Tukar 175 cm kepada m dan cm → 1 m 75 cm.'
+          ]
+        },
+        en: {
+          catName: 'Daily Problem (Remaining Ribbon)',
+          prompt: 'A roll of ribbon is 6 m long. Sister uses 2 m 45 cm for the first gift and 1 m 80 cm for the second gift. What is the remaining length of ribbon?',
+          correctMsg: 'Correct! Used = 2 m 45 cm + 1 m 80 cm = 4 m 25 cm. Left = 6 m − 4 m 25 cm = 1 m 75 cm.',
+          m1: [
+            'Step 1: Recall 1 m = 100 cm. Add the ribbon used first: 2 m 45 cm + 1 m 80 cm.',
+            'Step 2: 45 + 80 = 125 cm (= 1 m 25 cm), so total used = 4 m 25 cm.',
+            'Step 3: Subtract from 6 m 00 cm. Borrow 1 m (= 100 cm) from 6 m → 5 m 100 cm − 4 m 25 cm.',
+            'Step 4 (Final Answer): 100 − 25 = 75 cm, 5 − 4 = 1 m → remaining is 1 m 75 cm.'
+          ],
+          m2: [
+            'Step 1: Convert 6 m to cm using 1 m = 100 cm: 6 m = 600 cm.',
+            'Step 2: Convert lengths used: 245 cm + 180 cm = 425 cm.',
+            'Step 3: Subtract in cm: 600 − 425 = 175 cm.',
+            'Step 4 (Final Answer): Convert 175 cm back to m and cm → 1 m 75 cm.'
+          ]
+        },
+        ans: '1 m 75 cm', distractors: ['2 m 25 cm', '1 m 85 cm', '2 m 75 cm'],
+        renderQ: (lang) => renderScenarioBannerSVG('Baki Panjang Reben', 'Remaining Ribbon Length', 'Asal', 'Original', '6 m', '6 m', 'Hadiah 1', 'Gift 1', '2 m 45 cm', '2 m 45 cm', lang, 'Hadiah 2', 'Gift 2', '1 m 80 cm', '1 m 80 cm'),
+        renderStepM1: (step, lang) => renderVerticalLengthSVG('sub', 6, 0, 4, 25, lang, step),
+        renderStepM2: (step, lang) => renderLengthLineJumpSVG('Tolak dalam cm (600 cm)', 'Subtract in cm (600 cm)', ['600 cm', '355 cm', '175 cm'], ['−245 cm', '−180 cm'], false, lang, step)
+      },
+      {
+        id: 'prob3', cat: 'prob', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'mul' },
+        bm: {
+          catName: 'Masalah Harian (Jumlah Kain Langsir)',
+          prompt: 'Puan Siti menjahit 5 helai langsir yang sama saiz. Setiap helai memerlukan 1 m 60 cm kain. Berapakah jumlah panjang kain yang diperlukan?',
+          correctMsg: 'Syabas! 5 × 60 cm = 300 cm (= 3 m). 5 × 1 m + 3 m = 8 m.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan 1 m = 100 cm. Susun 1 m 60 cm × 5 dalam lajur m | cm.',
+            'Langkah 2: Darab lajur cm dahulu: 60 cm × 5 = 300 cm.',
+            'Langkah 3: Tukar 300 cm kepada meter: 300 ÷ 100 = +3 m, baki = 0 cm.',
+            'Langkah 4: Darab lajur m dan tambah +3 m yang dibawa: (1 × 5) + 3 = 8 m.',
+            'Langkah 5 (Jawapan Akhir): Jumlah panjang kain ialah 8 m.'
+          ],
+          m2: [
+            'Langkah 1: Guna model bar 5 helai langsir, setiap satu 1 m 60 cm (1 m = 100 cm).',
+            'Langkah 2: Kira bahagian m: 5 × 1 m = 5 m.',
+            'Langkah 3: Kira bahagian cm: 5 × 60 cm = 300 cm = 3 m.',
+            'Langkah 4 (Jawapan Akhir): Gabungkan kedua-duanya: 5 m + 3 m = 8 m.'
+          ]
+        },
+        en: {
+          catName: 'Daily Problem (Total Curtain Cloth)',
+          prompt: 'Puan Siti sews 5 curtains of the same size. Each curtain needs 1 m 60 cm of cloth. What is the total length of cloth needed?',
+          correctMsg: 'Well done! 5 × 60 cm = 300 cm (= 3 m). 5 × 1 m + 3 m = 8 m.',
+          m1: [
+            'Step 1: Recall 1 m = 100 cm. Align 1 m 60 cm × 5 in m | cm columns.',
+            'Step 2: Multiply cm column first: 60 cm × 5 = 300 cm.',
+            'Step 3: Convert 300 cm to metres: 300 ÷ 100 = +3 m, leaving 0 cm.',
+            'Step 4: Multiply m column and add carried +3 m: (1 × 5) + 3 = 8 m.',
+            'Step 5 (Final Answer): The total length of cloth is 8 m.'
+          ],
+          m2: [
+            'Step 1: Use a bar model of 5 curtains, each 1 m 60 cm (1 m = 100 cm).',
+            'Step 2: Calculate metres part: 5 × 1 m = 5 m.',
+            'Step 3: Calculate centimetres part: 5 × 60 cm = 300 cm = 3 m.',
+            'Step 4 (Final Answer): Combine both: 5 m + 3 m = 8 m.'
+          ]
+        },
+        ans: '8 m', distractors: ['5 m 60 cm', '7 m', '6 m 30 cm'],
+        renderQ: (lang) => renderScenarioBannerSVG('Jumlah Kain Langsir', 'Total Curtain Cloth', '1 Helai Langsir', '1 Curtain', '1 m 60 cm', '1 m 60 cm', 'Bilangan', 'Quantity', '5 helai', '5 curtains', lang),
+        renderStepM1: (step, lang) => renderVerticalMulLengthSVG(1, 60, 5, lang, step),
+        renderStepM2: (step, lang) => renderRepeatedBarSVG(5, '1m 60cm', '8 m', 'mul', lang, step)
+      },
+      {
+        id: 'prob4', cat: 'prob', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'div' },
+        bm: {
+          catName: 'Masalah Harian (Potong Dawai Sama Panjang)',
+          prompt: 'Seutas dawai sepanjang 9 m 20 cm dipotong sama panjang kepada 4 bahagian. Berapakah panjang setiap bahagian dawai itu?',
+          correctMsg: 'Tepat! 9 m ÷ 4 = 2 m baki 1 m (100 cm); 120 cm ÷ 4 = 30 cm → 2 m 30 cm.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan 1 m = 100 cm. Sediakan bentuk lazim bahagi 9 m 20 cm ÷ 4.',
+            'Langkah 2: Bahagi meter dahulu: 9 m ÷ 4 = 2 m, berbaki 1 m (kerana 2 × 4 = 8).',
+            'Langkah 3: Tukar baki 1 m = 100 cm, kemudian tambah kepada 20 cm → 100 + 20 = 120 cm.',
+            'Langkah 4: Bahagi sentimeter: 120 cm ÷ 4 = 30 cm.',
+            'Langkah 5 (Jawapan Akhir): Panjang setiap bahagian ialah 2 m 30 cm.'
+          ],
+          m2: [
+            'Langkah 1: Tukar panjang dawai kepada cm guna 1 m = 100 cm: 9 m 20 cm = 920 cm.',
+            'Langkah 2: Bahagi sama rata dengan 4: 920 ÷ 4 = 230 cm.',
+            'Langkah 3: Tukar semula 230 cm kepada m dan cm (200 cm + 30 cm).',
+            'Langkah 4 (Jawapan Akhir): Setiap bahagian ialah 2 m 30 cm.'
+          ]
+        },
+        en: {
+          catName: 'Daily Problem (Cutting Wire Equally)',
+          prompt: 'A wire measuring 9 m 20 cm is cut into 4 equal parts. What is the length of each part?',
+          correctMsg: 'Spot on! 9 m ÷ 4 = 2 m rem 1 m (100 cm); 120 cm ÷ 4 = 30 cm → 2 m 30 cm.',
+          m1: [
+            'Step 1: Recall 1 m = 100 cm. Set up long division for 9 m 20 cm ÷ 4.',
+            'Step 2: Divide metres first: 9 m ÷ 4 = 2 m, remainder 1 m (since 2 × 4 = 8).',
+            'Step 3: Convert remainder 1 m = 100 cm, then add to 20 cm → 100 + 20 = 120 cm.',
+            'Step 4: Divide centimetres: 120 cm ÷ 4 = 30 cm.',
+            'Step 5 (Final Answer): Each part is 2 m 30 cm long.'
+          ],
+          m2: [
+            'Step 1: Convert wire length to cm using 1 m = 100 cm: 9 m 20 cm = 920 cm.',
+            'Step 2: Divide equally by 4: 920 ÷ 4 = 230 cm.',
+            'Step 3: Convert 230 cm back to m and cm (200 cm + 30 cm).',
+            'Step 4 (Final Answer): Each part is 2 m 30 cm.'
+          ]
+        },
+        ans: '2 m 30 cm', distractors: ['2 m 5 cm', '2 m 20 cm', '3 m 30 cm'],
+        renderQ: (lang) => renderScenarioBannerSVG('Potong Dawai Sama Panjang', 'Cut Wire Equally', 'Panjang Dawai', 'Wire Length', '9 m 20 cm', '9 m 20 cm', 'Dipotong Kepada', 'Cut Into', '4 bahagian', '4 parts', lang),
+        renderStepM1: (step, lang) => renderLongDivLengthSVG(9, 20, 4, lang, step),
+        renderStepM2: (step, lang) => renderRepeatedBarSVG(4, '2m 30cm', '9 m 20 cm', 'div', lang, step)
+      }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES, SET() & A/B/C/D POSITION BALANCER
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildUniqueOptions(card) {
+      const correctBM = card.ansBM || card.ans;
+      const correctEN = card.ansEN || card.ans;
+      const distBM = card.distractorsBM || card.distractors || [];
+      const distEN = card.distractorsEN || card.distractors || [];
+      const seenBM = new Set([correctBM]);
+      const seenEN = new Set([correctEN]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+
+      for (let i = 0; i < distBM.length; i++) {
+        const bmVal = distBM[i], enVal = distEN[i] || bmVal;
+        if (!seenBM.has(bmVal) && !seenEN.has(enVal) && pool.length < 4) {
+          seenBM.add(bmVal); seenEN.add(enVal);
+          pool.push({ bm: bmVal, en: enVal, isCorrect: false });
+        }
+      }
+
+      const shuffled = fisherYatesShuffle(pool);
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currIdx = shuffled.findIndex(o => o.isCorrect);
+        if (currIdx === forbiddenIdx && shuffled.length > 1) {
+          const swapIdx = safeIndex(currIdx + 1, shuffled.length);
+          [shuffled[currIdx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currIdx]];
+        }
+      }
+      prevCorrectPositions.push(shuffled.findIndex(o => o.isCorrect));
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ ENGINE
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers(); closeCorrectionModal(); closeNotesModal();
+      score = 0; currentIdx = 0; answersHistory = []; prevCorrectPositions = [];
+      sessionStartTime = Date.now(); lastDurationSeconds = 5;
+      lastScratchQuestionKey = '';
+      clearScratchpad();
+
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority));
+        orderedPool = fisherYatesShuffle([...hardCards, ...normCards].slice(0, 20));
+      } else {
+        orderedPool = fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      }
+
+      sessionDeck = orderedPool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.remove('hidden');
+      if (resSec) resSec.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+
+    function switchMode(mode) {
+      if (currentMode === mode) return;
+      clearChallengeTimer(); clearAllModalTimers();
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm';
+      localStorage.setItem('ds_lang', currentLang);
+      updateStaticUIText();
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec && !quizSec.classList.contains('hidden')) renderQuestion(true);
+      else renderResultScreen(lastDurationSeconds);
+      const notesModal = document.getElementById('notesModal');
+      if (notesModal && !notesModal.classList.contains('hidden')) renderNotesContent();
+      const corrModal = document.getElementById('correctionModal');
+      if (corrModal && !corrModal.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      document.title = isBM
+        ? 'DigiSchool.my — Matematik Tahun 3: Panjang (m & cm) — Tukaran Unit & Empat Operasi'
+        : 'DigiSchool.my — Year 3 Maths: Length (m & cm) — Unit Conversion & Four Operations';
+      const backLink = document.getElementById('backLink');
+      if (backLink) backLink.title = isBM ? 'Kembali ke Lobi Sekolah' : 'Back to School Lobby';
+      const pP = document.getElementById('btnPenPurple'), pR = document.getElementById('btnPenRed'), pK = document.getElementById('btnPenBlack');
+      if (pP) pP.title = isBM ? 'Ungu' : 'Purple';
+      if (pR) pR.title = isBM ? 'Merah' : 'Red';
+      if (pK) pK.title = isBM ? 'Hitam' : 'Black';
+
+      const btnBM = document.getElementById('btnLangBM'), btnEN = document.getElementById('btnLangEN');
+      if (btnBM) btnBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+      if (btnEN) btnEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 3: Panjang (m & cm)' : 'Year 3 Maths Quiz: Length (m & cm)');
+      setText('hdrSub', isBM ? 'KSSR Semakan Tahun 3 • Bab 6A: Tukaran Unit (1 m = 100 cm) & Empat Operasi' : 'KSSR Revised Year 3 • Ch. 6A: Unit Conversion (1 m = 100 cm) & Four Operations');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 3 • BAB 6A' : 'YEAR 3 MATHEMATICS • CHAPTER 6A');
+      setText('heroHeading', isBM ? 'Jom Kuasai Panjang (m & cm) Tahun 3!' : "Let's Master Year 3 Length (m & cm)!");
+      setText('heroDesc', isBM
+        ? 'Kuasai perkaitan 1 m = 100 cm, tukaran unit, bacaan pembaris, operasi tambah, tolak, darab dan bahagi panjang, serta masalah harian Tahun 3!'
+        : 'Master the 1 m = 100 cm relation, unit conversion, ruler reading, adding, subtracting, multiplying and dividing lengths, plus Year 3 word problems!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const btnNotes = document.getElementById('btnNotes'), timerBadge = document.getElementById('challengeTimerBadge'), btnP = document.getElementById('btnModePractice'), btnC = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (btnNotes) { btnNotes.disabled = false; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (timerBadge) timerBadge.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (btnNotes) { btnNotes.disabled = true; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (timerBadge) timerBadge.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Lajur m & cm dan Kiraan Panjang)' : '✏️ Scratchpad (m & cm Columns and Length Working)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+      setText('scratchScrollNote', isBM ? '↕ Skrol di jalur tepi kanan untuk ruang bawah' : '↕ Scroll via right rail for downward space');
+      setText('btnScratchTop', isBM ? '↑ Atas' : '↑ Top');
+      setText('btnScratchBottom', isBM ? '↓ Bawah' : '↓ Bottom');
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        dot.className = 'h-2.5 rounded-full transition-all ' + (ansObj ? (ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-violet-100'));
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText(); renderProgressStrip();
+      setText('qCategoryBadge', content.catName);
+      setText('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const clueBox = document.getElementById('practiceClueBox');
+      if (clueBox) {
+        if (currentMode === 'practice') {
+          const clueMapBM = {
+            conv: '💡 Petunjuk: Ingat hubungan 1 m = 100 cm! Untuk tukar m → cm darab 100; untuk cm → m bahagi 100.',
+            scale: '💡 Petunjuk: Perhatikan tanda mula dan tanda tamat pada pembaris. Jika tidak bermula dari 0 cm, tolakkan bacaan akhir dengan bacaan mula.',
+            add: '💡 Petunjuk: Tambah lajur cm (kanan) dahulu. Jika jumlah ≥ 100 cm, tukarkan 100 cm menjadi +1 di lajur m.',
+            sub: '💡 Petunjuk: Tolak lajur cm (kanan) dahulu. Jika nombor atas lebih kecil, pinjam 1 m (= 100 cm) daripada lajur m.',
+            mul: '💡 Petunjuk: Darab lajur cm dahulu, kemudian darab lajur m. Jika hasil cm mencapai ≥ 100, kumpul semula setiap 100 cm kepada +1 m.',
+            div: '💡 Petunjuk: Bahagi lajur m dahulu. Jika ada baki meter, tukarkan baki itu kepada cm (× 100) dan gabungkan sebelum membahagi.',
+            prob: '💡 Petunjuk: Pastikan semua unit disamakan dahulu (1 m = 100 cm) dan kenal pasti operasi (+, −, × atau ÷) yang sesuai.'
+          };
+          const clueMapEN = {
+            conv: '💡 Hint: Remember 1 m = 100 cm! Multiply by 100 for m → cm; divide by 100 for cm → m.',
+            scale: '💡 Hint: Check both the start and end marks on the ruler. If it does not start at 0 cm, subtract the start mark from the end mark.',
+            add: '💡 Hint: Add the cm column (right) first. If the total is ≥ 100 cm, regroup 100 cm as +1 to the m column.',
+            sub: '💡 Hint: Subtract the cm column (right) first. If the top value is smaller, borrow 1 m (= 100 cm) from the m column.',
+            mul: '💡 Hint: Multiply cm first, then multiply m. If cm reaches ≥ 100, regroup every 100 cm into +1 m.',
+            div: '💡 Hint: Divide the m column first. Convert any leftover metres into cm (× 100) and combine before dividing.',
+            prob: '💡 Hint: Match the units first using 1 m = 100 cm and choose the right operation (+, −, × or ÷).'
+          };
+          clueBox.textContent = (isBM ? clueMapBM[card.cat] : clueMapEN[card.cat]) || '';
+          clueBox.classList.remove('hidden');
+        } else {
+          clueBox.classList.add('hidden');
+        }
+      }
+
+      const visBox = document.getElementById('visualContainer');
+      if (visBox) {
+        if (currentMode === 'practice' || card.requiresDiagram) {
+          visBox.innerHTML = card.renderQ(currentLang);
+        } else {
+          visBox.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tahap Ujian' : 'Challenge Mode: Exam Level'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong untuk kiraan kamu.' : 'Use the blank grid scratchpad for your working.'}</p></div>`;
+        }
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-violet-100 text-violet-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${isBM ? opt.bm : opt.en}</span>`;
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!existingAns) {
+          fb.classList.add('hidden');
+          questionStartTime = Date.now();
+          if (currentMode === 'challenge') startChallengeTimer();
+        } else if (preserveAnsweredState) {
+          showFeedbackBanner(existingAns.isCorrect);
+        }
+      }
+      if (!preserveAnsweredState) {
+        const vp = document.getElementById('scratchViewport');
+        if (vp) vp.scrollTop = 0;
+        clearScratchpad();
+        lastScratchQuestionKey = `${sessionStartTime}_${currentIdx}`;
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge'), txt = document.getElementById('timerText');
+      if (badge) badge.classList.remove('timer-danger');
+      if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && badge) badge.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      clearChallengeTimer();
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timedOut: selectedIdx === -1, timeTaken });
+      document.querySelectorAll('#optionsGrid .option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (currentMode === 'practice' && !isCorrect) openCorrectionModal(currentIdx);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner'), fbText = document.getElementById('feedbackText'), btnSteps = document.getElementById('btnOpenSteps'), btnNext = document.getElementById('btnNextQ');
+      if (!fb || !fbText || !btnSteps || !btnNext) return;
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbText.textContent = `✅ ${content.correctMsg}`;
+        btnSteps.classList.add('hidden');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? (card.ansBM || card.ans) : (card.ansEN || card.ans);
+        fbText.textContent = isBM ? `❌ Jawapan tepat ialah ${ansStr}.` : `❌ The correct answer is ${ansStr}.`;
+        if (currentMode === 'practice') {
+          btnSteps.classList.remove('hidden');
+          btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution';
+        } else {
+          btnSteps.classList.add('hidden');
+        }
+      }
+      btnNext.textContent = currentIdx >= 19 ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆') : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() {
+      clearChallengeTimer(); clearAllModalTimers();
+      if (currentIdx < 19) { currentIdx++; renderQuestion(); }
+      else finishSession();
+    }
+
+    // =========================================================================
+    // 6. RESULT SCREEN & LOCALSTORAGE (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      lastDurationSeconds = totalSeconds;
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: 'panjang-t3',
+          grade_level: 'Tahun 3',
+          mode: currentMode,
+          score,
+          total: 20,
+          duration_seconds: totalSeconds,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) { console.warn('Could not save ds_attempts:', e); }
+
+      const quizSec = document.getElementById('quizSection'), resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.add('hidden');
+      if (resSec) resSec.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(forcedSeconds) {
+      const isBM = currentLang === 'bm';
+      const totalSeconds = forcedSeconds || lastDurationSeconds || Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      const avgSec = totalSeconds / 20;
+      const isHigh = score >= 16;
+      const hasSpeedBonus = currentMode === 'challenge' && isHigh && avgSec < 15;
+
+      const trophyBox = document.getElementById('trophyContainer');
+      if (trophyBox) { trophyBox.classList.remove('spring-pop'); void trophyBox.offsetWidth; trophyBox.classList.add('spring-pop'); }
+      setText('trophyEmoji', currentMode === 'challenge' ? (isHigh ? '🏆' : '🎖️') : (isHigh ? '🌟' : '👏'));
+
+      const speedBadge = document.getElementById('speedBadge');
+      if (speedBadge) {
+        if (hasSpeedBonus) { speedBadge.classList.remove('hidden'); speedBadge.textContent = isBM ? '⚡ Lencana Bonus Laju (< 15s / soalan)' : '⚡ Speed Bonus Badge (< 15s / question)'; }
+        else speedBadge.classList.add('hidden');
+      }
+
+      setText('resTitle', isBM ? (isHigh ? 'Cemerlang! Pakar Panjang Tahun 3!' : 'Tahniah! Sesi Latihan Selesai!') : (isHigh ? 'Excellent! Year 3 Length Master!' : 'Well Done! Session Complete!'));
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM ? `Kamu menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.` : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+
+      setText('lblResScore', isBM ? 'Skor Akhir' : 'Final Score');
+      setText('lblResTime', isBM ? 'Masa Diambil' : 'Time Taken');
+      setText('lblResBonus', isBM ? 'Status Lencana' : 'Badge Status');
+      setText('resScoreVal', `${score} / 20`);
+      setText('resTimeVal', `${totalSeconds}s`);
+      setText('resBonusVal', hasSpeedBonus ? (isBM ? '⚡ Bonus Pantas!' : '⚡ Speed Bonus!') : (isHigh ? (isBM ? '🏅 Bintang Emas' : '🏅 Gold Star') : (isBM ? '🌱 Pelajar Gigih' : '🌱 Steady Learner')));
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect);
+      const revBox = document.getElementById('reviewMistakesBox'), revList = document.getElementById('reviewMistakesList');
+      if (revBox && revList) {
+        if (mistakes.length > 0) {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)` : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`);
+          revList.innerHTML = '';
+          mistakes.forEach(m => {
+            const c = sessionDeck[m.qIndex]; if (!c) return;
+            const txt = isBM ? c.bm.prompt : c.en.prompt;
+            const ans = isBM ? (c.ansBM || c.ans) : (c.ansEN || c.ans);
+            const userAns = m.selectedIdx >= 0 ? (isBM ? c.options[m.selectedIdx].bm : c.options[m.selectedIdx].en) : (isBM ? 'Masa Tamat' : 'Time Out');
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            itemBtn.innerHTML = `<div class="space-y-0.5"><p class="font-extrabold text-slate-800">${m.qIndex + 1}. ${txt}</p><p class="text-xs font-semibold text-rose-700">${isBM ? 'Jawapan kamu' : 'Your answer'}: ${userAns} • <span class="text-emerald-700 font-extrabold">${isBM ? 'Tepat' : 'Correct'}: ${ans}</span></p></div><span class="px-2.5 py-1 rounded-lg bg-violet-100 text-violet-900 text-xs font-extrabold shrink-0">💡 ${isBM ? '2 Kaedah →' : '2 Methods →'}</span>`;
+            itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+            revList.appendChild(itemBtn);
+          });
+        } else {
+          revBox.classList.add('hidden');
+        }
+      }
+
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share on WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnSwitchOtherMode', currentMode === 'practice' ? (isBM ? '🔥 Cuba Mod Cabaran' : '🔥 Try Challenge Mode') : (isBM ? '🌱 Cuba Mod Latihan' : '🌱 Try Practice Mode'));
+      setText('btnBackDashEnd', isBM ? '🏠 Lobi Sekolah' : '🏠 School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const modeName = currentMode === 'challenge' ? (isBM ? 'Mod Cabaran' : 'Challenge Mode') : (isBM ? 'Mod Latihan' : 'Practice Mode');
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 3 — Panjang (m & cm) [${modeName}] di DigiSchool.my dengan skor ${score}/20 (${lastDurationSeconds}s)!`
+        : `Mom/Dad, I just completed Year 3 Maths Quiz — Length (m & cm) [${modeName}] on DigiSchool.my with a score of ${score}/20 (${lastDurationSeconds}s)!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. 2-METHOD CORRECTION MODAL ENGINE (STOPS ON LAST STEP, NO AUTO-ADVANCE)
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalQuestionIdx = safeIndex(qIdx, sessionDeck.length);
+      modalCardObj = sessionDeck[modalQuestionIdx];
+      if (!modalCardObj) return;
+      modalMethod = 1; modalStepIdx = 0; isTypewriterPaused = false;
+      const m = document.getElementById('correctionModal');
+      if (m) m.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const m = document.getElementById('correctionModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function selectModalMethod(m) {
+      clearAllModalTimers();
+      modalMethod = m === 2 ? 2 : 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayAllSteps() {
+      clearAllModalTimers();
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayCurrentStep() {
+      clearAllModalTimers();
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      if (isTypewriterPaused) {
+        clearAllModalTimers();
+      } else {
+        if (currentTypedCharIdx < currentFullStepText.length) startTypewriterInterval();
+        else scheduleAutoNextStep();
+      }
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      currentTypedCharIdx = currentFullStepText.length;
+      const out = document.getElementById('modalTypewriterText');
+      if (out) out.textContent = currentFullStepText;
+      if (!isTypewriterPaused) scheduleAutoNextStep();
+    }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (!stepsArr || stepsArr.length === 0) return;
+      modalStepIdx = Math.max(0, Math.min(modalStepIdx, stepsArr.length - 1));
+
+      setText('modalErrBadge', isBM ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah' : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Tutup' : 'Got It, Close');
+
+      const ctxBox = document.getElementById('modalQuestionContext');
+      if (ctxBox) {
+        const content = isBM ? modalCardObj.bm : modalCardObj.en;
+        const ansEntry = answersHistory.find(a => a.qIndex === modalQuestionIdx);
+        let userAnsHtml = '';
+        if (ansEntry) {
+          const pickedTxt = ansEntry.selectedIdx >= 0 && modalCardObj.options[ansEntry.selectedIdx]
+            ? (isBM ? modalCardObj.options[ansEntry.selectedIdx].bm : modalCardObj.options[ansEntry.selectedIdx].en)
+            : (isBM ? 'Masa Tamat' : 'Time Out');
+          userAnsHtml = `<p class="text-[11px] font-bold text-rose-700">${isBM ? 'Jawapan dipilih' : 'Selected answer'}: <span class="underline">${pickedTxt}</span></p>`;
+        }
+        ctxBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-extrabold text-violet-900">${isBM ? `Soalan Asal #${modalQuestionIdx + 1}` : `Original Question #${modalQuestionIdx + 1}`} • ${content.catName}</span>
+            ${userAnsHtml}
+          </div>
+          <p class="font-bold text-slate-800 leading-snug">${content.prompt}</p>
+        `;
+      }
+
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        const cat = modalCardObj.cat;
+        if (cat === 'conv' || modalCardObj.id === 'prob1') {
+          t1.textContent = isBM ? '🎨 Kaedah 1: Blok Unit (1 m = 100 cm)' : '🎨 Method 1: Unit Blocks (1 m = 100 cm)';
+          t2.textContent = isBM ? '⚡ Kaedah 2: Pintas ×100 / ÷100' : '⚡ Method 2: ×100 / ÷100 Shortcut';
+        } else if (cat === 'scale') {
+          t1.textContent = isBM ? '🎨 Kaedah 1: Baca Skala Pembaris' : '🎨 Method 1: Read Ruler Scale';
+          t2.textContent = isBM ? '⚡ Kaedah 2: Kira Sela pada Garis' : '⚡ Method 2: Count Intervals on Line';
+        } else if (cat === 'mul' || modalCardObj.id === 'prob3') {
+          t1.textContent = isBM ? '🎨 Kaedah 1: Darab Lajur m | cm' : '🎨 Method 1: Vertical m | cm Multiply';
+          t2.textContent = isBM ? '⚡ Kaedah 2: Model Bar & Cerakin' : '⚡ Method 2: Bar Model & Partition';
+        } else if (cat === 'div' || modalCardObj.id === 'prob4') {
+          t1.textContent = isBM ? '🎨 Kaedah 1: Bahagi Panjang m | cm' : '🎨 Method 1: Long Division m | cm';
+          t2.textContent = isBM ? '⚡ Kaedah 2: Tukar ke cm & Kongsi' : '⚡ Method 2: Convert to cm & Share';
+        } else {
+          t1.textContent = isBM ? '🎨 Kaedah 1: Bentuk Lazim Lajur m | cm' : '🎨 Method 1: Vertical m | cm Columns';
+          t2.textContent = isBM ? '⚡ Kaedah 2: Tukar Unit (cm) / Garis' : '⚡ Method 2: Convert to cm / Line';
+        }
+        t1.className = modalMethod === 1 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition';
+        t2.className = modalMethod === 2 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition';
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${idx === modalStepIdx ? 'active' : 'bg-violet-50 text-violet-900 border-violet-200 hover:bg-violet-100'}`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.onclick = () => { clearAllModalTimers(); modalStepIdx = idx; isTypewriterPaused = false; renderModalStep(false); };
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stage = document.getElementById('modalSvgStage');
+      if (stage) {
+        stage.innerHTML = modalMethod === 1
+          ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang)
+          : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      }
+
+      setText('activeStepTitle', isBM ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}` : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+      currentFullStepText = stepsArr[modalStepIdx] || '';
+      const out = document.getElementById('modalTypewriterText');
+      if (!out) return;
+      if (instantText) {
+        currentTypedCharIdx = currentFullStepText.length;
+        out.textContent = currentFullStepText;
+        return;
+      }
+      currentTypedCharIdx = 0;
+      out.innerHTML = `<span class="cursor-blink"></span>`;
+      if (!isTypewriterPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        const out = document.getElementById('modalTypewriterText');
+        if (!out) return;
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          out.innerHTML = `${currentFullStepText.slice(0, currentTypedCharIdx)}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.textContent = currentFullStepText;
+          scheduleAutoNextStep();
+        }
+      }, 22);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (!modalCardObj || isTypewriterPaused) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (stepsArr && modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2300);
+      }
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER SCROLLABLE SCRATCHPAD ENGINE (CHILD-FRIENDLY GUIDANCE)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const d = document.getElementById('scratchpadDrawer');
+      if (!d) return;
+      if (scratchOpen) {
+        d.classList.remove('hidden');
+        const curKey = `${sessionStartTime}_${currentIdx}`;
+        const isNewQ = lastScratchQuestionKey !== curKey;
+        lastScratchQuestionKey = curKey;
+        requestAnimationFrame(() => setupTwoLayerScratchpad(isNewQ));
+      } else {
+        d.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+
+    function scrollScratchpadTo(pos) {
+      const vp = document.getElementById('scratchViewport');
+      if (!vp) return;
+      vp.scrollTo({ top: pos === 'bottom' ? vp.scrollHeight : 0, behavior: 'smooth' });
+    }
+
+    function setPenColor(color, eraser = false) {
+      penColor = color; isEraser = eraser;
+      const p = document.getElementById('btnPenPurple'), r = document.getElementById('btnPenRed'), k = document.getElementById('btnPenBlack'), er = document.getElementById('btnEraser');
+      [p, r, k].forEach(el => { if (el) el.classList.remove('ring-2', 'ring-offset-1', 'ring-violet-600', 'ring-rose-600', 'ring-slate-900', 'scale-110'); });
+      if (er) er.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      if (eraser && er) er.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      else if (color === '#7c3aed' && p) p.classList.add('ring-2', 'ring-offset-1', 'ring-violet-600', 'scale-110');
+      else if (color === '#e11d48' && r) r.classList.add('ring-2', 'ring-offset-1', 'ring-rose-600', 'scale-110');
+      else if (k) k.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+    }
+
+    function clearScratchpad() {
+      const d = document.getElementById('drawCanvas');
+      if (!d) return;
+      const c = d.getContext('2d');
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, d.width, d.height);
+      c.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const vp = document.getElementById('scratchViewport'), stage = document.getElementById('scratchStage'), tplCanvas = document.getElementById('templateCanvas'), drawCanvas = document.getElementById('drawCanvas'), drawer = document.getElementById('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+      const stageHeight = 640;
+      stage.style.height = `${stageHeight}px`;
+      const rail = document.getElementById('scratchScrollRail');
+      if (rail) rail.style.height = `${stageHeight}px`;
+      const cssW = Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      let savedCssW = cssW;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        const prevDpr = parseFloat(drawCanvas.dataset.dpr || String(dpr)) || dpr;
+        savedCssW = drawCanvas.width / prevDpr;
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr; tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr; drawCanvas.height = cssH * dpr;
+      drawCanvas.dataset.dpr = String(dpr);
+      const tCtx = tplCanvas.getContext('2d'); tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dCtx = drawCanvas.getContext('2d'); dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (savedInk) dCtx.drawImage(savedInk, 0, 0, savedCssW, cssH);
+      if (clearUserInk && vp) vp.scrollTop = 0;
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const { fill = '#ffffff', stroke = '#64748b', lineWidth = 1.8, dashed = false, text = '', textColor = '#0f172a', font = '800 14px "Quicksand", sans-serif' } = options;
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 8); else ctx.rect(x, y, w, h);
+      ctx.fill(); ctx.stroke();
+      if (text !== '') {
+        ctx.setLineDash([]);
+        ctx.fillStyle = textColor; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(text), x + w / 2, y + h / 2 + 1, Math.max(18, w - 8));
+      }
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas'), stage = document.getElementById('scratchStage');
+      if (!tplCanvas || !stage) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '640', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke(); }
+      for (let y = 24; y < cssH; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke(); }
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      const isBM = currentLang === 'bm';
+      const hintEl = document.getElementById('scratchHint');
+
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate || card.scratchTemplate.type === 'blank') {
+        if (hintEl) hintEl.textContent = currentMode === 'challenge'
+          ? (isBM ? 'Mod Cabaran: Petak grid kosong sahaja — lakar bentuk lazim atau kiraan kamu sendiri.' : 'Challenge Mode: Blank grid paper only — sketch your own columns or working.')
+          : (isBM ? 'Kertas Conteng Bebas: Tuliskan jalan kira panjang atau lakar garis ukuran kamu di bawah.' : 'Free Grid Scratchpad: Write your length working or sketch a measurement line below.');
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+      if (tpl.type === 'cols') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Templat Lajur Panjang (m | cm): Susun nombor dalam lajur dan kira dari bahagian cm dahulu.'
+          : 'Length Columns Template (m | cm): Align numbers in columns and calculate from the cm side first.';
+        const colW = Math.min(108, Math.floor((cssW - 96) / 2));
+        const xL = cssW / 2 - colW - 14, xR = cssW / 2 + 14;
+        drawBoxCell(ctx, xL, 28, colW, 34, { fill: '#ede9fe', stroke: '#7c3aed', text: 'm', textColor: '#4c1d95' });
+        drawBoxCell(ctx, xR, 28, colW, 34, { fill: '#e0f2fe', stroke: '#0284c7', text: 'cm', textColor: '#0369a1' });
+        drawBoxCell(ctx, xL, 70, colW, 34, { fill: '#fef9c3', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, xR, 70, colW, 34, { fill: '#fef9c3', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, xL, 114, colW, 46, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xR, 114, colW, 46, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xL, 168, colW, 46, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xR, 168, colW, 46, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xL, 222, colW, 42, { fill: '#f8fafc', stroke: '#cbd5e1', dashed: true });
+        drawBoxCell(ctx, xR, 222, colW, 42, { fill: '#f8fafc', stroke: '#cbd5e1', dashed: true });
+        ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(xL - 22, 274); ctx.lineTo(xR + colW + 8, 274); ctx.stroke();
+        ctx.restore();
+        drawBoxCell(ctx, xL, 284, colW, 50, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        drawBoxCell(ctx, xR, 284, colW, 50, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+      } else if (tpl.type === 'convert') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Templat Tukaran Unit: Tuliskan nilai m dan cm dalam kotak, kemudian kira jumlah cm di ruang bawah.'
+          : 'Unit Conversion Template: Write the m and cm values in the boxes, then work out the total cm below.';
+        const boxW = Math.min(116, Math.floor((cssW - 96) / 2));
+        drawBoxCell(ctx, cssW / 2 - boxW - 22, 34, boxW, 34, { fill: '#ede9fe', stroke: '#7c3aed', text: 'm', textColor: '#4c1d95' });
+        drawBoxCell(ctx, cssW / 2 + 22, 34, boxW, 34, { fill: '#e0f2fe', stroke: '#0284c7', text: 'cm', textColor: '#0369a1' });
+        drawBoxCell(ctx, cssW / 2 - boxW - 22, 76, boxW, 60, { fill: '#ffffff', stroke: '#7c3aed', dashed: true });
+        ctx.save(); ctx.fillStyle = '#7c3aed'; ctx.font = '800 18px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('× / ÷', cssW / 2, 112, 46); ctx.restore();
+        drawBoxCell(ctx, cssW / 2 + 22, 76, boxW, 60, { fill: '#ffffff', stroke: '#0284c7', dashed: true });
+        drawBoxCell(ctx, cssW / 2 - 130, 162, 260, 118, { fill: '#ffffff', stroke: '#94a3b8', dashed: true });
+      } else if (tpl.type === 'mul') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Templat Darab Panjang (m | cm): Darabkan bahagian cm dahulu, kemudian kumpul semula jika cukup 100 cm.'
+          : 'Multiply Length Template (m | cm): Multiply the cm column first, then regroup every 100 cm into 1 m.';
+        const colW = Math.min(108, Math.floor((cssW - 96) / 2));
+        const xL = cssW / 2 - colW - 14, xR = cssW / 2 + 14;
+        drawBoxCell(ctx, xL, 28, colW, 34, { fill: '#ede9fe', stroke: '#7c3aed', text: 'm', textColor: '#4c1d95' });
+        drawBoxCell(ctx, xR, 28, colW, 34, { fill: '#e0f2fe', stroke: '#0284c7', text: 'cm', textColor: '#0369a1' });
+        drawBoxCell(ctx, xL, 70, colW, 34, { fill: '#fef9c3', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, xR, 70, colW, 34, { fill: '#fef9c3', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, xL, 116, colW, 48, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xR, 116, colW, 48, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        ctx.save(); ctx.fillStyle = '#7c3aed'; ctx.font = '800 22px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('×', xL - 18, 198, 24); ctx.restore();
+        drawBoxCell(ctx, xR, 174, colW, 44, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(xL - 22, 230); ctx.lineTo(xR + colW + 8, 230); ctx.stroke();
+        ctx.restore();
+        drawBoxCell(ctx, xL, 242, colW, 50, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        drawBoxCell(ctx, xR, 242, colW, 50, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+      } else if (tpl.type === 'div') {
+        if (hintEl) hintEl.textContent = isBM
+          ? 'Templat Bahagi Panjang: Bahagi bahagian m dahulu, tukar baki m kepada cm dan teruskan kiraan ke bawah.'
+          : 'Long Division Template: Divide metres first, convert any leftover metres to cm, and continue downward.';
+        const startX = Math.max(40, cssW / 2 - 140);
+        const endX = Math.min(cssW - 30, cssW / 2 + 145);
+        drawBoxCell(ctx, startX + 64, 34, 86, 40, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        drawBoxCell(ctx, startX + 162, 34, 96, 40, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(startX + 54, 84); ctx.lineTo(endX, 84); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(startX + 54, 84); ctx.quadraticCurveTo(startX + 42, 108, startX + 54, 134); ctx.stroke();
+        ctx.restore();
+        drawBoxCell(ctx, startX - 6, 90, 50, 44, { fill: '#ede9fe', stroke: '#7c3aed', dashed: true });
+        drawBoxCell(ctx, startX + 64, 90, 86, 44, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, startX + 162, 90, 96, 44, { fill: '#ffffff', stroke: '#0284c7', dashed: true });
+        drawBoxCell(ctx, startX + 60, 152, endX - (startX + 60), 420, { fill: '#ffffff', stroke: '#cbd5e1', dashed: true });
+      }
+
+      ctx.save();
+      ctx.fillStyle = '#64748b'; ctx.font = '700 11px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isBM ? 'Ruang kerja tambahan di bawah — skrol jalur tepi jika perlu' : 'Extra work space below — scroll via right rail if needed', cssW / 2, cssH - 18, cssW - 32);
+      ctx.restore();
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+      function getCoords(e) {
+        const r = drawCanvas.getBoundingClientRect();
+        const dpr = parseFloat(drawCanvas.dataset.dpr || '1') || 1;
+        const logicalW = drawCanvas.width / dpr;
+        const logicalH = drawCanvas.height / dpr;
+        return {
+          x: (e.clientX - r.left) * (logicalW / Math.max(1, r.width)),
+          y: (e.clientY - r.top) * (logicalH / Math.max(1, r.height))
+        };
+      }
+      drawCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        if (drawCanvas.setPointerCapture) drawCanvas.setPointerCapture(e.pointerId);
+        const p = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+      drawCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const p = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = penColor;
+        }
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        drawCanvas.addEventListener(ev, () => {
+          isDrawing = false;
+          ctx.globalCompositeOperation = 'source-over';
+        });
+      });
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL (YEAR 3 CH. 6A COMPLETE)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentMode === 'challenge') return;
+      renderNotesContent();
+      const m = document.getElementById('notesModal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const m = document.getElementById('notesModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setText('notesHeaderBadge', isBM ? '📖 Nota Konsep Bergambar: Panjang (m & cm) Tahun 3' : '📖 Illustrated Concept Notes: Year 3 Length (m & cm)');
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+      const body = document.getElementById('notesCardsBody');
+      if (!body) return;
+
+      body.innerHTML = `
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">${isBM ? '📌 Formula & Perkaitan Asas Panjang (m & cm)' : '📌 Core Length Rules & Conversions (m & cm)'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
+            <div class="bg-white border border-violet-200 rounded-xl px-3 py-2.5">
+              <p class="text-[11px] font-bold text-violet-700">${isBM ? 'Perkaitan Asas' : 'Base Relation'}</p>
+              <p class="text-xs sm:text-sm font-extrabold text-violet-950">1 m = 100 cm</p>
+            </div>
+            <div class="bg-white border border-sky-200 rounded-xl px-3 py-2.5">
+              <p class="text-[11px] font-bold text-sky-700">${isBM ? 'Tukar m → cm' : 'Convert m → cm'}</p>
+              <p class="text-xs sm:text-sm font-extrabold text-sky-950">${isBM ? 'Darab 100 (× 100)' : 'Multiply by 100 (× 100)'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl px-3 py-2.5">
+              <p class="text-[11px] font-bold text-emerald-700">${isBM ? 'Tukar cm → m' : 'Convert cm → m'}</p>
+              <p class="text-xs sm:text-sm font-extrabold text-emerald-950">${isBM ? 'Bahagi 100 (÷ 100)' : 'Divide by 100 (÷ 100)'}</p>
+            </div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            ⚠️ <strong class="bg-yellow-200 px-1 rounded">${isBM ? 'AMARAN PENTING:' : 'IMPORTANT WARNING:'}</strong>
+            <strong>${isBM
+              ? '1 meter ialah 100 sentimeter (BUKAN 10 cm)! Bahagian cm sentiasa ada 2 tempat digit apabila digabung dengan meter. Contoh: 3 m 8 cm = 300 cm + 8 cm = 308 cm (BUKAN 38 cm atau 380 cm)!'
+              : '1 metre is 100 centimetres (NOT 10 cm)! The cm part always fills 2 digit slots when combined with metres. Example: 3 m 8 cm = 300 cm + 8 cm = 308 cm (NOT 38 cm or 380 cm)!'}</strong>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-emerald-950">${isBM ? '💡 Petua Tukaran Unit & Bacaan Pembaris' : '💡 Smart Tips for Conversion & Ruler Reading'}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-800 leading-relaxed">
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? 'Petua 1: Sifar Penanda Tempat (3 m 8 cm = 308 cm)' : 'Tip 1: Two-Digit cm Slot (3 m 8 cm = 308 cm)'}</p>
+              ${renderPlaceValue100RuleSVG(3, 8, 'mul100', currentLang, 4)}
+              <p>${isBM
+                ? '<strong class="bg-yellow-200 px-1 rounded">Petua:</strong> Kerana 1 m = 100 cm ada 2 sifar, tuliskan <strong>8 cm</strong> sebagai <strong class="bg-yellow-200 px-1 rounded">08</strong> di belakang 3 → <strong>308 cm</strong>!'
+                : '<strong class="bg-yellow-200 px-1 rounded">Tip:</strong> Because 1 m = 100 cm has 2 zeros, write <strong>8 cm</strong> as <strong class="bg-yellow-200 px-1 rounded">08</strong> after 3 → <strong>308 cm</strong>!'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? 'Petua 2: Pembaris Tidak Bermula pada 0 cm' : 'Tip 2: Ruler Not Starting at 0 cm'}</p>
+              ${renderRulerSVG(2, 9, 'Krayon', 'Crayon', '#e11d48', currentLang, 4)}
+              <p>${isBM
+                ? '<strong class="bg-yellow-200 px-1 rounded">Petua:</strong> Jika objek bermula pada <strong>2 cm</strong> dan berakhir pada <strong>9 cm</strong>, jangan baca 9 cm! <strong class="bg-yellow-200 px-1 rounded">Tolakkan</strong>: 9 − 2 = <strong>7 cm</strong>.'
+                : '<strong class="bg-yellow-200 px-1 rounded">Tip:</strong> If an object starts at <strong>2 cm</strong> and ends at <strong>9 cm</strong>, do not read 9 cm! <strong class="bg-yellow-200 px-1 rounded">Subtract</strong>: 9 − 2 = <strong>7 cm</strong>.'}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-violet-50/70 border-2 border-violet-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-violet-950">${isBM ? '1. Tambah Panjang (Kumpul Semula 100 cm = 1 m)' : '1. Add Length (Regroup 100 cm = 1 m)'}</h3>
+            ${renderVerticalLengthSVG('add', 1, 65, 2, 55, currentLang, 4)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-violet-200 rounded-xl p-3">
+              ${isBM
+                ? 'Tambah cm dahulu: 65 + 55 = <strong>120 cm</strong>. Tukar 100 cm = <strong class="bg-yellow-100 px-1 rounded">+1 m</strong>, baki <strong>20 cm</strong>. Jumlah m: 1 + 2 + 1 = <strong>4 m 20 cm</strong>.'
+                : 'Add cm first: 65 + 55 = <strong>120 cm</strong>. Regroup 100 cm = <strong class="bg-yellow-100 px-1 rounded">+1 m</strong>, leaving <strong>20 cm</strong>. Total m: 1 + 2 + 1 = <strong>4 m 20 cm</strong>.'}
+            </p>
+          </div>
+
+          <div class="bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-rose-950">${isBM ? '2. Tolak Panjang (Pinjam 1 m = 100 cm)' : '2. Subtract Length (Borrow 1 m = 100 cm)'}</h3>
+            ${renderVerticalLengthSVG('sub', 5, 20, 1, 75, currentLang, 4)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-rose-200 rounded-xl p-3">
+              ${isBM
+                ? 'Dalam <strong>5 m 20 cm − 1 m 75 cm</strong>, 20 < 75! <strong class="bg-yellow-100 px-1 rounded">Pinjam 1 m (= 100 cm)</strong>: 20 + 100 = <strong>120 cm</strong>. 120 − 75 = 45 cm, 4 − 1 = <strong>3 m 45 cm</strong>.'
+                : 'In <strong>5 m 20 cm − 1 m 75 cm</strong>, 20 < 75! <strong class="bg-yellow-100 px-1 rounded">Borrow 1 m (= 100 cm)</strong>: 20 + 100 = <strong>120 cm</strong>. 120 − 75 = 45 cm, 4 − 1 = <strong>3 m 45 cm</strong>.'}
+            </p>
+          </div>
+
+          <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-indigo-950">${isBM ? '3. Darab Panjang (Kumpul Semula cm → m)' : '3. Multiply Length (Regroup cm → m)'}</h3>
+            ${renderVerticalMulLengthSVG(2, 45, 3, currentLang, 5)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-indigo-200 rounded-xl p-3">
+              ${isBM
+                ? 'Darab cm dahulu: 45 × 3 = <strong>135 cm</strong> (= <strong>+1 m 35 cm</strong>). Kemudian darab m dan tambah bawaan: (2 × 3) + 1 = <strong>7 m 35 cm</strong>.'
+                : 'Multiply cm first: 45 × 3 = <strong>135 cm</strong> (= <strong>+1 m 35 cm</strong>). Then multiply m and add carry: (2 × 3) + 1 = <strong>7 m 35 cm</strong>.'}
+            </p>
+          </div>
+
+          <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-sky-950">${isBM ? '4. Bahagi Panjang (Bawa Baki m → cm)' : '4. Divide Length (Carry Remainder m → cm)'}</h3>
+            ${renderLongDivLengthSVG(5, 40, 4, currentLang, 5)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-sky-200 rounded-xl p-3">
+              ${isBM
+                ? '<strong class="bg-yellow-100 px-1 rounded">Petua:</strong> Bahagi m dahulu: 5 ÷ 4 = <strong>1 m baki 1 m</strong>. Tukar baki 1 m = <strong>100 cm</strong>, tambah ke 40 cm → <strong>140 cm ÷ 4 = 35 cm</strong> → <strong>1 m 35 cm</strong>.'
+                : '<strong class="bg-yellow-100 px-1 rounded">Tip:</strong> Divide m first: 5 ÷ 4 = <strong>1 m rem 1 m</strong>. Convert remainder 1 m = <strong>100 cm</strong>, add to 40 cm → <strong>140 cm ÷ 4 = 35 cm</strong> → <strong>1 m 35 cm</strong>.'}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. SAFE DOMCONTENTLOADED BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindCanvasEvents();
+      setPenColor('#7c3aed', false);
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

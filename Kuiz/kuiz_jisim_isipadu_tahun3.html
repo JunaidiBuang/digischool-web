@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Matematik Tahun 3: Jisim (kg &amp; g) &amp; Isi Padu Cecair (l (liter) &amp; ml)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f5f3ff;
+      background-image: radial-gradient(#c4b5fd 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .font-kids { font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    .lit-cursive {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.24em;
+      line-height: 1;
+      display: inline-block;
+      padding: 0 0.06em;
+      letter-spacing: 0.01em;
+    }
+    svg text tspan.lit-cursive {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.28em;
+      letter-spacing: 0.03em;
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #ddd6fe;
+    }
+    .gold-pill {
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      color: #854d0e;
+      font-weight: 800;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+    }
+    .hero-card {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.08);
+    }
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #ddd6fe;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(76, 29, 149, 0.08);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 18px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      background: #ffe4e6 !important;
+      color: #881337 !important;
+    }
+    .step-pill { transition: all 0.2s ease; }
+    .step-pill.active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #a78bfa;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes springPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+    }
+    .timer-danger { animation: pulseRed 0.8s infinite; }
+    .progress-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .progress-grid-20 { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+    }
+    .scratch-viewport {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #a78bfa;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: flex-start;
+    }
+    .scratch-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 640px;
+      background: #ffffff;
+    }
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .scratch-scroll-rail {
+      width: 28px;
+      height: 640px;
+      flex: 0 0 28px;
+      background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 50%, #f5f3ff 100%);
+      border-left: 1.5px dashed #c4b5fd;
+      touch-action: pan-y;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 2px;
+      user-select: none;
+      color: #6d28d9;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+    .scratch-hint-wrap { white-space: normal; word-wrap: break-word; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header px-3 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../dashboard.html" id="backLink" title="Kembali ke Lobi Sekolah" class="w-10 h-10 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-extrabold flex items-center justify-center text-lg border border-violet-300 transition">←</a>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 10h8l1.2 9H3.8L5 10z" />
+            <path d="M7 10a2 2 0 1 1 4 0" />
+            <path d="M16 5h5v13a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2V5z" />
+            <path d="M16 12h3" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-kids text-base sm:text-xl font-bold text-violet-950 leading-tight">Kuiz Matematik Tahun 3: Jisim &amp; Isi Padu Cecair</h1>
+          <p id="hdrSub" class="text-[11px] sm:text-xs font-semibold text-violet-700 leading-snug">KSSR Semakan Tahun 3 • Bab 6B: Jisim (kg &amp; g) dan Isi Padu Cecair (<span class="lit-cursive">l</span> (liter) &amp; m<span class="lit-cursive">l</span>)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="scorePill" class="gold-pill px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap">⭐ Skor: 0 / 20 • Soalan Nombor 1</div>
+        <div class="inline-flex rounded-full bg-violet-100 p-1 border border-violet-300" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white">BM</button>
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+    <section class="hero-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="heroTag" class="inline-block bg-violet-600 text-white text-[11px] font-extrabold tracking-wider px-3 py-1 rounded-full uppercase">MATEMATIK TAHUN 3 • BAB 6B</span>
+        <div id="challengeTimerBadge" class="hidden px-3.5 py-1 rounded-full border-2 border-amber-400 bg-amber-50 text-amber-900 font-extrabold text-xs sm:text-sm">⏱️ <span id="timerText">35s</span></div>
+      </div>
+      <h2 id="heroHeading" class="font-kids text-xl sm:text-2xl font-bold text-violet-950 mb-1">Jom Kuasai Jisim (kg &amp; g) dan Isi Padu Cecair (<span class="lit-cursive">l</span> (liter) &amp; m<span class="lit-cursive">l</span>)!</h2>
+      <p id="heroDesc" class="text-xs sm:text-sm text-violet-900/90 font-medium leading-relaxed mb-4">
+        Kuasai perkaitan 1 kg = 1 000 g dan 1 <span class="lit-cursive">l</span> (liter) = 1 000 m<span class="lit-cursive">l</span>, bacaan penimbang &amp; bikar, empat operasi asas, serta penyelesaian masalah harian Tahun 3!
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-2xl bg-white p-1 border-2 border-violet-300 shadow-sm">
+          <button type="button" id="btnModePractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white">🌱 Mod Latihan</button>
+          <button type="button" id="btnModeChallenge" onclick="switchMode('challenge')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50">🔥 Mod Cabaran (35s)</button>
+        </div>
+        <button type="button" id="btnNotes" onclick="openNotesModal()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm">📖 Nota Konsep</button>
+        <button type="button" id="btnRegen" onclick="initQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm ml-auto">↻ Jana 20 Soalan Baharu</button>
+      </div>
+    </section>
+
+    <section class="bg-white/90 border border-violet-200 rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-bold text-violet-900 mb-2">
+        <span id="progLabel">Kemajuan Sesi (20 Soalan Unik)</span>
+        <span id="modeBadgeInfo" class="text-violet-700">Mod Berpandu • Tanpa Had Masa</span>
+      </div>
+      <div id="progressStrip" class="progress-grid-20"></div>
+    </section>
+
+    <section id="quizSection" class="quiz-card p-4 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-extrabold">Jisim &amp; Isi Padu Cecair</span>
+        <button type="button" id="btnToggleScratch" onclick="toggleScratchpad()" class="px-3.5 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 border-2 border-violet-300 text-violet-900 font-extrabold text-xs transition">✏️ Buka Kertas Conteng</button>
+      </div>
+
+      <h3 id="qPromptText" class="font-kids text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Memuatkan soalan...</h3>
+
+      <div id="practiceClueBox" class="hidden rounded-2xl bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-amber-950"></div>
+
+      <!-- Canonical DOM Order: #visualContainer -> #optionsGrid -> #feedbackBanner -> #scratchpadDrawer -->
+      <div id="visualContainer" class="w-full bg-violet-50/70 border-2 border-violet-100 rounded-2xl p-3 sm:p-4 flex items-center justify-center min-h-[145px] overflow-x-auto"></div>
+
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 space-y-3">
+        <p id="feedbackText" class="text-sm sm:text-base font-extrabold"></p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnOpenSteps" onclick="openCorrectionModal(currentIdx)" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">🔍 Lihat Jalan Kira 2 Kaedah</button>
+          <button type="button" id="btnNextQ" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition ml-auto">Soalan Seterusnya →</button>
+        </div>
+      </div>
+
+      <div id="scratchpadDrawer" class="hidden bg-violet-50/95 border-2 border-violet-300 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="scratchTitle" class="text-xs sm:text-sm font-extrabold text-violet-950">✏️ Kertas Conteng (Lajur Jisim &amp; Isi Padu Cecair)</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPenPurple" onclick="setPenColor('#7c3aed', false)" class="w-8 h-8 rounded-full bg-violet-600 border-2 border-white ring-2 ring-violet-600 shadow transition" title="Ungu"></button>
+            <button type="button" id="btnPenRed" onclick="setPenColor('#e11d48', false)" class="w-8 h-8 rounded-full bg-rose-600 border-2 border-white shadow transition" title="Merah"></button>
+            <button type="button" id="btnPenBlack" onclick="setPenColor('#0f172a', false)" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow transition" title="Hitam"></button>
+            <button type="button" id="btnEraser" onclick="setPenColor('#ffffff', true)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">Pemadam</button>
+            <button type="button" id="btnClearScratch" onclick="clearScratchpad()" class="px-3 py-1.5 rounded-xl bg-rose-100 border-2 border-rose-300 text-xs font-extrabold text-rose-800 hover:bg-rose-200 transition">Padam Contengan</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="scratchHint" class="scratch-hint-wrap text-xs font-semibold text-violet-900 leading-relaxed"></p>
+          <div class="flex items-center gap-1.5 ml-auto shrink-0">
+            <span id="scratchScrollNote" class="text-[11px] font-bold text-violet-700">↕ Skrol di jalur tepi kanan untuk ruang bawah</span>
+            <button type="button" id="btnScratchTop" onclick="scrollScratchpadTo('top')" class="px-2 py-1 rounded-lg bg-white border border-violet-300 text-[11px] font-extrabold text-violet-800 hover:bg-violet-100 transition">↑ Atas</button>
+            <button type="button" id="btnScratchBottom" onclick="scrollScratchpadTo('bottom')" class="px-2 py-1 rounded-lg bg-white border border-violet-300 text-[11px] font-extrabold text-violet-800 hover:bg-violet-100 transition">↓ Bawah</button>
+          </div>
+        </div>
+        <div id="scratchViewport" class="scratch-viewport shadow-inner">
+          <div id="scratchStage" class="scratch-stage">
+            <canvas id="templateCanvas"></canvas>
+            <canvas id="drawCanvas"></canvas>
+          </div>
+          <div id="scratchScrollRail" class="scratch-scroll-rail" aria-hidden="true">
+            <span>▲</span>
+            <span>↕</span>
+            <span>↕</span>
+            <span>▼</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="hidden quiz-card p-6 sm:p-8 text-center space-y-5">
+      <div id="trophyContainer" class="spring-pop inline-flex flex-col items-center justify-center">
+        <div id="trophyEmoji" class="text-6xl sm:text-7xl mb-2">🏆</div>
+        <span id="speedBadge" class="hidden px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs font-extrabold">⚡ Lencana Bonus Laju (&lt; 15s / soalan)</span>
+      </div>
+      <h2 id="resTitle" class="font-kids text-2xl sm:text-3xl font-bold text-violet-950">Tahniah! Sesi Tamat!</h2>
+      <p id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-violet-600">0 / 20</p>
+      <p id="resSummaryMsg" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto font-medium"></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+        <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-3.5">
+          <p id="lblResScore" class="text-xs font-bold text-violet-700 uppercase">Skor Akhir</p>
+          <p id="resScoreVal" class="font-kids text-2xl font-bold text-violet-950 mt-1">0 / 20</p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
+          <p id="lblResTime" class="text-xs font-bold text-amber-700 uppercase">Masa Diambil</p>
+          <p id="resTimeVal" class="font-kids text-2xl font-bold text-amber-900 mt-1">0s</p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5">
+          <p id="lblResBonus" class="text-xs font-bold text-emerald-700 uppercase">Status Lencana</p>
+          <p id="resBonusVal" class="font-kids text-base font-bold text-emerald-900 mt-2">🌟 Hebat!</p>
+        </div>
+      </div>
+
+      <div id="reviewMistakesBox" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <h3 id="reviewMistakesTitle" class="font-extrabold text-rose-900 text-sm sm:text-base">📋 Semak Kesilapan</h3>
+        <div id="reviewMistakesList" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btnShareWA" onclick="shareWhatsApp()" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm shadow transition">📲 Kongsi ke WhatsApp</button>
+        <button type="button" id="btnPlayAgain" onclick="initQuiz()" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow transition">↻ Main Semula (20 Soalan Baharu)</button>
+        <button type="button" id="btnSwitchOtherMode" onclick="switchMode(currentMode === 'practice' ? 'challenge' : 'practice')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow transition">🔥 Cuba Mod Cabaran</button>
+        <a href="../dashboard.html" id="btnBackDashEnd" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition">🏠 Lobi Sekolah</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-violet-300 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span id="modalErrBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnReplayAll" onclick="replayAllSteps()" class="px-3 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 text-xs font-extrabold transition">↻ Ulang Animasi</button>
+          <button type="button" onclick="closeCorrectionModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="tabMethod1" onclick="selectModalMethod(1)" class="px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition">🎨 Kaedah 1: Bentuk Lazim / Visual</button>
+        <button type="button" id="tabMethod2" onclick="selectModalMethod(2)" class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition">⚡ Kaedah 2: Tukar Unit / Pintas</button>
+      </div>
+
+      <div id="modalQuestionContext" class="bg-violet-50/90 border border-violet-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm space-y-1"></div>
+
+      <div id="stepPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <div id="modalSvgStage" class="w-full bg-violet-50/70 border-2 border-violet-200 rounded-2xl p-3 flex items-center justify-center overflow-x-auto min-h-[195px]"></div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-violet-300">
+          <span id="activeStepTitle">Langkah 1</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPauseResume" onclick="togglePauseTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">⏸ Jeda</button>
+            <button type="button" id="btnReplayStep" onclick="replayCurrentStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">↻ Ulang Langkah</button>
+            <button type="button" id="btnSkipText" onclick="skipTypewriter()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">⏭ Langkau Teks</button>
+          </div>
+        </div>
+        <p id="modalTypewriterText" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[78px]"></p>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnCloseModalBottom" onclick="closeCorrectionModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+        <span id="notesHeaderBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm">📖 Nota Konsep Bergambar: Jisim &amp; Isi Padu Cecair Tahun 3</span>
+        <button type="button" onclick="closeNotesModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+      </div>
+      <div id="notesCardsBody" class="space-y-4"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseNotesBottom" onclick="closeNotesModal()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow">Faham, Mula Latihan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE, DOM HELPERS & TIMER MANAGEMENT
+    // =========================================================================
+    let currentLang = localStorage.getItem('ds_lang') === 'en' ? 'en' : 'bm';
+    let currentMode = 'practice';
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let prevCorrectPositions = [];
+    let questionStartTime = Date.now();
+    let sessionStartTime = Date.now();
+    let lastDurationSeconds = 5;
+
+    let challengeInterval = null;
+    let challengeSecondsLeft = 35;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+
+    let modalCardObj = null;
+    let modalQuestionIdx = 0;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    let scratchOpen = false;
+    let lastScratchQuestionKey = '';
+    let isDrawing = false;
+    let penColor = '#7c3aed';
+    let isEraser = false;
+
+    function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function wrapLitreTextSegment(txt, tag) {
+      const open = tag === 'tspan' ? '<tspan class="lit-cursive">' : '<span class="lit-cursive">';
+      const close = tag === 'tspan' ? '</tspan>' : '</span>';
+      return String(txt)
+        .replace(/(^|[^A-Za-z])l(\s*\((?:liter|litre)\))/g, `$1${open}l${close}$2`)
+        .replace(/(^|[^A-Za-z])m(l)(?![A-Za-z])/g, `$1m${open}$2${close}`);
+    }
+    function formatLitreHTML(str) {
+      return wrapLitreTextSegment(escapeHtml(str), 'span');
+    }
+    function formatLitreRichHTML(htmlStr) {
+      return String(htmlStr).replace(/(>[^<]*<)/g, (seg) => wrapLitreTextSegment(seg, 'span'));
+    }
+    function litSvg(svgStr) {
+      return String(svgStr).replace(/(>[^<]*<)/g, (seg) => wrapLitreTextSegment(seg, 'tspan'));
+    }
+    function setHtmlFormatted(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = formatLitreHTML(txt);
+    }
+    function safeIndex(idx, len) { return (!len || len <= 0) ? 0 : ((idx % len) + len) % len; }
+    function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function pad3(n) { return String(n).padStart(3, '0'); }
+
+    function clearAllModalTimers() {
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceStepTimer) { clearTimeout(autoAdvanceStepTimer); autoAdvanceStepTimer = null; }
+    }
+    function clearChallengeTimer() { if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; } }
+
+    const UNIT_META = {
+      mass: {
+        bigBM: 'kg', bigEN: 'kg', sm: 'g', factor: 1000,
+        ruleBM: '1 kg = 1 000 g', ruleEN: '1 kg = 1 000 g',
+        titleBM: 'Jisim (kg ↔ g)', titleEN: 'Mass (kg ↔ g)'
+      },
+      vol: {
+        bigBM: 'l (liter)', bigEN: 'l (litre)', sm: 'ml', factor: 1000,
+        ruleBM: '1 l (liter) = 1 000 ml', ruleEN: '1 l (litre) = 1 000 ml',
+        titleBM: 'Isi Padu (l (liter) ↔ ml)', titleEN: 'Volume (l (litre) ↔ ml)'
+      }
+    };
+
+    function getBigUnit(domain, lang) {
+      const cfg = UNIT_META[domain];
+      return lang === 'bm' ? cfg.bigBM : cfg.bigEN;
+    }
+
+    function fmtMeasure(domain, bigVal, smVal, lang) {
+      const cfg = UNIT_META[domain];
+      const bigU = getBigUnit(domain, lang);
+      if (bigVal > 0 && smVal > 0) return `${bigVal} ${bigU} ${smVal} ${cfg.sm}`;
+      if (bigVal > 0) return `${bigVal} ${bigU}`;
+      return `${smVal} ${cfg.sm}`;
+    }
+
+    // =========================================================================
+    // 2. YEAR 3 MASS (kg & g) & LIQUID VOLUME (l & ml) SVG ENGINE
+    // =========================================================================
+    function renderUnitBlocksMVSVG(domain, convMode, bigVal, smVal, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const cfg = UNIT_META[domain];
+      const bigU = getBigUnit(domain, lang);
+      const ruleTxt = isBM ? cfg.ruleBM : cfg.ruleEN;
+      const isVol = domain === 'vol';
+      const totalSm = bigVal * 1000 + smVal;
+      const w = 440, h = 198;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <rect x="86" y="18" width="268" height="24" rx="12" fill="${stepState >= 1 ? '#fef3c7' : '#ede9fe'}" stroke="${stepState >= 1 ? '#f59e0b' : '#a78bfa'}" stroke-width="1.5" />
+        <text x="220" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="${stepState >= 1 ? '#92400e' : '#5b21b6'}">${ruleTxt}</text>`;
+
+      if (convMode === 'to_big') {
+        const showSplit = stepState >= 2;
+        const showBig = stepState >= 3;
+        svg += `<rect x="34" y="58" width="126" height="66" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+          <text x="97" y="80" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">${isBM ? 'Nilai Asal' : 'Original Value'}</text>
+          <text x="97" y="106" text-anchor="middle" font-size="16" font-weight="800" fill="#1e1b4b">${fmtNum(totalSm)} ${cfg.sm}</text>
+          <text x="176" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#7c3aed">→</text>
+          <rect x="192" y="58" width="114" height="66" rx="12" fill="${showBig ? '#d1fae5' : '#f8fafc'}" stroke="${showBig ? '#059669' : '#94a3b8'}" stroke-width="1.8" />
+          <text x="249" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">${showSplit ? `${fmtNum(bigVal * 1000)} ${cfg.sm}` : `? ${cfg.sm}`}</text>
+          <text x="249" y="106" text-anchor="middle" font-size="${isVol ? '13.5' : '15.5'}" font-weight="800" fill="${showBig ? '#047857' : '#64748b'}">${showBig ? `${bigVal} ${bigU}` : `? ${bigU}`}</text>
+          <text x="318" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#7c3aed">+</text>
+          <rect x="330" y="58" width="76" height="66" rx="12" fill="${showSplit ? '#e0f2fe' : '#f8fafc'}" stroke="#0284c7" stroke-width="1.8" />
+          <text x="368" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">${isBM ? 'Baki' : 'Remain'}</text>
+          <text x="368" y="106" text-anchor="middle" font-size="14" font-weight="800" fill="#075985">${showSplit ? `${smVal} ${cfg.sm}` : `? ${cfg.sm}`}</text>`;
+        const ansStr = fmtMeasure(domain, bigVal, smVal, lang);
+        const cap = stepState >= 4
+          ? `${fmtNum(totalSm)} ${cfg.sm} = ${ansStr}`
+          : (isBM ? `Asingkan ribuan (${bigU}) dan baki (${cfg.sm})` : `Separate thousands (${bigU}) and remainder (${cfg.sm})`);
+        svg += `<rect x="30" y="144" width="380" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+          <text x="220" y="162" text-anchor="middle" font-size="11.4" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+        return litSvg(svg);
+      }
+
+      const hasExtra = smVal > 0;
+      const showVal = stepState >= 2;
+      if (bigVal <= 4) {
+        const boxW = bigVal <= 2 ? 96 : (bigVal === 3 ? 82 : 70);
+        const gap = 7;
+        const extraW = hasExtra ? 76 : 0;
+        const totalW = bigVal * boxW + (bigVal - 1) * gap + (hasExtra ? gap + 12 + extraW : 0);
+        const x0 = Math.max(20, (w - totalW) / 2);
+        for (let i = 0; i < bigVal; i++) {
+          const bx = x0 + i * (boxW + gap);
+          svg += `<rect x="${bx}" y="58" width="${boxW}" height="68" rx="12" fill="${showVal ? '#ecfdf5' : '#f8fafc'}" stroke="${showVal ? '#059669' : '#94a3b8'}" stroke-width="1.8" />
+            <text x="${bx + boxW / 2}" y="80" text-anchor="middle" font-size="${isVol ? '9.5' : '10.5'}" font-weight="800" fill="#4c1d95">1 ${bigU}</text>
+            <text x="${bx + boxW / 2}" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="${showVal ? '#047857' : '#64748b'}">${showVal ? `1 000 ${cfg.sm}` : `? ${cfg.sm}`}</text>`;
+        }
+        if (hasExtra) {
+          const sx = x0 + bigVal * (boxW + gap) + 12;
+          svg += `<text x="${sx - 10}" y="98" text-anchor="middle" font-size="17" font-weight="800" fill="#7c3aed">+</text>
+            <rect x="${sx}" y="58" width="${extraW}" height="68" rx="12" fill="${stepState >= 3 ? '#e0f2fe' : '#f8fafc'}" stroke="#0284c7" stroke-width="1.8" />
+            <text x="${sx + extraW / 2}" y="80" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0369a1">${isBM ? 'Baki' : 'Extra'}</text>
+            <text x="${sx + extraW / 2}" y="108" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985">${smVal} ${cfg.sm}</text>`;
+        }
+      } else {
+        const leftX = hasExtra ? 40 : 106;
+        svg += `<rect x="${leftX}" y="58" width="224" height="68" rx="12" fill="${showVal ? '#ecfdf5' : '#f8fafc'}" stroke="${showVal ? '#059669' : '#94a3b8'}" stroke-width="1.8" />
+          <text x="${leftX + 112}" y="80" text-anchor="middle" font-size="10.8" font-weight="800" fill="#4c1d95">${bigVal} × 1 ${bigU}</text>
+          <text x="${leftX + 112}" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="${showVal ? '#047857' : '#64748b'}">${showVal ? `${bigVal} × 1 000 = ${fmtNum(bigVal * 1000)} ${cfg.sm}` : `${bigVal} × ? ${cfg.sm}`}</text>`;
+        if (hasExtra) {
+          svg += `<text x="280" y="98" text-anchor="middle" font-size="18" font-weight="800" fill="#7c3aed">+</text>
+            <rect x="296" y="58" width="110" height="68" rx="12" fill="${stepState >= 3 ? '#e0f2fe' : '#f8fafc'}" stroke="#0284c7" stroke-width="1.8" />
+            <text x="351" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${isBM ? 'Tambah' : 'Add'}</text>
+            <text x="351" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#075985">${smVal} ${cfg.sm}</text>`;
+        }
+      }
+
+      const cap = stepState >= 4
+        ? `${fmtMeasure(domain, bigVal, smVal, lang)} = ${fmtNum(totalSm)} ${cfg.sm}`
+        : (stepState === 3 ? `${fmtNum(bigVal * 1000)}${hasExtra ? ` + ${smVal}` : ''} = ${fmtNum(totalSm)} ${cfg.sm}` : (isBM ? `Tukarkan setiap 1 ${bigU} kepada 1 000 ${cfg.sm}` : `Convert each 1 ${bigU} to 1 000 ${cfg.sm}`));
+      svg += `<rect x="30" y="144" width="380" height="28" rx="12" fill="${stepState >= 4 ? '#d1fae5' : '#f5f3ff'}" stroke="${stepState >= 4 ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="162" text-anchor="middle" font-size="11.4" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderPlaceValue1000ChartSVG(domain, convMode, bigVal, smVal, lang, stepState = 4) {
+      const isBM = lang === 'bm';
+      const cfg = UNIT_META[domain];
+      const bigU = getBigUnit(domain, lang);
+      const ruleTxt = isBM ? cfg.ruleBM : cfg.ruleEN;
+      const totalSm = bigVal * 1000 + smVal;
+      const smStr = pad3(smVal);
+      const d1 = smStr[0], d2 = smStr[1], d3 = smStr[2];
+
+      const showBig = stepState >= 2;
+      const showSm = stepState >= 3;
+      const showRes = stepState >= 4;
+
+      const w = 440, h = 198;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <rect x="38" y="18" width="364" height="24" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+        <text x="220" y="34" text-anchor="middle" font-size="10.6" font-weight="800" fill="#92400e">${ruleTxt} (${isBM ? `3 petak digit ${cfg.sm}` : `3 digit slots for ${cfg.sm}`})</text>`;
+
+      const leftHdr = domain === 'vol' ? bigU : (isBM ? 'kg (Ribu)' : 'kg (Th)');
+      const cols = [
+        { x: 34,  w: 96, hdr: leftHdr, val: showBig ? String(bigVal) : '?', bg: '#ede9fe', stroke: '#7c3aed', txtCol: '#4c1d95' },
+        { x: 140, w: 80, hdr: isBM ? `Ratus ${cfg.sm}` : `H ${cfg.sm}`, val: showSm ? d1 : '?', bg: d1 === '0' && showSm ? '#fef3c7' : '#e0f2fe', stroke: d1 === '0' && showSm ? '#f59e0b' : '#0284c7', txtCol: d1 === '0' && showSm ? '#b45309' : '#0369a1' },
+        { x: 228, w: 80, hdr: isBM ? `Puluh ${cfg.sm}` : `T ${cfg.sm}`, val: showSm ? d2 : '?', bg: d2 === '0' && showSm ? '#fef3c7' : '#e0f2fe', stroke: d2 === '0' && showSm ? '#f59e0b' : '#0284c7', txtCol: d2 === '0' && showSm ? '#b45309' : '#0369a1' },
+        { x: 316, w: 80, hdr: isBM ? `Sa ${cfg.sm}` : `O ${cfg.sm}`, val: showSm ? d3 : '?', bg: '#e0f2fe', stroke: '#0284c7', txtCol: '#0369a1' }
+      ];
+      cols.forEach(c => {
+        svg += `<rect x="${c.x}" y="54" width="${c.w}" height="24" rx="8" fill="${c.bg}" stroke="${c.stroke}" stroke-width="1.5" />
+          <text x="${c.x + c.w / 2}" y="70" text-anchor="middle" font-size="10" font-weight="800" fill="${c.txtCol}">${c.hdr}</text>
+          <rect x="${c.x}" y="82" width="${c.w}" height="46" rx="10" fill="#ffffff" stroke="${c.stroke}" stroke-width="2" />
+          <text x="${c.x + c.w / 2}" y="112" text-anchor="middle" font-size="22" font-weight="800" fill="${c.txtCol}">${c.val}</text>`;
+      });
+      svg += `<line x1="135" y1="54" x2="135" y2="128" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="4,3" />`;
+
+      const ansTxt = convMode === 'to_small'
+        ? `${fmtNum(totalSm)} ${cfg.sm}`
+        : fmtMeasure(domain, bigVal, smVal, lang);
+      let cap = isBM ? `Sediakan 3 petak digit untuk unit ${cfg.sm}` : `Prepare 3 digit slots for ${cfg.sm}`;
+      if (stepState === 1) cap = isBM ? `Asas: ${ruleTxt} → ${cfg.sm} ada 3 tempat digit` : `Base: ${ruleTxt} → ${cfg.sm} takes 3 digit slots`;
+      else if (stepState === 2) cap = isBM ? `Isi nilai ${bigU} = ${bigVal} di lajur kiri` : `Place ${bigU} = ${bigVal} in the left column`;
+      else if (stepState === 3) cap = isBM ? `Isi 3 petak ${cfg.sm} = ${smStr} (jangan buang sifar!)` : `Fill all 3 ${cfg.sm} slots = ${smStr} (keep zeros!)`;
+      else if (stepState >= 4) cap = isBM ? `Baca gabungan kotak → ${ansTxt}` : `Read combined result → ${ansTxt}`;
+
+      svg += `<rect x="26" y="144" width="388" height="30" rx="12" fill="${showRes ? '#d1fae5' : '#f5f3ff'}" stroke="${showRes ? '#059669' : '#ddd6fe'}" stroke-width="1.5" />
+        <text x="220" y="163" text-anchor="middle" font-size="11.2" font-weight="800" fill="${showRes ? '#065f46' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderWeighingScaleSVG(valueG, tickStep, objBM, objEN, objColor, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const w = 440, h = 228;
+      const cx = 220, cy = 128, r = 64;
+      const maxKg = 4;
+      const subPerKg = 1000 / tickStep;
+      const kgs = Math.floor(valueG / 1000);
+      const remG = valueG % 1000;
+      const angleRad = (-90 + (valueG / (maxKg * 1000)) * 360) * Math.PI / 180;
+      const nx = cx + (r - 15) * Math.cos(angleRad);
+      const ny = cy + (r - 15) * Math.sin(angleRad);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      const topTxt = stepState === 0
+        ? (isBM ? `1 senggatan = ${tickStep} g` : `1 small tick = ${tickStep} g`)
+        : `1 kg = 1 000 g`;
+      svg += `<rect x="22" y="16" width="154" height="24" rx="10" fill="${stepState === 0 ? '#ede9fe' : '#fef3c7'}" stroke="${stepState === 0 ? '#a78bfa' : '#f59e0b'}" stroke-width="1.4" />
+        <text x="99" y="32" text-anchor="middle" font-size="10.2" font-weight="800" fill="${stepState === 0 ? '#5b21b6' : '#92400e'}">${topTxt}</text>`;
+
+      // Item label badge top-right
+      svg += `<rect x="282" y="16" width="136" height="24" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="350" y="32" text-anchor="middle" font-size="10.2" font-weight="800" fill="#334155">${isBM ? objBM : objEN}</text>`;
+
+      // Pan + Object
+      svg += `<rect x="178" y="46" width="84" height="8" rx="4" fill="#64748b" />
+        <rect x="214" y="54" width="12" height="10" fill="#94a3b8" />
+        <ellipse cx="220" cy="36" rx="26" ry="12" fill="${objColor}" stroke="#1e293b" stroke-width="1.8" />
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#4c1d95" stroke-width="3" />`;
+
+      for (let i = 0; i < maxKg * subPerKg; i++) {
+        const a = (-90 + (i / (maxKg * subPerKg)) * 360) * Math.PI / 180;
+        const isMaj = i % subPerKg === 0;
+        const r1 = r - (isMaj ? 12 : 6), r2 = r - 2;
+        svg += `<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + r2 * Math.cos(a)).toFixed(1)}" y2="${(cy + r2 * Math.sin(a)).toFixed(1)}" stroke="${isMaj ? '#4c1d95' : '#94a3b8'}" stroke-width="${isMaj ? 2.4 : 1.3}" />`;
+        if (isMaj) {
+          const kgNum = i / subPerKg;
+          const lx = cx + (r - 23) * Math.cos(a), ly = cy + (r - 23) * Math.sin(a) + 4;
+          svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e1b4b">${kgNum === 0 ? '0/4 kg' : `${kgNum} kg`}</text>`;
+        }
+      }
+      // Highlight major kg marker on stepState >= 2
+      if (stepState >= 2) {
+        const ka = (-90 + (kgs / maxKg) * 360) * Math.PI / 180;
+        svg += `<circle cx="${(cx + (r - 6) * Math.cos(ka)).toFixed(1)}" cy="${(cy + (r - 6) * Math.sin(ka)).toFixed(1)}" r="5" fill="#059669" />`;
+      }
+      svg += `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#e11d48" stroke-width="3" stroke-linecap="round" />
+        <circle cx="${cx}" cy="${cy}" r="5" fill="#e11d48" />`;
+
+      let cap = isBM ? 'Baca kedudukan jarum merah pada muka penimbang (kg & g)' : 'Read the red needle position on the weighing scale (kg & g)';
+      if (stepState === 1) cap = isBM ? 'Asas unit jisim: 1 kg = 1 000 g' : 'Base mass relation: 1 kg = 1 000 g';
+      else if (stepState === 2) cap = isBM ? `Jarum melepasi tanda ${kgs} kg (= ${fmtNum(kgs * 1000)} g)` : `Needle passes ${kgs} kg (= ${fmtNum(kgs * 1000)} g)`;
+      else if (stepState === 3) cap = isBM ? `Bilang ${remG / tickStep} senggatan × ${tickStep} g = +${remG} g` : `Count ${remG / tickStep} ticks × ${tickStep} g = +${remG} g`;
+      else if (stepState >= 4) cap = `${kgs} kg ${remG} g = ${fmtNum(valueG)} g`;
+
+      svg += `<text x="220" y="210" text-anchor="middle" font-size="11.2" font-weight="800" fill="${stepState >= 4 ? '#047857' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderBeakerOrCylinderSVG(vesselType, valueMl, tickStep, liqColor, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const w = 440, h = 222;
+      const maxL = 3;
+      const subPerL = 1000 / tickStep;
+      const isCyl = vesselType === 'cylinder';
+      const bx = isCyl ? 186 : 166;
+      const bw = isCyl ? 72 : 112;
+      const botY = 166, topY = 38;
+      const scaleH = botY - topY;
+      const liqH = (valueMl / (maxL * 1000)) * scaleH;
+      const liqY = botY - liqH;
+      const liters = Math.floor(valueMl / 1000);
+      const remMl = valueMl % 1000;
+      const lUnit = isBM ? 'l (liter)' : 'l (litre)';
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />`;
+
+      const titleBadge = isCyl
+        ? (isBM ? 'Silinder Penyukat' : 'Measuring Cylinder')
+        : (isBM ? 'Bikar Bersenggatan' : 'Graduated Beaker');
+      const topTxt = stepState === 0
+        ? (isBM ? `1 senggatan = ${tickStep} ml` : `1 tick = ${tickStep} ml`)
+        : `1 ${lUnit} = 1 000 ml`;
+      svg += `<rect x="282" y="26" width="136" height="24" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="350" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${titleBadge}</text>
+        <rect x="282" y="56" width="136" height="26" rx="10" fill="${stepState === 0 ? '#ede9fe' : '#fef3c7'}" stroke="${stepState === 0 ? '#a78bfa' : '#f59e0b'}" stroke-width="1.4" />
+        <text x="350" y="73" text-anchor="middle" font-size="9.8" font-weight="800" fill="${stepState === 0 ? '#5b21b6' : '#92400e'}">${topTxt}</text>`;
+
+      // Liquid + Vessel outline
+      svg += `<rect x="${bx + 2}" y="${liqY.toFixed(1)}" width="${bw - 4}" height="${liqH.toFixed(1)}" fill="${liqColor}" opacity="0.78" />
+        <line x1="${bx + 2}" y1="${liqY.toFixed(1)}" x2="${bx + bw - 2}" y2="${liqY.toFixed(1)}" stroke="#0284c7" stroke-width="2.4" />
+        <path d="M ${bx} ${topY - 8} L ${bx} ${botY} Q ${bx} ${botY + 8} ${bx + 10} ${botY + 8} L ${bx + bw - 10} ${botY + 8} Q ${bx + bw} ${botY + 8} ${bx + bw} ${botY} L ${bx + bw} ${topY - 8}" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round" />`;
+      if (isCyl) {
+        svg += `<rect x="${bx - 12}" y="${botY + 8}" width="${bw + 24}" height="7" rx="3.5" fill="#64748b" />`;
+      }
+
+      for (let i = 0; i <= maxL * subPerL; i++) {
+        const ty = botY - (i / (maxL * subPerL)) * scaleH;
+        const isMaj = i % subPerL === 0;
+        svg += `<line x1="${bx}" y1="${ty.toFixed(1)}" x2="${bx + (isMaj ? 24 : 13)}" y2="${ty.toFixed(1)}" stroke="${isMaj ? '#1e1b4b' : '#64748b'}" stroke-width="${isMaj ? 2.2 : 1.2}" />`;
+        if (isMaj && i > 0) {
+          svg += `<text x="${bx - 8}" y="${(ty + 4).toFixed(1)}" text-anchor="end" font-size="10.2" font-weight="800" fill="#4c1d95">${i / subPerL} ${lUnit}</text>`;
+        }
+      }
+      if (stepState >= 2) {
+        const majY = botY - (liters / maxL) * scaleH;
+        svg += `<circle cx="${bx + 24}" cy="${majY.toFixed(1)}" r="4.5" fill="#059669" />`;
+      }
+      if (stepState >= 3) {
+        svg += `<line x1="${bx + bw}" y1="${liqY.toFixed(1)}" x2="${bx + bw + 20}" y2="${liqY.toFixed(1)}" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3,2" />
+          <circle cx="${bx + bw + 20}" cy="${liqY.toFixed(1)}" r="4" fill="#e11d48" />`;
+      }
+
+      let cap = isBM ? `Baca aras cecair pada ${isCyl ? 'silinder penyukat' : 'bikar'} (${lUnit} & ml)` : `Read the liquid level on the ${isCyl ? 'measuring cylinder' : 'beaker'} (${lUnit} & ml)`;
+      if (stepState === 1) cap = isBM ? `Asas isi padu: 1 ${lUnit} = 1 000 ml` : `Base volume relation: 1 ${lUnit} = 1 000 ml`;
+      else if (stepState === 2) cap = isBM ? `Aras cecair melepasi tanda ${liters} ${lUnit} (= ${fmtNum(liters * 1000)} ml)` : `Liquid passes ${liters} ${lUnit} (= ${fmtNum(liters * 1000)} ml)`;
+      else if (stepState === 3) cap = isBM ? `Bilang ${remMl / tickStep} senggatan × ${tickStep} ml = +${remMl} ml` : `Count ${remMl / tickStep} ticks × ${tickStep} ml = +${remMl} ml`;
+      else if (stepState >= 4) cap = `${liters} ${lUnit} ${remMl} ml = ${fmtNum(valueMl)} ml`;
+
+      svg += `<text x="220" y="202" text-anchor="middle" font-size="${cap.length > 52 ? '10.2' : '11'}" font-weight="800" fill="${stepState >= 4 ? '#047857' : '#5b21b6'}">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderVerticalMassVolSVG(domain, op, topBig, topSm, botBig, botSm, lang, stepState = 0, thirdBig = 0, thirdSm = 0) {
+      const isBM = lang === 'bm';
+      const cfg = UNIT_META[domain];
+      const bigU = getBigUnit(domain, lang);
+      const hasThird = thirdBig > 0 || thirdSm > 0;
+      const w = 440, h = hasThird ? 262 : 238;
+      const rawSmSum = op === 'add' ? (topSm + botSm + thirdSm) : (topSm - botSm);
+      const carry = op === 'add' && rawSmSum >= 1000 ? Math.floor(rawSmSum / 1000) : 0;
+      const borrow = op === 'sub' && topSm < botSm ? 1 : 0;
+      const ansSm = op === 'add' ? (rawSmSum % 1000) : (borrow ? (topSm + 1000 - botSm) : (topSm - botSm));
+      const ansBig = op === 'add' ? (topBig + botBig + thirdBig + carry) : (topBig - borrow - botBig);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="26" y="8" width="388" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="166" y="32" text-anchor="middle" font-size="${domain === 'vol' ? '12.5' : '14'}" font-weight="800" fill="#5b21b6">${bigU}</text>
+        <text x="292" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">${cfg.sm}</text>
+        <line x1="228" y1="18" x2="228" y2="${h - 54}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3" />`;
+
+      const rowShift = hasThird ? 28 : 0;
+      if (stepState === 2) svg += `<rect x="236" y="38" width="112" height="${138 + rowShift}" rx="10" fill="#fef9c3" fill-opacity="0.72" />`;
+      else if (stepState === 3) svg += `<rect x="116" y="38" width="104" height="${138 + rowShift}" rx="10" fill="#d1fae5" fill-opacity="0.72" />`;
+      else if (stepState >= 4) svg += `<rect x="116" y="${142 + rowShift}" width="232" height="36" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />`;
+
+      if (stepState >= 2 && carry > 0) {
+        svg += `<rect x="122" y="42" width="88" height="22" rx="10" fill="#dc2626" />
+          <text x="166" y="57" text-anchor="middle" font-size="9.8" font-weight="800" fill="#ffffff">+${carry} ${bigU}</text>
+          <text x="292" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">${rawSmSum}−${carry * 1000}=${ansSm}</text>`;
+      }
+      if (stepState >= 2 && borrow === 1) {
+        svg += `<line x1="148" y1="88" x2="184" y2="70" stroke="#dc2626" stroke-width="2.5" />
+          <text x="166" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">${topBig - 1}</text>
+          <rect x="238" y="40" width="108" height="21" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+          <text x="292" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">${topSm}+1000=${topSm + 1000}</text>`;
+      }
+
+      svg += `<text x="166" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${topBig}</text>
+        <text x="292" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${pad3(topSm)}</text>`;
+
+      const sym = op === 'add' ? '+' : '−';
+      svg += `<text x="100" y="124" text-anchor="middle" font-size="24" font-weight="800" fill="${op === 'add' ? '#059669' : '#dc2626'}">${sym}</text>
+        <text x="166" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${botBig}</text>
+        <text x="292" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${pad3(botSm)}</text>`;
+
+      if (hasThird) {
+        svg += `<text x="100" y="152" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">+</text>
+          <text x="166" y="152" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${thirdBig}</text>
+          <text x="292" y="152" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${pad3(thirdSm)}</text>`;
+      }
+
+      const lineY = 138 + rowShift;
+      svg += `<line x1="88" y1="${lineY}" x2="354" y2="${lineY}" stroke="#0f172a" stroke-width="2.4" />
+        <line x1="88" y1="${lineY + 42}" x2="354" y2="${lineY + 42}" stroke="#0f172a" stroke-width="2.4" />`;
+
+      if (stepState <= 1) {
+        svg += `<text x="228" y="${lineY + 28}" text-anchor="middle" font-size="18" font-weight="800" fill="#94a3b8">?</text>`;
+      } else if (stepState === 2) {
+        svg += `<text x="292" y="${lineY + 29}" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">${pad3(ansSm)}</text>`;
+      } else {
+        svg += `<text x="166" y="${lineY + 29}" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${ansBig}</text>
+          <text x="292" y="${lineY + 29}" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${pad3(ansSm)}</text>`;
+      }
+
+      const ruleCap = isBM
+        ? `Asas: ${cfg.ruleBM} • Kira lajur ${cfg.sm} (kanan) dahulu`
+        : `Base: ${cfg.ruleEN} • Calculate ${cfg.sm} column (right) first`;
+      svg += `<text x="220" y="${h - 18}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#5b21b6">${ruleCap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderTwoStageSubMVSVG(domain, s1TopB, s1TopS, s1BotB, s1BotS, s2BotB, s2BotS, lang, stepState = 1) {
+      const isBM = lang === 'bm';
+      const cfg = UNIT_META[domain];
+      const bigU = getBigUnit(domain, lang);
+      const ruleTxt = isBM ? cfg.ruleBM : cfg.ruleEN;
+      const b1 = s1TopS < s1BotS ? 1 : 0;
+      const midS = b1 ? s1TopS + 1000 - s1BotS : s1TopS - s1BotS;
+      const midB = s1TopB - b1 - s1BotB;
+
+      const b2 = midS < s2BotS ? 1 : 0;
+      const finS = b2 ? midS + 1000 - s2BotS : midS - s2BotS;
+      const finB = midB - b2 - s2BotB;
+
+      const w = 440, h = 232;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="26" text-anchor="middle" font-size="10.6" font-weight="800" fill="#5b21b6">${isBM ? `Tolak Berturut-turut (2 Peringkat • ${ruleTxt})` : `Sequential Subtraction (2 Stages • ${ruleTxt})`}</text>`;
+
+      svg += `<rect x="24" y="36" width="186" height="154" rx="12" fill="${stepState <= 3 ? '#f5f3ff' : '#f8fafc'}" stroke="${stepState <= 3 ? '#7c3aed' : '#cbd5e1'}" stroke-width="1.8" />
+        <text x="117" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">${isBM ? 'Peringkat 1' : 'Stage 1'}</text>
+        <text x="86" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#6d28d9">${bigU}</text>
+        <text x="150" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${cfg.sm}</text>`;
+      if (stepState >= 2 && b1) {
+        svg += `<text x="86" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">${s1TopB - 1}</text>
+          <text x="150" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">${s1TopS + 1000}</text>`;
+      }
+      svg += `<text x="86" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${s1TopB}</text>
+        <text x="150" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${pad3(s1TopS)}</text>
+        <text x="50" y="132" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">−</text>
+        <text x="86" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${s1BotB}</text>
+        <text x="150" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${pad3(s1BotS)}</text>
+        <line x1="44" y1="142" x2="188" y2="142" stroke="#0f172a" stroke-width="2" />
+        <text x="117" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="${stepState >= 3 ? '#047857' : '#94a3b8'}">${stepState >= 3 ? fmtMeasure(domain, midB, midS, lang) : '?'}</text>`;
+
+      svg += `<path d="M 213 112 L 226 112" stroke="#7c3aed" stroke-width="2.4" />`;
+
+      svg += `<rect x="230" y="36" width="186" height="154" rx="12" fill="${stepState >= 4 ? '#ecfdf5' : '#f8fafc'}" stroke="${stepState >= 4 ? '#059669' : '#cbd5e1'}" stroke-width="1.8" />
+        <text x="323" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${isBM ? 'Peringkat 2' : 'Stage 2'}</text>
+        <text x="292" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#6d28d9">${bigU}</text>
+        <text x="356" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">${cfg.sm}</text>`;
+      if (stepState >= 4 && b2) {
+        svg += `<text x="292" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">${midB - 1}</text>
+          <text x="356" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">${midS + 1000}</text>`;
+      }
+      svg += `<text x="292" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="${stepState >= 3 ? '#0f172a' : '#94a3b8'}">${stepState >= 3 ? midB : '?'}</text>
+        <text x="356" y="108" text-anchor="middle" font-size="17" font-weight="800" fill="${stepState >= 3 ? '#0f172a' : '#94a3b8'}">${stepState >= 3 ? pad3(midS) : '?'}</text>
+        <text x="256" y="132" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">−</text>
+        <text x="292" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${s2BotB}</text>
+        <text x="356" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${pad3(s2BotS)}</text>
+        <line x1="250" y1="142" x2="394" y2="142" stroke="#0f172a" stroke-width="2" />
+        <text x="323" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="${stepState >= 5 ? '#047857' : '#94a3b8'}">${stepState >= 5 ? fmtMeasure(domain, finB, finS, lang) : '?'}</text>`;
+
+      const cap = stepState >= 5
+        ? (isBM ? `Jawapan akhir: ${fmtMeasure(domain, finB, finS, lang)}` : `Final answer: ${fmtMeasure(domain, finB, finS, lang)}`)
+        : (isBM ? 'Tolak dua nilai pertama dahulu, kemudian tolak nilai ketiga' : 'Subtract the first two values, then subtract the third');
+      svg += `<text x="220" y="211" text-anchor="middle" font-size="10.8" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderVerticalMulMVSVG(domain, bigVal, smVal, mult, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const cfg = UNIT_META[domain];
+      const bigU = getBigUnit(domain, lang);
+      const ruleTxt = isBM ? cfg.ruleBM : cfg.ruleEN;
+      const rawSm = smVal * mult;
+      const carry = Math.floor(rawSm / 1000);
+      const ansSm = rawSm % 1000;
+      const ansBig = bigVal * mult + carry;
+      const w = 440, h = 238;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="26" y="8" width="388" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="166" y="32" text-anchor="middle" font-size="${domain === 'vol' ? '12.5' : '14'}" font-weight="800" fill="#5b21b6">${bigU}</text>
+        <text x="292" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">${cfg.sm}</text>
+        <line x1="228" y1="18" x2="228" y2="${h - 54}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3" />`;
+
+      if (stepState === 2 || (stepState === 3 && carry > 0)) svg += `<rect x="236" y="38" width="112" height="138" rx="10" fill="#fef9c3" fill-opacity="0.72" />`;
+      else if (stepState === 4 || (stepState === 3 && carry === 0)) svg += `<rect x="116" y="38" width="104" height="138" rx="10" fill="#d1fae5" fill-opacity="0.72" />`;
+      else if (stepState >= 5) svg += `<rect x="116" y="142" width="232" height="36" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />`;
+
+      if (stepState >= 3 && carry > 0) {
+        svg += `<rect x="122" y="42" width="88" height="22" rx="10" fill="#dc2626" />
+          <text x="166" y="57" text-anchor="middle" font-size="9.8" font-weight="800" fill="#ffffff">+${carry} ${bigU}</text>
+          <text x="292" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">${rawSm}−${carry * 1000}=${ansSm}</text>`;
+      }
+
+      svg += `<text x="166" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${bigVal}</text>
+        <text x="292" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${pad3(smVal)}</text>
+        <text x="100" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#7c3aed">×</text>
+        <text x="292" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${mult}</text>
+        <line x1="88" y1="138" x2="354" y2="138" stroke="#0f172a" stroke-width="2.4" />
+        <line x1="88" y1="180" x2="354" y2="180" stroke="#0f172a" stroke-width="2.4" />`;
+
+      if (stepState <= 1) {
+        svg += `<text x="228" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#94a3b8">?</text>`;
+      } else if (stepState === 2) {
+        svg += `<text x="292" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#0369a1">${fmtNum(rawSm)}</text>`;
+      } else if (stepState === 3 && carry > 0) {
+        svg += `<text x="292" y="167" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">${pad3(ansSm)}</text>`;
+      } else {
+        svg += `<text x="166" y="167" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${ansBig}</text>
+          <text x="292" y="167" text-anchor="middle" font-size="22" font-weight="800" fill="#047857">${pad3(ansSm)}</text>`;
+      }
+
+      const cap = stepState >= 4
+        ? `${mult} × ${fmtMeasure(domain, bigVal, smVal, lang)} = ${fmtMeasure(domain, ansBig, ansSm, lang)}`
+        : (isBM ? `${ruleTxt} • Darab lajur ${cfg.sm} dahulu, kemudian kumpul semula` : `${ruleTxt} • Multiply ${cfg.sm} column first, then regroup`);
+      svg += `<text x="220" y="212" text-anchor="middle" font-size="10.8" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderLongDivMVSVG(domain, bigVal, smVal, divisor, lang, stepState = 0) {
+      const isBM = lang === 'bm';
+      const cfg = UNIT_META[domain];
+      const bigU = getBigUnit(domain, lang);
+      const ruleTxt = isBM ? cfg.ruleBM : cfg.ruleEN;
+      const qBig = Math.floor(bigVal / divisor);
+      const remBig = bigVal % divisor;
+      const carrySm = remBig * 1000;
+      const newSm = smVal + carrySm;
+      const qSm = Math.floor(newSm / divisor);
+      const w = 440, h = 238;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="20" y="8" width="400" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${isBM ? `Bahagi Bentuk Lazim (${ruleTxt})` : `Long Division (${ruleTxt})`}</text>`;
+
+      const fsVal = domain === 'vol' ? '15.5' : '18.5';
+      svg += `<text x="166" y="64" text-anchor="middle" font-size="${fsVal}" font-weight="800" fill="${stepState >= 2 ? '#047857' : '#94a3b8'}">${stepState >= 2 ? `${qBig} ${bigU}` : `? ${bigU}`}</text>
+        <text x="302" y="64" text-anchor="middle" font-size="${fsVal}" font-weight="800" fill="${stepState >= 4 ? '#047857' : '#94a3b8'}">${stepState >= 4 ? `${pad3(qSm)} ${cfg.sm}` : `? ${cfg.sm}`}</text>`;
+
+      svg += `<path d="M 102 76 L 368 76" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 102 76 Q 92 98 102 118" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
+        <text x="72" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="#7c3aed">${divisor}</text>
+        <text x="166" y="104" text-anchor="middle" font-size="${fsVal}" font-weight="800" fill="#0f172a">${bigVal} ${bigU}</text>
+        <text x="302" y="104" text-anchor="middle" font-size="${fsVal}" font-weight="800" fill="#0f172a">${pad3(smVal)} ${cfg.sm}</text>`;
+
+      if (stepState >= 2) {
+        svg += `<text x="134" y="128" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">−</text>
+          <text x="166" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#dc2626">${qBig * divisor}</text>
+          <line x1="134" y1="136" x2="198" y2="136" stroke="#0f172a" stroke-width="1.8" />
+          <text x="166" y="156" text-anchor="middle" font-size="${domain === 'vol' ? '13' : '14.5'}" font-weight="800" fill="#7c3aed">${remBig} ${bigU}</text>`;
+      }
+
+      if (stepState >= 3) {
+        if (remBig > 0) {
+          svg += `<path d="M 208 150 Q 226 134 244 128" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3" />
+            <rect x="242" y="114" width="118" height="22" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
+            <text x="301" y="129" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0369a1">+ ${fmtNum(carrySm)} ${cfg.sm}</text>
+            <text x="302" y="156" text-anchor="middle" font-size="15.5" font-weight="800" fill="#075985">${fmtNum(newSm)} ${cfg.sm}</text>`;
+        } else {
+          svg += `<path d="M 302 114 L 302 136" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="302" y="156" text-anchor="middle" font-size="15.5" font-weight="800" fill="#075985">${fmtNum(newSm)} ${cfg.sm}</text>`;
+        }
+      }
+
+      if (stepState >= 4) {
+        svg += `<text x="246" y="176" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">−</text>
+          <text x="302" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">${fmtNum(newSm)}</text>
+          <line x1="256" y1="183" x2="348" y2="183" stroke="#0f172a" stroke-width="1.8" />
+          <text x="302" y="198" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">0</text>`;
+      }
+
+      const cap = stepState >= 5
+        ? `${fmtMeasure(domain, bigVal, smVal, lang)} ÷ ${divisor} = ${fmtMeasure(domain, qBig, qSm, lang)}`
+        : (isBM ? `Bahagi ${bigU} dahulu; tukar baki kepada ${cfg.sm} (× 1 000)` : `Divide ${bigU} first; convert any remainder to ${cfg.sm} (× 1 000)`);
+      svg += `<text x="220" y="216" text-anchor="middle" font-size="10.6" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderLineJumpMVSVG(titleBM, titleEN, nodesBM, nodesEN, jumpsBM, jumpsEN, isBackward, lang, stepState = 4) {
+      const isBM = lang === 'bm';
+      const nodes = isBM ? nodesBM : nodesEN;
+      const jumps = isBM ? jumpsBM : jumpsEN;
+      const w = 440, h = 166;
+      const x0 = 66, x1 = 374, lineY = 98;
+      const count = nodes.length;
+      const stepW = (x1 - x0) / Math.max(1, count - 1);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="28" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">${isBM ? titleBM : titleEN}</text>
+        <line x1="${x0}" y1="${lineY}" x2="${x1}" y2="${lineY}" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />`;
+
+      const hasLongJump = jumps.some(j => j.length > 12);
+      const badgeW = jumps.length >= 3 ? 86 : (hasLongJump ? 124 : 88);
+      for (let i = 0; i < jumps.length; i++) {
+        if (stepState >= 4 || stepState >= i + 2) {
+          const ax = isBackward ? x0 + (count - 1 - i) * stepW : x0 + i * stepW;
+          const bx = isBackward ? x0 + (count - 2 - i) * stepW : x0 + (i + 1) * stepW;
+          const mx = (ax + bx) / 2;
+          const col = i % 2 === 0 ? '#7c3aed' : '#059669';
+          svg += `<path d="M ${ax.toFixed(1)} ${lineY - 4} Q ${mx.toFixed(1)} 40 ${bx.toFixed(1)} ${lineY - 4}" fill="none" stroke="${col}" stroke-width="2.4" stroke-dasharray="5,3" />
+            <rect x="${(mx - badgeW / 2).toFixed(1)}" y="44" width="${badgeW}" height="20" rx="8" fill="#f5f3ff" stroke="${col}" stroke-width="1.2" />
+            <text x="${mx.toFixed(1)}" y="58" text-anchor="middle" font-size="${hasLongJump ? '8.8' : '9.5'}" font-weight="800" fill="${col}">${jumps[i]}</text>`;
+        }
+      }
+
+      for (let i = 0; i < count; i++) {
+        const px = isBackward ? x0 + (count - 1 - i) * stepW : x0 + i * stepW;
+        const showNode = i === 0 || stepState >= 4 || stepState >= i + 1;
+        const isLast = i === count - 1;
+        const col = i === 0 ? '#0f172a' : (isLast && showNode ? '#059669' : '#7c3aed');
+        svg += `<circle cx="${px.toFixed(1)}" cy="${lineY}" r="6.5" fill="${showNode ? col : '#cbd5e1'}" stroke="#ffffff" stroke-width="2" />
+          <text x="${px.toFixed(1)}" y="${lineY + 24}" text-anchor="middle" font-size="${count >= 4 || nodes[i].length > 14 ? '9.2' : '10.6'}" font-weight="800" fill="${showNode ? col : '#94a3b8'}">${showNode ? nodes[i] : '?'}</text>`;
+      }
+
+      const cap = stepState >= 4
+        ? (isBM ? `Hasil pada garis ukuran: ${nodes[count - 1]}` : `Result on measurement line: ${nodes[count - 1]}`)
+        : (isBM ? 'Ikuti lompatan nilai langkah demi langkah' : 'Follow the value jumps step by step');
+      svg += `<text x="220" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">${cap}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderRepeatedBarMVSVG(count, partBM, partEN, totalBM, totalEN, mode, lang, stepState = 4) {
+      const isBM = lang === 'bm';
+      const partLabel = isBM ? partBM : partEN;
+      const totalLabel = isBM ? totalBM : totalEN;
+      const w = 440, h = 178;
+      const barW = 360, x0 = 40, barY = 58, barH = 48;
+      const cw = barW / count;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="${h - 16}" rx="16" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <text x="220" y="28" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">${mode === 'mul' ? (isBM ? `Model Bar: ${count} Kumpulan Sama Banyak` : `Bar Model: ${count} Equal Groups`) : (isBM ? `Model Bar: Bahagi Sama Rata kepada ${count} Bahagian` : `Bar Model: Split Equally into ${count} Parts`)}</text>`;
+
+      for (let i = 0; i < count; i++) {
+        const bx = x0 + i * cw;
+        const fill = stepState >= 2 ? (i % 2 === 0 ? '#ede9fe' : '#e0f2fe') : '#f8fafc';
+        svg += `<rect x="${bx}" y="${barY}" width="${cw}" height="${barH}" fill="${fill}" stroke="#1e1b4b" stroke-width="1.8" />`;
+        const showTxt = mode === 'mul' ? (stepState >= 2) : (stepState >= 4);
+        const splitParts = partLabel.match(/^(\d+\s+(?:kg|l\s*\((?:liter|litre)\)))\s+(\d+\s+(?:g|ml))$/);
+        if (showTxt && count >= 5 && splitParts) {
+          svg += `<text x="${bx + cw / 2}" y="${barY + 20}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e1b4b">${splitParts[1]}</text>
+            <text x="${bx + cw / 2}" y="${barY + 36}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0369a1">${splitParts[2]}</text>`;
+        } else {
+          const fs = partLabel.length > 10 || count >= 5 ? '8.5' : '10.8';
+          svg += `<text x="${bx + cw / 2}" y="${barY + 28}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#1e1b4b">${showTxt ? partLabel : '?'}</text>`;
+        }
+      }
+      svg += `<rect x="${x0}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="none" stroke="#1e1b4b" stroke-width="2.2" />`;
+
+      const showBot = mode === 'mul' ? (stepState >= 4) : true;
+      svg += `<rect x="75" y="122" width="290" height="28" rx="10" fill="${stepState >= 4 ? '#d1fae5' : '#fef3c7'}" stroke="${stepState >= 4 ? '#059669' : '#f59e0b'}" stroke-width="1.5" />
+        <text x="220" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="${stepState >= 4 ? '#065f46' : '#92400e'}">${showBot ? `${isBM ? 'Jumlah' : 'Total'}: ${totalLabel}` : (isBM ? 'Gabungkan semua bahagian' : 'Combine all parts')}</text></svg>`;
+      return litSvg(svg);
+    }
+
+    function renderScenarioBannerSVG(badgeBM, badgeEN, leftLblBM, leftLblEN, leftValBM, leftValEN, rightLblBM, rightLblEN, rightValBM, rightValEN, lang, thirdLblBM = '', thirdLblEN = '', thirdValBM = '', thirdValEN = '') {
+      const isBM = lang === 'bm';
+      const hasThird = thirdValBM !== '';
+      let svg = `<svg viewBox="0 0 440 124" class="w-full max-w-md mx-auto">
+        <rect x="12" y="8" width="416" height="108" rx="18" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+        <rect x="86" y="16" width="268" height="24" rx="12" fill="#ede9fe" />
+        <text x="220" y="32" text-anchor="middle" font-size="10.8" font-weight="800" fill="#5b21b6">${isBM ? badgeBM : badgeEN}</text>`;
+
+      if (!hasThird) {
+        const lv = isBM ? leftValBM : leftValEN;
+        const rv = isBM ? rightValBM : rightValEN;
+        svg += `<rect x="28" y="48" width="182" height="52" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5" />
+          <text x="119" y="67" text-anchor="middle" font-size="10.2" font-weight="700" fill="#6d28d9">${isBM ? leftLblBM : leftLblEN}</text>
+          <text x="119" y="88" text-anchor="middle" font-size="${lv.length > 14 ? '12' : '13.8'}" font-weight="800" fill="#1e1b4b">${lv}</text>
+          <rect x="230" y="48" width="182" height="52" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="1.5" />
+          <text x="321" y="67" text-anchor="middle" font-size="10.2" font-weight="700" fill="#854d0e">${isBM ? rightLblBM : rightLblEN}</text>
+          <text x="321" y="88" text-anchor="middle" font-size="${rv.length > 14 ? '12' : '13.8'}" font-weight="800" fill="#0f172a">${rv}</text>`;
+      } else {
+        const v1 = isBM ? leftValBM : leftValEN;
+        const v2 = isBM ? rightValBM : rightValEN;
+        const v3 = isBM ? thirdValBM : thirdValEN;
+        svg += `<rect x="24" y="48" width="124" height="52" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5" />
+          <text x="86" y="67" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6d28d9">${isBM ? leftLblBM : leftLblEN}</text>
+          <text x="86" y="88" text-anchor="middle" font-size="${v1.length > 14 ? '10.6' : '12.2'}" font-weight="800" fill="#1e1b4b">${v1}</text>
+          <rect x="158" y="48" width="124" height="52" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="220" y="67" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0369a1">${isBM ? rightLblBM : rightLblEN}</text>
+          <text x="220" y="88" text-anchor="middle" font-size="${v2.length > 14 ? '10.6' : '12.2'}" font-weight="800" fill="#0c4a6e">${v2}</text>
+          <rect x="292" y="48" width="124" height="52" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="1.5" />
+          <text x="354" y="67" text-anchor="middle" font-size="9.8" font-weight="700" fill="#854d0e">${isBM ? thirdLblBM : thirdLblEN}</text>
+          <text x="354" y="88" text-anchor="middle" font-size="${v3.length > 14 ? '10.6' : '12.2'}" font-weight="800" fill="#0f172a">${v3}</text>`;
+      }
+      svg += `</svg>`;
+      return litSvg(svg);
+    }
+
+    // =========================================================================
+    // 3. BANK OF 32 UNIQUE CARDS (MASS & LIQUID VOLUME YEAR 3)
+    // =========================================================================
+    function makeConvMVCard(id, domain, convMode, bigVal, smVal, ansBM, ansEN, distsBM, distsEN, priority, promptBM, promptEN, catBM, catEN) {
+      const cfg = UNIT_META[domain];
+      const totalSm = bigVal * 1000 + smVal;
+      const bigTxtBM = fmtMeasure(domain, bigVal, smVal, 'bm');
+      const bigTxtEN = fmtMeasure(domain, bigVal, smVal, 'en');
+      const givenBM = convMode === 'to_small' ? bigTxtBM : `${fmtNum(totalSm)} ${cfg.sm}`;
+      const givenEN = convMode === 'to_small' ? bigTxtEN : `${fmtNum(totalSm)} ${cfg.sm}`;
+
+      const m1BM = convMode === 'to_small' ? [
+        `Langkah 1: Nyatakan perkaitan asas unit dahulu: ${cfg.ruleBM}.`,
+        `Langkah 2: Tukar ${bigVal} ${cfg.bigBM} kepada ${cfg.sm}: ${bigVal} × 1 000 = ${fmtNum(bigVal * 1000)} ${cfg.sm}.`,
+        smVal > 0
+          ? `Langkah 3: Tambahkan baki ${cfg.sm}: ${fmtNum(bigVal * 1000)} ${cfg.sm} + ${smVal} ${cfg.sm} = ${fmtNum(totalSm)} ${cfg.sm}.`
+          : `Langkah 3: Semak 3 sifar pada 1 000 → ${bigVal} ${cfg.bigBM} = ${fmtNum(totalSm)} ${cfg.sm}.`,
+        `Langkah 4 (Jawapan Akhir): ${bigTxtBM} = ${ansBM}.`
+      ] : [
+        `Langkah 1: Nyatakan perkaitan asas unit dahulu: ${cfg.ruleBM}.`,
+        `Langkah 2: Pisahkan nilai ribuan (${fmtNum(bigVal * 1000)} ${cfg.sm}) daripada baki (${smVal} ${cfg.sm}).`,
+        `Langkah 3: Bahagi ${fmtNum(bigVal * 1000)} ÷ 1 000 = ${bigVal} ${cfg.bigBM}${smVal > 0 ? `, baki ${smVal} ${cfg.sm} kekal` : ''}.`,
+        `Langkah 4 (Jawapan Akhir): ${fmtNum(totalSm)} ${cfg.sm} = ${ansBM}.`
+      ];
+
+      const m1EN = convMode === 'to_small' ? [
+        `Step 1: State the base unit relation first: ${cfg.ruleEN}.`,
+        `Step 2: Convert ${bigVal} ${cfg.bigEN} to ${cfg.sm}: ${bigVal} × 1 000 = ${fmtNum(bigVal * 1000)} ${cfg.sm}.`,
+        smVal > 0
+          ? `Step 3: Add the remaining ${cfg.sm}: ${fmtNum(bigVal * 1000)} ${cfg.sm} + ${smVal} ${cfg.sm} = ${fmtNum(totalSm)} ${cfg.sm}.`
+          : `Step 3: Check the 3 zeros in 1 000 → ${bigVal} ${cfg.bigEN} = ${fmtNum(totalSm)} ${cfg.sm}.`,
+        `Step 4 (Final Answer): ${bigTxtEN} = ${ansEN}.`
+      ] : [
+        `Step 1: State the base unit relation first: ${cfg.ruleEN}.`,
+        `Step 2: Separate the thousands (${fmtNum(bigVal * 1000)} ${cfg.sm}) from the remainder (${smVal} ${cfg.sm}).`,
+        `Step 3: Divide ${fmtNum(bigVal * 1000)} ÷ 1 000 = ${bigVal} ${cfg.bigEN}${smVal > 0 ? `, keeping ${smVal} ${cfg.sm}` : ''}.`,
+        `Step 4 (Final Answer): ${fmtNum(totalSm)} ${cfg.sm} = ${ansEN}.`
+      ];
+
+      const m2BM = convMode === 'to_small' ? [
+        `Langkah 1: Guna jadual 3 petak digit ${cfg.sm} (${cfg.ruleBM} ada 3 sifar).`,
+        `Langkah 2: Letak ${bigVal} di lajur ${cfg.bigBM} (ribu).`,
+        `Langkah 3: Isi 3 digit ${cfg.sm} di kanan (${pad3(smVal)})${smVal > 0 && smVal < 100 ? ' — pastikan sifar penanda tempat dikekalkan!' : '.'}`,
+        `Langkah 4 (Jawapan Akhir): Jawapan tepat ialah ${ansBM}.`
+      ] : [
+        `Langkah 1: Guna kaedah pantas ÷ 1 000 (${cfg.ruleBM}).`,
+        `Langkah 2: Digit ribu di kiri (${bigVal}) menjadi ${cfg.bigBM}.`,
+        `Langkah 3: 3 digit di kanan (${pad3(smVal)}) menjadi ${smVal} ${cfg.sm}.`,
+        `Langkah 4 (Jawapan Akhir): ${fmtNum(totalSm)} ${cfg.sm} = ${ansBM}.`
+      ];
+
+      const m2EN = convMode === 'to_small' ? [
+        `Step 1: Use the 3-slot ${cfg.sm} place-value chart (${cfg.ruleEN} has 3 zeros).`,
+        `Step 2: Place ${bigVal} in the ${cfg.bigEN} column.`,
+        `Step 3: Fill all 3 ${cfg.sm} digit slots (${pad3(smVal)})${smVal > 0 && smVal < 100 ? ' — keep the zero placeholders!' : '.'}`,
+        `Step 4 (Final Answer): The exact answer is ${ansEN}.`
+      ] : [
+        `Step 1: Use the quick ÷ 1 000 shortcut (${cfg.ruleEN}).`,
+        `Step 2: The thousands digit on the left (${bigVal}) becomes ${cfg.bigEN}.`,
+        `Step 3: The last 3 digits on the right (${pad3(smVal)}) become ${smVal} ${cfg.sm}.`,
+        `Step 4 (Final Answer): ${fmtNum(totalSm)} ${cfg.sm} = ${ansEN}.`
+      ];
+
+      return {
+        id, cat: 'conv', domain, requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'convert', domain },
+        bm: { catName: catBM, prompt: promptBM, correctMsg: `Tepat! ${givenBM} = ${ansBM}.`, m1: m1BM, m2: m2BM },
+        en: { catName: catEN, prompt: promptEN, correctMsg: `Spot on! ${givenEN} = ${ansEN}.`, m1: m1EN, m2: m2EN },
+        ansBM, ansEN, distractorsBM: distsBM, distractorsEN: distsEN,
+        renderQ: (lang) => renderScenarioBannerSVG(
+          domain === 'mass' ? 'Tukaran Unit Jisim' : 'Tukaran Unit Isi Padu',
+          domain === 'mass' ? 'Mass Unit Conversion' : 'Volume Unit Conversion',
+          'Nilai Diberi', 'Given Value', givenBM, givenEN,
+          'Tukar Kepada', 'Convert To', '[ ? ]', '[ ? ]', lang
+        ),
+        renderStepM1: (step, lang) => renderUnitBlocksMVSVG(domain, convMode, bigVal, smVal, lang, step),
+        renderStepM2: (step, lang) => renderPlaceValue1000ChartSVG(domain, convMode, bigVal, smVal, lang, step)
+      };
+    }
+
+    function makeScaleMVCard(id, domain, vesselOrScale, totalSm, tickStep, askTotalSm, objBM, objEN, color, distsBM, distsEN, priority, promptBM, promptEN) {
+      const cfg = UNIT_META[domain];
+      const bigVal = Math.floor(totalSm / 1000);
+      const remSm = totalSm % 1000;
+      const ansBM = askTotalSm ? `${fmtNum(totalSm)} ${cfg.sm}` : fmtMeasure(domain, bigVal, remSm, 'bm');
+      const ansEN = askTotalSm ? `${fmtNum(totalSm)} ${cfg.sm}` : fmtMeasure(domain, bigVal, remSm, 'en');
+      const tickCount = remSm / tickStep;
+
+      const m1BM = [
+        `Langkah 1: Nyatakan perkaitan asas unit: ${cfg.ruleBM}. Perhatikan setiap 1 senggatan bernilai ${tickStep} ${cfg.sm}.`,
+        `Langkah 2: Kenal pasti tanda utama ${cfg.bigBM} yang telah dilepasi: ${bigVal} ${cfg.bigBM} (= ${fmtNum(bigVal * 1000)} ${cfg.sm}).`,
+        `Langkah 3: Bilang senggatan kecil selepas ${bigVal} ${cfg.bigBM}: ${tickCount} senggatan × ${tickStep} ${cfg.sm} = +${remSm} ${cfg.sm}.`,
+        `Langkah 4 (Jawapan Akhir): Bacaan penuh ialah ${ansBM}.`
+      ];
+      const m1EN = [
+        `Step 1: State the base unit relation: ${cfg.ruleEN}. Notice each small tick equals ${tickStep} ${cfg.sm}.`,
+        `Step 2: Identify the main ${cfg.bigEN} mark passed: ${bigVal} ${cfg.bigEN} (= ${fmtNum(bigVal * 1000)} ${cfg.sm}).`,
+        `Step 3: Count the small ticks after ${bigVal} ${cfg.bigEN}: ${tickCount} ticks × ${tickStep} ${cfg.sm} = +${remSm} ${cfg.sm}.`,
+        `Step 4 (Final Answer): The full reading is ${ansEN}.`
+      ];
+
+      const m2BM = [
+        `Langkah 1: Tukar tanda utama kepada ${cfg.sm}: ${bigVal} ${cfg.bigBM} = ${fmtNum(bigVal * 1000)} ${cfg.sm}.`,
+        `Langkah 2: Mula dari ${fmtNum(bigVal * 1000)} ${cfg.sm} dan lompat ikut senggatan ${tickStep} ${cfg.sm}.`,
+        `Langkah 3: Tambah ${tickCount} lompatan (+${remSm} ${cfg.sm}) → ${fmtNum(totalSm)} ${cfg.sm}.`,
+        `Langkah 4 (Jawapan Akhir): Jawapan tepat ialah ${ansBM}.`
+      ];
+      const m2EN = [
+        `Step 1: Convert the main mark to ${cfg.sm}: ${bigVal} ${cfg.bigEN} = ${fmtNum(bigVal * 1000)} ${cfg.sm}.`,
+        `Step 2: Start at ${fmtNum(bigVal * 1000)} ${cfg.sm} and jump in ${tickStep} ${cfg.sm} intervals.`,
+        `Step 3: Add ${tickCount} jumps (+${remSm} ${cfg.sm}) → ${fmtNum(totalSm)} ${cfg.sm}.`,
+        `Step 4 (Final Answer): The exact answer is ${ansEN}.`
+      ];
+
+      const nodes = [`0 ${cfg.sm}`, `${fmtNum(bigVal * 1000)} ${cfg.sm}`, `${fmtNum(totalSm)} ${cfg.sm}`];
+      const jumps = [`+${fmtNum(bigVal * 1000)} ${cfg.sm}`, `+${remSm} ${cfg.sm}`];
+
+      return {
+        id, cat: 'scale', domain, requiresDiagram: true, challengePriority: priority,
+        scratchTemplate: { type: 'blank', domain },
+        bm: { catName: domain === 'mass' ? 'Bacaan Skala Penimbang' : 'Bacaan Bikar / Silinder Penyukat', prompt: promptBM, correctMsg: `Syabas! Bacaan tepat ialah ${ansBM}.`, m1: m1BM, m2: m2BM },
+        en: { catName: domain === 'mass' ? 'Weighing Scale Reading' : 'Beaker / Cylinder Reading', prompt: promptEN, correctMsg: `Well done! The exact reading is ${ansEN}.`, m1: m1EN, m2: m2EN },
+        ansBM, ansEN, distractorsBM: distsBM, distractorsEN: distsEN,
+        renderQ: (lang) => domain === 'mass'
+          ? renderWeighingScaleSVG(totalSm, tickStep, objBM, objEN, color, lang, 0)
+          : renderBeakerOrCylinderSVG(vesselOrScale, totalSm, tickStep, color, lang, 0),
+        renderStepM1: (step, lang) => domain === 'mass'
+          ? renderWeighingScaleSVG(totalSm, tickStep, objBM, objEN, color, lang, step)
+          : renderBeakerOrCylinderSVG(vesselOrScale, totalSm, tickStep, color, lang, step),
+        renderStepM2: (step, lang) => renderLineJumpMVSVG('Lompatan Senggatan Skala', 'Scale Interval Jumps', nodes, nodes, jumps, jumps, false, lang, step)
+      };
+    }
+
+    function makeAddSubMVCard(id, domain, op, topB, topS, botB, botS, promptBM, promptEN, ansBM, ansEN, distsBM, distsEN, priority = true, thirdB = 0, thirdS = 0) {
+      const cfg = UNIT_META[domain];
+      const rawSum = topS + botS + thirdS;
+      const carry = op === 'add' ? Math.floor(rawSum / 1000) : 0;
+      const borrow = op === 'sub' && topS < botS ? 1 : 0;
+      const ansSm = op === 'add' ? (rawSum % 1000) : (borrow ? topS + 1000 - botS : topS - botS);
+      const ansBig = op === 'add' ? (topB + botB + thirdB + carry) : (topB - borrow - botB);
+
+      const m1BM = op === 'add' ? [
+        `Langkah 1: Nyatakan perkaitan asas: ${cfg.ruleBM}. Susun nilai dalam lajur ${cfg.bigBM} | ${cfg.sm}.`,
+        carry > 0
+          ? `Langkah 2: Tambah lajur ${cfg.sm} dahulu: ${topS} + ${botS}${thirdS ? ` + ${thirdS}` : ''} = ${fmtNum(rawSum)} ${cfg.sm}. Kerana ≥ 1 000, tukar ${fmtNum(carry * 1000)} ${cfg.sm} = +${carry} ${cfg.bigBM}, baki = ${ansSm} ${cfg.sm}.`
+          : `Langkah 2: Tambah lajur ${cfg.sm} dahulu: ${topS} + ${botS} = ${ansSm} ${cfg.sm} (< 1 000, tiada bawa).`,
+        `Langkah 3: Tambah lajur ${cfg.bigBM}${carry > 0 ? ` bersama +${carry} ${cfg.bigBM} yang dibawa` : ''}: ${topB} + ${botB}${thirdB ? ` + ${thirdB}` : ''}${carry > 0 ? ` + ${carry}` : ''} = ${ansBig} ${cfg.bigBM}.`,
+        `Langkah 4 (Jawapan Akhir): Jumlahnya ialah ${ansBM}.`
+      ] : [
+        `Langkah 1: Nyatakan perkaitan asas: ${cfg.ruleBM}. Susun nilai terbesar di atas.`,
+        borrow === 1
+          ? `Langkah 2: Di lajur ${cfg.sm}, ${topS} < ${botS}. Pinjam 1 ${cfg.bigBM} (= 1 000 ${cfg.sm}) daripada ${topB} ${cfg.bigBM} → tinggal ${topB - 1} ${cfg.bigBM}, manakala ${cfg.sm} menjadi ${topS} + 1 000 = ${topS + 1000} ${cfg.sm}.`
+          : `Langkah 2: Tolak lajur ${cfg.sm} (kanan) dahulu: ${topS} − ${botS} = ${ansSm} ${cfg.sm}.`,
+        borrow === 1
+          ? `Langkah 3: Tolak ${cfg.sm}: ${topS + 1000} − ${botS} = ${ansSm} ${cfg.sm}. Kemudian tolak ${cfg.bigBM}: ${topB - 1} − ${botB} = ${ansBig} ${cfg.bigBM}.`
+          : `Langkah 3: Tolak lajur ${cfg.bigBM} (kiri): ${topB} − ${botB} = ${ansBig} ${cfg.bigBM}.`,
+        `Langkah 4 (Jawapan Akhir): Bakinya ialah ${ansBM}.`
+      ];
+
+      const m1EN = op === 'add' ? [
+        `Step 1: State the base unit relation: ${cfg.ruleEN}. Align values in ${cfg.bigEN} | ${cfg.sm} columns.`,
+        carry > 0
+          ? `Step 2: Add the ${cfg.sm} column first: ${topS} + ${botS}${thirdS ? ` + ${thirdS}` : ''} = ${fmtNum(rawSum)} ${cfg.sm}. Since ≥ 1 000, regroup ${fmtNum(carry * 1000)} ${cfg.sm} = +${carry} ${cfg.bigEN}, leaving ${ansSm} ${cfg.sm}.`
+          : `Step 2: Add the ${cfg.sm} column first: ${topS} + ${botS} = ${ansSm} ${cfg.sm} (< 1 000, no carry).`,
+        `Step 3: Add the ${cfg.bigEN} column${carry > 0 ? ` plus carried +${carry} ${cfg.bigEN}` : ''}: ${topB} + ${botB}${thirdB ? ` + ${thirdB}` : ''}${carry > 0 ? ` + ${carry}` : ''} = ${ansBig} ${cfg.bigEN}.`,
+        `Step 4 (Final Answer): The total is ${ansEN}.`
+      ] : [
+        `Step 1: State the base unit relation: ${cfg.ruleEN}. Place the larger value on top.`,
+        borrow === 1
+          ? `Step 2: In ${cfg.sm}, ${topS} < ${botS}. Borrow 1 ${cfg.bigEN} (= 1 000 ${cfg.sm}) from ${topB} ${cfg.bigEN} → ${topB - 1} ${cfg.bigEN} left, and ${cfg.sm} becomes ${topS} + 1 000 = ${topS + 1000} ${cfg.sm}.`
+          : `Step 2: Subtract the ${cfg.sm} column first: ${topS} − ${botS} = ${ansSm} ${cfg.sm}.`,
+        borrow === 1
+          ? `Step 3: Subtract ${cfg.sm}: ${topS + 1000} − ${botS} = ${ansSm} ${cfg.sm}. Then subtract ${cfg.bigEN}: ${topB - 1} − ${botB} = ${ansBig} ${cfg.bigEN}.`
+          : `Step 3: Subtract the ${cfg.bigEN} column: ${topB} − ${botB} = ${ansBig} ${cfg.bigEN}.`,
+        `Step 4 (Final Answer): The remainder is ${ansEN}.`
+      ];
+
+      const t1 = topB * 1000 + topS;
+      const t2 = botB * 1000 + botS;
+      const t3 = thirdB * 1000 + thirdS;
+      const tRes = op === 'add' ? (t1 + t2 + t3) : (t1 - t2);
+
+      const m2BM = [
+        `Langkah 1: Tukar semua ukuran kepada ${cfg.sm} guna ${cfg.ruleBM}.`,
+        `Langkah 2: Nilai 1 = ${fmtNum(t1)} ${cfg.sm}; Nilai 2 = ${fmtNum(t2)} ${cfg.sm}${thirdB || thirdS ? `; Nilai 3 = ${fmtNum(t3)} ${cfg.sm}` : ''}.`,
+        `Langkah 3: Kira dalam ${cfg.sm}: ${fmtNum(t1)} ${op === 'add' ? '+' : '−'} ${fmtNum(t2)}${thirdB || thirdS ? ` + ${fmtNum(t3)}` : ''} = ${fmtNum(tRes)} ${cfg.sm}.`,
+        `Langkah 4 (Jawapan Akhir): Tukar semula ${fmtNum(tRes)} ${cfg.sm} → ${ansBM}.`
+      ];
+      const m2EN = [
+        `Step 1: Convert all measurements to ${cfg.sm} using ${cfg.ruleEN}.`,
+        `Step 2: 1st = ${fmtNum(t1)} ${cfg.sm}; 2nd = ${fmtNum(t2)} ${cfg.sm}${thirdB || thirdS ? `; 3rd = ${fmtNum(t3)} ${cfg.sm}` : ''}.`,
+        `Step 3: Compute in ${cfg.sm}: ${fmtNum(t1)} ${op === 'add' ? '+' : '−'} ${fmtNum(t2)}${thirdB || thirdS ? ` + ${fmtNum(t3)}` : ''} = ${fmtNum(tRes)} ${cfg.sm}.`,
+        `Step 4 (Final Answer): Convert ${fmtNum(tRes)} ${cfg.sm} back → ${ansEN}.`
+      ];
+
+      const hasThird = thirdB > 0 || thirdS > 0;
+      const tlNodes = hasThird
+        ? [`0 ${cfg.sm}`, `${fmtNum(t1)} ${cfg.sm}`, `${fmtNum(t1 + t2)} ${cfg.sm}`, `${fmtNum(tRes)} ${cfg.sm}`]
+        : [`0 ${cfg.sm}`, `${fmtNum(t1)} ${cfg.sm}`, `${fmtNum(tRes)} ${cfg.sm}`];
+      const tlJumps = hasThird
+        ? [`+${fmtNum(t1)}`, `+${fmtNum(t2)}`, `+${fmtNum(t3)}`]
+        : [`+${fmtNum(t1)}`, `${op === 'add' ? `+${fmtNum(t2)}` : `−${fmtNum(t2)}`}`];
+
+      return {
+        id, cat: op, domain, requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'cols', domain },
+        bm: {
+          catName: domain === 'mass' ? (op === 'add' ? 'Tambah Jisim' : 'Tolak Jisim') : (op === 'add' ? 'Tambah Isi Padu Cecair' : 'Tolak Isi Padu Cecair'),
+          prompt: promptBM, correctMsg: `Tepat! Jawapannya ialah ${ansBM}.`, m1: m1BM, m2: m2BM
+        },
+        en: {
+          catName: domain === 'mass' ? (op === 'add' ? 'Add Mass' : 'Subtract Mass') : (op === 'add' ? 'Add Liquid Volume' : 'Subtract Liquid Volume'),
+          prompt: promptEN, correctMsg: `Spot on! The answer is ${ansEN}.`, m1: m1EN, m2: m2EN
+        },
+        ansBM, ansEN, distractorsBM: distsBM, distractorsEN: distsEN,
+        renderQ: (lang) => renderScenarioBannerSVG(
+          domain === 'mass' ? (op === 'add' ? 'Tambah Jisim' : 'Tolak Jisim') : (op === 'add' ? 'Tambah Isi Padu' : 'Tolak Isi Padu'),
+          domain === 'mass' ? (op === 'add' ? 'Add Mass' : 'Subtract Mass') : (op === 'add' ? 'Add Volume' : 'Subtract Volume'),
+          'Nilai 1', 'Value 1', fmtMeasure(domain, topB, topS, 'bm'), fmtMeasure(domain, topB, topS, 'en'),
+          hasThird ? 'Nilai 2' : (op === 'add' ? 'Tambah' : 'Tolak'), hasThird ? 'Value 2' : (op === 'add' ? 'Add' : 'Subtract'),
+          fmtMeasure(domain, botB, botS, 'bm'), fmtMeasure(domain, botB, botS, 'en'), lang,
+          hasThird ? 'Tambah Lagi' : '', hasThird ? 'Add More' : '',
+          hasThird ? fmtMeasure(domain, thirdB, thirdS, 'bm') : '', hasThird ? fmtMeasure(domain, thirdB, thirdS, 'en') : ''
+        ),
+        renderStepM1: (step, lang) => renderVerticalMassVolSVG(domain, op, topB, topS, botB, botS, lang, step, thirdB, thirdS),
+        renderStepM2: (step, lang) => renderLineJumpMVSVG(`Kaedah Tukar ke ${cfg.sm}`, `Convert to ${cfg.sm} Method`, tlNodes, tlNodes, tlJumps, tlJumps, false, lang, step)
+      };
+    }
+
+    function makeMulMVCard(id, domain, bigVal, smVal, mult, ansBM, ansEN, distsBM, distsEN, priority, promptBM, promptEN) {
+      const cfg = UNIT_META[domain];
+      const rawSm = smVal * mult;
+      const carry = Math.floor(rawSm / 1000);
+      const remSm = rawSm % 1000;
+      const ansBig = bigVal * mult + carry;
+      const uBM = fmtMeasure(domain, bigVal, smVal, 'bm');
+      const uEN = fmtMeasure(domain, bigVal, smVal, 'en');
+
+      const m1BM = carry > 0 ? [
+        `Langkah 1: Nyatakan perkaitan asas: ${cfg.ruleBM}. Susun ${uBM} × ${mult} dalam lajur ${cfg.bigBM} | ${cfg.sm}.`,
+        `Langkah 2: Darab lajur ${cfg.sm} (kanan) dahulu: ${smVal} ${cfg.sm} × ${mult} = ${fmtNum(rawSm)} ${cfg.sm}.`,
+        `Langkah 3: Kerana ${fmtNum(rawSm)} ≥ 1 000, kumpul semula: ${fmtNum(carry * 1000)} ${cfg.sm} = +${carry} ${cfg.bigBM}; baki = ${remSm} ${cfg.sm}.`,
+        `Langkah 4: Darab lajur ${cfg.bigBM} dan tambah +${carry} ${cfg.bigBM}: (${bigVal} × ${mult}) + ${carry} = ${ansBig} ${cfg.bigBM}.`,
+        `Langkah 5 (Jawapan Akhir): Hasil darab ialah ${ansBM}.`
+      ] : [
+        `Langkah 1: Nyatakan perkaitan asas: ${cfg.ruleBM}. Susun ${uBM} × ${mult} dalam lajur ${cfg.bigBM} | ${cfg.sm}.`,
+        `Langkah 2: Darab lajur ${cfg.sm} dahulu: ${smVal} ${cfg.sm} × ${mult} = ${rawSm} ${cfg.sm} (< 1 000, tiada bawa).`,
+        `Langkah 3: Darab lajur ${cfg.bigBM}: ${bigVal} ${cfg.bigBM} × ${mult} = ${ansBig} ${cfg.bigBM}.`,
+        `Langkah 4 (Jawapan Akhir): Hasil darab ialah ${ansBM}.`
+      ];
+
+      const m1EN = carry > 0 ? [
+        `Step 1: State the base unit relation: ${cfg.ruleEN}. Align ${uEN} × ${mult} in ${cfg.bigEN} | ${cfg.sm} columns.`,
+        `Step 2: Multiply the ${cfg.sm} column first: ${smVal} ${cfg.sm} × ${mult} = ${fmtNum(rawSm)} ${cfg.sm}.`,
+        `Step 3: Since ${fmtNum(rawSm)} ≥ 1 000, regroup: ${fmtNum(carry * 1000)} ${cfg.sm} = +${carry} ${cfg.bigEN}; remainder = ${remSm} ${cfg.sm}.`,
+        `Step 4: Multiply the ${cfg.bigEN} column and add carried +${carry} ${cfg.bigEN}: (${bigVal} × ${mult}) + ${carry} = ${ansBig} ${cfg.bigEN}.`,
+        `Step 5 (Final Answer): The product is ${ansEN}.`
+      ] : [
+        `Step 1: State the base unit relation: ${cfg.ruleEN}. Align ${uEN} × ${mult} in ${cfg.bigEN} | ${cfg.sm} columns.`,
+        `Step 2: Multiply the ${cfg.sm} column first: ${smVal} ${cfg.sm} × ${mult} = ${rawSm} ${cfg.sm} (< 1 000, no carry).`,
+        `Step 3: Multiply the ${cfg.bigEN} column: ${bigVal} ${cfg.bigEN} × ${mult} = ${ansBig} ${cfg.bigEN}.`,
+        `Step 4 (Final Answer): The product is ${ansEN}.`
+      ];
+
+      const m2BM = [
+        `Langkah 1: Cerakinkan nilai (${uBM}) dan darab setiap unit dengan ${mult}.`,
+        `Langkah 2: Bahagian ${cfg.bigBM}: ${mult} × ${bigVal} ${cfg.bigBM} = ${bigVal * mult} ${cfg.bigBM}.`,
+        `Langkah 3: Bahagian ${cfg.sm}: ${mult} × ${smVal} ${cfg.sm} = ${fmtNum(rawSm)} ${cfg.sm}${carry > 0 ? ` (= ${fmtMeasure(domain, carry, remSm, 'bm')})` : ''}.`,
+        `Langkah 4 (Jawapan Akhir): Gabungkan kedua-duanya = ${ansBM}.`
+      ];
+      const m2EN = [
+        `Step 1: Partition (${uEN}) and multiply each unit by ${mult}.`,
+        `Step 2: ${cfg.bigEN} part: ${mult} × ${bigVal} ${cfg.bigEN} = ${bigVal * mult} ${cfg.bigEN}.`,
+        `Step 3: ${cfg.sm} part: ${mult} × ${smVal} ${cfg.sm} = ${fmtNum(rawSm)} ${cfg.sm}${carry > 0 ? ` (= ${fmtMeasure(domain, carry, remSm, 'en')})` : ''}.`,
+        `Step 4 (Final Answer): Combine both parts = ${ansEN}.`
+      ];
+
+      return {
+        id, cat: 'mul', domain, requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'mul', domain },
+        bm: { catName: domain === 'mass' ? 'Darab Jisim' : 'Darab Isi Padu Cecair', prompt: promptBM, correctMsg: `Hebat! ${mult} × ${uBM} = ${ansBM}.`, m1: m1BM, m2: m2BM },
+        en: { catName: domain === 'mass' ? 'Multiply Mass' : 'Multiply Liquid Volume', prompt: promptEN, correctMsg: `Awesome! ${mult} × ${uEN} = ${ansEN}.`, m1: m1EN, m2: m2EN },
+        ansBM, ansEN, distractorsBM: distsBM, distractorsEN: distsEN,
+        renderQ: (lang) => renderScenarioBannerSVG(
+          domain === 'mass' ? 'Darab Jisim' : 'Darab Isi Padu Cecair',
+          domain === 'mass' ? 'Multiply Mass' : 'Multiply Liquid Volume',
+          'Setiap Bahagian', 'Each Part', uBM, uEN,
+          'Bilangan Kumpulan', 'Groups', `× ${mult}`, `× ${mult}`, lang
+        ),
+        renderStepM1: (step, lang) => renderVerticalMulMVSVG(domain, bigVal, smVal, mult, lang, step),
+        renderStepM2: (step, lang) => renderRepeatedBarMVSVG(mult, uBM, uEN, ansBM, ansEN, 'mul', lang, step)
+      };
+    }
+
+    function makeDivMVCard(id, domain, bigVal, smVal, divisor, ansBM, ansEN, distsBM, distsEN, priority, promptBM, promptEN) {
+      const cfg = UNIT_META[domain];
+      const qBig = Math.floor(bigVal / divisor);
+      const remBig = bigVal % divisor;
+      const carrySm = remBig * 1000;
+      const newSm = smVal + carrySm;
+      const qSm = Math.floor(newSm / divisor);
+      const uBM = fmtMeasure(domain, bigVal, smVal, 'bm');
+      const uEN = fmtMeasure(domain, bigVal, smVal, 'en');
+
+      const m1BM = [
+        `Langkah 1: Nyatakan perkaitan asas: ${cfg.ruleBM}. Sediakan bentuk lazim bahagi ${uBM} ÷ ${divisor}.`,
+        `Langkah 2: Bahagi ${cfg.bigBM} dahulu: ${bigVal} ${cfg.bigBM} ÷ ${divisor} = ${qBig} ${cfg.bigBM}${remBig > 0 ? `, baki ${remBig} ${cfg.bigBM}` : ' (tiada baki)'}.`,
+        remBig > 0
+          ? `Langkah 3: Tukar baki ${remBig} ${cfg.bigBM} kepada ${cfg.sm} (${remBig} × 1 000 = ${fmtNum(carrySm)} ${cfg.sm}) dan tambah kepada ${smVal} ${cfg.sm} → ${fmtNum(newSm)} ${cfg.sm}.`
+          : `Langkah 3: Bawa turun ${smVal} ${cfg.sm} untuk dibahagi dengan ${divisor}.`,
+        `Langkah 4: Bahagi ${cfg.sm}: ${fmtNum(newSm)} ${cfg.sm} ÷ ${divisor} = ${qSm} ${cfg.sm}.`,
+        `Langkah 5 (Jawapan Akhir): Setiap bahagian ialah ${ansBM}.`
+      ];
+      const m1EN = [
+        `Step 1: State the base unit relation: ${cfg.ruleEN}. Set up long division for ${uEN} ÷ ${divisor}.`,
+        `Step 2: Divide ${cfg.bigEN} first: ${bigVal} ${cfg.bigEN} ÷ ${divisor} = ${qBig} ${cfg.bigEN}${remBig > 0 ? `, remainder ${remBig} ${cfg.bigEN}` : ' (no remainder)'}.`,
+        remBig > 0
+          ? `Step 3: Convert remainder ${remBig} ${cfg.bigEN} to ${cfg.sm} (${remBig} × 1 000 = ${fmtNum(carrySm)} ${cfg.sm}) and add to ${smVal} ${cfg.sm} → ${fmtNum(newSm)} ${cfg.sm}.`
+          : `Step 3: Bring down ${smVal} ${cfg.sm} to divide by ${divisor}.`,
+        `Step 4: Divide ${cfg.sm}: ${fmtNum(newSm)} ${cfg.sm} ÷ ${divisor} = ${qSm} ${cfg.sm}.`,
+        `Step 5 (Final Answer): Each part is ${ansEN}.`
+      ];
+
+      const totalSm = bigVal * 1000 + smVal;
+      const eachSm = totalSm / divisor;
+      const m2BM = [
+        `Langkah 1: Tukar semua ukuran kepada ${cfg.sm} guna ${cfg.ruleBM}: ${uBM} = ${fmtNum(totalSm)} ${cfg.sm}.`,
+        `Langkah 2: Bahagi sama rata dengan ${divisor}: ${fmtNum(totalSm)} ${cfg.sm} ÷ ${divisor} = ${fmtNum(eachSm)} ${cfg.sm}.`,
+        `Langkah 3: Tukar semula ${fmtNum(eachSm)} ${cfg.sm} kepada ${cfg.bigBM} dan ${cfg.sm}.`,
+        `Langkah 4 (Jawapan Akhir): Jawapan tepat ialah ${ansBM}.`
+      ];
+      const m2EN = [
+        `Step 1: Convert the total to ${cfg.sm} using ${cfg.ruleEN}: ${uEN} = ${fmtNum(totalSm)} ${cfg.sm}.`,
+        `Step 2: Share equally by ${divisor}: ${fmtNum(totalSm)} ${cfg.sm} ÷ ${divisor} = ${fmtNum(eachSm)} ${cfg.sm}.`,
+        `Step 3: Convert ${fmtNum(eachSm)} ${cfg.sm} back to ${cfg.bigEN} and ${cfg.sm}.`,
+        `Step 4 (Final Answer): The exact answer is ${ansEN}.`
+      ];
+
+      return {
+        id, cat: 'div', domain, requiresDiagram: false, challengePriority: priority,
+        scratchTemplate: { type: 'div', domain },
+        bm: { catName: domain === 'mass' ? 'Bahagi Jisim' : 'Bahagi Isi Padu Cecair', prompt: promptBM, correctMsg: `Cemerlang! ${uBM} ÷ ${divisor} = ${ansBM}.`, m1: m1BM, m2: m2BM },
+        en: { catName: domain === 'mass' ? 'Divide Mass' : 'Divide Liquid Volume', prompt: promptEN, correctMsg: `Brilliant! ${uEN} ÷ ${divisor} = ${ansEN}.`, m1: m1EN, m2: m2EN },
+        ansBM, ansEN, distractorsBM: distsBM, distractorsEN: distsEN,
+        renderQ: (lang) => renderScenarioBannerSVG(
+          domain === 'mass' ? 'Bahagi Jisim' : 'Bahagi Isi Padu Cecair',
+          domain === 'mass' ? 'Divide Mass' : 'Divide Liquid Volume',
+          'Jumlah Asal', 'Total Given', uBM, uEN,
+          'Bahagi Sama Rata', 'Divide Equally', `÷ ${divisor}`, `÷ ${divisor}`, lang
+        ),
+        renderStepM1: (step, lang) => renderLongDivMVSVG(domain, bigVal, smVal, divisor, lang, step),
+        renderStepM2: (step, lang) => renderRepeatedBarMVSVG(divisor, ansBM, ansEN, uBM, uEN, 'div', lang, step)
+      };
+    }
+
+    const FULL_DECK = [
+      // --- A. PERKAITAN & TUKARAN UNIT JISIM (1 kg = 1 000 g) — 4 Kad ---
+      makeConvMVCard('conv_m1', 'mass', 'to_small', 5, 0, '5 000 g', '5 000 g',
+        ['500 g', '50 g', '50 000 g'], ['500 g', '50 g', '50 000 g'], false,
+        'Tukarkan 5 kg kepada gram (g).', 'Convert 5 kg to grams (g).',
+        'Tukaran Unit Jisim (kg → g)', 'Mass Unit Conversion (kg → g)'),
+      makeConvMVCard('conv_m2', 'mass', 'to_big', 8, 0, '8 kg', '8 kg',
+        ['80 kg', '800 kg', '18 kg'], ['80 kg', '800 kg', '18 kg'], false,
+        '8 000 g bersamaan dengan berapa kilogram (kg)?', '8 000 g is equal to how many kilograms (kg)?',
+        'Tukaran Unit Jisim (g → kg)', 'Mass Unit Conversion (g → kg)'),
+      makeConvMVCard('conv_m3', 'mass', 'to_small', 3, 45, '3 045 g', '3 045 g',
+        ['345 g', '3 450 g', '3 005 g'], ['345 g', '3 450 g', '3 005 g'], true,
+        'Nyatakan 3 kg 45 g dalam unit gram (g).', 'Express 3 kg 45 g in grams (g).',
+        'Tukaran Unit Jisim (kg & g → g)', 'Mass Unit Conversion (kg & g → g)'),
+      makeConvMVCard('conv_m4', 'mass', 'to_big', 6, 8, '6 kg 8 g', '6 kg 8 g',
+        ['6 kg 80 g', '6 kg 800 g', '60 kg 8 g'], ['6 kg 80 g', '6 kg 800 g', '60 kg 8 g'], true,
+        'Tukarkan 6 008 g kepada kilogram dan gram (kg dan g).', 'Convert 6 008 g to kilograms and grams (kg and g).',
+        'Tukaran Unit Jisim (g → kg & g)', 'Mass Unit Conversion (g → kg & g)'),
+
+      // --- B. PERKAITAN & TUKARAN UNIT ISI PADU CECAIR (1 l (liter) = 1 000 ml) — 4 Kad ---
+      makeConvMVCard('conv_v1', 'vol', 'to_small', 4, 0, '4 000 ml', '4 000 ml',
+        ['400 ml', '40 ml', '40 000 ml'], ['400 ml', '40 ml', '40 000 ml'], false,
+        'Tukarkan 4 l (liter) kepada mililiter (ml).', 'Convert 4 l (litre) to millilitres (ml).',
+        'Tukaran Isi Padu (l (liter) → ml)', 'Volume Conversion (l (litre) → ml)'),
+      makeConvMVCard('conv_v2', 'vol', 'to_big', 9, 0, '9 l (liter)', '9 l (litre)',
+        ['90 l (liter)', '900 l (liter)', '19 l (liter)'], ['90 l (litre)', '900 l (litre)', '19 l (litre)'], false,
+        '9 000 ml bersamaan dengan berapa l (liter)?', '9 000 ml is equal to how many l (litre)?',
+        'Tukaran Isi Padu (ml → l (liter))', 'Volume Conversion (ml → l (litre))'),
+      makeConvMVCard('conv_v3', 'vol', 'to_small', 2, 75, '2 075 ml', '2 075 ml',
+        ['275 ml', '2 750 ml', '2 007 ml'], ['275 ml', '2 750 ml', '2 007 ml'], true,
+        '2 l (liter) 75 ml = [ ? ] ml. Apakah nilai di dalam [ ? ]?', '2 l (litre) 75 ml = [ ? ] ml. What number belongs in [ ? ]?',
+        'Tukaran Isi Padu (l (liter) & ml → ml)', 'Volume Conversion (l (litre) & ml → ml)'),
+      makeConvMVCard('conv_v4', 'vol', 'to_big', 7, 405, '7 l (liter) 405 ml', '7 l (litre) 405 ml',
+        ['74 l (liter) 5 ml', '7 l (liter) 45 ml', '7 l (liter) 450 ml'], ['74 l (litre) 5 ml', '7 l (litre) 45 ml', '7 l (litre) 450 ml'], true,
+        'Nyatakan 7 405 ml dalam unit l (liter) dan ml.', 'State 7 405 ml in l (litre) and ml.',
+        'Tukaran Isi Padu (ml → l (liter) & ml)', 'Volume Conversion (ml → l (litre) & ml)'),
+
+      // --- C. BACAAN SKALA PENIMBANG, BIKAR & SILINDER PENYUKAT — 4 Kad ---
+      makeScaleMVCard('scale_m1', 'mass', 'weighing', 1600, 200, false, 'Tembikai', 'Watermelon', '#10b981',
+        ['1 kg 300 g', '1 kg 400 g', '2 kg 600 g'], ['1 kg 300 g', '1 kg 400 g', '2 kg 600 g'], false,
+        'Berdasarkan rajah penimbang, berapakah jisim buah tembikai itu dalam kg dan g?', 'Based on the weighing scale, what is the mass of the watermelon in kg and g?'),
+      makeScaleMVCard('scale_m2', 'mass', 'weighing', 2750, 250, true, 'Labu Manis', 'Pumpkin', '#f97316',
+        ['2 300 g', '2 250 g', '2 500 g'], ['2 300 g', '2 250 g', '2 500 g'], true,
+        'Perhatikan jarum penimbang bagi sebiji labu manis. Berapakah jisim labu itu dalam gram (g)?', 'Observe the weighing scale needle for the pumpkin. What is its mass in grams (g)?'),
+      makeScaleMVCard('scale_v1', 'vol', 'beaker', 1500, 250, false, 'Air Sirap', 'Syrup Water', '#38bdf8',
+        ['1 l (liter) 200 ml', '1 l (liter) 250 ml', '2 l (liter) 500 ml'], ['1 l (litre) 200 ml', '1 l (litre) 250 ml', '2 l (litre) 500 ml'], false,
+        'Berdasarkan aras air di dalam bikar bersenggatan, berapakah isi padu air itu?', 'Based on the water level in the graduated beaker, what is the volume of water?'),
+      makeScaleMVCard('scale_v2', 'vol', 'cylinder', 2400, 200, true, 'Jus Oren', 'Orange Juice', '#fbbf24',
+        ['2 200 ml', '2 040 ml', '2 600 ml'], ['2 200 ml', '2 040 ml', '2 600 ml'], true,
+        'Baca aras cecair di dalam silinder penyukat. Nyatakan isi padu cecair itu dalam mililiter (ml).', 'Read the liquid level in the measuring cylinder. State the volume in millilitres (ml).'),
+
+      // --- D. TAMBAH & TOLAK JISIM (kg & g) — 5 Kad ---
+      makeAddSubMVCard('add_m1', 'mass', 'add', 2, 350, 1, 420,
+        'Hitung: 2 kg 350 g + 1 kg 420 g =', 'Calculate: 2 kg 350 g + 1 kg 420 g =',
+        '3 kg 770 g', '3 kg 770 g', ['3 kg 670 g', '4 kg 770 g', '3 kg 750 g'], ['3 kg 670 g', '4 kg 770 g', '3 kg 750 g'], false),
+      makeAddSubMVCard('add_m2', 'mass', 'add', 3, 680, 2, 540,
+        'Kira: 3 kg 680 g + 2 kg 540 g =', 'Calculate: 3 kg 680 g + 2 kg 540 g =',
+        '6 kg 220 g', '6 kg 220 g', ['5 kg 220 g', '5 kg 1 220 g', '6 kg 120 g'], ['5 kg 220 g', '5 kg 1 220 g', '6 kg 120 g'], true),
+      {
+        id: 'add_m3', cat: 'add', domain: 'mass', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'cols', domain: 'mass' },
+        bm: {
+          catName: 'Cari Nilai Anu (Jisim)',
+          prompt: '2 kg 450 g + [ ? ] = 6 kg 120 g. Apakah jisim bagi [ ? ]?',
+          correctMsg: 'Betul! 6 kg 120 g − 2 kg 450 g = 3 kg 670 g.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan asas: 1 kg = 1 000 g. Untuk mencari [ ? ], tolak 2 kg 450 g daripada 6 kg 120 g.',
+            'Langkah 2: Di lajur g, 120 < 450. Pinjam 1 kg (= 1 000 g) daripada 6 kg → tinggal 5 kg, manakala g menjadi 120 + 1 000 = 1 120 g.',
+            'Langkah 3: Tolak lajur g: 1 120 − 450 = 670 g. Tolak lajur kg: 5 − 2 = 3 kg.',
+            'Langkah 4 (Jawapan Akhir): Nilai [ ? ] ialah 3 kg 670 g.'
+          ],
+          m2: [
+            'Langkah 1: Mula dari 2 kg 450 g dan lompat ke hadapan hingga 6 kg 120 g (1 kg = 1 000 g).',
+            'Langkah 2: Lompat +550 g untuk genapkan kepada 3 kg 000 g.',
+            'Langkah 3: Lompat +3 kg 120 g ke 6 kg 120 g. Gabungkan: 3 kg + (550 + 120) g = 3 kg 670 g.',
+            'Langkah 4 (Jawapan Akhir): Jawapan tepat ialah 3 kg 670 g.'
+          ]
+        },
+        en: {
+          catName: 'Find Missing Mass [ ? ]',
+          prompt: '2 kg 450 g + [ ? ] = 6 kg 120 g. What is the mass of [ ? ]?',
+          correctMsg: 'Correct! 6 kg 120 g − 2 kg 450 g = 3 kg 670 g.',
+          m1: [
+            'Step 1: Recall 1 kg = 1 000 g. To find [ ? ], subtract 2 kg 450 g from 6 kg 120 g.',
+            'Step 2: In g column, 120 < 450. Borrow 1 kg (= 1 000 g) from 6 kg → 5 kg left, and g becomes 120 + 1 000 = 1 120 g.',
+            'Step 3: Subtract g: 1 120 − 450 = 670 g. Subtract kg: 5 − 2 = 3 kg.',
+            'Step 4 (Final Answer): The value of [ ? ] is 3 kg 670 g.'
+          ],
+          m2: [
+            'Step 1: Start from 2 kg 450 g and jump forward to 6 kg 120 g (1 kg = 1 000 g).',
+            'Step 2: Jump +550 g to reach a whole 3 kg 000 g.',
+            'Step 3: Jump +3 kg 120 g to 6 kg 120 g. Combine: 3 kg + (550 + 120) g = 3 kg 670 g.',
+            'Step 4 (Final Answer): The exact answer is 3 kg 670 g.'
+          ]
+        },
+        ansBM: '3 kg 670 g', ansEN: '3 kg 670 g',
+        distractorsBM: ['4 kg 330 g', '3 kg 570 g', '4 kg 670 g'],
+        distractorsEN: ['4 kg 330 g', '3 kg 570 g', '4 kg 670 g'],
+        renderQ: (lang) => renderScenarioBannerSVG('Cari Nilai Hilang [ ? ]', 'Find Missing Value [ ? ]', 'Jisim 1', 'Mass 1', '2 kg 450 g', '2 kg 450 g', 'Jisim 2', 'Mass 2', '[ ? ]', '[ ? ]', lang, 'Jumlah', 'Total', '6 kg 120 g', '6 kg 120 g'),
+        renderStepM1: (step, lang) => renderVerticalMassVolSVG('mass', 'sub', 6, 120, 2, 450, lang, step),
+        renderStepM2: (step, lang) => renderLineJumpMVSVG('Lompat ke Jumlah Jisim', 'Jump to Total Mass', ['2 kg 450 g', '3 kg 000 g', '6 kg 120 g'], ['2 kg 450 g', '3 kg 000 g', '6 kg 120 g'], ['+550 g', '+3 kg 120 g'], ['+550 g', '+3 kg 120 g'], false, lang, step)
+      },
+      makeAddSubMVCard('sub_m1', 'mass', 'sub', 7, 850, 3, 240,
+        'Hitung: 7 kg 850 g − 3 kg 240 g =', 'Calculate: 7 kg 850 g − 3 kg 240 g =',
+        '4 kg 610 g', '4 kg 610 g', ['4 kg 510 g', '3 kg 610 g', '4 kg 710 g'], ['4 kg 510 g', '3 kg 610 g', '4 kg 710 g'], false),
+      makeAddSubMVCard('sub_m2', 'mass', 'sub', 6, 250, 2, 780,
+        'Kira: 6 kg 250 g − 2 kg 780 g =', 'Calculate: 6 kg 250 g − 2 kg 780 g =',
+        '3 kg 470 g', '3 kg 470 g', ['4 kg 530 g', '3 kg 570 g', '4 kg 470 g'], ['4 kg 530 g', '3 kg 570 g', '4 kg 470 g'], true),
+
+      // --- E. TAMBAH & TOLAK ISI PADU CECAIR (l (liter) & ml) — 5 Kad ---
+      makeAddSubMVCard('add_v1', 'vol', 'add', 3, 240, 2, 510,
+        'Hitung: 3 l (liter) 240 ml + 2 l (liter) 510 ml =', 'Calculate: 3 l (litre) 240 ml + 2 l (litre) 510 ml =',
+        '5 l (liter) 750 ml', '5 l (litre) 750 ml',
+        ['5 l (liter) 650 ml', '6 l (liter) 750 ml', '5 l (liter) 850 ml'],
+        ['5 l (litre) 650 ml', '6 l (litre) 750 ml', '5 l (litre) 850 ml'], false),
+      makeAddSubMVCard('add_v2', 'vol', 'add', 2, 750, 3, 600,
+        'Kira: 2 l (liter) 750 ml + 3 l (liter) 600 ml =', 'Calculate: 2 l (litre) 750 ml + 3 l (litre) 600 ml =',
+        '6 l (liter) 350 ml', '6 l (litre) 350 ml',
+        ['5 l (liter) 350 ml', '6 l (liter) 250 ml', '5 l (liter) 1 350 ml'],
+        ['5 l (litre) 350 ml', '6 l (litre) 250 ml', '5 l (litre) 1 350 ml'], true),
+      makeAddSubMVCard('add_v3', 'vol', 'add', 1, 850, 2, 400,
+        'Hitung: 1 l (liter) 850 ml + 2 l (liter) 400 ml + 950 ml =', 'Calculate: 1 l (litre) 850 ml + 2 l (litre) 400 ml + 950 ml =',
+        '5 l (liter) 200 ml', '5 l (litre) 200 ml',
+        ['4 l (liter) 200 ml', '5 l (liter) 100 ml', '6 l (liter) 200 ml'],
+        ['4 l (litre) 200 ml', '5 l (litre) 100 ml', '6 l (litre) 200 ml'], true, 0, 950),
+      makeAddSubMVCard('sub_v1', 'vol', 'sub', 8, 0, 3, 460,
+        'Kira: 8 l (liter) − 3 l (liter) 460 ml =', 'Calculate: 8 l (litre) − 3 l (litre) 460 ml =',
+        '4 l (liter) 540 ml', '4 l (litre) 540 ml',
+        ['5 l (liter) 460 ml', '4 l (liter) 640 ml', '5 l (liter) 540 ml'],
+        ['5 l (litre) 460 ml', '4 l (litre) 640 ml', '5 l (litre) 540 ml'], true),
+      {
+        id: 'sub_v2', cat: 'sub', domain: 'vol', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'cols', domain: 'vol' },
+        bm: {
+          catName: 'Tolak Berturut-turut Isi Padu',
+          prompt: 'Hitung: 9 l (liter) 150 ml − 2 l (liter) 600 ml − 1 l (liter) 850 ml =',
+          correctMsg: 'Hebat! 9 l (liter) 150 ml − 2 l (liter) 600 ml = 6 l (liter) 550 ml; tolak 1 l (liter) 850 ml = 4 l (liter) 700 ml.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan 1 l (liter) = 1 000 ml. Selesaikan penolakan dari kiri ke kanan dalam 2 peringkat.',
+            'Langkah 2 (Peringkat 1): 150 < 600. Pinjam 1 l (liter) (= 1 000 ml) daripada 9 l (liter) → jadi 8 l (liter) 1 150 ml.',
+            'Langkah 3 (Hasil Peringkat 1): 8 l (liter) 1 150 ml − 2 l (liter) 600 ml = 6 l (liter) 550 ml.',
+            'Langkah 4 (Peringkat 2): Untuk 6 l (liter) 550 ml − 1 l (liter) 850 ml, 550 < 850! Pinjam 1 l (liter) → 5 l (liter) 1 550 ml − 1 l (liter) 850 ml.',
+            'Langkah 5 (Jawapan Akhir): 1 550 − 850 = 700 ml, 5 − 1 = 4 l (liter) → baki ialah 4 l (liter) 700 ml.'
+          ],
+          m2: [
+            'Langkah 1: Ingat 1 l (liter) = 1 000 ml. Gabungkan isi padu yang ditolak dahulu: 2 l (liter) 600 ml + 1 l (liter) 850 ml.',
+            'Langkah 2: 600 + 850 = 1 450 ml (= 1 l (liter) 450 ml). Jumlah ditolak = 4 l (liter) 450 ml.',
+            'Langkah 3: Tolak daripada 9 l (liter) 150 ml (pinjam 1 l (liter) = 1 000 ml): 8 l (liter) 1 150 ml − 4 l (liter) 450 ml.',
+            'Langkah 4 (Jawapan Akhir): 1 150 − 450 = 700 ml, 8 − 4 = 4 l (liter) → 4 l (liter) 700 ml.'
+          ]
+        },
+        en: {
+          catName: 'Sequential Volume Subtraction',
+          prompt: 'Calculate: 9 l (litre) 150 ml − 2 l (litre) 600 ml − 1 l (litre) 850 ml =',
+          correctMsg: 'Awesome! 9 l (litre) 150 ml − 2 l (litre) 600 ml = 6 l (litre) 550 ml; minus 1 l (litre) 850 ml = 4 l (litre) 700 ml.',
+          m1: [
+            'Step 1: Recall 1 l (litre) = 1 000 ml. Subtract from left to right in 2 stages.',
+            'Step 2 (Stage 1): 150 < 600. Borrow 1 l (litre) (= 1 000 ml) from 9 l (litre) → becomes 8 l (litre) 1 150 ml.',
+            'Step 3 (Stage 1 Result): 8 l (litre) 1 150 ml − 2 l (litre) 600 ml = 6 l (litre) 550 ml.',
+            'Step 4 (Stage 2): For 6 l (litre) 550 ml − 1 l (litre) 850 ml, 550 < 850! Borrow 1 l (litre) → 5 l (litre) 1 550 ml − 1 l (litre) 850 ml.',
+            'Step 5 (Final Answer): 1 550 − 850 = 700 ml, 5 − 1 = 4 l (litre) → balance is 4 l (litre) 700 ml.'
+          ],
+          m2: [
+            'Step 1: Recall 1 l (litre) = 1 000 ml. Add both subtracted volumes first: 2 l (litre) 600 ml + 1 l (litre) 850 ml.',
+            'Step 2: 600 + 850 = 1 450 ml (= 1 l (litre) 450 ml). Total subtracted = 4 l (litre) 450 ml.',
+            'Step 3: Subtract from 9 l (litre) 150 ml (borrow 1 l (litre) = 1 000 ml): 8 l (litre) 1 150 ml − 4 l (litre) 450 ml.',
+            'Step 4 (Final Answer): 1 150 − 450 = 700 ml, 8 − 4 = 4 l (litre) → 4 l (litre) 700 ml.'
+          ]
+        },
+        ansBM: '4 l (liter) 700 ml', ansEN: '4 l (litre) 700 ml',
+        distractorsBM: ['5 l (liter) 700 ml', '4 l (liter) 600 ml', '5 l (liter) 300 ml'],
+        distractorsEN: ['5 l (litre) 700 ml', '4 l (litre) 600 ml', '5 l (litre) 300 ml'],
+        renderQ: (lang) => renderScenarioBannerSVG('Tolak Berturut-turut', 'Sequential Subtraction', 'Mula', 'Start', '9 l (liter) 150 ml', '9 l (litre) 150 ml', 'Tolak 1', 'Sub 1', '2 l (liter) 600 ml', '2 l (litre) 600 ml', lang, 'Tolak 2', 'Sub 2', '1 l (liter) 850 ml', '1 l (litre) 850 ml'),
+        renderStepM1: (step, lang) => renderTwoStageSubMVSVG('vol', 9, 150, 2, 600, 1, 850, lang, step),
+        renderStepM2: (step, lang) => renderLineJumpMVSVG('Undur daripada 9 l (liter) 150 ml', 'Count Back from 9 l (litre) 150 ml', ['9 l (liter) 150 ml', '6 l (liter) 550 ml', '4 l (liter) 700 ml'], ['9 l (litre) 150 ml', '6 l (litre) 550 ml', '4 l (litre) 700 ml'], ['−2 l (liter) 600 ml', '−1 l (liter) 850 ml'], ['−2 l (litre) 600 ml', '−1 l (litre) 850 ml'], true, lang, step)
+      },
+
+      // --- F. DARAB & BAHAGI JISIM (kg & g) — 3 Kad ---
+      makeMulMVCard('mul_m1', 'mass', 2, 250, 3, '6 kg 750 g', '6 kg 750 g',
+        ['6 kg 650 g', '7 kg 750 g', '5 kg 750 g'], ['6 kg 650 g', '7 kg 750 g', '5 kg 750 g'], false,
+        'Hitung: 3 × 2 kg 250 g =', 'Calculate: 3 × 2 kg 250 g ='),
+      makeMulMVCard('mul_m2', 'mass', 1, 450, 4, '5 kg 800 g', '5 kg 800 g',
+        ['4 kg 800 g', '4 kg 1 800 g', '5 kg 450 g'], ['4 kg 800 g', '4 kg 1 800 g', '5 kg 450 g'], true,
+        'Kira: 4 × 1 kg 450 g =', 'Calculate: 4 × 1 kg 450 g ='),
+      makeDivMVCard('div_m1', 'mass', 7, 200, 4, '1 kg 800 g', '1 kg 800 g',
+        ['1 kg 300 g', '1 kg 500 g', '2 kg 800 g'], ['1 kg 300 g', '1 kg 500 g', '2 kg 800 g'], true,
+        'Hitung: 7 kg 200 g ÷ 4 =', 'Calculate: 7 kg 200 g ÷ 4 ='),
+
+      // --- G. DARAB & BAHAGI ISI PADU CECAIR (l (liter) & ml) — 3 Kad ---
+      makeMulMVCard('mul_v1', 'vol', 1, 350, 5, '6 l (liter) 750 ml', '6 l (litre) 750 ml',
+        ['5 l (liter) 750 ml', '6 l (liter) 350 ml', '7 l (liter) 750 ml'],
+        ['5 l (litre) 750 ml', '6 l (litre) 350 ml', '7 l (litre) 750 ml'], true,
+        'Kira: 5 × 1 l (liter) 350 ml =', 'Calculate: 5 × 1 l (litre) 350 ml ='),
+      makeDivMVCard('div_v1', 'vol', 6, 900, 3, '2 l (liter) 300 ml', '2 l (litre) 300 ml',
+        ['2 l (liter) 900 ml', '3 l (liter) 300 ml', '2 l (liter) 200 ml'],
+        ['2 l (litre) 900 ml', '3 l (litre) 300 ml', '2 l (litre) 200 ml'], false,
+        'Hitung: 6 l (liter) 900 ml ÷ 3 =', 'Calculate: 6 l (litre) 900 ml ÷ 3 ='),
+      makeDivMVCard('div_v2', 'vol', 9, 400, 4, '2 l (liter) 350 ml', '2 l (litre) 350 ml',
+        ['2 l (liter) 100 ml', '2 l (liter) 250 ml', '3 l (liter) 350 ml'],
+        ['2 l (litre) 100 ml', '2 l (litre) 250 ml', '3 l (litre) 350 ml'], true,
+        'Kira: 9 l (liter) 400 ml ÷ 4 =', 'Calculate: 9 l (litre) 400 ml ÷ 4 ='),
+
+      // --- H. PENYELESAIAN MASALAH HARIAN TAHUN 3 — 4 Kad ---
+      {
+        id: 'prob1', cat: 'prob', domain: 'mass', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'convert', domain: 'mass' },
+        bm: {
+          catName: 'Masalah Harian (Banding Jisim)',
+          prompt: 'Jisim Beg A ialah 2 kg 60 g, manakala jisim Beg B ialah 2 600 g. Beg manakah lebih berat dan berapa gram bezanya?',
+          correctMsg: 'Hebat! 2 kg 60 g = 2 060 g. 2 600 − 2 060 = 540 g, jadi Beg B lebih berat 540 g!',
+          m1: [
+            'Langkah 1: Samakan unit kedua-dua beg dahulu menggunakan 1 kg = 1 000 g.',
+            'Langkah 2: Tukar Beg A: 2 kg 60 g = 2 000 g + 60 g = 2 060 g (bukan 260 g atau 2 600 g!).',
+            'Langkah 3: Bandingkan 2 600 g (Beg B) dengan 2 060 g (Beg A). Tolak: 2 600 − 2 060 = 540 g.',
+            'Langkah 4 (Jawapan Akhir): Beg B lebih berat 540 g.'
+          ],
+          m2: [
+            'Langkah 1: Tukar Beg B (2 600 g) kepada kg dan g guna 1 kg = 1 000 g: 2 600 g = 2 kg 600 g.',
+            'Langkah 2: Bandingkan Beg A (2 kg 60 g) dengan Beg B (2 kg 600 g).',
+            'Langkah 3: Nilai kg sama (2 kg), jadi tolak g: 600 g − 60 g = 540 g.',
+            'Langkah 4 (Jawapan Akhir): Beg B lebih berat 540 g.'
+          ]
+        },
+        en: {
+          catName: 'Daily Problem (Compare Mass)',
+          prompt: 'Bag A has a mass of 2 kg 60 g, while Bag B has a mass of 2 600 g. Which bag is heavier and by how many grams?',
+          correctMsg: 'Awesome! 2 kg 60 g = 2 060 g. 2 600 − 2 060 = 540 g, so Bag B is 540 g heavier!',
+          m1: [
+            'Step 1: Match the units of both bags first using 1 kg = 1 000 g.',
+            'Step 2: Convert Bag A: 2 kg 60 g = 2 000 g + 60 g = 2 060 g (not 260 g or 2 600 g!).',
+            'Step 3: Compare 2 600 g (Bag B) with 2 060 g (Bag A). Difference: 2 600 − 2 060 = 540 g.',
+            'Step 4 (Final Answer): Bag B is 540 g heavier.'
+          ],
+          m2: [
+            'Step 1: Convert Bag B (2 600 g) to kg and g using 1 kg = 1 000 g: 2 600 g = 2 kg 600 g.',
+            'Step 2: Compare Bag A (2 kg 60 g) with Bag B (2 kg 600 g).',
+            'Step 3: Both have 2 kg, so subtract g: 600 g − 60 g = 540 g.',
+            'Step 4 (Final Answer): Bag B is 540 g heavier.'
+          ]
+        },
+        ansBM: 'Beg B lebih berat 540 g', ansEN: 'Bag B is 540 g heavier',
+        distractorsBM: ['Beg A lebih berat 540 g', 'Beg B lebih berat 40 g', 'Kedua-dua beg sama berat'],
+        distractorsEN: ['Bag A is 540 g heavier', 'Bag B is 40 g heavier', 'Both bags have the same mass'],
+        renderQ: (lang) => renderScenarioBannerSVG('Beg Manakah Lebih Berat?', 'Which Bag Is Heavier?', 'Beg A', 'Bag A', '2 kg 60 g', '2 kg 60 g', 'Beg B', 'Bag B', '2 600 g', '2 600 g', lang),
+        renderStepM1: (step, lang) => renderUnitBlocksMVSVG('mass', 'to_small', 2, 60, lang, step),
+        renderStepM2: (step, lang) => renderLineJumpMVSVG('Beza Jisim (g)', 'Mass Difference (g)', ['2 060 g (A)', '2 600 g (B)', lang === 'bm' ? 'Beza 540 g' : 'Diff 540 g'], ['2 060 g (A)', '2 600 g (B)', lang === 'bm' ? 'Beza 540 g' : 'Diff 540 g'], ['+540 g', '= 540 g'], ['+540 g', '= 540 g'], false, lang, step)
+      },
+      {
+        id: 'prob2', cat: 'prob', domain: 'vol', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'cols', domain: 'vol' },
+        bm: {
+          catName: 'Masalah Harian (Baki Air)',
+          prompt: 'Sebuah jag mengandungi 5 l (liter) air minuman. Ali menuang 1 l (liter) 650 ml untuk tetamu pertama dan 2 l (liter) 450 ml untuk tetamu kedua. Berapakah baki air di dalam jag itu?',
+          correctMsg: 'Betul! Dituang = 1 l (liter) 650 ml + 2 l (liter) 450 ml = 4 l (liter) 100 ml. Baki = 5 l (liter) − 4 l (liter) 100 ml = 900 ml.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan 1 l (liter) = 1 000 ml. Jumlahkan isi padu yang dituang dahulu: 1 l (liter) 650 ml + 2 l (liter) 450 ml.',
+            'Langkah 2: 650 + 450 = 1 100 ml (= 1 l (liter) 100 ml), jadi jumlah dituang = 4 l (liter) 100 ml.',
+            'Langkah 3: Tolak daripada 5 l (liter) 000 ml. Pinjam 1 l (liter) (= 1 000 ml) → jadi 4 l (liter) 1 000 ml − 4 l (liter) 100 ml.',
+            'Langkah 4 (Jawapan Akhir): 1 000 − 100 = 900 ml, 4 − 4 = 0 l (liter) → baki air ialah 900 ml.'
+          ],
+          m2: [
+            'Langkah 1: Tukar 5 l (liter) kepada ml guna 1 l (liter) = 1 000 ml: 5 l (liter) = 5 000 ml.',
+            'Langkah 2: Tukar isi padu dituang: 1 650 ml + 2 450 ml = 4 100 ml.',
+            'Langkah 3: Tolak dalam ml: 5 000 − 4 100 = 900 ml.',
+            'Langkah 4 (Jawapan Akhir): Baki air di dalam jag ialah 900 ml.'
+          ]
+        },
+        en: {
+          catName: 'Daily Problem (Remaining Water)',
+          prompt: 'A jug holds 5 l (litre) of drinking water. Ali pours 1 l (litre) 650 ml for the first guest and 2 l (litre) 450 ml for the second guest. How much water is left in the jug?',
+          correctMsg: 'Correct! Poured = 1 l (litre) 650 ml + 2 l (litre) 450 ml = 4 l (litre) 100 ml. Left = 5 l (litre) − 4 l (litre) 100 ml = 900 ml.',
+          m1: [
+            'Step 1: Recall 1 l (litre) = 1 000 ml. Add the water poured first: 1 l (litre) 650 ml + 2 l (litre) 450 ml.',
+            'Step 2: 650 + 450 = 1 100 ml (= 1 l (litre) 100 ml), so total poured = 4 l (litre) 100 ml.',
+            'Step 3: Subtract from 5 l (litre) 000 ml. Borrow 1 l (litre) (= 1 000 ml) → 4 l (litre) 1 000 ml − 4 l (litre) 100 ml.',
+            'Step 4 (Final Answer): 1 000 − 100 = 900 ml, 4 − 4 = 0 l (litre) → remaining water is 900 ml.'
+          ],
+          m2: [
+            'Step 1: Convert 5 l (litre) to ml using 1 l (litre) = 1 000 ml: 5 l (litre) = 5 000 ml.',
+            'Step 2: Convert volumes poured: 1 650 ml + 2 450 ml = 4 100 ml.',
+            'Step 3: Subtract in ml: 5 000 − 4 100 = 900 ml.',
+            'Step 4 (Final Answer): The remaining water in the jug is 900 ml.'
+          ]
+        },
+        ansBM: '900 ml', ansEN: '900 ml',
+        distractorsBM: ['1 l (liter) 100 ml', '1 l (liter) 900 ml', '800 ml'],
+        distractorsEN: ['1 l (litre) 100 ml', '1 l (litre) 900 ml', '800 ml'],
+        renderQ: (lang) => renderScenarioBannerSVG('Baki Air Dalam Jag', 'Remaining Water in Jug', 'Asal', 'Original', '5 l (liter)', '5 l (litre)', 'Tetamu 1', 'Guest 1', '1 l (liter) 650 ml', '1 l (litre) 650 ml', lang, 'Tetamu 2', 'Guest 2', '2 l (liter) 450 ml', '2 l (litre) 450 ml'),
+        renderStepM1: (step, lang) => renderVerticalMassVolSVG('vol', 'sub', 5, 0, 4, 100, lang, step),
+        renderStepM2: (step, lang) => renderLineJumpMVSVG('Tolak dalam ml (5 000 ml)', 'Subtract in ml (5 000 ml)', ['5 000 ml', '3 350 ml', '900 ml'], ['5 000 ml', '3 350 ml', '900 ml'], ['−1 650 ml', '−2 450 ml'], ['−1 650 ml', '−2 450 ml'], true, lang, step)
+      },
+      {
+        id: 'prob3', cat: 'prob', domain: 'mass', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'mul', domain: 'mass' },
+        bm: {
+          catName: 'Masalah Harian (Jumlah Jisim Tepung)',
+          prompt: 'Ibu membeli 6 bungkus tepung yang sama jisim. Setiap bungkus berjisim 1 kg 250 g. Berapakah jumlah jisim semua tepung itu?',
+          correctMsg: 'Syabas! 6 × 250 g = 1 500 g (= 1 kg 500 g). (6 × 1 kg) + 1 kg = 7 kg 500 g.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan 1 kg = 1 000 g. Susun 1 kg 250 g × 6 dalam lajur kg | g.',
+            'Langkah 2: Darab lajur g dahulu: 250 g × 6 = 1 500 g.',
+            'Langkah 3: Tukar 1 500 g kepada kg: 1 000 g = +1 kg, baki = 500 g.',
+            'Langkah 4: Darab lajur kg dan tambah +1 kg yang dibawa: (1 × 6) + 1 = 7 kg.',
+            'Langkah 5 (Jawapan Akhir): Jumlah jisim ialah 7 kg 500 g.'
+          ],
+          m2: [
+            'Langkah 1: Guna model bar 6 bungkus tepung, setiap satu 1 kg 250 g (1 kg = 1 000 g).',
+            'Langkah 2: Kira bahagian kg: 6 × 1 kg = 6 kg.',
+            'Langkah 3: Kira bahagian g: 6 × 250 g = 1 500 g = 1 kg 500 g.',
+            'Langkah 4 (Jawapan Akhir): Gabungkan kedua-duanya: 6 kg + 1 kg 500 g = 7 kg 500 g.'
+          ]
+        },
+        en: {
+          catName: 'Daily Problem (Total Flour Mass)',
+          prompt: 'Mom buys 6 packets of flour of equal mass. Each packet has a mass of 1 kg 250 g. What is the total mass of all the flour?',
+          correctMsg: 'Well done! 6 × 250 g = 1 500 g (= 1 kg 500 g). (6 × 1 kg) + 1 kg = 7 kg 500 g.',
+          m1: [
+            'Step 1: Recall 1 kg = 1 000 g. Align 1 kg 250 g × 6 in kg | g columns.',
+            'Step 2: Multiply g column first: 250 g × 6 = 1 500 g.',
+            'Step 3: Regroup 1 500 g: 1 000 g = +1 kg, leaving 500 g.',
+            'Step 4: Multiply kg column and add carried +1 kg: (1 × 6) + 1 = 7 kg.',
+            'Step 5 (Final Answer): The total mass is 7 kg 500 g.'
+          ],
+          m2: [
+            'Step 1: Use a bar model of 6 packets, each 1 kg 250 g (1 kg = 1 000 g).',
+            'Step 2: Calculate kg part: 6 × 1 kg = 6 kg.',
+            'Step 3: Calculate g part: 6 × 250 g = 1 500 g = 1 kg 500 g.',
+            'Step 4 (Final Answer): Combine both: 6 kg + 1 kg 500 g = 7 kg 500 g.'
+          ]
+        },
+        ansBM: '7 kg 500 g', ansEN: '7 kg 500 g',
+        distractorsBM: ['6 kg 500 g', '7 kg 250 g', '8 kg 500 g'],
+        distractorsEN: ['6 kg 500 g', '7 kg 250 g', '8 kg 500 g'],
+        renderQ: (lang) => renderScenarioBannerSVG('Jumlah Jisim Tepung', 'Total Flour Mass', '1 Bungkus', '1 Packet', '1 kg 250 g', '1 kg 250 g', 'Bilangan', 'Quantity', '6 bungkus', '6 packets', lang),
+        renderStepM1: (step, lang) => renderVerticalMulMVSVG('mass', 1, 250, 6, lang, step),
+        renderStepM2: (step, lang) => renderRepeatedBarMVSVG(6, '1 kg 250 g', '1 kg 250 g', '7 kg 500 g', '7 kg 500 g', 'mul', lang, step)
+      },
+      {
+        id: 'prob4', cat: 'prob', domain: 'vol', requiresDiagram: false, challengePriority: true,
+        scratchTemplate: { type: 'div', domain: 'vol' },
+        bm: {
+          catName: 'Masalah Harian (Kongsi Jus Sama Banyak)',
+          prompt: 'Sebanyak 10 l (liter) 500 ml jus oren dituang sama banyak ke dalam 6 buah botol. Berapakah isi padu jus oren di dalam setiap botol?',
+          correctMsg: 'Tepat! 10 l (liter) ÷ 6 = 1 l (liter) baki 4 l (liter) (4 000 ml); 4 500 ml ÷ 6 = 750 ml → 1 l (liter) 750 ml.',
+          m1: [
+            'Langkah 1: Nyatakan perkaitan 1 l (liter) = 1 000 ml. Sediakan bentuk lazim bahagi 10 l (liter) 500 ml ÷ 6.',
+            'Langkah 2: Bahagi l (liter) dahulu: 10 l (liter) ÷ 6 = 1 l (liter), berbaki 4 l (liter) (kerana 1 × 6 = 6).',
+            'Langkah 3: Tukar baki 4 l (liter) = 4 000 ml, tambah kepada 500 ml → 4 500 ml.',
+            'Langkah 4: Bahagi mililiter: 4 500 ml ÷ 6 = 750 ml.',
+            'Langkah 5 (Jawapan Akhir): Isi padu setiap botol ialah 1 l (liter) 750 ml.'
+          ],
+          m2: [
+            'Langkah 1: Tukar jumlah jus kepada ml guna 1 l (liter) = 1 000 ml: 10 l (liter) 500 ml = 10 500 ml.',
+            'Langkah 2: Bahagi sama rata dengan 6: 10 500 ÷ 6 = 1 750 ml.',
+            'Langkah 3: Tukar semula 1 750 ml kepada l (liter) dan ml (1 000 ml + 750 ml).',
+            'Langkah 4 (Jawapan Akhir): Setiap botol mengandungi 1 l (liter) 750 ml.'
+          ]
+        },
+        en: {
+          catName: 'Daily Problem (Share Juice Equally)',
+          prompt: '10 l (litre) 500 ml of orange juice is poured equally into 6 bottles. What is the volume of orange juice in each bottle?',
+          correctMsg: 'Spot on! 10 l (litre) ÷ 6 = 1 l (litre) rem 4 l (litre) (4 000 ml); 4 500 ml ÷ 6 = 750 ml → 1 l (litre) 750 ml.',
+          m1: [
+            'Step 1: Recall 1 l (litre) = 1 000 ml. Set up long division for 10 l (litre) 500 ml ÷ 6.',
+            'Step 2: Divide l (litre) first: 10 l (litre) ÷ 6 = 1 l (litre), remainder 4 l (litre) (since 1 × 6 = 6).',
+            'Step 3: Convert remainder 4 l (litre) = 4 000 ml, add to 500 ml → 4 500 ml.',
+            'Step 4: Divide millilitres: 4 500 ml ÷ 6 = 750 ml.',
+            'Step 5 (Final Answer): Each bottle contains 1 l (litre) 750 ml.'
+          ],
+          m2: [
+            'Step 1: Convert total juice to ml using 1 l (litre) = 1 000 ml: 10 l (litre) 500 ml = 10 500 ml.',
+            'Step 2: Divide equally by 6: 10 500 ÷ 6 = 1 750 ml.',
+            'Step 3: Convert 1 750 ml back to l (litre) and ml (1 000 ml + 750 ml).',
+            'Step 4 (Final Answer): Each bottle contains 1 l (litre) 750 ml.'
+          ]
+        },
+        ansBM: '1 l (liter) 750 ml', ansEN: '1 l (litre) 750 ml',
+        distractorsBM: ['1 l (liter) 500 ml', '1 l (liter) 250 ml', '2 l (liter) 750 ml'],
+        distractorsEN: ['1 l (litre) 500 ml', '1 l (litre) 250 ml', '2 l (litre) 750 ml'],
+        renderQ: (lang) => renderScenarioBannerSVG('Kongsi Jus Sama Banyak', 'Share Juice Equally', 'Jumlah Jus', 'Total Juice', '10 l (liter) 500 ml', '10 l (litre) 500 ml', 'Dituang Ke', 'Poured Into', '6 botol', '6 bottles', lang),
+        renderStepM1: (step, lang) => renderLongDivMVSVG('vol', 10, 500, 6, lang, step),
+        renderStepM2: (step, lang) => renderRepeatedBarMVSVG(6, '1 l (liter) 750 ml', '1 l (litre) 750 ml', '10 l (liter) 500 ml', '10 l (litre) 500 ml', 'div', lang, step)
+      }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES, SET() & A/B/C/D POSITION BALANCER
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildUniqueOptions(card) {
+      const correctBM = card.ansBM;
+      const correctEN = card.ansEN;
+      const distBM = card.distractorsBM || [];
+      const distEN = card.distractorsEN || [];
+      const seenBM = new Set([correctBM]);
+      const seenEN = new Set([correctEN]);
+      const pool = [{ bm: correctBM, en: correctEN, isCorrect: true }];
+
+      for (let i = 0; i < distBM.length; i++) {
+        const bmVal = distBM[i], enVal = distEN[i] || bmVal;
+        if (!seenBM.has(bmVal) && !seenEN.has(enVal) && pool.length < 4) {
+          seenBM.add(bmVal); seenEN.add(enVal);
+          pool.push({ bm: bmVal, en: enVal, isCorrect: false });
+        }
+      }
+
+      const shuffled = fisherYatesShuffle(pool);
+      const n = prevCorrectPositions.length;
+      if (n >= 2 && prevCorrectPositions[n - 1] === prevCorrectPositions[n - 2]) {
+        const forbiddenIdx = prevCorrectPositions[n - 1];
+        const currIdx = shuffled.findIndex(o => o.isCorrect);
+        if (currIdx === forbiddenIdx && shuffled.length > 1) {
+          const swapIdx = safeIndex(currIdx + 1, shuffled.length);
+          [shuffled[currIdx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[currIdx]];
+        }
+      }
+      prevCorrectPositions.push(shuffled.findIndex(o => o.isCorrect));
+      return shuffled;
+    }
+
+    // =========================================================================
+    // 5. QUIZ ENGINE
+    // =========================================================================
+    function initQuiz() {
+      clearChallengeTimer(); clearAllModalTimers(); closeCorrectionModal(); closeNotesModal();
+      score = 0; currentIdx = 0; answersHistory = []; prevCorrectPositions = [];
+      sessionStartTime = Date.now(); lastDurationSeconds = 5;
+      lastScratchQuestionKey = '';
+      clearScratchpad();
+
+      let orderedPool = [];
+      if (currentMode === 'challenge') {
+        const hardCards = fisherYatesShuffle(FULL_DECK.filter(c => c.challengePriority));
+        const normCards = fisherYatesShuffle(FULL_DECK.filter(c => !c.challengePriority));
+        orderedPool = fisherYatesShuffle([...hardCards, ...normCards].slice(0, 20));
+      } else {
+        orderedPool = fisherYatesShuffle(FULL_DECK).slice(0, 20);
+      }
+
+      sessionDeck = orderedPool.map(card => ({ ...card, options: buildUniqueOptions(card) }));
+      const quizSec = document.getElementById('quizSection');
+      const resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.remove('hidden');
+      if (resSec) resSec.classList.add('hidden');
+      updateStaticUIText(); renderProgressStrip(); renderQuestion();
+    }
+
+    function switchMode(mode) {
+      if (currentMode === mode) return;
+      clearChallengeTimer(); clearAllModalTimers();
+      currentMode = mode;
+      initQuiz();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm';
+      localStorage.setItem('ds_lang', currentLang);
+      updateStaticUIText();
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec && !quizSec.classList.contains('hidden')) renderQuestion(true);
+      else renderResultScreen(lastDurationSeconds);
+      const notesModal = document.getElementById('notesModal');
+      if (notesModal && !notesModal.classList.contains('hidden')) renderNotesContent();
+      const corrModal = document.getElementById('correctionModal');
+      if (corrModal && !corrModal.classList.contains('hidden')) renderModalStep(true);
+      if (scratchOpen) drawScratchTemplateLayer();
+    }
+
+    function updateStaticUIText() {
+      const isBM = currentLang === 'bm';
+      document.title = isBM
+        ? 'DigiSchool.my — Matematik Tahun 3: Jisim (kg & g) & Isi Padu Cecair (l (liter) & ml)'
+        : 'DigiSchool.my — Year 3 Maths: Mass (kg & g) & Liquid Volume (l (litre) & ml)';
+      const backLink = document.getElementById('backLink');
+      if (backLink) backLink.title = isBM ? 'Kembali ke Lobi Sekolah' : 'Back to School Lobby';
+      const pP = document.getElementById('btnPenPurple'), pR = document.getElementById('btnPenRed'), pK = document.getElementById('btnPenBlack');
+      if (pP) pP.title = isBM ? 'Ungu' : 'Purple';
+      if (pR) pR.title = isBM ? 'Merah' : 'Red';
+      if (pK) pK.title = isBM ? 'Hitam' : 'Black';
+
+      const btnBM = document.getElementById('btnLangBM'), btnEN = document.getElementById('btnLangEN');
+      if (btnBM) btnBM.className = isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+      if (btnEN) btnEN.className = !isBM ? 'px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-violet-600 text-white' : 'px-2.5 py-1 rounded-full text-xs font-extrabold transition text-violet-800 hover:bg-violet-200';
+
+      setText('hdrTitle', isBM ? 'Kuiz Matematik Tahun 3: Jisim & Isi Padu Cecair' : 'Year 3 Maths Quiz: Mass & Liquid Volume');
+      setHtmlFormatted('hdrSub', isBM
+        ? 'KSSR Semakan Tahun 3 • Bab 6B: Jisim (kg & g) dan Isi Padu Cecair (l (liter) & ml)'
+        : 'KSSR Revised Year 3 • Ch. 6B: Mass (kg & g) and Liquid Volume (l (litre) & ml)');
+      setText('heroTag', isBM ? 'MATEMATIK TAHUN 3 • BAB 6B' : 'YEAR 3 MATHEMATICS • CHAPTER 6B');
+      setHtmlFormatted('heroHeading', isBM
+        ? 'Jom Kuasai Jisim (kg & g) dan Isi Padu Cecair (l (liter) & ml)!'
+        : "Let's Master Mass (kg & g) and Liquid Volume (l (litre) & ml)!");
+      setHtmlFormatted('heroDesc', isBM
+        ? 'Kuasai perkaitan 1 kg = 1 000 g dan 1 l (liter) = 1 000 ml, bacaan penimbang & bikar, empat operasi asas, serta penyelesaian masalah harian Tahun 3!'
+        : 'Master 1 kg = 1 000 g and 1 l (litre) = 1 000 ml, reading weighing scales & beakers, the four operations, plus Year 3 daily word problems!');
+      setText('btnModePractice', isBM ? '🌱 Mod Latihan' : '🌱 Practice Mode');
+      setText('btnModeChallenge', isBM ? '🔥 Mod Cabaran (35s)' : '🔥 Challenge Mode (35s)');
+      setText('btnRegen', isBM ? '↻ Jana 20 Soalan Baharu' : '↻ Generate 20 New Questions');
+      setText('progLabel', isBM ? 'Kemajuan Sesi (20 Soalan Unik)' : 'Session Progress (20 Unique Questions)');
+
+      const btnNotes = document.getElementById('btnNotes'), timerBadge = document.getElementById('challengeTimerBadge'), btnP = document.getElementById('btnModePractice'), btnC = document.getElementById('btnModeChallenge');
+      if (currentMode === 'practice') {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-violet-600 text-white';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (btnNotes) { btnNotes.disabled = false; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm transition shadow-sm'; btnNotes.textContent = isBM ? '📖 Nota Konsep' : '📖 Concept Notes'; }
+        if (timerBadge) timerBadge.classList.add('hidden');
+        setText('modeBadgeInfo', isBM ? 'Mod Berpandu • Tanpa Had Masa' : 'Guided Mode • Unlimited Time');
+      } else {
+        if (btnP) btnP.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-900 hover:bg-violet-50';
+        if (btnC) btnC.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-600 text-white';
+        if (btnNotes) { btnNotes.disabled = true; btnNotes.className = 'px-4 py-2.5 rounded-2xl bg-slate-200 border-2 border-slate-300 text-slate-500 font-extrabold text-xs sm:text-sm cursor-not-allowed'; btnNotes.textContent = isBM ? '🔒 Nota Dikunci' : '🔒 Notes Locked'; }
+        if (timerBadge) timerBadge.classList.remove('hidden');
+        setText('modeBadgeInfo', isBM ? 'Tahap Ujian • 35 Saat / Soalan' : 'Exam Level • 35 Seconds / Question');
+      }
+
+      setText('scorePill', isBM ? `⭐ Skor: ${score} / 20 • Soalan Nombor ${Math.min(currentIdx + 1, 20)}` : `⭐ Score: ${score} / 20 • Question ${Math.min(currentIdx + 1, 20)}`);
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng (Lajur Jisim & Isi Padu Cecair)' : '✏️ Scratchpad (Mass & Liquid Volume Working)');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Scribbles');
+      setText('btnToggleScratch', scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad'));
+      setText('scratchScrollNote', isBM ? '↕ Skrol di jalur tepi kanan untuk ruang bawah' : '↕ Scroll via right rail for downward space');
+      setText('btnScratchTop', isBM ? '↑ Atas' : '↑ Top');
+      setText('btnScratchBottom', isBM ? '↓ Bawah' : '↓ Bottom');
+    }
+
+    function renderProgressStrip() {
+      const strip = document.getElementById('progressStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        const ansObj = answersHistory.find(a => a.qIndex === i);
+        dot.className = 'h-2.5 rounded-full transition-all ' + (ansObj ? (ansObj.isCorrect ? 'bg-emerald-500' : 'bg-rose-500') : (i === currentIdx ? 'bg-amber-400 ring-2 ring-amber-500' : 'bg-violet-100'));
+        strip.appendChild(dot);
+      }
+    }
+
+    function renderQuestion(preserveAnsweredState = false) {
+      if (!preserveAnsweredState) clearChallengeTimer();
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const existingAns = answersHistory.find(a => a.qIndex === currentIdx);
+
+      updateStaticUIText(); renderProgressStrip();
+      setHtmlFormatted('qCategoryBadge', content.catName);
+      setHtmlFormatted('qPromptText', `${currentIdx + 1}. ${content.prompt}`);
+
+      const clueBox = document.getElementById('practiceClueBox');
+      if (clueBox) {
+        if (currentMode === 'practice') {
+          const isMass = card.domain === 'mass';
+          const clueMapBM = {
+            conv: isMass
+              ? '💡 Petunjuk: Ingat 1 kg = 1 000 g! Bahagian g sentiasa mengisi 3 petak digit (contoh: 3 kg 45 g = 3 045 g).'
+              : '💡 Petunjuk: Ingat 1 l (liter) = 1 000 ml! Bahagian ml sentiasa mengisi 3 petak digit (contoh: 2 l (liter) 75 ml = 2 075 ml).',
+            scale: isMass
+              ? '💡 Petunjuk: Lihat nilai 1 senggatan pada muka penimbang, kemudian tambah bilangan senggatan selepas tanda kg penuh.'
+              : '💡 Petunjuk: Lihat tanda l (liter) penuh yang dilepasi aras cecair, kemudian tambah senggatan ml di atasnya.',
+            add: isMass
+              ? '💡 Petunjuk: Tambah lajur g (kanan) dahulu. Jika jumlah ≥ 1 000 g, tukarkan 1 000 g menjadi +1 di lajur kg.'
+              : '💡 Petunjuk: Tambah lajur ml (kanan) dahulu. Jika jumlah ≥ 1 000 ml, tukarkan 1 000 ml menjadi +1 di lajur l (liter).',
+            sub: isMass
+              ? '💡 Petunjuk: Tolak lajur g dahulu. Jika nilai atas lebih kecil, pinjam 1 kg (= 1 000 g) daripada lajur kg.'
+              : '💡 Petunjuk: Tolak lajur ml dahulu. Jika nilai atas lebih kecil, pinjam 1 l (liter) (= 1 000 ml) daripada lajur l (liter).',
+            mul: isMass
+              ? '💡 Petunjuk: Darab lajur g dahulu, kemudian darab lajur kg. Setiap 1 000 g dikumpul semula menjadi +1 kg.'
+              : '💡 Petunjuk: Darab lajur ml dahulu, kemudian darab lajur l (liter). Setiap 1 000 ml dikumpul semula menjadi +1 l (liter).',
+            div: isMass
+              ? '💡 Petunjuk: Bahagi lajur kg dahulu. Jika ada baki kg, tukar kepada g (× 1 000) dan gabungkan sebelum membahagi.'
+              : '💡 Petunjuk: Bahagi lajur l (liter) dahulu. Jika ada baki l (liter), tukar kepada ml (× 1 000) dan gabungkan sebelum membahagi.',
+            prob: isMass
+              ? '💡 Petunjuk: Samakan unit dahulu guna 1 kg = 1 000 g dan pilih operasi (+, −, × atau ÷) yang tepat.'
+              : '💡 Petunjuk: Samakan unit dahulu guna 1 l (liter) = 1 000 ml dan pilih operasi (+, −, × atau ÷) yang tepat.'
+          };
+          const clueMapEN = {
+            conv: isMass
+              ? '💡 Hint: Remember 1 kg = 1 000 g! The g part always fills 3 digit slots (example: 3 kg 45 g = 3 045 g).'
+              : '💡 Hint: Remember 1 l (litre) = 1 000 ml! The ml part always fills 3 digit slots (example: 2 l (litre) 75 ml = 2 075 ml).',
+            scale: isMass
+              ? '💡 Hint: Check the value of 1 small tick on the scale, then add the ticks past the whole kg mark.'
+              : '💡 Hint: Check the whole l (litre) mark passed by the liquid level, then add the ml ticks above it.',
+            add: isMass
+              ? '💡 Hint: Add the g column (right) first. If the total is ≥ 1 000 g, regroup 1 000 g as +1 kg.'
+              : '💡 Hint: Add the ml column (right) first. If the total is ≥ 1 000 ml, regroup 1 000 ml as +1 l (litre).',
+            sub: isMass
+              ? '💡 Hint: Subtract the g column first. If the top number is smaller, borrow 1 kg (= 1 000 g) from kg.'
+              : '💡 Hint: Subtract the ml column first. If the top number is smaller, borrow 1 l (litre) (= 1 000 ml) from l (litre).',
+            mul: isMass
+              ? '💡 Hint: Multiply g first, then multiply kg. Regroup every 1 000 g into +1 kg.'
+              : '💡 Hint: Multiply ml first, then multiply l (litre). Regroup every 1 000 ml into +1 l (litre).',
+            div: isMass
+              ? '💡 Hint: Divide kg first. Convert any remainder kg into g (× 1 000) and combine before dividing.'
+              : '💡 Hint: Divide l (litre) first. Convert any remainder l (litre) into ml (× 1 000) and combine before dividing.',
+            prob: isMass
+              ? '💡 Hint: Match the units first using 1 kg = 1 000 g and pick the right operation (+, −, × or ÷).'
+              : '💡 Hint: Match the units first using 1 l (litre) = 1 000 ml and pick the right operation (+, −, × or ÷).'
+          };
+          clueBox.innerHTML = formatLitreHTML((isBM ? clueMapBM[card.cat] : clueMapEN[card.cat]) || '');
+          clueBox.classList.remove('hidden');
+        } else {
+          clueBox.classList.add('hidden');
+        }
+      }
+
+      const visBox = document.getElementById('visualContainer');
+      if (visBox) {
+        if (currentMode === 'practice' || card.requiresDiagram) {
+          visBox.innerHTML = card.renderQ(currentLang);
+        } else {
+          visBox.innerHTML = `<div class="py-4 px-5 text-center space-y-1"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🔥 ${isBM ? 'Mod Cabaran: Tahap Ujian' : 'Challenge Mode: Exam Level'}</span><p class="text-xs sm:text-sm font-semibold text-slate-600">${isBM ? 'Gunakan kertas conteng petak kosong untuk kiraan kamu.' : 'Use the blank grid scratchpad for your working.'}</p></div>`;
+        }
+      }
+
+      const grid = document.getElementById('optionsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      card.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-800';
+        btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-violet-100 text-violet-900 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0">${letters[idx]}</span><span>${formatLitreHTML(isBM ? opt.bm : opt.en)}</span>`;
+        if (existingAns) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === existingAns.selectedIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBanner');
+      if (fb) {
+        if (!existingAns) {
+          fb.classList.add('hidden');
+          questionStartTime = Date.now();
+          if (currentMode === 'challenge') startChallengeTimer();
+        } else if (preserveAnsweredState) {
+          showFeedbackBanner(existingAns.isCorrect);
+        }
+      }
+      if (!preserveAnsweredState) {
+        const vp = document.getElementById('scratchViewport');
+        if (vp) vp.scrollTop = 0;
+        clearScratchpad();
+        lastScratchQuestionKey = `${sessionStartTime}_${currentIdx}`;
+      }
+      if (scratchOpen) setupTwoLayerScratchpad(!preserveAnsweredState);
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer(); challengeSecondsLeft = 35;
+      const badge = document.getElementById('challengeTimerBadge'), txt = document.getElementById('timerText');
+      if (badge) badge.classList.remove('timer-danger');
+      if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+      challengeInterval = setInterval(() => {
+        challengeSecondsLeft--;
+        if (txt) txt.textContent = `${challengeSecondsLeft}s`;
+        if (challengeSecondsLeft <= 10 && badge) badge.classList.add('timer-danger');
+        if (challengeSecondsLeft <= 0) { clearChallengeTimer(); handleAnswer(-1); }
+      }, 1000);
+    }
+
+    function handleAnswer(selectedIdx) {
+      clearChallengeTimer();
+      if (answersHistory.some(a => a.qIndex === currentIdx)) return;
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const correctIdx = card.options.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+      const timeTaken = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+      if (isCorrect) score++;
+      answersHistory.push({ qIndex: currentIdx, selectedIdx, correctIdx, isCorrect, timedOut: selectedIdx === -1, timeTaken });
+      document.querySelectorAll('#optionsGrid .option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+      updateStaticUIText(); renderProgressStrip(); showFeedbackBanner(isCorrect);
+      if (currentMode === 'practice' && !isCorrect) openCorrectionModal(currentIdx);
+    }
+
+    function showFeedbackBanner(isCorrect) {
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+      const isBM = currentLang === 'bm';
+      const content = isBM ? card.bm : card.en;
+      const fb = document.getElementById('feedbackBanner'), fbText = document.getElementById('feedbackText'), btnSteps = document.getElementById('btnOpenSteps'), btnNext = document.getElementById('btnNextQ');
+      if (!fb || !fbText || !btnSteps || !btnNext) return;
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbText.innerHTML = formatLitreHTML(`✅ ${content.correctMsg}`);
+        btnSteps.classList.add('hidden');
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        const ansStr = isBM ? card.ansBM : card.ansEN;
+        fbText.innerHTML = formatLitreHTML(isBM ? `❌ Jawapan tepat ialah ${ansStr}.` : `❌ The correct answer is ${ansStr}.`);
+        if (currentMode === 'practice') {
+          btnSteps.classList.remove('hidden');
+          btnSteps.textContent = isBM ? '🔍 Lihat Jalan Kira 2 Kaedah' : '🔍 View 2-Method Solution';
+        } else {
+          btnSteps.classList.add('hidden');
+        }
+      }
+      btnNext.textContent = currentIdx >= 19 ? (isBM ? 'Lihat Keputusan Akhir 🏆' : 'View Final Results 🏆') : (isBM ? 'Soalan Seterusnya →' : 'Next Question →');
+    }
+
+    function nextQuestion() {
+      clearChallengeTimer(); clearAllModalTimers();
+      if (currentIdx < 19) { currentIdx++; renderQuestion(); }
+      else finishSession();
+    }
+
+    // =========================================================================
+    // 6. RESULT SCREEN & LOCALSTORAGE (ds_attempts)
+    // =========================================================================
+    function finishSession() {
+      clearChallengeTimer(); clearAllModalTimers();
+      const totalSeconds = Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      lastDurationSeconds = totalSeconds;
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: 'jisim-isipadu-t3',
+          grade_level: 'Tahun 3',
+          mode: currentMode,
+          score,
+          total: 20,
+          duration_seconds: totalSeconds,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) { console.warn('Could not save ds_attempts:', e); }
+
+      const quizSec = document.getElementById('quizSection'), resSec = document.getElementById('resultSection');
+      if (quizSec) quizSec.classList.add('hidden');
+      if (resSec) resSec.classList.remove('hidden');
+      renderResultScreen(totalSeconds);
+    }
+
+    function renderResultScreen(forcedSeconds) {
+      const isBM = currentLang === 'bm';
+      const totalSeconds = forcedSeconds || lastDurationSeconds || Math.max(5, Math.round((Date.now() - sessionStartTime) / 1000));
+      const avgSec = totalSeconds / 20;
+      const isHigh = score >= 16;
+      const hasSpeedBonus = currentMode === 'challenge' && isHigh && avgSec < 15;
+
+      const trophyBox = document.getElementById('trophyContainer');
+      if (trophyBox) { trophyBox.classList.remove('spring-pop'); void trophyBox.offsetWidth; trophyBox.classList.add('spring-pop'); }
+      setText('trophyEmoji', currentMode === 'challenge' ? (isHigh ? '🏆' : '🎖️') : (isHigh ? '🌟' : '👏'));
+
+      const speedBadge = document.getElementById('speedBadge');
+      if (speedBadge) {
+        if (hasSpeedBonus) { speedBadge.classList.remove('hidden'); speedBadge.textContent = isBM ? '⚡ Lencana Bonus Laju (< 15s / soalan)' : '⚡ Speed Bonus Badge (< 15s / question)'; }
+        else speedBadge.classList.add('hidden');
+      }
+
+      setText('resTitle', isBM ? (isHigh ? 'Cemerlang! Pakar Jisim & Isi Padu Tahun 3!' : 'Tahniah! Sesi Latihan Selesai!') : (isHigh ? 'Excellent! Year 3 Mass & Volume Master!' : 'Well Done! Session Complete!'));
+      setText('resScoreBig', `${score} / 20`);
+      setText('resSummaryMsg', isBM ? `Kamu menjawab ${score} daripada 20 soalan dengan tepat dalam masa ${totalSeconds} saat.` : `You answered ${score} out of 20 questions accurately in ${totalSeconds} seconds.`);
+
+      setText('lblResScore', isBM ? 'Skor Akhir' : 'Final Score');
+      setText('lblResTime', isBM ? 'Masa Diambil' : 'Time Taken');
+      setText('lblResBonus', isBM ? 'Status Lencana' : 'Badge Status');
+      setText('resScoreVal', `${score} / 20`);
+      setText('resTimeVal', `${totalSeconds}s`);
+      setText('resBonusVal', hasSpeedBonus ? (isBM ? '⚡ Bonus Pantas!' : '⚡ Speed Bonus!') : (isHigh ? (isBM ? '🏅 Bintang Emas' : '🏅 Gold Star') : (isBM ? '🌱 Pelajar Gigih' : '🌱 Steady Learner')));
+
+      const mistakes = answersHistory.filter(a => !a.isCorrect);
+      const revBox = document.getElementById('reviewMistakesBox'), revList = document.getElementById('reviewMistakesList');
+      if (revBox && revList) {
+        if (mistakes.length > 0) {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM ? `📋 Semak Kesilapan (${mistakes.length} soalan — klik untuk belajar 2 Kaedah)` : `📋 Review Mistakes (${mistakes.length} questions — click to learn 2 Methods)`);
+          revList.innerHTML = '';
+          mistakes.forEach(m => {
+            const c = sessionDeck[m.qIndex]; if (!c) return;
+            const txt = isBM ? c.bm.prompt : c.en.prompt;
+            const ans = isBM ? c.ansBM : c.ansEN;
+            const userAns = m.selectedIdx >= 0 ? (isBM ? c.options[m.selectedIdx].bm : c.options[m.selectedIdx].en) : (isBM ? 'Masa Tamat' : 'Time Out');
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-3 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 transition';
+            itemBtn.innerHTML = `<div class="space-y-0.5"><p class="font-extrabold text-slate-800">${m.qIndex + 1}. ${formatLitreHTML(txt)}</p><p class="text-xs font-semibold text-rose-700">${isBM ? 'Jawapan kamu' : 'Your answer'}: ${formatLitreHTML(userAns)} • <span class="text-emerald-700 font-extrabold">${isBM ? 'Tepat' : 'Correct'}: ${formatLitreHTML(ans)}</span></p></div><span class="px-2.5 py-1 rounded-lg bg-violet-100 text-violet-900 text-xs font-extrabold shrink-0">💡 ${isBM ? '2 Kaedah →' : '2 Methods →'}</span>`;
+            itemBtn.onclick = () => openCorrectionModal(m.qIndex);
+            revList.appendChild(itemBtn);
+          });
+        } else {
+          revBox.classList.add('hidden');
+        }
+      }
+
+      setText('btnShareWA', isBM ? '📲 Kongsi ke WhatsApp' : '📲 Share on WhatsApp');
+      setText('btnPlayAgain', isBM ? '↻ Main Semula (20 Soalan Baharu)' : '↻ Play Again (20 New Questions)');
+      setText('btnSwitchOtherMode', currentMode === 'practice' ? (isBM ? '🔥 Cuba Mod Cabaran' : '🔥 Try Challenge Mode') : (isBM ? '🌱 Cuba Mod Latihan' : '🌱 Try Practice Mode'));
+      setText('btnBackDashEnd', isBM ? '🏠 Lobi Sekolah' : '🏠 School Lobby');
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const modeName = currentMode === 'challenge' ? (isBM ? 'Mod Cabaran' : 'Challenge Mode') : (isBM ? 'Mod Latihan' : 'Practice Mode');
+      const msg = isBM
+        ? `Ibu/Ayah, saya baru tamatkan Kuiz Matematik Tahun 3 — Jisim (kg & g) & Isi Padu Cecair (l (liter) & ml) [${modeName}] di DigiSchool.my dengan skor ${score}/20 (${lastDurationSeconds}s)!`
+        : `Mom/Dad, I just completed Year 3 Maths Quiz — Mass (kg & g) & Liquid Volume (l (litre) & ml) [${modeName}] on DigiSchool.my with a score of ${score}/20 (${lastDurationSeconds}s)!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 7. 2-METHOD CORRECTION MODAL ENGINE (STOPS ON LAST STEP, NO AUTO-ADVANCE)
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalQuestionIdx = safeIndex(qIdx, sessionDeck.length);
+      modalCardObj = sessionDeck[modalQuestionIdx];
+      if (!modalCardObj) return;
+      modalMethod = 1; modalStepIdx = 0; isTypewriterPaused = false;
+      const m = document.getElementById('correctionModal');
+      if (m) m.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const m = document.getElementById('correctionModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function selectModalMethod(m) {
+      clearAllModalTimers();
+      modalMethod = m === 2 ? 2 : 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayAllSteps() {
+      clearAllModalTimers();
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function replayCurrentStep() {
+      clearAllModalTimers();
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      if (isTypewriterPaused) {
+        clearAllModalTimers();
+      } else {
+        if (currentTypedCharIdx < currentFullStepText.length) startTypewriterInterval();
+        else scheduleAutoNextStep();
+      }
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      currentTypedCharIdx = currentFullStepText.length;
+      const out = document.getElementById('modalTypewriterText');
+      if (out) out.innerHTML = formatLitreHTML(currentFullStepText);
+      if (!isTypewriterPaused) scheduleAutoNextStep();
+    }
+
+    function renderModalStep(instantText = false) {
+      clearAllModalTimers();
+      if (!modalCardObj) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (!stepsArr || stepsArr.length === 0) return;
+      modalStepIdx = Math.max(0, Math.min(modalStepIdx, stepsArr.length - 1));
+
+      setText('modalErrBadge', isBM ? '✗ Kurang Tepat — Mari Belajar Langkah Demi Langkah' : '✗ Not Quite — Learn Step-by-Step from Scratch');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau Teks' : '⏭ Skip Text');
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Tutup' : 'Got It, Close');
+
+      const ctxBox = document.getElementById('modalQuestionContext');
+      if (ctxBox) {
+        const content = isBM ? modalCardObj.bm : modalCardObj.en;
+        const ansEntry = answersHistory.find(a => a.qIndex === modalQuestionIdx);
+        let userAnsHtml = '';
+        if (ansEntry) {
+          const pickedTxt = ansEntry.selectedIdx >= 0 && modalCardObj.options[ansEntry.selectedIdx]
+            ? (isBM ? modalCardObj.options[ansEntry.selectedIdx].bm : modalCardObj.options[ansEntry.selectedIdx].en)
+            : (isBM ? 'Masa Tamat' : 'Time Out');
+          userAnsHtml = `<p class="text-[11px] font-bold text-rose-700">${isBM ? 'Jawapan dipilih' : 'Selected answer'}: <span class="underline">${formatLitreHTML(pickedTxt)}</span></p>`;
+        }
+        ctxBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-extrabold text-violet-900">${isBM ? `Soalan Asal #${modalQuestionIdx + 1}` : `Original Question #${modalQuestionIdx + 1}`} • ${formatLitreHTML(content.catName)}</span>
+            ${userAnsHtml}
+          </div>
+          <p class="font-bold text-slate-800 leading-snug">${formatLitreHTML(content.prompt)}</p>
+        `;
+      }
+
+      const t1 = document.getElementById('tabMethod1'), t2 = document.getElementById('tabMethod2');
+      if (t1 && t2) {
+        const cat = modalCardObj.cat;
+        const isMass = modalCardObj.domain === 'mass';
+        const colLblBM = isMass ? 'kg | g' : 'l (liter) | ml';
+        const colLblEN = isMass ? 'kg | g' : 'l (litre) | ml';
+        const ruleLblBM = isMass ? '1 kg = 1 000 g' : '1 l (liter) = 1 000 ml';
+        const ruleLblEN = isMass ? '1 kg = 1 000 g' : '1 l (litre) = 1 000 ml';
+
+        if (cat === 'conv' || modalCardObj.id === 'prob1') {
+          t1.innerHTML = formatLitreHTML(isBM ? `🎨 Kaedah 1: Blok Unit (${ruleLblBM})` : `🎨 Method 1: Unit Blocks (${ruleLblEN})`);
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Jadual 3 Petak ×1 000 / ÷1 000' : '⚡ Method 2: 3-Slot ×1 000 / ÷1 000');
+        } else if (cat === 'scale') {
+          t1.innerHTML = formatLitreHTML(isBM ? '🎨 Kaedah 1: Baca Senggatan Skala' : '🎨 Method 1: Read Scale Ticks');
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Lompatan Garis Ukuran' : '⚡ Method 2: Scale Interval Jumps');
+        } else if (cat === 'mul' || modalCardObj.id === 'prob3') {
+          t1.innerHTML = formatLitreHTML(isBM ? `🎨 Kaedah 1: Darab Lajur ${colLblBM}` : `🎨 Method 1: Vertical ${colLblEN} Multiply`);
+          t2.innerHTML = formatLitreHTML(isBM ? '⚡ Kaedah 2: Model Bar & Cerakin' : '⚡ Method 2: Bar Model & Partition');
+        } else if (cat === 'div' || modalCardObj.id === 'prob4') {
+          t1.innerHTML = formatLitreHTML(isBM ? `🎨 Kaedah 1: Bahagi Panjang ${colLblBM}` : `🎨 Method 1: Long Division ${colLblEN}`);
+          t2.innerHTML = formatLitreHTML(isBM ? `⚡ Kaedah 2: Tukar ke ${isMass ? 'g' : 'ml'} & Kongsi` : `⚡ Method 2: Convert to ${isMass ? 'g' : 'ml'} & Share`);
+        } else {
+          t1.innerHTML = formatLitreHTML(isBM ? `🎨 Kaedah 1: Bentuk Lazim ${colLblBM}` : `🎨 Method 1: Vertical ${colLblEN} Columns`);
+          t2.innerHTML = formatLitreHTML(isBM ? `⚡ Kaedah 2: Tukar Unit (${isMass ? 'g' : 'ml'}) / Garis` : `⚡ Method 2: Convert to ${isMass ? 'g' : 'ml'} / Line`);
+        }
+        t1.className = modalMethod === 1 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition';
+        t2.className = modalMethod === 2 ? 'px-3.5 py-2.5 rounded-2xl border-2 border-violet-600 bg-violet-600 text-white font-extrabold text-xs sm:text-sm text-left transition' : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm text-left hover:bg-violet-50 transition';
+      }
+
+      const pillsRow = document.getElementById('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1.5 rounded-full border text-xs font-extrabold ${idx === modalStepIdx ? 'active' : 'bg-violet-50 text-violet-900 border-violet-200 hover:bg-violet-100'}`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.onclick = () => { clearAllModalTimers(); modalStepIdx = idx; isTypewriterPaused = false; renderModalStep(false); };
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stage = document.getElementById('modalSvgStage');
+      if (stage) {
+        stage.innerHTML = modalMethod === 1
+          ? modalCardObj.renderStepM1(modalStepIdx + 1, currentLang)
+          : modalCardObj.renderStepM2(modalStepIdx + 1, currentLang);
+      }
+
+      setText('activeStepTitle', isBM ? `Langkah ${modalStepIdx + 1} daripada ${stepsArr.length}` : `Step ${modalStepIdx + 1} of ${stepsArr.length}`);
+      currentFullStepText = stepsArr[modalStepIdx] || '';
+      const out = document.getElementById('modalTypewriterText');
+      if (!out) return;
+      if (instantText) {
+        currentTypedCharIdx = currentFullStepText.length;
+        out.innerHTML = formatLitreHTML(currentFullStepText);
+        return;
+      }
+      currentTypedCharIdx = 0;
+      out.innerHTML = `<span class="cursor-blink"></span>`;
+      if (!isTypewriterPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        const out = document.getElementById('modalTypewriterText');
+        if (!out) return;
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          out.innerHTML = `${formatLitreHTML(currentFullStepText.slice(0, currentTypedCharIdx))}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.innerHTML = formatLitreHTML(currentFullStepText);
+          scheduleAutoNextStep();
+        }
+      }, 22);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (!modalCardObj || isTypewriterPaused) return;
+      const isBM = currentLang === 'bm';
+      const stepsArr = modalMethod === 1 ? (isBM ? modalCardObj.bm.m1 : modalCardObj.en.m1) : (isBM ? modalCardObj.bm.m2 : modalCardObj.en.m2);
+      if (stepsArr && modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2300);
+      }
+    }
+
+    // =========================================================================
+    // 8. TWO-LAYER SCROLLABLE SCRATCHPAD ENGINE (CHILD-FRIENDLY GUIDANCE)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const d = document.getElementById('scratchpadDrawer');
+      if (!d) return;
+      if (scratchOpen) {
+        d.classList.remove('hidden');
+        const curKey = `${sessionStartTime}_${currentIdx}`;
+        const isNewQ = lastScratchQuestionKey !== curKey;
+        lastScratchQuestionKey = curKey;
+        requestAnimationFrame(() => setupTwoLayerScratchpad(isNewQ));
+      } else {
+        d.classList.add('hidden');
+      }
+      updateStaticUIText();
+    }
+
+    function scrollScratchpadTo(pos) {
+      const vp = document.getElementById('scratchViewport');
+      if (!vp) return;
+      vp.scrollTo({ top: pos === 'bottom' ? vp.scrollHeight : 0, behavior: 'smooth' });
+    }
+
+    function setPenColor(color, eraser = false) {
+      penColor = color; isEraser = eraser;
+      const p = document.getElementById('btnPenPurple'), r = document.getElementById('btnPenRed'), k = document.getElementById('btnPenBlack'), er = document.getElementById('btnEraser');
+      [p, r, k].forEach(el => { if (el) el.classList.remove('ring-2', 'ring-offset-1', 'ring-violet-600', 'ring-rose-600', 'ring-slate-900', 'scale-110'); });
+      if (er) er.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      if (eraser && er) er.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      else if (color === '#7c3aed' && p) p.classList.add('ring-2', 'ring-offset-1', 'ring-violet-600', 'scale-110');
+      else if (color === '#e11d48' && r) r.classList.add('ring-2', 'ring-offset-1', 'ring-rose-600', 'scale-110');
+      else if (k) k.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+    }
+
+    function clearScratchpad() {
+      const d = document.getElementById('drawCanvas');
+      if (!d) return;
+      const c = d.getContext('2d');
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, d.width, d.height);
+      c.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk = false) {
+      const vp = document.getElementById('scratchViewport'), stage = document.getElementById('scratchStage'), tplCanvas = document.getElementById('templateCanvas'), drawCanvas = document.getElementById('drawCanvas'), drawer = document.getElementById('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+      const stageHeight = 640;
+      stage.style.height = `${stageHeight}px`;
+      const rail = document.getElementById('scratchScrollRail');
+      if (rail) rail.style.height = `${stageHeight}px`;
+      const cssW = Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      let savedCssW = cssW;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        const prevDpr = parseFloat(drawCanvas.dataset.dpr || String(dpr)) || dpr;
+        savedCssW = drawCanvas.width / prevDpr;
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr; tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr; drawCanvas.height = cssH * dpr;
+      drawCanvas.dataset.dpr = String(dpr);
+      const tCtx = tplCanvas.getContext('2d'); tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dCtx = drawCanvas.getContext('2d'); dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (savedInk) dCtx.drawImage(savedInk, 0, 0, savedCssW, cssH);
+      if (clearUserInk && vp) vp.scrollTop = 0;
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawBoxCell(ctx, x, y, w, h, options = {}) {
+      const { fill = '#ffffff', stroke = '#64748b', lineWidth = 1.8, dashed = false, text = '', textColor = '#0f172a', font = '800 13.5px "Quicksand", sans-serif' } = options;
+      ctx.save();
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 8); else ctx.rect(x, y, w, h);
+      ctx.fill(); ctx.stroke();
+      if (text !== '') {
+        ctx.setLineDash([]);
+        const str = String(text);
+        const litMatch = str.match(/^l(\s*\((?:liter|litre)\))$/);
+        const mlMatch = str.match(/^(.*?\bm)l$/);
+        if (litMatch || mlMatch) {
+          ctx.fillStyle = textColor;
+          ctx.textBaseline = 'middle';
+          const basePx = parseFloat((font.match(/(\d+(?:\.\d+)?)px/) || [0, 13.5])[1]) || 13.5;
+          const cursiveFont = `italic 700 ${Math.round(basePx * 1.24)}px "Brush Script MT", "Segoe Script", "Dancing Script", "Comic Sans MS", cursive`;
+          const pre = mlMatch ? mlMatch[1] : '';
+          const post = litMatch ? litMatch[1] : '';
+          ctx.font = font;
+          const pw = pre ? ctx.measureText(pre).width : 0;
+          const rw = post ? ctx.measureText(post).width : 0;
+          ctx.font = cursiveFont;
+          const lw = ctx.measureText('l').width;
+          const totalW = pw + lw + rw + (post ? 1 : 0);
+          const maxAllow = Math.max(18, w - 8);
+          const scale = totalW > maxAllow ? (maxAllow / totalW) : 1;
+          ctx.save();
+          ctx.translate(x + w / 2, y + h / 2 + 1);
+          if (scale < 1) ctx.scale(scale, 1);
+          let curX = -totalW / 2;
+          ctx.textAlign = 'left';
+          if (pre) { ctx.font = font; ctx.fillText(pre, curX, 0); curX += pw; }
+          ctx.font = cursiveFont;
+          ctx.fillText('l', curX, -1);
+          curX += lw + (post ? 1 : 0);
+          if (post) { ctx.font = font; ctx.fillText(post, curX, 0); }
+          ctx.restore();
+        } else {
+          ctx.fillStyle = textColor; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(str, x + w / 2, y + h / 2 + 1, Math.max(18, w - 8));
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = document.getElementById('templateCanvas'), stage = document.getElementById('scratchStage');
+      if (!tplCanvas || !stage) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '640', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke(); }
+      for (let y = 24; y < cssH; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke(); }
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      const isBM = currentLang === 'bm';
+      const hintEl = document.getElementById('scratchHint');
+
+      if (currentMode === 'challenge' || !card || !card.scratchTemplate || card.scratchTemplate.type === 'blank') {
+        if (hintEl) hintEl.textContent = currentMode === 'challenge'
+          ? (isBM ? 'Mod Cabaran: Petak grid kosong sahaja — lakar bentuk lazim atau kiraan kamu sendiri.' : 'Challenge Mode: Blank grid paper only — sketch your own columns or working.')
+          : (isBM ? 'Kertas Conteng Bebas: Tuliskan bacaan skala dan langkah kiraan kamu di bawah.' : 'Free Grid Scratchpad: Write your scale reading and working below.');
+        return;
+      }
+
+      const tpl = card.scratchTemplate;
+      const domain = tpl.domain || card.domain || 'mass';
+      const cfg = UNIT_META[domain];
+      const bigU = getBigUnit(domain, currentLang);
+
+      if (tpl.type === 'cols') {
+        if (hintEl) hintEl.innerHTML = formatLitreHTML(isBM
+          ? `Templat Lajur (${bigU} | ${cfg.sm}): Susun nombor dalam lajur dan kira dari bahagian ${cfg.sm} dahulu.`
+          : `Unit Columns Template (${bigU} | ${cfg.sm}): Align numbers in columns and calculate from the ${cfg.sm} side first.`);
+        const colW = Math.min(112, Math.floor((cssW - 92) / 2));
+        const xL = cssW / 2 - colW - 14, xR = cssW / 2 + 14;
+        drawBoxCell(ctx, xL, 28, colW, 34, { fill: '#ede9fe', stroke: '#7c3aed', text: bigU, textColor: '#4c1d95' });
+        drawBoxCell(ctx, xR, 28, colW, 34, { fill: '#e0f2fe', stroke: '#0284c7', text: cfg.sm, textColor: '#0369a1' });
+        drawBoxCell(ctx, xL, 70, colW, 34, { fill: '#fef9c3', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, xR, 70, colW, 34, { fill: '#fef9c3', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, xL, 114, colW, 46, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xR, 114, colW, 46, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xL, 168, colW, 46, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xR, 168, colW, 46, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xL, 222, colW, 42, { fill: '#f8fafc', stroke: '#cbd5e1', dashed: true });
+        drawBoxCell(ctx, xR, 222, colW, 42, { fill: '#f8fafc', stroke: '#cbd5e1', dashed: true });
+        ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(xL - 22, 274); ctx.lineTo(xR + colW + 8, 274); ctx.stroke();
+        ctx.restore();
+        drawBoxCell(ctx, xL, 284, colW, 50, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        drawBoxCell(ctx, xR, 284, colW, 50, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+      } else if (tpl.type === 'convert') {
+        if (hintEl) hintEl.innerHTML = formatLitreHTML(isBM
+          ? `Templat Petak Nilai Tempat: Susun nilai ${bigU} di kiri dan 3 digit ${cfg.sm} di kanan, kemudian kira di ruang bawah.`
+          : `Place-Value Slots Template: Place ${bigU} on the left and 3 digits of ${cfg.sm} on the right, then work out below.`);
+        const boxW = Math.min(72, Math.floor((cssW - 88) / 4));
+        const gap = 8;
+        const totalW = boxW * 4 + gap * 3;
+        const x0 = (cssW - totalW) / 2;
+        drawBoxCell(ctx, x0, 34, boxW, 34, { fill: '#ede9fe', stroke: '#7c3aed', text: bigU, textColor: '#4c1d95', font: '800 12px "Quicksand", sans-serif' });
+        drawBoxCell(ctx, x0 + boxW + gap, 34, boxW, 34, { fill: '#e0f2fe', stroke: '#0284c7', text: `R ${cfg.sm}`, textColor: '#0369a1', font: '800 11.5px "Quicksand", sans-serif' });
+        drawBoxCell(ctx, x0 + (boxW + gap) * 2, 34, boxW, 34, { fill: '#e0f2fe', stroke: '#0284c7', text: `P ${cfg.sm}`, textColor: '#0369a1', font: '800 11.5px "Quicksand", sans-serif' });
+        drawBoxCell(ctx, x0 + (boxW + gap) * 3, 34, boxW, 34, { fill: '#e0f2fe', stroke: '#0284c7', text: `S ${cfg.sm}`, textColor: '#0369a1', font: '800 11.5px "Quicksand", sans-serif' });
+        for (let i = 0; i < 4; i++) {
+          drawBoxCell(ctx, x0 + i * (boxW + gap), 76, boxW, 58, { fill: '#ffffff', stroke: i === 0 ? '#7c3aed' : '#0284c7', dashed: true });
+        }
+        drawBoxCell(ctx, cssW / 2 - 135, 160, 270, 130, { fill: '#ffffff', stroke: '#94a3b8', dashed: true });
+      } else if (tpl.type === 'mul') {
+        if (hintEl) hintEl.innerHTML = formatLitreHTML(isBM
+          ? `Templat Darab (${bigU} | ${cfg.sm}): Darabkan bahagian ${cfg.sm} dahulu, kemudian kumpul semula setiap 1 000 ${cfg.sm} kepada 1 ${bigU}.`
+          : `Multiply Template (${bigU} | ${cfg.sm}): Multiply the ${cfg.sm} column first, then regroup every 1 000 ${cfg.sm} into 1 ${bigU}.`);
+        const colW = Math.min(112, Math.floor((cssW - 92) / 2));
+        const xL = cssW / 2 - colW - 14, xR = cssW / 2 + 14;
+        drawBoxCell(ctx, xL, 28, colW, 34, { fill: '#ede9fe', stroke: '#7c3aed', text: bigU, textColor: '#4c1d95' });
+        drawBoxCell(ctx, xR, 28, colW, 34, { fill: '#e0f2fe', stroke: '#0284c7', text: cfg.sm, textColor: '#0369a1' });
+        drawBoxCell(ctx, xL, 70, colW, 34, { fill: '#fef9c3', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, xR, 70, colW, 34, { fill: '#fef9c3', stroke: '#f59e0b', dashed: true });
+        drawBoxCell(ctx, xL, 116, colW, 48, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, xR, 116, colW, 48, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        ctx.save(); ctx.fillStyle = '#7c3aed'; ctx.font = '800 22px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('×', xL - 18, 198, 24); ctx.restore();
+        drawBoxCell(ctx, xR, 174, colW, 44, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(xL - 22, 230); ctx.lineTo(xR + colW + 8, 230); ctx.stroke();
+        ctx.restore();
+        drawBoxCell(ctx, xL, 242, colW, 50, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        drawBoxCell(ctx, xR, 242, colW, 50, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+      } else if (tpl.type === 'div') {
+        if (hintEl) hintEl.innerHTML = formatLitreHTML(isBM
+          ? `Templat Bahagi (${bigU} | ${cfg.sm}): Bahagi ${bigU} dahulu, tukar baki kepada ${cfg.sm} (× 1 000) dan teruskan kiraan ke bawah.`
+          : `Long Division Template (${bigU} | ${cfg.sm}): Divide ${bigU} first, convert any remainder to ${cfg.sm} (× 1 000), and continue downward.`);
+        const startX = Math.max(36, cssW / 2 - 144);
+        const endX = Math.min(cssW - 26, cssW / 2 + 148);
+        drawBoxCell(ctx, startX + 64, 34, 88, 40, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        drawBoxCell(ctx, startX + 164, 34, 98, 40, { fill: '#ecfdf5', stroke: '#059669', dashed: true });
+        ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(startX + 54, 84); ctx.lineTo(endX, 84); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(startX + 54, 84); ctx.quadraticCurveTo(startX + 42, 108, startX + 54, 134); ctx.stroke();
+        ctx.restore();
+        drawBoxCell(ctx, startX - 6, 90, 50, 44, { fill: '#ede9fe', stroke: '#7c3aed', dashed: true });
+        drawBoxCell(ctx, startX + 64, 90, 88, 44, { fill: '#ffffff', stroke: '#64748b', dashed: true });
+        drawBoxCell(ctx, startX + 164, 90, 98, 44, { fill: '#ffffff', stroke: '#0284c7', dashed: true });
+        drawBoxCell(ctx, startX + 60, 152, endX - (startX + 60), 420, { fill: '#ffffff', stroke: '#cbd5e1', dashed: true });
+      }
+
+      ctx.save();
+      ctx.fillStyle = '#64748b'; ctx.font = '700 11px "Quicksand", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isBM ? 'Ruang kerja tambahan di bawah — skrol jalur tepi jika perlu' : 'Extra work space below — scroll via right rail if needed', cssW / 2, cssH - 18, cssW - 32);
+      ctx.restore();
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = document.getElementById('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+      function getCoords(e) {
+        const r = drawCanvas.getBoundingClientRect();
+        const dpr = parseFloat(drawCanvas.dataset.dpr || '1') || 1;
+        const logicalW = drawCanvas.width / dpr;
+        const logicalH = drawCanvas.height / dpr;
+        return {
+          x: (e.clientX - r.left) * (logicalW / Math.max(1, r.width)),
+          y: (e.clientY - r.top) * (logicalH / Math.max(1, r.height))
+        };
+      }
+      drawCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        if (drawCanvas.setPointerCapture) drawCanvas.setPointerCapture(e.pointerId);
+        const p = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+      drawCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const p = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = penColor;
+        }
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        drawCanvas.addEventListener(ev, () => {
+          isDrawing = false;
+          ctx.globalCompositeOperation = 'source-over';
+        });
+      });
+      window.addEventListener('resize', () => { if (scratchOpen) setupTwoLayerScratchpad(false); });
+    }
+
+    // =========================================================================
+    // 9. ILLUSTRATED SVG CONCEPT NOTES MODAL (YEAR 3 CH. 6B COMPLETE)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentMode === 'challenge') return;
+      renderNotesContent();
+      const m = document.getElementById('notesModal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const m = document.getElementById('notesModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function renderNotesContent() {
+      const isBM = currentLang === 'bm';
+      setHtmlFormatted('notesHeaderBadge', isBM
+        ? '📖 Nota Konsep Bergambar: Jisim (kg & g) & Isi Padu Cecair (l (liter) & ml) Tahun 3'
+        : '📖 Illustrated Concept Notes: Year 3 Mass (kg & g) & Liquid Volume (l (litre) & ml)');
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+      const body = document.getElementById('notesCardsBody');
+      if (!body) return;
+      const curL = '<span class="lit-cursive">l</span>';
+
+      body.innerHTML = formatLitreRichHTML(`
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-amber-950">${isBM ? '📌 Formula & Perkaitan Asas Jisim dan Isi Padu Cecair' : '📌 Core Mass & Liquid Volume Rules'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-center">
+            <div class="bg-white border border-violet-200 rounded-xl px-3 py-2.5 space-y-1">
+              <p class="text-[11px] font-bold text-violet-700">${isBM ? 'Jisim (Mass)' : 'Mass'}</p>
+              <p class="text-sm font-extrabold text-violet-950">1 kg = 1 000 g</p>
+              <p class="text-[11px] font-semibold text-slate-600">${isBM ? 'kg → g (× 1 000) • g → kg (÷ 1 000)' : 'kg → g (× 1 000) • g → kg (÷ 1 000)'}</p>
+            </div>
+            <div class="bg-white border border-sky-200 rounded-xl px-3 py-2.5 space-y-1">
+              <p class="text-[11px] font-bold text-sky-700">${isBM ? 'Isi Padu Cecair' : 'Liquid Volume'}</p>
+              <p class="text-sm font-extrabold text-sky-950">${isBM ? `1 ${curL} (liter) = 1 000 ml` : `1 ${curL} (litre) = 1 000 ml`}</p>
+              <p class="text-[11px] font-semibold text-slate-600">${isBM ? `${curL} (liter) → ml (× 1 000) • ml → ${curL} (liter) (÷ 1 000)` : `${curL} (litre) → ml (× 1 000) • ml → ${curL} (litre) (÷ 1 000)`}</p>
+            </div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            ⚠️ <strong class="bg-yellow-200 px-1 rounded">${isBM ? 'AMARAN PENTING:' : 'IMPORTANT WARNING:'}</strong>
+            <strong>${isBM
+              ? `1 kg = 1 000 g dan 1 ${curL} (liter) = 1 000 ml mempunyai 3 SIFAR! Bahagian g atau ml sentiasa mengisi 3 petak digit apabila digabung. Contoh: 3 kg 45 g = 3 045 g (BUKAN 345 g atau 3 450 g), dan 2 ${curL} (liter) 75 ml = 2 075 ml (BUKAN 275 ml)!`
+              : `1 kg = 1 000 g and 1 ${curL} (litre) = 1 000 ml have 3 ZEROS! The g or ml part always fills 3 digit slots when combined. Example: 3 kg 45 g = 3 045 g (NOT 345 g or 3 450 g), and 2 ${curL} (litre) 75 ml = 2 075 ml (NOT 275 ml)!`}</strong>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-4 space-y-3">
+          <h3 class="font-kids text-sm sm:text-base font-bold text-emerald-950">${isBM ? '💡 Petua Tukaran Unit (3 Petak Digit) & Bacaan Skala' : '💡 Smart Conversion Tips (3 Digit Slots) & Scale Reading'}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-800 leading-relaxed">
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? 'Petua 1: Sifar Penanda Tempat Jisim (3 kg 45 g = 3 045 g)' : 'Tip 1: Mass Zero Placeholder (3 kg 45 g = 3 045 g)'}</p>
+              ${renderPlaceValue1000ChartSVG('mass', 'to_small', 3, 45, currentLang, 4)}
+              <p>${isBM
+                ? '<strong class="bg-yellow-200 px-1 rounded">Petua:</strong> Kerana 1 000 ada 3 sifar, tulis <strong>45 g</strong> sebagai <strong class="bg-yellow-200 px-1 rounded">045</strong> selepas 3 → <strong>3 045 g</strong>!'
+                : '<strong class="bg-yellow-200 px-1 rounded">Tip:</strong> Since 1 000 has 3 zeros, write <strong>45 g</strong> as <strong class="bg-yellow-200 px-1 rounded">045</strong> after 3 → <strong>3 045 g</strong>!'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? `Petua 2: Sifar Penanda Tempat Isi Padu (2 ${curL} (liter) 75 ml = 2 075 ml)` : `Tip 2: Volume Zero Placeholder (2 ${curL} (litre) 75 ml = 2 075 ml)`}</p>
+              ${renderPlaceValue1000ChartSVG('vol', 'to_small', 2, 75, currentLang, 4)}
+              <p>${isBM
+                ? '<strong class="bg-yellow-200 px-1 rounded">Petua:</strong> Tulis <strong>75 ml</strong> sebagai <strong class="bg-yellow-200 px-1 rounded">075</strong> selepas 2 → <strong>2 075 ml</strong>!'
+                : '<strong class="bg-yellow-200 px-1 rounded">Tip:</strong> Write <strong>75 ml</strong> as <strong class="bg-yellow-200 px-1 rounded">075</strong> after 2 → <strong>2 075 ml</strong>!'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? 'Petua 3: Baca Skala Penimbang Jarum' : 'Tip 3: Read Analog Weighing Scale'}</p>
+              ${renderWeighingScaleSVG(1600, 200, 'Tembikai', 'Watermelon', '#10b981', currentLang, 4)}
+              <p>${isBM
+                ? '<strong class="bg-yellow-200 px-1 rounded">Petua:</strong> Semak nilai 1 senggatan dahulu (contoh: 200 g). Jarum di 3 senggatan selepas 1 kg = <strong>1 kg 600 g</strong>.'
+                : '<strong class="bg-yellow-200 px-1 rounded">Tip:</strong> Check the value of 1 tick first (e.g. 200 g). Needle at 3 ticks past 1 kg = <strong>1 kg 600 g</strong>.'}</p>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-900">${isBM ? 'Petua 4: Baca Bikar & Silinder Penyukat' : 'Tip 4: Read Beaker & Measuring Cylinder'}</p>
+              ${renderBeakerOrCylinderSVG('beaker', 1500, 250, '#38bdf8', currentLang, 4)}
+              <p>${isBM
+                ? `<strong class="bg-yellow-200 px-1 rounded">Petua:</strong> Kenal pasti tanda 1 ${curL} (liter) dan bilang senggatan kecil (250 ml setiap satu) → <strong>1 ${curL} (liter) 500 ml</strong>.`
+                : `<strong class="bg-yellow-200 px-1 rounded">Tip:</strong> Find the 1 ${curL} (litre) mark and count small ticks (250 ml each) → <strong>1 ${curL} (litre) 500 ml</strong>.`}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-violet-50/70 border-2 border-violet-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-violet-950">${isBM ? '1. Tambah Jisim (Kumpul Semula 1 000 g = 1 kg)' : '1. Add Mass (Regroup 1 000 g = 1 kg)'}</h3>
+            ${renderVerticalMassVolSVG('mass', 'add', 3, 680, 2, 540, currentLang, 4)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-violet-200 rounded-xl p-3">
+              ${isBM
+                ? 'Tambah g dahulu: 680 + 540 = <strong>1 220 g</strong>. Tukar 1 000 g = <strong class="bg-yellow-100 px-1 rounded">+1 kg</strong>, baki <strong>220 g</strong>. Jumlah kg: 3 + 2 + 1 = <strong>6 kg 220 g</strong>.'
+                : 'Add g first: 680 + 540 = <strong>1 220 g</strong>. Regroup 1 000 g = <strong class="bg-yellow-100 px-1 rounded">+1 kg</strong>, leaving <strong>220 g</strong>. Total kg: 3 + 2 + 1 = <strong>6 kg 220 g</strong>.'}
+            </p>
+          </div>
+
+          <div class="bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-rose-950">${isBM ? `2. Tolak Isi Padu (Pinjam 1 ${curL} (liter) = 1 000 ml)` : `2. Subtract Volume (Borrow 1 ${curL} (litre) = 1 000 ml)`}</h3>
+            ${renderVerticalMassVolSVG('vol', 'sub', 8, 0, 3, 460, currentLang, 4)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-rose-200 rounded-xl p-3">
+              ${isBM
+                ? `Dalam <strong>8 ${curL} (liter) − 3 ${curL} (liter) 460 ml</strong>, 000 < 460! <strong class="bg-yellow-100 px-1 rounded">Pinjam 1 ${curL} (liter) (= 1 000 ml)</strong>: 1 000 − 460 = 540 ml, 7 − 3 = <strong>4 ${curL} (liter) 540 ml</strong>.`
+                : `In <strong>8 ${curL} (litre) − 3 ${curL} (litre) 460 ml</strong>, 000 < 460! <strong class="bg-yellow-100 px-1 rounded">Borrow 1 ${curL} (litre) (= 1 000 ml)</strong>: 1 000 − 460 = 540 ml, 7 − 3 = <strong>4 ${curL} (litre) 540 ml</strong>.`}
+            </p>
+          </div>
+
+          <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-indigo-950">${isBM ? '3. Darab Jisim (Kumpul Semula g → kg)' : '3. Multiply Mass (Regroup g → kg)'}</h3>
+            ${renderVerticalMulMVSVG('mass', 1, 450, 4, currentLang, 5)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-indigo-200 rounded-xl p-3">
+              ${isBM
+                ? 'Darab g dahulu: 450 × 4 = <strong>1 800 g</strong> (= <strong>+1 kg 800 g</strong>). Kemudian darab kg dan tambah bawaan: (1 × 4) + 1 = <strong>5 kg 800 g</strong>.'
+                : 'Multiply g first: 450 × 4 = <strong>1 800 g</strong> (= <strong>+1 kg 800 g</strong>). Then multiply kg and add carry: (1 × 4) + 1 = <strong>5 kg 800 g</strong>.'}
+            </p>
+          </div>
+
+          <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-kids text-sm sm:text-base font-bold text-sky-950">${isBM ? `4. Bahagi Isi Padu (Bawa Baki ${curL} (liter) → ml)` : `4. Divide Volume (Carry Remainder ${curL} (litre) → ml)`}</h3>
+            ${renderLongDivMVSVG('vol', 9, 400, 4, currentLang, 5)}
+            <p class="text-xs text-slate-800 leading-relaxed bg-white border border-sky-200 rounded-xl p-3">
+              ${isBM
+                ? `<strong class="bg-yellow-100 px-1 rounded">Petua:</strong> Bahagi ${curL} (liter) dahulu: 9 ÷ 4 = <strong>2 ${curL} (liter) baki 1 ${curL} (liter)</strong>. Tukar baki 1 ${curL} (liter) = <strong>1 000 ml</strong>, tambah ke 400 ml → <strong>1 400 ml ÷ 4 = 350 ml</strong> → <strong>2 ${curL} (liter) 350 ml</strong>.`
+                : `<strong class="bg-yellow-100 px-1 rounded">Tip:</strong> Divide ${curL} (litre) first: 9 ÷ 4 = <strong>2 ${curL} (litre) rem 1 ${curL} (litre)</strong>. Convert remainder 1 ${curL} (litre) = <strong>1 000 ml</strong>, add to 400 ml → <strong>1 400 ml ÷ 4 = 350 ml</strong> → <strong>2 ${curL} (litre) 350 ml</strong>.`}
+            </p>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 10. SAFE DOMCONTENTLOADED BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('quizSection') || !document.getElementById('optionsGrid')) return;
+      bindCanvasEvents();
+      setPenColor('#7c3aed', false);
+      initQuiz();
+    });
+  </script>
+</body>
+</html>

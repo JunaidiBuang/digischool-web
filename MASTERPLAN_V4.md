@@ -22,6 +22,9 @@
   - `dashboard.html` — Lobi Sekolah (*Student Dashboard* + Penukar Profil Anak + Kredit Percuma/Pro).
   - `manifest.json` & `sw.js` — Sokongan pemasangan aplikasi skrin utama (*Add to Home Screen*).
   - `Kuiz/*.html` — Semua modul kuiz dibina sebagai **Single-File Self-Contained HTML** dengan pautan balik ke `../dashboard.html` serta penyimpanan rekod ke `localStorage` (`ds_attempts`, termasuk `duration_seconds`) dan Supabase (`quiz_attempts`).
+- **Aliran Autentikasi & Profil Telefon (Web Utama):**
+  - Pengguna log masuk atau mendaftar akaun menggunakan **emel terlebih dahulu**.
+  - Selepas berjaya log masuk/daftar, sistem menyemak profil pengguna dan **meminta nombor telefon / WhatsApp (jika belum lengkap)** sebelum atau semasa meneruskan akses penuh ke lobi sekolah (`dashboard.html`) dan modul kuiz.
 - **Model Langganan, Pro-Rate & Kawalan Akses:**
   - **Akaun Percuma:** 3 kredit set soalan percuma (rekod topik dibuka disimpan dalam `unlocked_topics` supaya ulang kaji tidak menolak kredit tambahan), had **1 nombor WhatsApp unik**.
   - **Pelan Pro & Caj FPX:** **RM5/bulan**, **RM28/6 bulan**, **RM50/tahun** + caj transaksi FPX **RM1.00** melalui **CHIP / Billplz**.
@@ -66,6 +69,7 @@ Bahagian rangka dan enjin teras ini dikekalkan seragam merentas semua modul tanp
    - Turutan wajib `#quizSection`: **`#visualContainer` → `#optionsGrid` → `#feedbackBanner` → `#scratchpadDrawer`**.
    - **Kertas Conteng Boleh Skrol ke Bawah (`Scrollable Tall Canvas Viewport`):** Piawaian rasmi mulai sekarang untuk semua modul pengiraan bertulis (terutama bahagi panjang dan operasi bertingkat) — bar alat contengan (warna pen, pemadam `destination-out`, padam contengan) kekal tetap di bahagian atas `#scratchpadDrawer`; kedua-dua lapisan `<canvas id="templateCanvas">` (`pointer-events: none`) dan `<canvas id="drawCanvas">` lutsinar dibalut dalam bekas viewport boleh skrol menegak (`height: 260–300px; overflow-y: auto`) dengan ketinggian kanvas dalaman lebih panjang (`620–680px`) serta jalur skrol sentuh tepi (`touch-action: pan-y`) dan butang lompat `↑ Atas` / `↓ Bawah`; pengiraan koordinat lukisan menggunakan `clientX/clientY` ditolak `getBoundingClientRect()` kanvas, saiz kanvas DPR diset secara responsif selepas laci dibuka dengan pengekalan dakwat semasa `resize` / buka semula laci, dan grid kosong sahaja dalam Mod Cabaran.
 6. **Pembersihan Pemasa:** `clearChallengeTimer()` dan `clearAllModalTimers()` (`clearInterval`/`clearTimeout`) dijalankan pada awal setiap penukaran soalan, mod, langkah modal, atau penutupan modal.
+7. **Gaya Huruf *Cursive* bagi Unit Liter (`l` & `ml`):** Setiap kali simbol `l` (liter / litre) atau `ml` (mililiter / millilitre) muncul dalam mana-mana modul kuiz — merangkumi teks soalan, pilihan jawapan, petunjuk/*clue*, Kertas Conteng, Nota Konsep, Modal Pembetulan (termasuk teks *typewriter*), serta label dalam rajah SVG — huruf kecil `l` wajib dipaparkan menggunakan gaya *cursive* (`.lit-cursive` pada elemen HTML dengan fon kursif/skrip yang jelas seperti `'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive` serta `<tspan class="lit-cursive">` atau gaya kursif kemas pada rajah `<svg>`) supaya tidak keliru dengan nombor `1`. Unit liter juga sentiasa dijelaskan sebagai `l (liter)` dalam BM dan `l (litre)` dalam EN.
 
 ### B. Bahagian Berubah Mengikut Bab
 Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setiap modul:

@@ -1,4 +1,4 @@
-# Laporan Penyeragaman Kelompok 2 (Tahun 1) — Piawaian v4.0 (`MASTERPLAN_V4.md`)
+# Laporan Penyeragaman Kelompok 2 (Tahun 1) — Piawaian v4.0 (`docs/MASTERPLAN_V4.md`)
 
 Semua 8 modul Matematik Tahun 1 telah diseragamkan kepada piawaian **v4.0** dengan tema **Biru Langit (`#0284c7`)**, latar polka-dot (`#7dd3fc`), pil skor kuning emas (`#f59e0b`), dwibahasa serentak **BM | EN**, Kertas Conteng **2 lapisan** (`templateCanvas` + `drawCanvas` dengan `destination-out`), Modal Pembetulan **2 Kaedah** berperingkat (4 langkah + *typewriter* + sorotan SVG + butang Jeda/Sambung/Ulang), Nota Konsep bergambar SVG khusus silibus Tahun 1, serta rekod telemetri `ds_attempts` (`duration_seconds` dan `topic_slug`).
 

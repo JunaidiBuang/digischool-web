@@ -1,6 +1,6 @@
 # Panduan Auto-Backup 10:00 AM & 10:00 PM (Google Drive & GitHub)
 **Projek:** `DigiSchool.my` (`c:\Users\aziza\OneDrive\Desktop\digischool_web`)  
-**Skrip Utama:** `auto_backup_10am_10pm.ps1`
+**Skrip Utama:** `scripts/auto_backup_10am_10pm.ps1`
 
 ---
 
@@ -51,10 +51,10 @@ Jalankan arahan berikut di **PowerShell** jika Git/GitHub belum disediakan:
 ## 3. Pendaftaran & Ujian Windows Task Scheduler (10:00 AM & 10:00 PM)
 - **Daftar / Kemas kini Jadual Tugas Harian (10:00 AM & 10:00 PM):**
   ```powershell
-  powershell -NoProfile -ExecutionPolicy Bypass -File "c:\Users\aziza\OneDrive\Desktop\digischool_web\auto_backup_10am_10pm.ps1" -RegisterTasks
+  powershell -NoProfile -ExecutionPolicy Bypass -File "c:\Users\aziza\OneDrive\Desktop\digischool_web\scripts\auto_backup_10am_10pm.ps1" -RegisterTasks
   ```
 - **Uji Larian Manual & Semak Status:**
   ```powershell
-  powershell -NoProfile -ExecutionPolicy Bypass -File "c:\Users\aziza\OneDrive\Desktop\digischool_web\auto_backup_10am_10pm.ps1"
+  powershell -NoProfile -ExecutionPolicy Bypass -File "c:\Users\aziza\OneDrive\Desktop\digischool_web\scripts\auto_backup_10am_10pm.ps1"
   Get-Content "c:\Users\aziza\OneDrive\Desktop\digischool_web\logs\last_status.txt"
   ```

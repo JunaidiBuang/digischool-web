@@ -16,12 +16,13 @@
 - **Domain Rasmi & Infrastruktur:**
   - Domain: `https://digischool.my`
   - Hosting: **Vercel** • Repositori: GitHub `digischool-web` • Backend / Auth / DB: **Supabase**.
-  - **Auto-Backup Terjadual (10:00 AM & 10:00 PM):** Skrip `auto_backup_10am_10pm.ps1` (rujuk `PANDUAN_AUTO_BACKUP_GDRIVE_GITHUB.md`) menjalankan sandaran sehala (`robocopy /MIR`) ke `G:\My Drive\DigiSchool_Backup\digischool_web` dan sandaran GitHub (`git status`/`add`/`commit`/`push`), serta merekod status ke `logs/auto_backup.log` & `logs/last_status.txt`.
+  - **Auto-Backup Terjadual (10:00 AM & 10:00 PM):** Skrip `scripts/auto_backup_10am_10pm.ps1` (rujuk `docs/PANDUAN_AUTO_BACKUP_GDRIVE_GITHUB.md`) menjalankan sandaran sehala (`robocopy /MIR`) ke `G:\My Drive\DigiSchool_Backup\digischool_web` dan sandaran GitHub (`git status`/`add`/`commit`/`push`), serta merekod status ke `logs/auto_backup.log` & `logs/last_status.txt`.
 - **Struktur Fail Statik PWA:**
   - `index.html` — Halaman Utama (*Landing Page* + Kalkulator Harga Telus + Kod Promo Alumni).
   - `dashboard.html` — Lobi Sekolah (*Student Dashboard* + Penukar Profil Anak + Kredit Percuma/Pro).
   - `manifest.json` & `sw.js` — Sokongan pemasangan aplikasi skrin utama (*Add to Home Screen*).
-  - `Kuiz/*.html` — Semua modul kuiz dibina sebagai **Single-File Self-Contained HTML** dengan pautan balik ke `../dashboard.html` serta penyimpanan rekod ke `localStorage` (`ds_attempts`, termasuk `duration_seconds`) dan Supabase (`quiz_attempts`).
+  - `Kuiz/*.html` — Semua modul kuiz Sekolah Rendah dibina sebagai **Single-File Self-Contained HTML** dengan pautan balik ke `../dashboard.html` serta penyimpanan rekod ke `localStorage` (`ds_attempts`, termasuk `duration_seconds`) dan Supabase (`quiz_attempts`).
+  - `quiz-engine-sm.html` + `data-sm/*.json` — Modul kuiz Sekolah Menengah (KSSM) menggunakan seni bina **Enjin + JSON** (enjin berpusat `quiz-engine-sm.html` membaca fail data berasingan `data-sm/*.json`), dengan alat semakan `semak-sm.html` dan `scripts/verify-sm-json.js`.
 - **Aliran Autentikasi & Profil Telefon (Web Utama):**
   - Pengguna log masuk atau mendaftar akaun menggunakan **emel terlebih dahulu**.
   - Selepas berjaya log masuk/daftar, sistem menyemak profil pengguna dan **meminta nombor telefon / WhatsApp (jika belum lengkap)** sebelum atau semasa meneruskan akses penuh ke lobi sekolah (`dashboard.html`) dan modul kuiz.
@@ -85,6 +86,26 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 
 ---
 
+### C. Piawaian Sekolah Menengah (`quiz-engine-sm.html` + `data-sm/*.json`)
+1. **Pemisahan Enjin & Data serta Alat Semakan:**
+   - Asingkan logik enjin (`quiz-engine-sm.html`) daripada fail data modul (`data-sm/*.json`).
+   - Setiap modul JSON wajib melalui semakan struktur dan kualiti menggunakan `scripts/verify-sm-json.js` dan `semak-sm.html` sebelum disahkan siap.
+2. **Titik Mula Soalan & Bimbingan Berperingkat (*Baby Step*):**
+   - Paparan panduan awal Mod Latihan dan Kertas Conteng wajib menggunakan format `PERSAMAAN / SOALAN ASAL` + `LANGKAH AWAL (SEBELUM MENGIRA)` + `RUANG JALAN KIRA` daripada persamaan/soalan asal tanpa sebarang langkah pengiraan pertengahan, kesimpulan magnitud, petua rumusan, atau separa jawapan pada kad visual/pengenalan soalan (`svg`), `scratchEquation`, atau `practiceGuide`.
+3. **Kebersihan Sempadan & Teks Murid:**
+   - Pastikan tiada teks, formula, lencana, atau rajah/kotak SVG melimpah keluar (`overflow`) atau bertindih.
+   - Dilarang meletakkan `\n` mentah dalam string yang dirender sebagai teks sebaris tanpa pemecahan baris sebenar (termasuk dalam teks nota, petua, pilihan, dan langkah tutorial).
+   - Jangan paparkan maklumat mekanisme dalaman kepada murid (seperti notis `file://` atau data contoh terbina dalam), jangan dedahkan ID teknikal/kod soalan atau teks pintasan papan kekunci, dan jangan guna frasa teknikal seperti *"tanpa bocor jawapan"* pada teks arahan yang dibaca murid.
+4. **Strategi Modul *Baby Step* & *Expandable Question Set*:**
+   - Pecahkan topik bercabang atau mudah keliru kepada modul *baby step* (contohnya Bab 1A/1B, Bab 2A/2B, Bab 3A/3B, Bab 6A/6B, Bab 8A/8B, Bab 9A/9B, Bab 10A/10B), manakala topik berangkai/fokus dikekalkan sebagai modul berperingkat.
+   - Gabungkan bank kad unik (`questions`) yang mencukupi dengan penjana variasi (`generators`) serta susun kunci `params` mengikut urutan kebergantungan (`Object.keys`) supaya butang `↻ Jana Semula` menghasilkan set soalan yang boleh berkembang tanpa ulangan ketara atau ralat kebergantungan.
+   - Enjin menyusun sesi melalui `fisherYatesShuffle()`, `buildUniqueOptions()` (`Set()`), pengimbang `prevCorrectPositions` (maksimum 2 kali berturut-turut pada huruf sama), dan `DOMContentLoaded`.
+5. **Piawaian `notaKonsep` (`meta.notes`) & Tutorial 2 Kaedah Bertangga (`methods.m1` & `methods.m2`):**
+   - `meta.notes` wajib menerangkan istilah/jargon dalam bahasa mudah difahami, menyertakan contoh konkrit bagi setiap kad/poin, analogi atau aplikasi harian, petua ingatan ringkas (seperti **KUTB** untuk tertib operasi), serta susunan rajah/kotak SVG yang kemas tanpa melimpah keluar (`overflow`) atau bertindih. Setiap istilah, format jawapan (seperti *pemfaktoran perdana berindeks*), atau simbol/tanda kurung penanda (seperti `[2]`) yang diuji dalam soalan wajib diterangkan maksudnya secara eksplisit dalam `notes` modul tersebut.
+   - Setiap langkah dalam `methods.m1` dan `methods.m2` wajib menunjukkan asal-usul nombor dan operasi daripada langkah sebelumnya (**sekurang-kurangnya 4 langkah *baby step* berperingkat**, tiada nilai "muncul tiba-tiba" atau lompatan terus ke hasil akhir), lengkap dengan kapsyen mengikut bahasa aktif (`BM`/`EN`) serta koordinat sorotan SVG yang tepat.
+
+---
+
 ## 4. Piawaian Pencegahan Ralat Kod & Semakan Kendiri Pra-Hantar (*Pre-Delivery Checklist*)
 1. **Permulaan Selamat:** Balut permulaan dalam `window.addEventListener('DOMContentLoaded', ...)` dengan semakan kewujudan elemen DOM (`if (!el) return;`) sebelum manipulasi.
 2. **Pembersihan Pemasa:** Jalankan `clearInterval()` dan `clearTimeout()` pada baris pertama setiap fungsi penukaran soalan, mod, penutupan modal, atau pertukaran langkah modal bagi mengelakkan teks *typewriter* bertindih atau pemasa bergerak dua kali ganda laju.
@@ -107,7 +128,7 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 ---
 
 ## 6. Status Kemajuan Semasa, Senarai Fail Legasi & Hala Tuju Pengembangan
-- **Tahun 1 — Kelompok 2 (8 Modul, Tema Biru Langit `#0284c7`) — LULUS & Diseragamkan ke Piawaian v4.0 (`LAPORAN_KELOMPOK2_V4.md`):**
+- **Tahun 1 — Kelompok 2 (8 Modul, Tema Biru Langit `#0284c7`) — LULUS & Diseragamkan ke Piawaian v4.0 (`docs/LAPORAN_KELOMPOK2_V4.md`):**
   - `Kuiz/kuiz_nombor_tahun1.html` (Bab 1: Nombor Bulat hingga 100 — 28 kad unik)
   - `Kuiz/kuiz_bundar_tahun1.html` (Bab 1: Bundarkan kepada Puluh Terdekat — 26 kad unik)
   - `Kuiz/kuiz_operasi_tahun1.html` (Bab 2: Tambah & Tolak hingga 100 — 26 kad unik)
@@ -117,7 +138,7 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
   - `Kuiz/kuiz_ukuran_tahun1.html` (Bab 6: Ukuran & Sukatan Unit Bukan Piawai — 26 kad unik)
   - `Kuiz/kuiz_bentuk_tahun1.html` (Bab 7: Ruang — Bentuk 3D, 2D & Pola — 26 kad unik)
 - **Tahun 2 — Kelompok 1 & Bab 5–10 (10 Modul, Tema Hijau Zamrud `#059669`) — LULUS Piawaian v4.0:**
-  - **Kelompok 1 (`LAPORAN_KELOMPOK1_V4.md`):** `kuiz_nombor_tahun2.html`, `kuiz_bundar_tahun2.html`, `kuiz_tambah_tolak_tahun2.html`, `kuiz_darab_bahagi_tahun2.html`.
+  - **Kelompok 1 (`docs/LAPORAN_KELOMPOK1_V4.md`):** `kuiz_nombor_tahun2.html`, `kuiz_bundar_tahun2.html`, `kuiz_tambah_tolak_tahun2.html`, `kuiz_darab_bahagi_tahun2.html`.
   - **Bab 5–10:** `kuiz_pecahan_perpuluhan_tahun2.html`, `kuiz_wang_tahun2.html`, `kuiz_masa_tahun2.html`, `kuiz_ukuran_tahun2.html`, `kuiz_bentuk_tahun2.html`, `kuiz_data_tahun2.html`.
 - **Senarai Fail Legasi Diarkibkan ke `_archive/` (Telah Dipindahkan — Tiada Pemadaman Kekal):**
   - `_archive/kuiz_pecahan_tahun1.htm` *(asal: `Kuiz/kuiz_pecahan_tahun1.htm`)* — digantikan sepenuhnya oleh `Kuiz/kuiz_pecahan_tahun1.html` (v4.0); tiada rujukan aktif di workspace.
@@ -144,5 +165,9 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
   - Penyeragaman gaya huruf `l` *cursive* (`.lit-cursive` / `<tspan class="lit-cursive">`) pada semua unit `l` dan `ml`.
   - Pelengkapan label paksi `x` dan `y` (grid koordinat) serta pencegahan lencana/label SVG bertindih atau terpotong.
   - Keselarasan soalan & rajah (penanda `?` / `[ ? ]` bagi kategori belum diketahui, bebas kebocoran jawapan), tafsiran data mengikut tahap silibus (tanpa peratus pada carta pai mudah Tahun 3), serta penapisan 4 pilihan unik bebas artefak dan susunan DOM + Kertas Conteng 2 lapisan boleh skrol.
+- **Matematik Tahun 4 (Permulaan):** `Kuiz/kuiz_nombor_bundar_tahun4.html` *(Siap v4.0)*.
+- **Sekolah Menengah (KSSM — Seni Bina `Enjin + JSON`):**
+  - **Enjin & Alat Semakan:** `quiz-engine-sm.html`, `semak-sm.html`, `scripts/verify-sm-json.js`.
+  - **Modul & Contoh JSON (`data-sm/`):** `data-sm/sample-sm.json`, `data-sm/tingkatan1-bab1a-integer-operasi.json` (Bab 1A: Integer & Operasi), `data-sm/tingkatan1-bab1b-nombor-nisbah.json` (Bab 1B: Nombor Nisbah).
 - **Turutan Pembangunan Seterusnya:**
-  - Memulakan pembangunan **Matematik Tahun 4** → Tahun 5 hingga Tingkatan 5 + bahan pemasaran → Fasa Tutorial Pra-Kuiz, Narasi Suara Opt-In (`🔊`), Bilik Peperiksaan Multi-Topik (UASA Tahun 6, UASA Tingkatan 3, SPM) → Kurikulum **KAFA / UPKK**.
+  - Melengkapkan modul Matematik Tahun 4–6 (v4.0) dan siri modul JSON Sekolah Menengah (Tingkatan 1–5) + bahan pemasaran → Fasa Tutorial Pra-Kuiz, Narasi Suara Opt-In (`🔊`), Bilik Peperiksaan Multi-Topik (UASA Tahun 6, UASA Tingkatan 3, SPM) → Kurikulum **KAFA / UPKK**.

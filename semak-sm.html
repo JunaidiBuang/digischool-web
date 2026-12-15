@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semakan Modul Sekolah Menengah (JSON) — DigiSchool.my</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --sm-primary: #1e1b4b;
+      --sm-primary-hover: #312e81;
+      --sm-accent: #4f46e5;
+      --sm-soft: #eef2ff;
+      --sm-border: #c7d2fe;
+      --sm-accent-text: #3730a3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 3px solid var(--sm-accent);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sm-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+    }
+
+    .sm-primary-btn {
+      background-color: var(--sm-primary);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .sm-primary-btn:hover:not(:disabled) {
+      background-color: var(--sm-primary-hover);
+    }
+
+    .sm-grade-badge {
+      background-color: var(--sm-primary);
+      color: #ffffff;
+    }
+
+    .sm-accent-pill {
+      background-color: var(--sm-soft);
+      border-color: var(--sm-border);
+      color: var(--sm-accent-text);
+    }
+
+    .drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .drop-zone.drag-over {
+      border-color: var(--sm-accent);
+      background: var(--sm-soft);
+    }
+
+    .tab-btn {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--sm-primary);
+      border-color: var(--sm-primary);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="dashboard.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition shrink-0">
+          <span>←</span>
+          <span id="txtBackDash">Lobi Sekolah</span>
+        </a>
+        <span class="text-slate-300 hidden sm:inline">|</span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-md border sm-accent-pill truncate">
+          DigiSchool.my • Semakan SM
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="protocolPill" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono-math font-semibold px-2.5 py-1 rounded-md border border-slate-200 bg-slate-100 text-slate-700">
+          --
+        </span>
+        <!-- BILINGUAL SWITCH (BM | EN) -->
+        <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 shrink-0" role="group" aria-label="Language Switch">
+          <button id="btnLangBM" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow-sm cursor-pointer">BM</button>
+          <button id="btnLangEN" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+    <!-- PAGE INTRO -->
+    <section class="sm-card p-6 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold sm-grade-badge tracking-wide">KSSM • Sekolah Menengah</span>
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold border sm-accent-pill">Akses Semakan Tanpa Login</span>
+        </div>
+        <span class="font-mono-math text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
+          folder: data-sm/
+        </span>
+      </div>
+
+      <h1 id="pageTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+        Portal Semakan Modul JSON Sekolah Menengah
+      </h1>
+      <p id="pageDesc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Buka terus modul kuiz melalui enjin <code class="font-mono-math text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">quiz-engine-sm.html?topic=...</code> atau pilih fail <code class="font-mono-math text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">.json</code> secara manual di bawah untuk menyemak kandungan tanpa pelayan web.
+      </p>
+
+      <!-- file:// notice banner -->
+      <div id="fileProtocolNotice" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm leading-relaxed">
+        <strong class="font-bold">Mod Fail Tempatan (<code class="font-mono-math">file://</code>) dikesan:</strong>
+        <span id="fileProtocolText">
+          Modul terbina dalam (<code class="font-mono-math">tingkatan1-bab1a-integer-operasi.json</code> &amp; <code class="font-mono-math">sample-sm.json</code>) boleh dibuka terus di <code class="font-mono-math">quiz-engine-sm.html</code> pada mod <code class="font-mono-math">file://</code>. Bagi fail <code class="font-mono-math">.json</code> baharu/suntingan tempatan, gunakan <strong>Pemilih Fail JSON Manual</strong> di bawah — anda juga boleh melancarkannya terus ke enjin kuiz selepas dimuatkan.
+        </span>
+      </div>
+    </section>
+
+    <!-- 1. CURATED & DISCOVERED MODULE LIST -->
+    <section class="sm-card p-6 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="listHeading" class="text-base sm:text-lg font-extrabold text-slate-900">
+            1. Senarai Modul JSON dalam <code class="font-mono-math text-sm bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">data-sm/</code>
+          </h2>
+          <p id="listSub" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Klik "Buka di Enjin Kuiz" untuk menguji terus pada <code class="font-mono-math">quiz-engine-sm.html</code>.
+          </p>
+        </div>
+        <span id="moduleCountBadge" class="font-mono-math text-xs font-bold px-3 py-1 rounded-lg border sm-accent-pill">
+          4 Modul
+        </span>
+      </div>
+
+      <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Custom topic path launcher for any extra .json in data-sm/ -->
+      <div class="pt-4 border-t border-slate-100">
+        <label id="lblCustomPath" for="customTopicInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          Buka Laluan JSON Tambahan dalam <code class="font-mono-math lowercase">data-sm/</code>
+        </label>
+        <form id="customTopicForm" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="customTopicInput"
+            type="text"
+            placeholder="data-sm/nama-modul-baharu.json"
+            value="data-sm/"
+            class="font-mono-math flex-1 px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+          />
+          <button
+            type="submit"
+            class="sm-primary-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+          >
+            <span id="txtOpenCustom">Buka di Enjin →</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. MANUAL LOCAL JSON PICKER (FALLBACK FOR file://) -->
+    <section class="sm-card p-6 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="pickerHeading" class="text-base sm:text-lg font-extrabold text-slate-900">
+            2. Muat &amp; Semak Fail <code class="font-mono-math text-sm bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">.json</code> Tempatan Secara Manual
+          </h2>
+          <p id="pickerSub" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Sandaran rasmi jika pelayar menyekat pembacaan <code class="font-mono-math">fetch()</code> pada mod <code class="font-mono-math">file://</code>.
+          </p>
+        </div>
+      </div>
+
+      <div id="dropZone" class="drop-zone p-6 text-center space-y-3">
+        <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white border border-slate-200 text-indigo-700 shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+        </div>
+
+        <div>
+          <p id="dropTitle" class="text-sm font-bold text-slate-800">
+            Pilih fail <code class="font-mono-math">.json</code> daripada folder <code class="font-mono-math">data-sm/</code> atau seret &amp; lepas di sini
+          </p>
+          <p id="dropHint" class="text-xs text-slate-500 mt-1">
+            Data dibaca terus dalam memori pelayar anda — tiada muat naik ke pelayan.
+          </p>
+        </div>
+
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+          <label
+            for="localJsonInput"
+            class="sm-primary-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shadow-sm"
+          >
+            <span id="txtChooseFile">Pilih Fail .json</span>
+          </label>
+          <input id="localJsonInput" type="file" accept=".json,application/json" class="sr-only" />
+          <span id="selectedFileLabel" class="font-mono-math text-xs text-slate-500">Tiada fail dipilih</span>
+        </div>
+      </div>
+
+      <div id="pickerErrorBox" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-medium"></div>
+    </section>
+
+    <!-- 3. IN-PAGE JSON MODULE INSPECTOR -->
+    <section id="inspectorSection" class="hidden space-y-5">
+      <div class="sm-card p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-2 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="insGradeBadge" class="px-2.5 py-1 rounded-md text-xs font-bold sm-grade-badge">Tingkatan 1</span>
+              <span id="insChapterBadge" class="px-2.5 py-1 rounded-md text-xs font-bold border sm-accent-pill">Bab</span>
+              <span id="insSubjectBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Matematik</span>
+              <span id="insSourceBadge" class="font-mono-math px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Fail Tempatan</span>
+            </div>
+            <h2 id="insTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Tajuk Modul</h2>
+            <p id="insSubtitle" class="text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <a
+            id="insOpenEngineLink"
+            href="quiz-engine-sm.html"
+            class="sm-primary-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0"
+          >
+            <span id="txtInsOpenEngine">Buka di Enjin Kuiz</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- Summary Metrics & Validation -->
+        <div id="insMetricsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="insValidationBox" class="hidden p-3.5 rounded-xl text-xs sm:text-sm"></div>
+
+        <!-- Inspector Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2" role="tablist">
+            <button id="tabQuestions" type="button" class="tab-btn active px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer">
+              Soalan (<span id="cntQuestionsTab">0</span>)
+            </button>
+            <button id="tabNotes" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer">
+              Nota Konsep (<span id="cntNotesTab">0</span>)
+            </button>
+            <button id="tabGenerators" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer">
+              Penjana (<span id="cntGeneratorsTab">0</span>)
+            </button>
+          </div>
+
+          <!-- Search & Filter for Questions -->
+          <div id="questionFilters" class="flex flex-wrap items-center gap-2">
+            <select id="filterSubtopic" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <option value="all">Semua Subtopik</option>
+            </select>
+            <select id="filterDifficulty" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <option value="all">Semua Aras</option>
+              <option value="easy">Asas (easy)</option>
+              <option value="medium">Sederhana (medium)</option>
+              <option value="hard">KBAT (hard)</option>
+            </select>
+            <input
+              id="filterSearch"
+              type="search"
+              placeholder="Cari soalan / ID..."
+              class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 w-44 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content Containers -->
+      <div id="panelQuestions" class="space-y-4"></div>
+      <div id="panelNotes" class="hidden space-y-4"></div>
+      <div id="panelGenerators" class="hidden space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. MODULE REGISTRY (CURATED + DYNAMIC DISCOVERY IN data-sm/)
+    // =========================================================================
+    const KNOWN_MODULES = [
+      {
+        path: 'data-sm/tingkatan1-bab1a-integer-operasi.json',
+        grade: { bm: 'Tingkatan 1', en: 'Form 1' },
+        chapter: { bm: 'Bab 1A', en: 'Chapter 1A' },
+        title: {
+          bm: 'Integer & Operasi Asas Integer',
+          en: 'Integers & Basic Arithmetic Operations of Integers'
+        },
+        subject: { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+        subtitle: {
+          bm: 'Pengenalan integer positif & negatif, garis nombor, operasi tambah, tolak, darab, bahagi serta gabungan operasi.',
+          en: 'Positive & negative integers, number lines, addition, subtraction, multiplication, division, and combined operations.'
+        },
+        fallbackStats: { questions: 32, generators: 4, notes: 5 }
+      },
+      {
+        path: 'data-sm/tingkatan1-bab1b-nombor-nisbah.json',
+        grade: { bm: 'Tingkatan 1', en: 'Form 1' },
+        chapter: { bm: 'Bab 1B', en: 'Chapter 1B' },
+        title: {
+          bm: 'Nombor Nisbah (Pecahan & Perpuluhan Positif/Negatif)',
+          en: 'Rational Numbers (Positive & Negative Fractions & Decimals)'
+        },
+        subject: { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+        subtitle: {
+          bm: 'Pengenalan nombor nisbah, garis nombor, operasi tambah, tolak, darab, bahagi pecahan dan perpuluhan bertanda serta gabungan operasi.',
+          en: 'Rational numbers, number lines, addition, subtraction, multiplication, division of signed fractions and decimals, and combined operations.'
+        },
+        fallbackStats: { questions: 35, generators: 5, notes: 5 }
+      },
+      {
+        path: 'data-sm/tingkatan1-bab2a-faktor-fstb.json',
+        grade: { bm: 'Tingkatan 1', en: 'Form 1' },
+        chapter: { bm: 'Bab 2A', en: 'Chapter 2A' },
+        title: {
+          bm: 'Faktor, Faktor Perdana & FSTB',
+          en: 'Factors, Prime Factors & HCF'
+        },
+        subject: { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+        subtitle: {
+          bm: 'Pengenalan faktor, nombor perdana dan faktor perdana, pemfaktoran perdana, FSTB serta aplikasi masalah harian.',
+          en: 'Factors, prime numbers and prime factors, prime factorisation, HCF, and daily word problems.'
+        },
+        fallbackStats: { questions: 34, generators: 5, notes: 5 }
+      },
+      {
+        path: 'data-sm/tingkatan1-bab2b-gandaan-gstk.json',
+        grade: { bm: 'Tingkatan 1', en: 'Form 1' },
+        chapter: { bm: 'Bab 2B', en: 'Chapter 2B' },
+        title: {
+          bm: 'Gandaan, Gandaan Sepunya & GSTK',
+          en: 'Multiples, Common Multiples & LCM'
+        },
+        subject: { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+        subtitle: {
+          bm: 'Pengenalan gandaan, gandaan sepunya, penentuan GSTK melalui penyenaraian, pembahagian berulang dan pemfaktoran perdana serta aplikasi masalah harian.',
+          en: 'Multiples, common multiples, LCM via listing, repeated division and prime factorisation, and daily word problems.'
+        },
+        fallbackStats: { questions: 35, generators: 5, notes: 5 }
+      },
+      {
+        path: 'data-sm/tingkatan1-bab3a-kuasa-dua-punca.json',
+        grade: { bm: 'Tingkatan 1', en: 'Form 1' },
+        chapter: { bm: 'Bab 3A', en: 'Chapter 3A' },
+        title: {
+          bm: 'Kuasa Dua & Punca Kuasa Dua',
+          en: 'Squares & Square Roots'
+        },
+        subject: { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+        subtitle: {
+          bm: 'Kuasai konsep kuasa dua, kuasa dua sempurna, punca kuasa dua, pecahan dan perpuluhan, anggaran serta aplikasi luas dan perimeter segi empat sama.',
+          en: 'Master squares, perfect squares, square roots, fractions and decimals, estimation, and square area/perimeter applications.'
+        },
+        fallbackStats: { questions: 35, generators: 5, notes: 5 }
+      },
+      {
+        path: 'data-sm/sample-sm.json',
+        grade: { bm: 'Tingkatan 1', en: 'Form 1' },
+        chapter: { bm: 'Bab 6', en: 'Chapter 6' },
+        title: {
+          bm: 'Persamaan Linear dalam Satu Pemboleh Ubah',
+          en: 'Linear Equations in One Variable'
+        },
+        subject: { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+        subtitle: {
+          bm: 'Konsep kesamaan, penukaran tanda, kurungan, pecahan dan aplikasi masalah harian.',
+          en: 'Equality concepts, sign transposition, brackets, fractions, and real-world problem solving.'
+        },
+        fallbackStats: { questions: 28, generators: 4, notes: 4 }
+      }
+    ];
+
+    const GRADE_THEMES = {
+      1: { primary: '#1e1b4b', hover: '#312e81', accent: '#4f46e5', soft: '#eef2ff', border: '#c7d2fe', text: '#3730a3' },
+      2: { primary: '#134e4a', hover: '#115e59', accent: '#0f766e', soft: '#f0fdfa', border: '#99f6e4', text: '#115e59' },
+      3: { primary: '#1e3a8a', hover: '#1e40af', accent: '#2563eb', soft: '#eff6ff', border: '#bfdbfe', text: '#1d4ed8' },
+      4: { primary: '#3b0764', hover: '#581c87', accent: '#7c3aed', soft: '#f5f3ff', border: '#ddd6fe', text: '#6d28d9' },
+      5: { primary: '#18181b', hover: '#27272a', accent: '#be123c', soft: '#fff1f2', border: '#fecdd3', text: '#9f1239' }
+    };
+
+    const MANUAL_TOPIC_STORAGE_KEY = 'ds_sm_manual_topic_payload';
+    const WINDOW_NAME_PREFIX = 'DS_SM_MANUAL_TOPIC:';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    let currentLang = 'bm';
+    let moduleEntries = [];
+    let inspectedData = null;
+    let inspectedSourceLabel = '';
+    let inspectedTopicPath = '';
+    let inspectedFileName = '';
+    let inspectedIsManual = false;
+    let activeTab = 'questions';
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function setText(id, text) {
+      const node = el(id);
+      if (node) node.textContent = text;
+    }
+
+    function getBiText(field, lang) {
+      if (field == null) return '';
+      if (typeof field === 'string' || typeof field === 'number') return String(field);
+      const primary = lang === 'bm' ? field.bm : field.en;
+      const backup = lang === 'bm' ? field.en : field.bm;
+      return String(primary != null ? primary : (backup != null ? backup : ''));
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeSvg(rawSvg) {
+      if (typeof rawSvg !== 'string' || !rawSvg.trim()) return '';
+      const trimmed = rawSvg.trim();
+      if (!trimmed.toLowerCase().startsWith('<svg')) return '';
+      try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(trimmed, 'image/svg+xml');
+        if (doc.querySelector('parsererror') || !doc.documentElement) return '';
+        doc.querySelectorAll('script, foreignObject').forEach((n) => n.remove());
+        doc.querySelectorAll('*').forEach((node) => {
+          Array.from(node.attributes).forEach((attr) => {
+            if (/^on/i.test(attr.name) || /javascript:/i.test(attr.value)) {
+              node.removeAttribute(attr.name);
+            }
+          });
+        });
+        return new XMLSerializer().serializeToString(doc.documentElement);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function getLocalizedSvg(svgField, lang) {
+      if (!svgField) return '';
+      if (typeof svgField === 'string') return sanitizeSvg(svgField);
+      return sanitizeSvg(getBiText(svgField, lang));
+    }
+
+    function applyGradeTheme(gradeObj) {
+      const gradeStr = (getBiText(gradeObj, 'bm') + ' ' + getBiText(gradeObj, 'en')).trim();
+      const match = gradeStr.match(/[1-5]/);
+      const level = match ? parseInt(match[0], 10) : 1;
+      const t = GRADE_THEMES[level] || GRADE_THEMES[1];
+      const root = document.documentElement.style;
+      root.setProperty('--sm-primary', t.primary);
+      root.setProperty('--sm-primary-hover', t.hover);
+      root.setProperty('--sm-accent', t.accent);
+      root.setProperty('--sm-soft', t.soft);
+      root.setProperty('--sm-border', t.border);
+      root.setProperty('--sm-accent-text', t.text);
+    }
+
+    function buildEngineUrl(topicPath, isManual) {
+      const base = `quiz-engine-sm.html?topic=${encodeURIComponent(topicPath)}`;
+      return isManual ? `${base}&manual=1` : base;
+    }
+
+    function persistManualPayload(topicPath, fileName, data, writeWindowName) {
+      const payload = {
+        path: topicPath,
+        fileName: fileName || '',
+        data,
+        savedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(MANUAL_TOPIC_STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+      if (writeWindowName) {
+        try {
+          window.name = WINDOW_NAME_PREFIX + JSON.stringify(payload);
+        } catch (e) {}
+      }
+    }
+
+    function sanitizeTopicPath(raw) {
+      const cleaned = String(raw || '').trim().replace(/\\/g, '/').replace(/^\.\/+/, '');
+      if (!cleaned || cleaned.includes('..') || !/^[a-zA-Z0-9_.\-\/]+\.json$/.test(cleaned)) {
+        return '';
+      }
+      return cleaned;
+    }
+
+    // =========================================================================
+    // 2. DISCOVERY & FETCH (WITH GRACEFUL file:// FALLBACK)
+    // =========================================================================
+    async function discoverExtraJsonFiles() {
+      if (window.location.protocol === 'file:') return [];
+      try {
+        const res = await fetch('data-sm/', { cache: 'no-store' });
+        if (!res.ok) return [];
+        const text = await res.text();
+        const found = new Set();
+        const regex = /href=["']([^"']+\.json)["']/gi;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          let href = match[1].split('?')[0].split('#')[0];
+          const fileName = href.split('/').pop();
+          if (fileName && /^[a-zA-Z0-9_.\-]+\.json$/.test(fileName)) {
+            found.add(`data-sm/${fileName}`);
+          }
+        }
+        return Array.from(found);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function hydrateModules() {
+      const baseMap = new Map();
+      KNOWN_MODULES.forEach((m) => {
+        baseMap.set(m.path, {
+          ...m,
+          liveData: null,
+          fetchStatus: window.location.protocol === 'file:' ? 'file-mode' : 'pending'
+        });
+      });
+
+      const extraPaths = await discoverExtraJsonFiles();
+      extraPaths.forEach((p) => {
+        if (!baseMap.has(p)) {
+          const fileName = p.split('/').pop();
+          baseMap.set(p, {
+            path: p,
+            grade: { bm: 'Sekolah Menengah', en: 'Secondary' },
+            chapter: { bm: 'Modul JSON', en: 'JSON Module' },
+            title: { bm: fileName, en: fileName },
+            subject: { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+            subtitle: { bm: '', en: '' },
+            fallbackStats: { questions: 0, generators: 0, notes: 0 },
+            liveData: null,
+            fetchStatus: 'pending'
+          });
+        }
+      });
+
+      moduleEntries = Array.from(baseMap.values());
+      renderModulesGrid();
+
+      if (window.location.protocol === 'file:') {
+        return;
+      }
+
+      await Promise.all(moduleEntries.map(async (entry) => {
+        try {
+          const res = await fetch(entry.path, { cache: 'no-store' });
+          if (!res.ok) {
+            entry.fetchStatus = 'unavailable';
+            return;
+          }
+          const json = await res.json();
+          if (json && typeof json === 'object') {
+            entry.liveData = json;
+            entry.fetchStatus = 'loaded';
+            const meta = json.meta || {};
+            if (meta.grade) entry.grade = meta.grade;
+            if (meta.chapter) entry.chapter = meta.chapter;
+            else if (meta.chapterNo != null) {
+              entry.chapter = { bm: `Bab ${meta.chapterNo}`, en: `Chapter ${meta.chapterNo}` };
+            }
+            if (meta.chapterTitle || meta.title) entry.title = meta.chapterTitle || meta.title;
+            if (meta.subject) entry.subject = meta.subject;
+            if (meta.subtitle) entry.subtitle = meta.subtitle;
+          }
+        } catch (e) {
+          entry.fetchStatus = 'blocked';
+        }
+      }));
+
+      renderModulesGrid();
+    }
+
+    function renderModulesGrid() {
+      const grid = el('modulesGrid');
+      if (!grid) return;
+
+      const isBM = currentLang === 'bm';
+      setText('moduleCountBadge', isBM ? `${moduleEntries.length} Modul` : `${moduleEntries.length} Modules`);
+
+      grid.innerHTML = moduleEntries.map((entry, idx) => {
+        const gradeTxt = escapeHtml(getBiText(entry.grade, currentLang));
+        const chapTxt = escapeHtml(getBiText(entry.chapter, currentLang));
+        const titleTxt = escapeHtml(getBiText(entry.title, currentLang));
+        const subTxt = escapeHtml(getBiText(entry.subtitle, currentLang));
+        const subjTxt = escapeHtml(getBiText(entry.subject, currentLang));
+
+        const qCount = entry.liveData && Array.isArray(entry.liveData.questions)
+          ? entry.liveData.questions.length
+          : entry.fallbackStats.questions;
+        const gCount = entry.liveData && Array.isArray(entry.liveData.generators)
+          ? entry.liveData.generators.length
+          : entry.fallbackStats.generators;
+
+        let statusBadge = '';
+        if (entry.fetchStatus === 'loaded') {
+          statusBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">${isBM ? '✓ Disahkan HTTP' : '✓ HTTP Verified'}</span>`;
+        } else if (entry.fetchStatus === 'file-mode' || entry.fetchStatus === 'blocked') {
+          statusBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">${isBM ? 'Mod file://' : 'file:// mode'}</span>`;
+        } else if (entry.fetchStatus === 'unavailable') {
+          statusBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">${isBM ? 'Tidak ditemui' : 'Not found'}</span>`;
+        }
+
+        const inspectBtn = entry.liveData
+          ? `<button type="button" data-inspect-idx="${idx}" class="btn-inspect-entry inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition cursor-pointer">${isBM ? 'Semak JSON' : 'Inspect JSON'}</button>`
+          : '';
+
+        return `
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4 hover:border-indigo-300 transition">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold sm-grade-badge">${gradeTxt}</span>
+                  ${chapTxt ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold border sm-accent-pill">${chapTxt}</span>` : ''}
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${subjTxt}</span>
+                </div>
+                ${statusBadge}
+              </div>
+
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${titleTxt}</h3>
+                ${subTxt ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed">${subTxt}</p>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-500">
+                <code class="font-mono-math bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-700 break-all">${escapeHtml(entry.path)}</code>
+                ${qCount ? `<span class="font-mono-math font-semibold">${qCount} ${isBM ? 'soalan' : 'questions'}</span>` : ''}
+                ${gCount ? `<span class="font-mono-math font-semibold">• ${gCount} ${isBM ? 'penjana' : 'generators'}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+              <a
+                href="${escapeHtml(buildEngineUrl(entry.path))}"
+                class="sm-primary-btn flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center"
+              >
+                <span>${isBM ? 'Buka di Enjin Kuiz' : 'Open in Quiz Engine'}</span>
+                <span>→</span>
+              </a>
+              ${inspectBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.btn-inspect-entry').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-inspect-idx'), 10);
+          const entry = moduleEntries[i];
+          if (entry && entry.liveData) {
+            openInspector(entry.liveData, entry.path, entry.path);
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 3. MANUAL LOCAL FILE LOADER (<input type="file" accept=".json">)
+    // =========================================================================
+    async function handleLocalJsonFile(file) {
+      const errBox = el('pickerErrorBox');
+      const lbl = el('selectedFileLabel');
+      const isBM = currentLang === 'bm';
+
+      if (errBox) {
+        errBox.classList.add('hidden');
+        errBox.textContent = '';
+      }
+
+      if (!file) return;
+      if (lbl) lbl.textContent = file.name;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== 'object') {
+          throw new Error(isBM ? 'Kandungan JSON tidak sah.' : 'Invalid JSON object.');
+        }
+        const guessedPath = sanitizeTopicPath(`data-sm/${file.name}`) || `data-sm/${file.name}`;
+        persistManualPayload(guessedPath, file.name, parsed, false);
+        openInspector(parsed, `${file.name} (${isBM ? 'Fail Tempatan' : 'Local File'})`, guessedPath, true, file.name);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = (isBM ? 'Ralat membaca fail JSON: ' : 'Failed to parse JSON file: ') + (err && err.message ? err.message : String(err));
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. IN-PAGE JSON INSPECTOR
+    // =========================================================================
+    function validateModuleJson(data) {
+      const issues = [];
+      const isBM = currentLang === 'bm';
+      const meta = data.meta && typeof data.meta === 'object' ? data.meta : null;
+      const questions = Array.isArray(data.questions) ? data.questions : [];
+      const generators = Array.isArray(data.generators) ? data.generators : [];
+
+      if (!meta) issues.push(isBM ? 'Objek "meta" tiada.' : 'Missing "meta" object.');
+      if (questions.length === 0 && generators.length === 0) {
+        issues.push(isBM ? 'Tiada "questions" atau "generators" ditemui.' : 'No "questions" or "generators" found.');
+      }
+
+      questions.forEach((q, idx) => {
+        const qLabel = q && q.id ? q.id : `#${idx + 1}`;
+        if (!q || !q.prompt) issues.push(`${qLabel}: ${isBM ? 'tiada prompt' : 'missing prompt'}`);
+        if (!q || !Array.isArray(q.options) || q.options.length !== 4) {
+          issues.push(`${qLabel}: ${isBM ? 'pilihan bukan 4 item' : 'options length is not 4'}`);
+        }
+        if (q && (typeof q.answerIndex !== 'number' || q.answerIndex < 0 || q.answerIndex > 3)) {
+          issues.push(`${qLabel}: ${isBM ? 'answerIndex tidak sah (0-3)' : 'invalid answerIndex (0-3)'}`);
+        }
+      });
+
+      return issues;
+    }
+
+    function openInspector(data, sourceLabel, topicPath, isManual = false, fileName = '') {
+      inspectedData = data;
+      inspectedSourceLabel = sourceLabel;
+      inspectedTopicPath = sanitizeTopicPath(topicPath) || 'data-sm/sample-sm.json';
+      inspectedIsManual = Boolean(isManual);
+      inspectedFileName = fileName || inspectedTopicPath.split('/').pop() || '';
+
+      const sec = el('inspectorSection');
+      if (sec) sec.classList.remove('hidden');
+
+      const meta = data.meta || {};
+      if (meta.grade) applyGradeTheme(meta.grade);
+
+      populateSubtopicFilter();
+      renderInspectorHeader();
+      renderActiveInspectorTab();
+
+      if (sec) {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function populateSubtopicFilter() {
+      const sel = el('filterSubtopic');
+      if (!sel || !inspectedData) return;
+      const isBM = currentLang === 'bm';
+      const map = new Map();
+      const questions = Array.isArray(inspectedData.questions) ? inspectedData.questions : [];
+
+      questions.forEach((q) => {
+        const sid = q.subtopic_id || 'umum';
+        if (!map.has(sid)) {
+          map.set(sid, getBiText(q.subtopic_label, currentLang) || sid);
+        }
+      });
+
+      sel.innerHTML = `<option value="all">${isBM ? 'Semua Subtopik' : 'All Subtopics'}</option>` +
+        Array.from(map.entries()).map(([id, label]) =>
+          `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`
+        ).join('');
+    }
+
+    function renderInspectorHeader() {
+      if (!inspectedData) return;
+      const isBM = currentLang === 'bm';
+      const meta = inspectedData.meta || {};
+      const questions = Array.isArray(inspectedData.questions) ? inspectedData.questions : [];
+      const generators = Array.isArray(inspectedData.generators) ? inspectedData.generators : [];
+      const notesObj = meta.notes || meta.notaKonsep || inspectedData.notaKonsep || null;
+      const noteSections = notesObj && Array.isArray(notesObj.sections) ? notesObj.sections : [];
+
+      const gradeText = getBiText(meta.grade, currentLang) || (isBM ? 'Sekolah Menengah' : 'Secondary');
+      const chapterText = meta.chapter
+        ? getBiText(meta.chapter, currentLang)
+        : (meta.chapterNo != null ? (isBM ? `Bab ${meta.chapterNo}` : `Chapter ${meta.chapterNo}`) : '');
+      const titleText = getBiText(meta.chapterTitle || meta.title, currentLang) || (isBM ? 'Modul JSON' : 'JSON Module');
+      const subText = getBiText(meta.subtitle, currentLang);
+      const subjText = getBiText(meta.subject, currentLang) || 'Matematik (KSSM)';
+
+      setText('insGradeBadge', gradeText);
+      const chapEl = el('insChapterBadge');
+      if (chapEl) {
+        chapEl.textContent = chapterText;
+        chapEl.classList.toggle('hidden', !chapterText);
+      }
+      setText('insSubjectBadge', subjText);
+      setText('insSourceBadge', inspectedSourceLabel);
+      setText('insTitle', titleText);
+      setText('insSubtitle', subText);
+
+      const engineLink = el('insOpenEngineLink');
+      if (engineLink) engineLink.href = buildEngineUrl(inspectedTopicPath, inspectedIsManual);
+      setText('txtInsOpenEngine', isBM ? 'Buka di Enjin Kuiz' : 'Open in Quiz Engine');
+
+      setText('cntQuestionsTab', String(questions.length));
+      setText('cntNotesTab', String(noteSections.length));
+      setText('cntGeneratorsTab', String(generators.length));
+
+      const diffCounts = { easy: 0, medium: 0, hard: 0 };
+      questions.forEach((q) => {
+        if (q && q.difficulty === 'easy') diffCounts.easy++;
+        else if (q && q.difficulty === 'hard') diffCounts.hard++;
+        else diffCounts.medium++;
+      });
+
+      const metricsRow = el('insMetricsRow');
+      if (metricsRow) {
+        metricsRow.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${isBM ? 'Soalan Statik' : 'Static Questions'}</div>
+            <div class="font-mono-math text-lg font-extrabold text-slate-900 mt-0.5">${questions.length}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${isBM ? 'Penjana Dinamik' : 'Dynamic Generators'}</div>
+            <div class="font-mono-math text-lg font-extrabold text-slate-900 mt-0.5">${generators.length}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${isBM ? 'Nota Konsep' : 'Concept Notes'}</div>
+            <div class="font-mono-math text-lg font-extrabold text-slate-900 mt-0.5">${noteSections.length} ${isBM ? 'bahagian' : 'sections'}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${isBM ? 'Taburan Aras' : 'Difficulty Split'}</div>
+            <div class="font-mono-math text-xs font-bold text-slate-800 mt-1.5">
+              ${diffCounts.easy}E / ${diffCounts.medium}M / ${diffCounts.hard}H
+            </div>
+          </div>
+        `;
+      }
+
+      const issues = validateModuleJson(inspectedData);
+      const valBox = el('insValidationBox');
+      if (valBox) {
+        valBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900');
+        valBox.classList.add('border');
+        if (issues.length === 0) {
+          valBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+          valBox.innerHTML = `<strong>${isBM ? '✓ Struktur JSON Sah:' : '✓ Valid JSON Structure:'}</strong> ${isBM ? 'Semua kad soalan mempunyai prompt, 4 pilihan jawapan dan answerIndex yang sah.' : 'All question cards have valid prompts, 4 options, and answerIndex.'}`;
+        } else {
+          valBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+          valBox.innerHTML = `<strong>${isBM ? '⚠ Amaran Struktur:' : '⚠ Structure Warnings:'}</strong> ${escapeHtml(issues.slice(0, 6).join(' • '))}${issues.length > 6 ? ` (+${issues.length - 6})` : ''}`;
+        }
+      }
+    }
+
+    function switchInspectorTab(tabName) {
+      activeTab = tabName;
+      const tabs = [
+        ['questions', 'tabQuestions', 'panelQuestions'],
+        ['notes', 'tabNotes', 'panelNotes'],
+        ['generators', 'tabGenerators', 'panelGenerators']
+      ];
+      tabs.forEach(([key, btnId, panelId]) => {
+        const btn = el(btnId);
+        const panel = el(panelId);
+        if (btn) btn.classList.toggle('active', key === tabName);
+        if (panel) panel.classList.toggle('hidden', key !== tabName);
+      });
+      const filters = el('questionFilters');
+      if (filters) filters.classList.toggle('hidden', tabName !== 'questions');
+      renderActiveInspectorTab();
+    }
+
+    function renderActiveInspectorTab() {
+      if (!inspectedData) return;
+      if (activeTab === 'questions') renderQuestionsPanel();
+      else if (activeTab === 'notes') renderNotesPanel();
+      else renderGeneratorsPanel();
+    }
+
+    function renderMethodBlock(methodObj, labelFallback) {
+      if (!methodObj || !Array.isArray(methodObj.steps) || methodObj.steps.length === 0) return '';
+      const title = escapeHtml(getBiText(methodObj.title, currentLang) || labelFallback);
+      const stepsHtml = methodObj.steps.map((st, sIdx) => {
+        const stepTxt = escapeHtml(getBiText(st, currentLang));
+        const svgHtml = st && st.svg ? getLocalizedSvg(st.svg, currentLang) : '';
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-semibold text-slate-800 leading-relaxed">
+              <span class="font-mono-math font-bold text-indigo-700 mr-1">[${sIdx + 1}]</span>
+              ${stepTxt}
+            </div>
+            ${svgHtml ? `<div class="rounded-lg overflow-hidden bg-slate-900 p-2 flex justify-center">${svgHtml}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-wide">${title}</h4>
+          <div class="space-y-2">${stepsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderQuestionsPanel() {
+      const panel = el('panelQuestions');
+      if (!panel || !inspectedData) return;
+
+      const isBM = currentLang === 'bm';
+      const questions = Array.isArray(inspectedData.questions) ? inspectedData.questions : [];
+      const subFilter = el('filterSubtopic') ? el('filterSubtopic').value : 'all';
+      const diffFilter = el('filterDifficulty') ? el('filterDifficulty').value : 'all';
+      const searchQ = (el('filterSearch') ? el('filterSearch').value : '').trim().toLowerCase();
+
+      const filtered = questions.filter((q, idx) => {
+        const sid = q.subtopic_id || 'umum';
+        const diff = q.difficulty || 'medium';
+        if (subFilter !== 'all' && sid !== subFilter) return false;
+        if (diffFilter !== 'all' && diff !== diffFilter) return false;
+        if (searchQ) {
+          const hay = [
+            q.id || `#${idx + 1}`,
+            getBiText(q.prompt, 'bm'),
+            getBiText(q.prompt, 'en'),
+            getBiText(q.subtopic_label, currentLang)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(searchQ)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        panel.innerHTML = `<div class="sm-card p-6 text-center text-sm text-slate-500">${isBM ? 'Tiada soalan sepadan dengan penapis.' : 'No questions match the current filters.'}</div>`;
+        return;
+      }
+
+      panel.innerHTML = filtered.map((q, idx) => {
+        const qId = escapeHtml(q.id || `Q${idx + 1}`);
+        const subLabel = escapeHtml(getBiText(q.subtopic_label, currentLang) || q.subtopic_id || 'Umum');
+        const diff = q.difficulty || 'medium';
+        const diffBadgeCls = diff === 'easy'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : (diff === 'hard' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-100 text-slate-700 border-slate-200');
+        const promptText = escapeHtml(getBiText(q.prompt, currentLang));
+        const svgHtml = getLocalizedSvg(q.svg, currentLang);
+        const options = Array.isArray(q.options) ? q.options : [];
+        const ansIdx = typeof q.answerIndex === 'number' ? q.answerIndex : 0;
+        const explainText = escapeHtml(getBiText(q.explain, currentLang));
+        const scratchEq = q.scratchEquation ? escapeHtml(q.scratchEquation) : '';
+
+        const optionsHtml = options.map((opt, oIdx) => {
+          const isCorrect = oIdx === ansIdx;
+          const letter = LETTERS[oIdx] || String(oIdx + 1);
+          const optText = escapeHtml(getBiText(opt, currentLang));
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold' : 'bg-white border-slate-200 text-slate-700'}">
+              <span class="font-mono-math w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${letter}</span>
+              <span class="flex-1 break-words">${optText}</span>
+              ${isCorrect ? '<span class="text-xs font-bold text-emerald-700 shrink-0">✓</span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        const m1Html = q.methods && q.methods.m1 ? renderMethodBlock(q.methods.m1, isBM ? 'Kaedah 1' : 'Method 1') : '';
+        const m2Html = q.methods && q.methods.m2 ? renderMethodBlock(q.methods.m2, isBM ? 'Kaedah 2' : 'Method 2') : '';
+        const hasMethods = Boolean(m1Html || m2Html);
+
+        return `
+          <article class="sm-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono-math text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900 text-white">${qId}</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md border sm-accent-pill">${subLabel}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md border ${diffBadgeCls}">${escapeHtml(diff)}</span>
+              </div>
+              ${scratchEq ? `<span class="font-mono-math text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">${scratchEq}</span>` : ''}
+            </div>
+
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${promptText}</p>
+
+            ${svgHtml ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center overflow-x-auto">${svgHtml}</div>` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${explainText ? `
+              <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+                <strong class="font-bold">${isBM ? 'Penerangan:' : 'Explanation:'}</strong> ${explainText}
+              </div>
+            ` : ''}
+
+            ${hasMethods ? `
+              <details class="rounded-xl border border-slate-200 bg-white">
+                <summary class="px-4 py-2.5 text-xs font-bold text-slate-700 cursor-pointer select-none hover:bg-slate-50 rounded-xl">
+                  ${isBM ? 'Lihat Langkah Pembetulan (2 Kaedah)' : 'View 2-Method Correction Steps'}
+                </summary>
+                <div class="p-4 pt-2 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  ${m1Html}
+                  ${m2Html}
+                </div>
+              </details>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNotesPanel() {
+      const panel = el('panelNotes');
+      if (!panel || !inspectedData) return;
+
+      const isBM = currentLang === 'bm';
+      const meta = inspectedData.meta || {};
+      const notesObj = meta.notes || meta.notaKonsep || inspectedData.notaKonsep || null;
+      const sections = notesObj && Array.isArray(notesObj.sections) ? notesObj.sections : [];
+
+      if (sections.length === 0) {
+        panel.innerHTML = `<div class="sm-card p-6 text-center text-sm text-slate-500">${isBM ? 'Tiada bahagian Nota Konsep ditemui dalam JSON ini.' : 'No Concept Notes sections found in this JSON.'}</div>`;
+        return;
+      }
+
+      panel.innerHTML = sections.map((sec) => {
+        const heading = escapeHtml(getBiText(sec.heading, currentLang));
+        const body = escapeHtml(getBiText(sec.body, currentLang));
+        const example = escapeHtml(getBiText(sec.example, currentLang));
+        const tip = escapeHtml(getBiText(sec.tip, currentLang));
+        const highlight = escapeHtml(getBiText(sec.highlight, currentLang));
+        const svgHtml = getLocalizedSvg(sec.svg, currentLang);
+
+        return `
+          <article class="sm-card p-5 sm:p-6 space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">${heading}</h3>
+            ${body ? `<p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${body}</p>` : ''}
+            ${svgHtml ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center overflow-x-auto">${svgHtml}</div>` : ''}
+            ${example ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"><strong>${isBM ? 'Contoh:' : 'Example:'}</strong> ${example}</div>` : ''}
+            ${tip ? `<div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950 font-medium leading-relaxed whitespace-pre-line">${tip}</div>` : ''}
+            ${highlight ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 font-semibold leading-relaxed whitespace-pre-line">${highlight}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderGeneratorsPanel() {
+      const panel = el('panelGenerators');
+      if (!panel || !inspectedData) return;
+
+      const isBM = currentLang === 'bm';
+      const generators = Array.isArray(inspectedData.generators) ? inspectedData.generators : [];
+
+      if (generators.length === 0) {
+        panel.innerHTML = `<div class="sm-card p-6 text-center text-sm text-slate-500">${isBM ? 'Tiada penjana dinamik (generators) dalam JSON ini.' : 'No dynamic generators in this JSON.'}</div>`;
+        return;
+      }
+
+      panel.innerHTML = generators.map((g, idx) => {
+        const id = escapeHtml(g.id || `gen-${idx + 1}`);
+        const subLabel = escapeHtml(getBiText(g.subtopic_label, currentLang) || g.subtopic_id || 'Umum');
+        const count = parseInt(g.count || 1, 10) || 1;
+        const promptTpl = escapeHtml(getBiText(g.prompt, currentLang));
+        const paramsJson = escapeHtml(JSON.stringify(g.params || {}, null, 2));
+
+        return `
+          <article class="sm-card p-5 sm:p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono-math text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900 text-white">${id}</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md border sm-accent-pill">${subLabel}</span>
+              </div>
+              <span class="font-mono-math text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
+                count: ${count}
+              </span>
+            </div>
+            <p class="text-sm font-bold text-slate-800">${promptTpl}</p>
+            <pre class="font-mono-math text-[11px] bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto leading-relaxed">${paramsJson}</pre>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. LANGUAGE SWITCH & INIT
+    // =========================================================================
+    function updateStaticTexts() {
+      const isBM = currentLang === 'bm';
+      setText('txtBackDash', isBM ? 'Lobi Sekolah' : 'School Lobby');
+      setText('pageTitle', isBM ? 'Portal Semakan Modul JSON Sekolah Menengah' : 'Secondary School JSON Module Review Portal');
+      setText('txtOpenCustom', isBM ? 'Buka di Enjin →' : 'Open in Engine →');
+      setText('txtChooseFile', isBM ? 'Pilih Fail .json' : 'Choose .json File');
+
+      const bmBtn = el('btnLangBM');
+      const enBtn = el('btnLangEN');
+      if (bmBtn && enBtn) {
+        if (isBM) {
+          bmBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow-sm cursor-pointer';
+          enBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        } else {
+          enBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow-sm cursor-pointer';
+          bmBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        }
+      }
+
+      renderModulesGrid();
+      if (inspectedData) {
+        populateSubtopicFilter();
+        renderInspectorHeader();
+        renderActiveInspectorTab();
+      }
+    }
+
+    function bindEvents() {
+      const bmBtn = el('btnLangBM');
+      const enBtn = el('btnLangEN');
+      if (bmBtn) bmBtn.addEventListener('click', () => { currentLang = 'bm'; updateStaticTexts(); });
+      if (enBtn) enBtn.addEventListener('click', () => { currentLang = 'en'; updateStaticTexts(); });
+
+      const customForm = el('customTopicForm');
+      const customInput = el('customTopicInput');
+      if (customForm && customInput) {
+        customForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cleaned = sanitizeTopicPath(customInput.value);
+          if (!cleaned) {
+            customInput.focus();
+            return;
+          }
+          window.location.href = buildEngineUrl(cleaned);
+        });
+      }
+
+      const fileInput = el('localJsonInput');
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleLocalJsonFile(file);
+        });
+      }
+
+      const dropZone = el('dropZone');
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach((evtName) => {
+          dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evtName) => {
+          dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+          });
+        });
+        dropZone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleLocalJsonFile(file);
+        });
+      }
+
+      const insEngineLink = el('insOpenEngineLink');
+      if (insEngineLink) {
+        insEngineLink.addEventListener('click', () => {
+          if (inspectedIsManual && inspectedData) {
+            persistManualPayload(inspectedTopicPath, inspectedFileName, inspectedData, true);
+          }
+        });
+      }
+
+      const tQ = el('tabQuestions');
+      const tN = el('tabNotes');
+      const tG = el('tabGenerators');
+      if (tQ) tQ.addEventListener('click', () => switchInspectorTab('questions'));
+      if (tN) tN.addEventListener('click', () => switchInspectorTab('notes'));
+      if (tG) tG.addEventListener('click', () => switchInspectorTab('generators'));
+
+      ['filterSubtopic', 'filterDifficulty'].forEach((id) => {
+        const node = el(id);
+        if (node) node.addEventListener('change', renderQuestionsPanel);
+      });
+      const fSearch = el('filterSearch');
+      if (fSearch) fSearch.addEventListener('input', renderQuestionsPanel);
+    }
+
+    async function initReviewPage() {
+      const proto = window.location.protocol;
+      setText('protocolPill', proto.replace(':', '') || 'web');
+      if (proto === 'file:') {
+        const notice = el('fileProtocolNotice');
+        if (notice) notice.classList.remove('hidden');
+      }
+
+      bindEvents();
+      updateStaticTexts();
+      await hydrateModules();
+    }
+
+    window.addEventListener('DOMContentLoaded', initReviewPage);
+  </script>
+</body>
+</html>

@@ -12,13 +12,18 @@
 [CmdletBinding()]
 param(
     [switch]$RegisterTasks,
-    [string]$ProjectRoot = $PSScriptRoot,
+    [string]$ProjectRoot = "",
     [string]$GDriveDest = "G:\My Drive\DigiSchool_Backup\digischool_web"
 )
 
 $ErrorActionPreference = "Stop"
+$ScriptDir = if (-not [string]::IsNullOrWhiteSpace($PSScriptRoot)) {
+    $PSScriptRoot
+} else {
+    Split-Path -Parent $MyInvocation.MyCommand.Path
+}
 if ([string]::IsNullOrWhiteSpace($ProjectRoot)) {
-    $ProjectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $ProjectRoot = Split-Path -Parent $ScriptDir
 }
 
 $LogDir = Join-Path $ProjectRoot "logs"
@@ -37,7 +42,7 @@ function Write-BackupLog {
 }
 
 if ($RegisterTasks) {
-    $ScriptPath = Join-Path $ProjectRoot "auto_backup_10am_10pm.ps1"
+    $ScriptPath = Join-Path $ScriptDir "auto_backup_10am_10pm.ps1"
     $ArgLine = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$ScriptPath`""
     $Action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $ArgLine -WorkingDirectory $ProjectRoot
     $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable

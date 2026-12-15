@@ -1,7 +1,7 @@
 # Laporan Penyeragaman Kelompok 1 Tahun 2 ke Piawaian v4.0
 
 **Tarikh:** 12 Disember 2026  
-**Rujukan Piawaian:** `MASTERPLAN_V4.md`, `Kuiz/kuiz_wang_tahun2.html`, dan `Kuiz/kuiz_ukuran_tahun2.html`
+**Rujukan Piawaian:** `docs/MASTERPLAN_V4.md`, `Kuiz/kuiz_wang_tahun2.html`, dan `Kuiz/kuiz_ukuran_tahun2.html`
 
 ---
 

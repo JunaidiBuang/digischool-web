@@ -1,0 +1,916 @@
+{
+  "meta": {
+    "id": "math-f1-linear-eq-1",
+    "grade": {
+      "bm": "Tingkatan 1",
+      "en": "Form 1"
+    },
+    "subject": {
+      "bm": "Matematik (KSSM)",
+      "en": "Mathematics (KSSM)"
+    },
+    "title": {
+      "bm": "Bab 6: Persamaan Linear dalam Satu Pemboleh Ubah",
+      "en": "Chapter 6: Linear Equations in One Variable"
+    },
+    "subtitle": {
+      "bm": "Kuasai konsep kesamaan, penukaran tanda, kurungan, pecahan dan aplikasi masalah harian.",
+      "en": "Master equality concepts, sign transposition, brackets, fractions, and real-world problem solving."
+    },
+    "notes": {
+      "title": {
+        "bm": "Nota Konsep: Persamaan Linear Satu Pemboleh Ubah",
+        "en": "Concept Notes: Linear Equations in One Variable"
+      },
+      "sections": [
+        {
+          "heading": {
+            "bm": "1. Ciri-Ciri Persamaan Linear Satu Pemboleh Ubah",
+            "en": "1. Characteristics of a Linear Equation in One Variable"
+          },
+          "body": {
+            "bm": "Bentuk am ialah ax + b = c (a ≠ 0). Hanya ada SATU jenis pemboleh ubah (contohnya x sahaja) dan kuasa tertinggi pemboleh ubah tersebut mestilah 1 (bukan x², bukan 1/x).",
+            "en": "The general form is ax + b = c (a ≠ 0). There is only ONE variable (e.g. x only) and its highest power must be 1 (not x², not 1/x)."
+          },
+          "highlight": {
+            "bm": "PENTING: Jika ada xy, x², atau x di penyebut (seperti 5/x), ia BUKAN persamaan linear!",
+            "en": "IMPORTANT: If there is xy, x², or x in the denominator (such as 5/x), it is NOT a linear equation!"
+          },
+          "svg": "<svg viewBox=\"0 0 440 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"8\" y=\"8\" width=\"424\" height=\"104\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"24\" y=\"22\" width=\"184\" height=\"76\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/><text x=\"116\" y=\"46\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#065f46\">✓ LINEAR (1 VAR)</text><text x=\"116\" y=\"74\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#064e3b\">3x − 7 = 11</text><rect x=\"232\" y=\"22\" width=\"184\" height=\"76\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"324\" y=\"46\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#991b1b\">✗ BUKAN / NOT</text><text x=\"324\" y=\"74\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#7f1d1d\">x² + 4 = 13 • 2x + y = 9</text></svg>"
+        },
+        {
+          "heading": {
+            "bm": "2. Prinsip Neraca Seimbang (Operasi Songsangan)",
+            "en": "2. Balanced Scale Principle (Inverse Operations)"
+          },
+          "body": {
+            "bm": "Apa sahaja operasi yang dilakukan pada sebelah kiri tanda '=' mesti dilakukan juga pada sebelah kanan supaya persamaan kekal seimbang: (+) songsangannya (−), dan (×) songsangannya (÷).",
+            "en": "Any operation applied to the left side of '=' must also be applied to the right side to keep balance: (+) reverses with (−), and (×) reverses with (÷)."
+          },
+          "highlight": {
+            "bm": "PETUA CEPAT: Selesaikan tambah/tolak dahulu sebelum bahagi/darab pekali x (kecuali jika ada kurungan atau pecahan penuh).",
+            "en": "QUICK TIP: Undo addition/subtraction before dividing/multiplying the coefficient of x (unless brackets or a full fraction bar come first)."
+          },
+          "svg": "<svg viewBox=\"0 0 440 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"8\" y=\"8\" width=\"424\" height=\"104\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"220\" y=\"34\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#1e1b4b\">2x + 5 = 19</text><text x=\"220\" y=\"62\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#4338ca\">(−5 kedua belah) → 2x = 14</text><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#059669\">(÷2 kedua belah) → x = 7</text></svg>"
+        },
+        {
+          "heading": {
+            "bm": "3. Kurungan, Pecahan & Aplikasi Harian",
+            "en": "3. Brackets, Fractions & Real-World Applications"
+          },
+          "body": {
+            "bm": "Bagi kurungan a(x + b) = c, kembangkan kurungan menjadi ax + ab = c atau bahagikan terus dengan a. Bagi pecahan (x + b)/d = c, darabkan kedua-dua belah dengan penyebut d dahulu. Untuk soalan geometri, ingat rumus Perimeter = 2(panjang + lebar) dan jumlah sudut garis lurus = 180°.",
+            "en": "For brackets a(x + b) = c, expand into ax + ab = c or divide both sides by a. For fractions (x + b)/d = c, multiply both sides by denominator d first. In geometry, remember Perimeter = 2(length + width) and angles on a straight line sum to 180°."
+          },
+          "highlight": {
+            "bm": "AMARAN TANDA NEGATIF: Apabila membahagi atau mendarab dengan nombor negatif (contohnya −2x = −12), (−) ÷ (−) menghasilkan nilai POSITIF (+6).",
+            "en": "NEGATIVE SIGN ALERT: When dividing or multiplying by a negative number (e.g. −2x = −12), (−) ÷ (−) gives a POSITIVE result (+6)."
+          },
+          "svg": "<svg viewBox=\"0 0 440 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"8\" y=\"8\" width=\"424\" height=\"104\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"24\" y=\"24\" width=\"184\" height=\"72\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"116\" y=\"52\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#1e1b4b\">a(x + b) = ax + ab</text><text x=\"116\" y=\"76\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#4338ca\">Kembang kurungan / Expand</text><rect x=\"232\" y=\"24\" width=\"184\" height=\"72\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"324\" y=\"52\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#1e1b4b\">Garis Lurus = 180°</text><text x=\"324\" y=\"76\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#4338ca\">Perimeter = 2(p + l)</text></svg>"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "sm-f1-le-01",
+      "subtopic_id": "konsep-asas",
+      "subtopic_label": {
+        "bm": "Konsep & Persamaan 1 Langkah",
+        "en": "Concepts & 1-Step Equations"
+      },
+      "difficulty": "easy",
+      "prompt": {
+        "bm": "Antara berikut, yang manakah merupakan persamaan linear dalam satu pemboleh ubah?",
+        "en": "Which of the following is a linear equation in one variable?"
+      },
+      "svg": "<svg viewBox=\"0 0 440 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"126\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"220\" y=\"44\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\">SYARAT PERSAMAAN LINEAR (1 PEMBOLEH UBAH)</text><rect x=\"58\" y=\"60\" width=\"324\" height=\"44\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#1e1b4b\">ax + b = c   (a ≠ 0)</text><text x=\"220\" y=\"124\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">1 jenis pemboleh ubah sahaja • Kuasa tertinggi = 1</text></svg>",
+      "options": [
+        { "bm": "3x − 7 = 11", "en": "3x − 7 = 11" },
+        { "bm": "x² + 4 = 13", "en": "x² + 4 = 13" },
+        { "bm": "2x + y = 9", "en": "2x + y = 9" },
+        { "bm": "5/x + 1 = 6", "en": "5/x + 1 = 6" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Persamaan linear dalam satu pemboleh ubah mempunyai tepat satu pemboleh ubah berkuasa 1. Hanya 3x − 7 = 11 memenuhi syarat ini.",
+        "en": "A linear equation in one variable has exactly one variable raised to the power of 1. Only 3x − 7 = 11 satisfies this condition."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Semak bilangan pemboleh ubah. Pilihan 2x + y = 9 ditolak kerana mempunyai DUA pemboleh ubah (x dan y).",
+          "en": "Step 1: Check the number of variables. 2x + y = 9 is rejected because it has TWO variables (x and y).",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#94a3b8\">SEMAKAN 1: BILANGAN PEMBOLEH UBAH</text><rect x=\"100\" y=\"62\" width=\"240\" height=\"38\" rx=\"8\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"220\" y=\"86\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fecaca\">2x + y = 9  ✗ (2 pemboleh ubah)</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Semak kuasa pemboleh ubah. x² + 4 = 13 berkuasa 2 (kuadratik) dan 5/x berkuasa −1, jadi kedua-duanya bukan linear.",
+          "en": "Step 2: Check the power of the variable. x² + 4 = 13 has power 2 and 5/x has power −1, so neither is linear.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"44\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#94a3b8\">SEMAKAN 2: KUASA MESTI 1</text><rect x=\"30\" y=\"60\" width=\"180\" height=\"38\" rx=\"8\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"120\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#fecaca\">x² + 4 = 13 ✗</text><rect x=\"230\" y=\"60\" width=\"180\" height=\"38\" rx=\"8\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#fecaca\">5/x + 1 = 6 ✗</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: Hanya 3x − 7 = 11 mempunyai satu pemboleh ubah (x) dengan kuasa 1. Jawapan tepat ialah 3x − 7 = 11.",
+          "en": "Step 3: Only 3x − 7 = 11 has one variable (x) to the power of 1. The correct answer is 3x − 7 = 11.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"44\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#a7f3d0\">✓ PERSAMAAN LINEAR SAH</text><rect x=\"95\" y=\"58\" width=\"250\" height=\"42\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">3x − 7 = 11</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-02",
+      "subtopic_id": "konsep-asas",
+      "subtopic_label": {
+        "bm": "Konsep & Persamaan 1 Langkah",
+        "en": "Concepts & 1-Step Equations"
+      },
+      "difficulty": "easy",
+      "prompt": {
+        "bm": "Berdasarkan rajah neraca seimbang di atas, cari nilai x bagi persamaan x + 5 = 12.",
+        "en": "Based on the balanced scale above, find the value of x for the equation x + 5 = 12."
+      },
+      "svg": "<svg viewBox=\"0 0 440 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"10\" width=\"416\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"220,104 202,138 238,138\" fill=\"#334155\"/><line x1=\"84\" y1=\"104\" x2=\"356\" y2=\"104\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"58\" y=\"52\" width=\"54\" height=\"36\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"85\" y=\"76\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">x</text><rect x=\"118\" y=\"52\" width=\"54\" height=\"36\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"145\" y=\"76\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">+5</text><rect x=\"285\" y=\"52\" width=\"80\" height=\"36\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"325\" y=\"76\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#1e1b4b\">12</text><text x=\"220\" y=\"32\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#4338ca\">x + 5 = 12</text></svg>",
+      "options": [
+        { "bm": "x = 7", "en": "x = 7" },
+        { "bm": "x = 17", "en": "x = 17" },
+        { "bm": "x = 6", "en": "x = 6" },
+        { "bm": "x = 8", "en": "x = 8" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Tolakkan 5 daripada kedua-dua belah persamaan untuk mengekalkan keseimbangan: x = 12 − 5 = 7.",
+        "en": "Subtract 5 from both sides of the equation to maintain balance: x = 12 − 5 = 7."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Kenal pasti operasi di sebelah x. Terdapat + 5 bersama x di sebelah kiri.",
+          "en": "Step 1: Identify the operation with x. There is + 5 beside x on the left side.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"46\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#e2e8f0\">x <tspan fill=\"#fbbf24\">+ 5</tspan> = 12</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#94a3b8\">Songsangan bagi + 5 ialah − 5 • Inverse of + 5 is − 5</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tolakkan 5 daripada kedua-dua belah supaya x tinggal bersendirian.",
+          "en": "Step 2: Subtract 5 from both sides so x is isolated.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"52\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">x + 5 <tspan fill=\"#f87171\">− 5</tspan> = 12 <tspan fill=\"#f87171\">− 5</tspan></text><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#818cf8\">x = 12 − 5</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: Hitung 12 − 5 = 7. Maka nilai x = 7 (Semak: 7 + 5 = 12).",
+          "en": "Step 3: Compute 12 − 5 = 7. Therefore x = 7 (Check: 7 + 5 = 12).",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 7</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-03",
+      "subtopic_id": "konsep-asas",
+      "subtopic_label": {
+        "bm": "Konsep & Persamaan 1 Langkah",
+        "en": "Concepts & 1-Step Equations"
+      },
+      "difficulty": "easy",
+      "prompt": {
+        "bm": "Selesaikan persamaan linear berikut: m − 9 = 14",
+        "en": "Solve the following linear equation: m − 9 = 14"
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"34\" width=\"136\" height=\"42\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"116\" y=\"61\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#1e1b4b\">m − 9</text><text x=\"220\" y=\"61\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#334155\">=</text><rect x=\"256\" y=\"34\" width=\"136\" height=\"42\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"324\" y=\"61\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#0f172a\">14</text><text x=\"220\" y=\"106\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#4338ca\">Tambah 9 pada kedua-dua belah • Add 9 to both sides</text></svg>",
+      "options": [
+        { "bm": "m = 5", "en": "m = 5" },
+        { "bm": "m = 23", "en": "m = 23" },
+        { "bm": "m = −5", "en": "m = −5" },
+        { "bm": "m = 21", "en": "m = 21" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Tambahkan 9 pada kedua-dua belah: m = 14 + 9 = 23.",
+        "en": "Add 9 to both sides: m = 14 + 9 = 23."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Kenal pasti − 9 di sebelah kiri. Operasi songsangan bagi tolak 9 ialah tambah 9.",
+          "en": "Step 1: Identify − 9 on the left side. The inverse of subtracting 9 is adding 9.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"54\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">m <tspan fill=\"#fbbf24\">− 9</tspan> = 14</text><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#94a3b8\">Gunakan + 9 untuk menghapuskan − 9</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tambahkan 9 pada kedua-dua belah: m − 9 + 9 = 14 + 9.",
+          "en": "Step 2: Add 9 to both sides: m − 9 + 9 = 14 + 9.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"54\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">m − 9 <tspan fill=\"#34d399\">+ 9</tspan> = 14 <tspan fill=\"#34d399\">+ 9</tspan></text><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#818cf8\">m = 14 + 9</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: 14 + 9 = 23. Jadi jawapan tepat ialah m = 23.",
+          "en": "Step 3: 14 + 9 = 23. Thus the correct answer is m = 23.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">m = 23</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-04",
+      "subtopic_id": "konsep-asas",
+      "subtopic_label": {
+        "bm": "Konsep & Persamaan 1 Langkah",
+        "en": "Concepts & 1-Step Equations"
+      },
+      "difficulty": "easy",
+      "prompt": {
+        "bm": "Cari nilai y jika 4y = 36.",
+        "en": "Find the value of y if 4y = 36."
+      },
+      "svg": "<svg viewBox=\"0 0 440 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"126\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"40\" y=\"42\" width=\"90\" height=\"42\" fill=\"#4f46e5\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"130\" y=\"42\" width=\"90\" height=\"42\" fill=\"#4f46e5\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"220\" y=\"42\" width=\"90\" height=\"42\" fill=\"#4f46e5\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"310\" y=\"42\" width=\"90\" height=\"42\" fill=\"#4f46e5\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"85\" y=\"69\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">y</text><text x=\"175\" y=\"69\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">y</text><text x=\"265\" y=\"69\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">y</text><text x=\"355\" y=\"69\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">y</text><path d=\"M40,94 L40,104 L400,104 L400,94\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"220\" y=\"124\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">Jumlah / Total = 36</text></svg>",
+      "options": [
+        { "bm": "y = 32", "en": "y = 32" },
+        { "bm": "y = 144", "en": "y = 144" },
+        { "bm": "y = 9", "en": "y = 9" },
+        { "bm": "y = 8", "en": "y = 8" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Bahagikan kedua-dua belah dengan 4: y = 36 ÷ 4 = 9.",
+        "en": "Divide both sides by 4: y = 36 ÷ 4 = 9."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: 4y bermaksud 4 × y. Untuk mencari satu bahagian y, gunakan operasi bahagi dengan 4.",
+          "en": "Step 1: 4y means 4 × y. To find one part y, use division by 4.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"54\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\"><tspan fill=\"#fbbf24\">4 × </tspan>y = 36</text><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#94a3b8\">Songsangan bagi × 4 ialah ÷ 4</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Bahagikan kedua-dua belah dengan 4: 4y ÷ 4 = 36 ÷ 4.",
+          "en": "Step 2: Divide both sides by 4: 4y ÷ 4 = 36 ÷ 4.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"54\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">4y <tspan fill=\"#818cf8\">÷ 4</tspan> = 36 <tspan fill=\"#818cf8\">÷ 4</tspan></text><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#a5b4fc\">y = 36 ÷ 4</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: 36 ÷ 4 = 9. Maka y = 9 (Semak: 4 × 9 = 36).",
+          "en": "Step 3: 36 ÷ 4 = 9. So y = 9 (Check: 4 × 9 = 36).",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">y = 9</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-05",
+      "subtopic_id": "konsep-asas",
+      "subtopic_label": {
+        "bm": "Konsep & Persamaan 1 Langkah",
+        "en": "Concepts & 1-Step Equations"
+      },
+      "difficulty": "easy",
+      "prompt": {
+        "bm": "Diberi p / 5 = 6. Tentukan nilai p.",
+        "en": "Given p / 5 = 6. Determine the value of p."
+      },
+      "svg": "<svg viewBox=\"0 0 440 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"126\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"220\" y=\"34\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#1e1b4b\">p = ? (5 bahagian sama / 5 equal parts)</text><rect x=\"45\" y=\"48\" width=\"70\" height=\"42\" fill=\"#4f46e5\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"115\" y=\"48\" width=\"70\" height=\"42\" fill=\"#e0e7ff\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"185\" y=\"48\" width=\"70\" height=\"42\" fill=\"#e0e7ff\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"255\" y=\"48\" width=\"70\" height=\"42\" fill=\"#e0e7ff\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"325\" y=\"48\" width=\"70\" height=\"42\" fill=\"#e0e7ff\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"80\" y=\"75\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">6</text><text x=\"220\" y=\"118\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#475569\">1 daripada 5 bahagian = 6</text></svg>",
+      "options": [
+        { "bm": "p = 11", "en": "p = 11" },
+        { "bm": "p = 1.2", "en": "p = 1.2" },
+        { "bm": "p = 25", "en": "p = 25" },
+        { "bm": "p = 30", "en": "p = 30" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "Darabkan kedua-dua belah dengan 5 untuk menghapuskan penyebut: p = 6 × 5 = 30.",
+        "en": "Multiply both sides by 5 to clear the denominator: p = 6 × 5 = 30."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: p / 5 bermaksud p dibahagi 5. Operasi songsangannya ialah darab dengan 5.",
+          "en": "Step 1: p / 5 means p divided by 5. Its inverse operation is multiplication by 5.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"54\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">p <tspan fill=\"#fbbf24\">÷ 5</tspan> = 6</text><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#94a3b8\">5 bahagian sama, setiap bahagian = 6</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Darabkan kedua-dua belah dengan 5: (p / 5) × 5 = 6 × 5.",
+          "en": "Step 2: Multiply both sides by 5: (p / 5) × 5 = 6 × 5.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"56\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">p = 6 <tspan fill=\"#34d399\">× 5</tspan></text></svg>"
+        },
+        {
+          "bm": "Langkah 3: 6 × 5 = 30. Jadi p = 30.",
+          "en": "Step 3: 6 × 5 = 30. Therefore p = 30.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">p = 30</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-06",
+      "subtopic_id": "konsep-asas",
+      "subtopic_label": {
+        "bm": "Konsep & Persamaan 1 Langkah",
+        "en": "Concepts & 1-Step Equations"
+      },
+      "difficulty": "easy",
+      "prompt": {
+        "bm": "Selesaikan persamaan berikut: x + 11 = 4",
+        "en": "Solve the following equation: x + 11 = 4"
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"44\" y1=\"86\" x2=\"396\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"86\" r=\"5\" fill=\"#0f172a\"/><text x=\"330\" y=\"108\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">4</text><circle cx=\"245\" cy=\"86\" r=\"4\" fill=\"#94a3b8\"/><text x=\"245\" y=\"108\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">0</text><circle cx=\"115\" cy=\"86\" r=\"5\" fill=\"#4f46e5\"/><text x=\"115\" y=\"108\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#4338ca\">x = ?</text><path d=\"M330,78 Q222,28 115,78\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"222\" y=\"42\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#4338ca\">− 11</text></svg>",
+      "options": [
+        { "bm": "x = −7", "en": "x = −7" },
+        { "bm": "x = 7", "en": "x = 7" },
+        { "bm": "x = 15", "en": "x = 15" },
+        { "bm": "x = −15", "en": "x = −15" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Tolakkan 11 daripada kedua-dua belah: x = 4 − 11 = −7.",
+        "en": "Subtract 11 from both sides: x = 4 − 11 = −7."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Untuk menghapuskan + 11, tolakkan 11 daripada kedua-dua belah.",
+          "en": "Step 1: To cancel + 11, subtract 11 from both sides.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"54\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">x + 11 <tspan fill=\"#fbbf24\">− 11</tspan> = 4 <tspan fill=\"#fbbf24\">− 11</tspan></text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tolak 11 daripada 4 bergerak ke kiri melintasi sifar: 4 − 4 = 0, berbaki 7 langkah lagi ke kiri.",
+          "en": "Step 2: Subtracting 11 from 4 moves left past zero: 4 − 4 = 0, with 7 more steps left.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"54\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#818cf8\">x = 4 − 11</text><text x=\"220\" y=\"88\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#94a3b8\">Kerana 11 &gt; 4, hasilnya adalah negatif</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: 4 − 11 = −7. Maka x = −7.",
+          "en": "Step 3: 4 − 11 = −7. Thus x = −7.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = −7</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-07",
+      "subtopic_id": "persamaan-dua-langkah",
+      "subtopic_label": {
+        "bm": "Persamaan 2 Langkah & Pecahan",
+        "en": "2-Step & Fraction Equations"
+      },
+      "difficulty": "medium",
+      "prompt": {
+        "bm": "Rajah menunjukkan neraca yang seimbang. Hitung nilai x bagi 2x + 5 = 19.",
+        "en": "The diagram shows a balanced scale. Calculate the value of x for 2x + 5 = 19."
+      },
+      "svg": "<svg viewBox=\"0 0 440 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"10\" width=\"416\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"220,106 202,138 238,138\" fill=\"#334155\"/><line x1=\"70\" y1=\"106\" x2=\"370\" y2=\"106\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"48\" y=\"56\" width=\"44\" height=\"36\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"70\" y=\"80\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">x</text><rect x=\"96\" y=\"56\" width=\"44\" height=\"36\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"118\" y=\"80\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">x</text><rect x=\"144\" y=\"56\" width=\"46\" height=\"36\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"167\" y=\"80\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">+5</text><rect x=\"285\" y=\"56\" width=\"82\" height=\"36\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"326\" y=\"80\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#1e1b4b\">19</text><text x=\"220\" y=\"34\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#4338ca\">2x + 5 = 19</text></svg>",
+      "options": [
+        { "bm": "x = 12", "en": "x = 12" },
+        { "bm": "x = 7", "en": "x = 7" },
+        { "bm": "x = 14", "en": "x = 14" },
+        { "bm": "x = 6", "en": "x = 6" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Langkah 1: 2x = 19 − 5 = 14. Langkah 2: x = 14 ÷ 2 = 7.",
+        "en": "Step 1: 2x = 19 − 5 = 14. Step 2: x = 14 ÷ 2 = 7."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Singkirkan + 5 dahulu dengan menolak 5 daripada kedua-dua belah: 2x = 19 − 5 = 14.",
+          "en": "Step 1: Remove + 5 first by subtracting 5 from both sides: 2x = 19 − 5 = 14.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">2x + 5 <tspan fill=\"#fbbf24\">− 5</tspan> = 19 <tspan fill=\"#fbbf24\">− 5</tspan></text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">2x = 14</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Sekarang bahagikan kedua-dua belah dengan 2 untuk mendapatkan 1 unit x.",
+          "en": "Step 2: Now divide both sides by 2 to get 1 unit of x.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"58\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">x = 14 <tspan fill=\"#34d399\">÷ 2</tspan></text></svg>"
+        },
+        {
+          "bm": "Langkah 3: 14 ÷ 2 = 7. Maka x = 7.",
+          "en": "Step 3: 14 ÷ 2 = 7. Therefore x = 7.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 7</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-08",
+      "subtopic_id": "persamaan-dua-langkah",
+      "subtopic_label": {
+        "bm": "Persamaan 2 Langkah & Pecahan",
+        "en": "2-Step & Fraction Equations"
+      },
+      "difficulty": "medium",
+      "prompt": {
+        "bm": "Selesaikan persamaan linear: 3k − 7 = 17",
+        "en": "Solve the linear equation: 3k − 7 = 17"
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"48\" width=\"54\" height=\"42\" rx=\"8\" fill=\"#4f46e5\"/><text x=\"61\" y=\"75\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\">k</text><line x1=\"92\" y1=\"69\" x2=\"116\" y2=\"69\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"116,64 124,69 116,74\" fill=\"#475569\"/><rect x=\"126\" y=\"48\" width=\"72\" height=\"42\" rx=\"8\" fill=\"#e0e7ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"162\" y=\"75\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#1e1b4b\">× 3</text><line x1=\"202\" y1=\"69\" x2=\"226\" y2=\"69\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"226,64 234,69 226,74\" fill=\"#475569\"/><rect x=\"236\" y=\"48\" width=\"72\" height=\"42\" rx=\"8\" fill=\"#e0e7ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"272\" y=\"75\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#1e1b4b\">− 7</text><line x1=\"312\" y1=\"69\" x2=\"336\" y2=\"69\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"336,64 344,69 336,74\" fill=\"#475569\"/><rect x=\"346\" y=\"48\" width=\"60\" height=\"42\" rx=\"8\" fill=\"#0f172a\"/><text x=\"376\" y=\"75\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">17</text></svg>",
+      "options": [
+        { "bm": "k = 10", "en": "k = 10" },
+        { "bm": "k = 6", "en": "k = 6" },
+        { "bm": "k = 8", "en": "k = 8" },
+        { "bm": "k = 24", "en": "k = 24" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Langkah 1: 3k = 17 + 7 = 24. Langkah 2: k = 24 ÷ 3 = 8.",
+        "en": "Step 1: 3k = 17 + 7 = 24. Step 2: k = 24 ÷ 3 = 8."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Songsangkan langkah terakhir (− 7) dengan menambah 7 pada kedua-dua belah: 3k = 17 + 7 = 24.",
+          "en": "Step 1: Reverse the last operation (− 7) by adding 7 to both sides: 3k = 17 + 7 = 24.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">3k = 17 <tspan fill=\"#fbbf24\">+ 7</tspan></text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">3k = 24</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Bahagikan kedua-dua belah dengan 3 untuk mencari k.",
+          "en": "Step 2: Divide both sides by 3 to find k.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"58\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">k = 24 <tspan fill=\"#34d399\">÷ 3</tspan></text></svg>"
+        },
+        {
+          "bm": "Langkah 3: 24 ÷ 3 = 8. Jadi k = 8.",
+          "en": "Step 3: 24 ÷ 3 = 8. Hence k = 8.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">k = 8</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-09",
+      "subtopic_id": "persamaan-dua-langkah",
+      "subtopic_label": {
+        "bm": "Persamaan 2 Langkah & Pecahan",
+        "en": "2-Step & Fraction Equations"
+      },
+      "difficulty": "medium",
+      "prompt": {
+        "bm": "Cari nilai x bagi persamaan 15 − 2x = 3.",
+        "en": "Find the value of x for the equation 15 − 2x = 3."
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"38\" width=\"344\" height=\"36\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"38\" width=\"114\" height=\"36\" rx=\"6\" fill=\"#0f172a\"/><text x=\"105\" y=\"62\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">3</text><rect x=\"162\" y=\"38\" width=\"115\" height=\"36\" fill=\"#4f46e5\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"219\" y=\"62\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">x</text><rect x=\"277\" y=\"38\" width=\"115\" height=\"36\" fill=\"#4f46e5\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"334\" y=\"62\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">x</text><text x=\"220\" y=\"104\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#334155\">Jumlah panjang / Total = 15</text></svg>",
+      "options": [
+        { "bm": "x = 9", "en": "x = 9" },
+        { "bm": "x = −6", "en": "x = −6" },
+        { "bm": "x = 12", "en": "x = 12" },
+        { "bm": "x = 6", "en": "x = 6" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "Tolakkan 15 daripada kedua-dua belah: −2x = 3 − 15 = −12. Bahagikan dengan −2: x = 6.",
+        "en": "Subtract 15 from both sides: −2x = 3 − 15 = −12. Divide by −2: x = 6."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Tolakkan 15 daripada kedua-dua belah. Hati-hati: tanda negatif kekal pada −2x.",
+          "en": "Step 1: Subtract 15 from both sides. Careful: the minus sign stays on −2x.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\"><tspan fill=\"#f87171\">−2x</tspan> = 3 − 15</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fbbf24\">−2x = −12</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Bahagikan kedua-dua belah dengan −2. Ingat: (−12) ÷ (−2) menjadi POSITIF!",
+          "en": "Step 2: Divide both sides by −2. Remember: (−12) ÷ (−2) becomes POSITIVE!",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"52\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">x = (−12) <tspan fill=\"#34d399\">÷ (−2)</tspan></text><text x=\"220\" y=\"86\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#94a3b8\">(−) ÷ (−) = (+)</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: x = 6 (Semak: 15 − 2(6) = 15 − 12 = 3).",
+          "en": "Step 3: x = 6 (Check: 15 − 2(6) = 15 − 12 = 3).",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 6</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-10",
+      "subtopic_id": "persamaan-dua-langkah",
+      "subtopic_label": {
+        "bm": "Persamaan 2 Langkah & Pecahan",
+        "en": "2-Step & Fraction Equations"
+      },
+      "difficulty": "medium",
+      "prompt": {
+        "bm": "Selesaikan persamaan berikut: n / 3 + 4 = 9",
+        "en": "Solve the following equation: n / 3 + 4 = 9"
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"38\" width=\"110\" height=\"48\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"103\" y=\"58\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#1e1b4b\">n</text><line x1=\"83\" y1=\"63\" x2=\"123\" y2=\"63\" stroke=\"#1e1b4b\" stroke-width=\"2\"/><text x=\"103\" y=\"79\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#1e1b4b\">3</text><text x=\"188\" y=\"68\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">+ 4 = 9</text><text x=\"220\" y=\"110\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#475569\">Asingkan sebutan pecahan dahulu • Isolate the fraction term first</text></svg>",
+      "options": [
+        { "bm": "n = 15", "en": "n = 15" },
+        { "bm": "n = 39", "en": "n = 39" },
+        { "bm": "n = 5/3", "en": "n = 5/3" },
+        { "bm": "n = 12", "en": "n = 12" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Langkah 1: n/3 = 9 − 4 = 5. Langkah 2: n = 5 × 3 = 15.",
+        "en": "Step 1: n/3 = 9 − 4 = 5. Step 2: n = 5 × 3 = 15."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Asingkan sebutan n/3 dengan menolak 4 daripada kedua-dua belah: n/3 = 9 − 4 = 5.",
+          "en": "Step 1: Isolate n/3 by subtracting 4 from both sides: n/3 = 9 − 4 = 5.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">n/3 = 9 <tspan fill=\"#fbbf24\">− 4</tspan></text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">n/3 = 5</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Darabkan kedua-dua belah dengan 3 untuk menghapuskan penyebut.",
+          "en": "Step 2: Multiply both sides by 3 to clear the denominator.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"58\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">n = 5 <tspan fill=\"#34d399\">× 3</tspan></text></svg>"
+        },
+        {
+          "bm": "Langkah 3: 5 × 3 = 15. Jadi n = 15.",
+          "en": "Step 3: 5 × 3 = 15. Thus n = 15.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">n = 15</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-11",
+      "subtopic_id": "persamaan-dua-langkah",
+      "subtopic_label": {
+        "bm": "Persamaan 2 Langkah & Pecahan",
+        "en": "2-Step & Fraction Equations"
+      },
+      "difficulty": "medium",
+      "prompt": {
+        "bm": "Diberi (x + 2) / 4 = 5. Cari nilai x.",
+        "en": "Given (x + 2) / 4 = 5. Find the value of x."
+      },
+      "svg": "<svg viewBox=\"0 0 440 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"126\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"220\" y=\"36\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#4338ca\">Jumlah 4 bahagian = x + 2</text><rect x=\"60\" y=\"52\" width=\"80\" height=\"40\" fill=\"#4f46e5\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"140\" y=\"52\" width=\"80\" height=\"40\" fill=\"#4f46e5\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"220\" y=\"52\" width=\"80\" height=\"40\" fill=\"#4f46e5\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"300\" y=\"52\" width=\"80\" height=\"40\" fill=\"#4f46e5\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">5</text><text x=\"180\" y=\"78\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">5</text><text x=\"260\" y=\"78\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">5</text><text x=\"340\" y=\"78\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">5</text><text x=\"220\" y=\"118\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Darab silang dengan 4 • Multiply both sides by 4</text></svg>",
+      "options": [
+        { "bm": "x = 22", "en": "x = 22" },
+        { "bm": "x = 18", "en": "x = 18" },
+        { "bm": "x = 12", "en": "x = 12" },
+        { "bm": "x = 3", "en": "x = 3" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Langkah 1: x + 2 = 5 × 4 = 20. Langkah 2: x = 20 − 2 = 18.",
+        "en": "Step 1: x + 2 = 5 × 4 = 20. Step 2: x = 20 − 2 = 18."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Kerana garisan pecahan merangkumi seluruh (x + 2), darabkan kedua-dua belah dengan 4 dahulu.",
+          "en": "Step 1: Since the fraction bar covers all of (x + 2), multiply both sides by 4 first.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">x + 2 = 5 <tspan fill=\"#fbbf24\">× 4</tspan></text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">x + 2 = 20</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tolakkan 2 daripada kedua-dua belah: x = 20 − 2.",
+          "en": "Step 2: Subtract 2 from both sides: x = 20 − 2.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"58\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">x = 20 <tspan fill=\"#34d399\">− 2</tspan></text></svg>"
+        },
+        {
+          "bm": "Langkah 3: x = 18.",
+          "en": "Step 3: x = 18.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 18</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-12",
+      "subtopic_id": "kurungan-dua-belah",
+      "subtopic_label": {
+        "bm": "Kurungan & Pemboleh Ubah Kedua Belah",
+        "en": "Brackets & Both-Side Variables"
+      },
+      "difficulty": "medium",
+      "prompt": {
+        "bm": "Selesaikan persamaan dengan kurungan: 3(x + 4) = 27",
+        "en": "Solve the equation with brackets: 3(x + 4) = 27"
+      },
+      "svg": "<svg viewBox=\"0 0 440 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"126\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"68\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#0f172a\">3</text><rect x=\"94\" y=\"48\" width=\"140\" height=\"56\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><rect x=\"234\" y=\"48\" width=\"110\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"164\" y=\"36\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#4338ca\">x</text><text x=\"289\" y=\"36\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#334155\">+ 4</text><text x=\"164\" y=\"82\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#1e1b4b\">3x</text><text x=\"289\" y=\"82\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\">12</text><text x=\"220\" y=\"126\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">Jumlah luas / Total area = 27</text></svg>",
+      "options": [
+        { "bm": "x = 23", "en": "x = 23" },
+        { "bm": "x = 7.67", "en": "x = 7.67" },
+        { "bm": "x = 5", "en": "x = 5" },
+        { "bm": "x = 13", "en": "x = 13" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Kembangkan kurungan: 3x + 12 = 27 → 3x = 15 → x = 5.",
+        "en": "Expand the bracket: 3x + 12 = 27 → 3x = 15 → x = 5."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Kembangkan kurungan dengan mendarab 3 kepada kedua-dua sebutan di dalam: 3(x) + 3(4) = 3x + 12.",
+          "en": "Step 1: Expand the bracket by multiplying 3 into both terms inside: 3(x) + 3(4) = 3x + 12.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fbbf24\">3(x + 4) = 27</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">3x + 12 = 27</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tolakkan 12 daripada kedua-dua belah → 3x = 27 − 12 = 15.",
+          "en": "Step 2: Subtract 12 from both sides → 3x = 27 − 12 = 15.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">3x = 27 − 12</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">3x = 15</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: Bahagikan dengan 3 → x = 15 ÷ 3 = 5.",
+          "en": "Step 3: Divide by 3 → x = 15 ÷ 3 = 5.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 5</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-13",
+      "subtopic_id": "kurungan-dua-belah",
+      "subtopic_label": {
+        "bm": "Kurungan & Pemboleh Ubah Kedua Belah",
+        "en": "Brackets & Both-Side Variables"
+      },
+      "difficulty": "medium",
+      "prompt": {
+        "bm": "Cari nilai x bagi persamaan 5x − 2 = 3x + 18.",
+        "en": "Find the value of x for the equation 5x − 2 = 3x + 18."
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"38\" y=\"36\" width=\"150\" height=\"46\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><text x=\"113\" y=\"65\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#1e1b4b\">5x − 2</text><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#334155\">=</text><rect x=\"252\" y=\"36\" width=\"150\" height=\"46\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"327\" y=\"65\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#0f172a\">3x + 18</text><text x=\"220\" y=\"108\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#4338ca\">Kumpulkan sebutan x di satu belah • Group x terms on one side</text></svg>",
+      "options": [
+        { "bm": "x = 8", "en": "x = 8" },
+        { "bm": "x = 2", "en": "x = 2" },
+        { "bm": "x = 16", "en": "x = 16" },
+        { "bm": "x = 10", "en": "x = 10" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "Kumpulkan sebutan x di kiri dan nombor di kanan: 5x − 3x = 18 + 2 → 2x = 20 → x = 10.",
+        "en": "Collect x terms on the left and constants on the right: 5x − 3x = 18 + 2 → 2x = 20 → x = 10."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Tolakkan 3x daripada kedua-dua belah untuk mengumpulkan sebutan x di kiri: 5x − 3x − 2 = 18.",
+          "en": "Step 1: Subtract 3x from both sides to gather x terms on the left: 5x − 3x − 2 = 18.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">5x <tspan fill=\"#fbbf24\">− 3x</tspan> − 2 = 18</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">2x − 2 = 18</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tambahkan 2 pada kedua-dua belah → 2x = 18 + 2 = 20.",
+          "en": "Step 2: Add 2 to both sides → 2x = 18 + 2 = 20.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"56\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">2x = 18 <tspan fill=\"#34d399\">+ 2</tspan> = 20</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: Bahagikan dengan 2 → x = 20 ÷ 2 = 10.",
+          "en": "Step 3: Divide by 2 → x = 20 ÷ 2 = 10.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 10</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-14",
+      "subtopic_id": "geometri-aplikasi",
+      "subtopic_label": {
+        "bm": "Aplikasi Geometri & Masalah Harian",
+        "en": "Geometry & Word Problems"
+      },
+      "difficulty": "medium",
+      "prompt": {
+        "bm": "Rajah menunjukkan sebuah segi empat tepat dengan panjang (2x + 3) cm dan lebar 4 cm. Jika perimeternya ialah 30 cm, cari nilai x.",
+        "en": "The diagram shows a rectangle with length (2x + 3) cm and width 4 cm. If its perimeter is 30 cm, find the value of x."
+      },
+      "svg": "<svg viewBox=\"0 0 440 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"10\" width=\"416\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"108\" y=\"42\" width=\"204\" height=\"66\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/><text x=\"210\" y=\"32\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#1e1b4b\">(2x + 3) cm</text><text x=\"352\" y=\"80\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">4 cm</text><text x=\"220\" y=\"134\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#4338ca\">Perimeter = 30 cm</text></svg>",
+      "options": [
+        { "bm": "x = 4", "en": "x = 4" },
+        { "bm": "x = 11.5", "en": "x = 11.5" },
+        { "bm": "x = 7.5", "en": "x = 7.5" },
+        { "bm": "x = 8", "en": "x = 8" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Perimeter = 2(panjang + lebar) → 2(2x + 7) = 30 → 2x + 7 = 15 → 2x = 8 → x = 4.",
+        "en": "Perimeter = 2(length + width) → 2(2x + 7) = 30 → 2x + 7 = 15 → 2x = 8 → x = 4."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Bentukkan persamaan perimeter: 2[(2x + 3) + 4] = 30, iaitu 2(2x + 7) = 30.",
+          "en": "Step 1: Form the perimeter equation: 2[(2x + 3) + 4] = 30, which simplifies to 2(2x + 7) = 30.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fbbf24\">2[(2x + 3) + 4] = 30</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">2(2x + 7) = 30</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Bahagikan kedua-dua belah dengan 2 → 2x + 7 = 15, kemudian tolak 7 → 2x = 8.",
+          "en": "Step 2: Divide both sides by 2 → 2x + 7 = 15, then subtract 7 → 2x = 8.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">2x + 7 = 15</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">2x = 8</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: x = 8 ÷ 2 = 4.",
+          "en": "Step 3: x = 8 ÷ 2 = 4.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 4</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-15",
+      "subtopic_id": "geometri-aplikasi",
+      "subtopic_label": {
+        "bm": "Aplikasi Geometri & Masalah Harian",
+        "en": "Geometry & Word Problems"
+      },
+      "difficulty": "hard",
+      "prompt": {
+        "bm": "Tiga sudut pada satu garis lurus ialah (x + 10)°, 2x° dan 50°. Hitung nilai x.",
+        "en": "Three angles on a straight line are (x + 10)°, 2x° and 50°. Calculate the value of x."
+      },
+      "svg": "<svg viewBox=\"0 0 440 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"10\" width=\"416\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"55\" y1=\"122\" x2=\"385\" y2=\"122\" stroke=\"#0f172a\" stroke-width=\"3\"/><line x1=\"220\" y1=\"122\" x2=\"135\" y2=\"38\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/><line x1=\"220\" y1=\"122\" x2=\"320\" y2=\"54\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/><path d=\"M168,122 A52,52 0 0,1 183,85\" fill=\"none\" stroke=\"#6366f1\" stroke-width=\"2\"/><path d=\"M190,92 A42,42 0 0,1 255,98\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M266,91 A55,55 0 0,1 275,122\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"108\" y=\"102\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#4338ca\">(x + 10)°</text><text x=\"226\" y=\"68\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">2x°</text><text x=\"325\" y=\"105\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#334155\">50°</text></svg>",
+      "options": [
+        { "bm": "x = 30", "en": "x = 30" },
+        { "bm": "x = 40", "en": "x = 40" },
+        { "bm": "x = 60", "en": "x = 60" },
+        { "bm": "x = 45", "en": "x = 45" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Sudut garis lurus = 180°: (x + 10) + 2x + 50 = 180 → 3x + 60 = 180 → 3x = 120 → x = 40.",
+        "en": "Straight line angles sum to 180°: (x + 10) + 2x + 50 = 180 → 3x + 60 = 180 → 3x = 120 → x = 40."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Jumlah sudut pada satu garis lurus ialah 180°. Campurkan ketiga-tiga sudut: (x + 10) + 2x + 50 = 180.",
+          "en": "Step 1: Angles on a straight line sum to 180°. Add all three angles: (x + 10) + 2x + 50 = 180.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#fbbf24\">(x + 10) + 2x + 50 = 180</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">3x + 60 = 180</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tolakkan 60 daripada 180 → 3x = 120.",
+          "en": "Step 2: Subtract 60 from 180 → 3x = 120.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"56\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#818cf8\">3x = 180 − 60 = 120</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: x = 120 ÷ 3 = 40.",
+          "en": "Step 3: x = 120 ÷ 3 = 40.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 40</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-16",
+      "subtopic_id": "kurungan-dua-belah",
+      "subtopic_label": {
+        "bm": "Kurungan & Pemboleh Ubah Kedua Belah",
+        "en": "Brackets & Both-Side Variables"
+      },
+      "difficulty": "hard",
+      "prompt": {
+        "bm": "Selesaikan persamaan berikut: 2(3x − 1) = 4(x + 5)",
+        "en": "Solve the following equation: 2(3x − 1) = 4(x + 5)"
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"36\" width=\"156\" height=\"46\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><text x=\"114\" y=\"65\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#1e1b4b\">2(3x − 1)</text><text x=\"220\" y=\"65\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#334155\">=</text><rect x=\"248\" y=\"36\" width=\"156\" height=\"46\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"326\" y=\"65\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\">4(x + 5)</text><text x=\"220\" y=\"108\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#4338ca\">Kembangkan kurungan di kedua-dua belah • Expand brackets on both sides</text></svg>",
+      "options": [
+        { "bm": "x = 5", "en": "x = 5" },
+        { "bm": "x = 9", "en": "x = 9" },
+        { "bm": "x = 11", "en": "x = 11" },
+        { "bm": "x = 7", "en": "x = 7" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Kembangkan: 6x − 2 = 4x + 20 → 6x − 4x = 20 + 2 → 2x = 22 → x = 11.",
+        "en": "Expand: 6x − 2 = 4x + 20 → 6x − 4x = 20 + 2 → 2x = 22 → x = 11."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Kembangkan kedua-dua kurungan: 2(3x − 1) = 6x − 2 dan 4(x + 5) = 4x + 20.",
+          "en": "Step 1: Expand both brackets: 2(3x − 1) = 6x − 2 and 4(x + 5) = 4x + 20.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fbbf24\">2(3x − 1) = 4(x + 5)</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">6x − 2 = 4x + 20</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Kumpulkan sebutan x di kiri dan nombor di kanan: 6x − 4x = 20 + 2 → 2x = 22.",
+          "en": "Step 2: Group x terms on the left and numbers on the right: 6x − 4x = 20 + 2 → 2x = 22.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#ffffff\">6x − 4x = 20 + 2</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">2x = 22</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: Bahagikan dengan 2 → x = 11.",
+          "en": "Step 3: Divide by 2 → x = 11.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = 11</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-17",
+      "subtopic_id": "kurungan-dua-belah",
+      "subtopic_label": {
+        "bm": "Kurungan & Pemboleh Ubah Kedua Belah",
+        "en": "Brackets & Both-Side Variables"
+      },
+      "difficulty": "hard",
+      "prompt": {
+        "bm": "Cari nilai x jika (2x − 5) / 3 = −3.",
+        "en": "Find the value of x if (2x − 5) / 3 = −3."
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"165\" y=\"56\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#1e1b4b\">2x − 5</text><line x1=\"115\" y1=\"66\" x2=\"215\" y2=\"66\" stroke=\"#1e1b4b\" stroke-width=\"2.5\"/><text x=\"165\" y=\"88\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#1e1b4b\">3</text><text x=\"246\" y=\"73\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#334155\">=</text><text x=\"292\" y=\"73\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"19\" font-weight=\"700\" fill=\"#b91c1c\">−3</text><text x=\"220\" y=\"114\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#475569\">Hapuskan penyebut 3 dahulu • Clear denominator 3 first</text></svg>",
+      "options": [
+        { "bm": "x = 2", "en": "x = 2" },
+        { "bm": "x = −7", "en": "x = −7" },
+        { "bm": "x = 7", "en": "x = 7" },
+        { "bm": "x = −2", "en": "x = −2" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "Darabkan dengan 3: 2x − 5 = −9 → 2x = −4 → x = −2.",
+        "en": "Multiply by 3: 2x − 5 = −9 → 2x = −4 → x = −2."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Darabkan kedua-dua belah dengan penyebut 3: 2x − 5 = (−3) × 3 = −9.",
+          "en": "Step 1: Multiply both sides by denominator 3: 2x − 5 = (−3) × 3 = −9.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">2x − 5 = (−3) <tspan fill=\"#fbbf24\">× 3</tspan></text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#f87171\">2x − 5 = −9</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tambahkan 5 pada kedua-dua belah → 2x = −9 + 5 = −4.",
+          "en": "Step 2: Add 5 to both sides → 2x = −9 + 5 = −4.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"56\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#818cf8\">2x = −9 + 5 = −4</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: Bahagikan dengan 2 → x = (−4) ÷ 2 = −2.",
+          "en": "Step 3: Divide by 2 → x = (−4) ÷ 2 = −2.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">x = −2</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-18",
+      "subtopic_id": "geometri-aplikasi",
+      "subtopic_label": {
+        "bm": "Aplikasi Geometri & Masalah Harian",
+        "en": "Geometry & Word Problems"
+      },
+      "difficulty": "hard",
+      "prompt": {
+        "bm": "Umur Amir ialah x tahun. Umur kakaknya ialah 4 tahun lebih tua daripada dua kali umur Amir. Jika jumlah umur mereka berdua ialah 40 tahun, berapakah umur Amir?",
+        "en": "Amir's age is x years. His sister is 4 years older than twice Amir's age. If the sum of their ages is 40 years, how old is Amir?"
+      },
+      "svg": "<svg viewBox=\"0 0 440 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"10\" width=\"416\" height=\"130\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"65\" y=\"52\" text-anchor=\"end\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Amir</text><rect x=\"78\" y=\"32\" width=\"82\" height=\"30\" rx=\"4\" fill=\"#4f46e5\"/><text x=\"119\" y=\"52\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">x</text><text x=\"65\" y=\"96\" text-anchor=\"end\" font-family=\"Inter, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Kakak</text><rect x=\"78\" y=\"76\" width=\"82\" height=\"30\" rx=\"4\" fill=\"#6366f1\"/><text x=\"119\" y=\"96\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">x</text><rect x=\"164\" y=\"76\" width=\"82\" height=\"30\" rx=\"4\" fill=\"#6366f1\"/><text x=\"205\" y=\"96\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">x</text><rect x=\"250\" y=\"76\" width=\"54\" height=\"30\" rx=\"4\" fill=\"#cbd5e1\"/><text x=\"277\" y=\"96\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">+4</text><path d=\"M330,34 L344,34 L344,104 L330,104\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"384\" y=\"74\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">= 40</text><text x=\"220\" y=\"128\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#475569\">x + (2x + 4) = 40</text></svg>",
+      "options": [
+        { "bm": "12 tahun", "en": "12 years" },
+        { "bm": "14 tahun", "en": "14 years" },
+        { "bm": "18 tahun", "en": "18 years" },
+        { "bm": "10 tahun", "en": "10 years" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Persamaan: x + (2x + 4) = 40 → 3x + 4 = 40 → 3x = 36 → x = 12 tahun.",
+        "en": "Equation: x + (2x + 4) = 40 → 3x + 4 = 40 → 3x = 36 → x = 12 years."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Campurkan umur Amir (x) dan kakaknya (2x + 4): x + 2x + 4 = 40 → 3x + 4 = 40.",
+          "en": "Step 1: Add Amir's age (x) and his sister's (2x + 4): x + 2x + 4 = 40 → 3x + 4 = 40.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fbbf24\">x + (2x + 4) = 40</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">3x + 4 = 40</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Tolakkan 4 → 3x = 36.",
+          "en": "Step 2: Subtract 4 → 3x = 36.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"56\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#818cf8\">3x = 40 − 4 = 36</text></svg>"
+        },
+        {
+          "bm": "Langkah 3: x = 36 ÷ 3 = 12 tahun.",
+          "en": "Step 3: x = 36 ÷ 3 = 12 years.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"110\" y=\"36\" width=\"220\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">12 tahun / years</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-19",
+      "subtopic_id": "geometri-aplikasi",
+      "subtopic_label": {
+        "bm": "Aplikasi Geometri & Masalah Harian",
+        "en": "Geometry & Word Problems"
+      },
+      "difficulty": "hard",
+      "prompt": {
+        "bm": "Farah membeli 4 buah buku tulis berharga RMx setiap satu dan sebatang pen berharga RM3. Jumlah bayarannya ialah RM27. Berapakah harga sebuah buku tulis?",
+        "en": "Farah buys 4 notebooks costing RMx each and one pen costing RM3. Her total payment is RM27. What is the price of one notebook?"
+      },
+      "svg": "<svg viewBox=\"0 0 440 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"32\" y=\"42\" width=\"62\" height=\"42\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"63\" y=\"68\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">RMx</text><rect x=\"98\" y=\"42\" width=\"62\" height=\"42\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"129\" y=\"68\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">RMx</text><rect x=\"164\" y=\"42\" width=\"62\" height=\"42\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"195\" y=\"68\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">RMx</text><rect x=\"230\" y=\"42\" width=\"62\" height=\"42\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"261\" y=\"68\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">RMx</text><rect x=\"300\" y=\"42\" width=\"54\" height=\"42\" rx=\"6\" fill=\"#cbd5e1\"/><text x=\"327\" y=\"68\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">RM3</text><text x=\"385\" y=\"68\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">= 27</text><text x=\"220\" y=\"110\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#4338ca\">4x + 3 = 27</text></svg>",
+      "options": [
+        { "bm": "RM5", "en": "RM5" },
+        { "bm": "RM6", "en": "RM6" },
+        { "bm": "RM7", "en": "RM7" },
+        { "bm": "RM8", "en": "RM8" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Persamaan: 4x + 3 = 27 → 4x = 24 → x = RM6.",
+        "en": "Equation: 4x + 3 = 27 → 4x = 24 → x = RM6."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Tolakkan harga pen (RM3) daripada jumlah bayaran: 4x = 27 − 3 = 24.",
+          "en": "Step 1: Subtract the pen price (RM3) from the total: 4x = 27 − 3 = 24.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">4x + 3 = 27</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">4x = 24</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Bahagikan dengan 4 buah buku tulis: x = 24 ÷ 4.",
+          "en": "Step 2: Divide by 4 notebooks: x = 24 ÷ 4.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"56\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">x = 24 <tspan fill=\"#34d399\">÷ 4</tspan></text></svg>"
+        },
+        {
+          "bm": "Langkah 3: Harga sebuah buku tulis ialah RM6.",
+          "en": "Step 3: The price of one notebook is RM6.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"130\" y=\"36\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">RM6</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sm-f1-le-20",
+      "subtopic_id": "geometri-aplikasi",
+      "subtopic_label": {
+        "bm": "Aplikasi Geometri & Masalah Harian",
+        "en": "Geometry & Word Problems"
+      },
+      "difficulty": "hard",
+      "prompt": {
+        "bm": "Sebuah tangki mengandungi 65 liter air dan mengalir keluar pada kadar x liter seminit. Selepas 4 minit, baki air di dalam tangki ialah 13 liter. Cari nilai x.",
+        "en": "A tank contains 65 litres of water and drains at a rate of x litres per minute. After 4 minutes, 13 litres of water remain in the tank. Find the value of x."
+      },
+      "svg": "<svg viewBox=\"0 0 440 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"10\" width=\"416\" height=\"130\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"34\" width=\"110\" height=\"82\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><rect x=\"48\" y=\"92\" width=\"110\" height=\"24\" rx=\"4\" fill=\"#4f46e5\"/><text x=\"103\" y=\"62\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#1e1b4b\">Asal / Initial</text><text x=\"103\" y=\"80\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"14\" font-weight=\"700\" fill=\"#4338ca\">65 L</text><text x=\"103\" y=\"109\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\">Baki: 13 L</text><path d=\"M174,74 L250,74\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"5,4\"/><text x=\"212\" y=\"62\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">− 4x</text><rect x=\"264\" y=\"46\" width=\"140\" height=\"56\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"334\" y=\"70\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">65 − 4x = 13</text><text x=\"334\" y=\"90\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#475569\">4 minit / minutes</text></svg>",
+      "options": [
+        { "bm": "11 liter/min", "en": "11 litres/min" },
+        { "bm": "12 liter/min", "en": "12 litres/min" },
+        { "bm": "13 liter/min", "en": "13 litres/min" },
+        { "bm": "15 liter/min", "en": "15 litres/min" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Persamaan: 65 − 4x = 13 → −4x = −52 → x = 13 liter/min.",
+        "en": "Equation: 65 − 4x = 13 → −4x = −52 → x = 13 litres/min."
+      },
+      "steps": [
+        {
+          "bm": "Langkah 1: Jumlah air yang mengalir keluar dalam 4 minit ialah 65 − 13 = 52 liter, jadi 4x = 52 (atau −4x = −52).",
+          "en": "Step 1: Total water drained in 4 minutes is 65 − 13 = 52 litres, so 4x = 52 (or −4x = −52).",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">65 − 4x = 13</text><text x=\"220\" y=\"84\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#818cf8\">4x = 65 − 13 = 52</text></svg>"
+        },
+        {
+          "bm": "Langkah 2: Bahagikan 52 liter dengan 4 minit: x = 52 ÷ 4.",
+          "en": "Step 2: Divide 52 litres by 4 minutes: x = 52 ÷ 4.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><text x=\"220\" y=\"56\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">x = 52 <tspan fill=\"#34d399\">÷ 4</tspan></text></svg>"
+        },
+        {
+          "bm": "Langkah 3: Kadar aliran air ialah 13 liter/min.",
+          "en": "Step 3: The water drain rate is 13 litres/min.",
+          "svg": "<svg viewBox=\"0 0 440 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:440px;height:auto;\"><rect x=\"12\" y=\"12\" width=\"416\" height=\"106\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"100\" y=\"36\" width=\"240\" height=\"46\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">13 liter/min</text></svg>"
+        }
+      ]
+    }
+  ]
+}

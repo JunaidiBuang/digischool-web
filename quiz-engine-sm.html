@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Kuiz Sekolah Menengah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sm-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+    }
+
+    .mode-card {
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 14px;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .mode-card:hover {
+      border-color: #a5b4fc;
+      background: #f8fafc;
+    }
+
+    .mode-card.active {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .time-pill {
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .time-pill:hover {
+      border-color: #818cf8;
+      color: #1e1b4b;
+    }
+
+    .time-pill.active {
+      border-color: #4f46e5;
+      background: #1e1b4b;
+      color: #ffffff;
+    }
+
+    .option-btn {
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #4f46e5;
+      background: #f8fafc;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.16);
+    }
+
+    .option-btn.correct {
+      border-color: #059669 !important;
+      background: #ecfdf5 !important;
+      color: #064e3b !important;
+    }
+
+    .option-btn.wrong {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.6;
+    }
+
+    /* Last 10 seconds: 1-second red pulse on card & timer */
+    @keyframes cardPulseRed1s {
+      0% {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.50), 0 12px 28px -10px rgba(220, 38, 38, 0.30);
+        background-color: #fef2f2;
+      }
+      55% {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 10px rgba(220, 38, 38, 0), 0 12px 28px -10px rgba(220, 38, 38, 0.18);
+        background-color: #fff5f5;
+      }
+      100% {
+        border-color: #fca5a5;
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0), 0 4px 14px -6px rgba(220, 38, 38, 0.12);
+        background-color: #ffffff;
+      }
+    }
+
+    @keyframes timerBoxPulse1s {
+      0% {
+        transform: scale(1.03);
+        background-color: #dc2626;
+        color: #ffffff;
+        border-color: #991b1b;
+      }
+      100% {
+        transform: scale(1);
+        background-color: #fef2f2;
+        color: #b91c1c;
+        border-color: #fca5a5;
+      }
+    }
+
+    .danger-active-card {
+      border-color: #ef4444 !important;
+    }
+
+    .danger-pulse-tick {
+      animation: cardPulseRed1s 0.95s ease-out 1;
+    }
+
+    .timer-danger-box {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    .timer-danger-tick {
+      animation: timerBoxPulse1s 0.92s ease-out 1;
+    }
+
+    .progress-strip {
+      display: grid;
+      gap: 4px;
+    }
+
+    /* Two-layer Scrollable Scratchpad */
+    .scratch-viewport {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .scratch-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 640px;
+      background: #ffffff;
+    }
+
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scratch-scroll-rail {
+      width: 28px;
+      height: 640px;
+      flex: 0 0 28px;
+      background: #f1f5f9;
+      border-left: 1px solid #cbd5e1;
+      touch-action: pan-y;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 2px;
+      user-select: none;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+
+    /* Modal typewriter cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: #818cf8;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .step-pill { transition: all 0.16s ease; }
+    .step-pill.active {
+      background: #1e1b4b;
+      color: #ffffff;
+      border-color: #1e1b4b;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .danger-pulse-tick,
+      .timer-danger-tick {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a id="linkBackDashboard" href="dashboard.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-700 transition shrink-0">
+          <span>←</span>
+          <span id="txtBackDash">Lobi Sekolah</span>
+        </a>
+        <span class="text-slate-300 hidden sm:inline">|</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-950 bg-indigo-50 border border-indigo-200/80 px-2.5 py-1 rounded-md truncate">
+          DigiSchool.my
+        </span>
+      </div>
+
+      <div id="headerScorePill" class="hidden items-center gap-2 bg-slate-900 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm">
+        <span id="txtHeaderScore">Skor: 0 / 20</span>
+        <span class="text-slate-500">•</span>
+        <span id="txtHeaderProgress" class="font-mono-math text-indigo-300">1/20</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnHeaderNotes" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition cursor-pointer">
+          <span id="txtHeaderNotes">📖 Nota Konsep</span>
+        </button>
+
+        <!-- BILINGUAL SWITCH (BM | EN) -->
+        <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 shrink-0" role="group" aria-label="Language Switch">
+          <button id="btnLangBM" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-indigo-950 shadow-sm cursor-pointer">BM</button>
+          <button id="btnLangEN" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- ===================================================================== -->
+    <!-- 1. CHALLENGE SETUP SCREEN                                             -->
+    <!-- ===================================================================== -->
+    <section id="setupSection" class="space-y-5">
+      <div class="sm-card p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="metaGradeBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-950 text-white tracking-wide">Tingkatan 1</span>
+            <span id="metaSubjectBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">Matematik (KSSM)</span>
+          </div>
+          <span id="metaQuestionCountBadge" class="font-mono-math text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">20 Soalan</span>
+        </div>
+
+        <h1 id="metaTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          Memuatkan Topik...
+        </h1>
+        <p id="metaSubtitle" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+
+        <div id="metaDifficultyStrip" class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs text-slate-500 font-medium"></div>
+      </div>
+
+      <!-- Mode & Timer Configuration Card -->
+      <div class="sm-card p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 id="lblChooseMode" class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">
+            1. Pilih Mod Pembelajaran
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Practice Mode -->
+            <button id="cardModePractice" type="button" class="mode-card text-left p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span id="lblPracticeTitle" class="text-base font-bold text-slate-900">Mod Latihan</span>
+                <span id="badgePracticeTag" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Tanpa Had Masa</span>
+              </div>
+              <p id="lblPracticeDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Fokus penguasaan konsep dengan Nota Bab, Kertas Conteng berpandu, dan tutorial langkah demi langkah jika tersilap.
+              </p>
+            </button>
+
+            <!-- Challenge Mode -->
+            <button id="cardModeChallenge" type="button" class="mode-card active text-left p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span id="lblChallengeTitle" class="text-base font-bold text-indigo-950">Mod Cabaran</span>
+                <span id="badgeChallengeTag" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-600 text-white">Pemasa Aktif</span>
+              </div>
+              <p id="lblChallengeDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Simulasi peperiksaan dengan pemasa besar, amaran denyutan merah 10 saat terakhir, nota dikunci, dan grid conteng kosong.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Settings Panel -->
+        <div id="timerConfigPanel" class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 transition-opacity">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 id="lblTimerHeading" class="text-sm font-bold text-slate-900">
+                2. Tetapan Masa Per Soalan (Mod Cabaran)
+              </h3>
+              <p id="lblTimerSub" class="text-xs text-slate-500 mt-0.5">
+                Pilih pil pantas atau masukkan tempoh saat tersuai (5 – 300 saat).
+              </p>
+            </div>
+            <span id="lblSelectedTimePreview" class="font-mono-math text-sm font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-lg">
+              35s / soalan
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" class="time-pill font-mono-math text-sm font-bold px-4 py-2 cursor-pointer" data-seconds="20">20s</button>
+            <button type="button" class="time-pill active font-mono-math text-sm font-bold px-4 py-2 cursor-pointer" data-seconds="35">35s</button>
+            <button type="button" class="time-pill font-mono-math text-sm font-bold px-4 py-2 cursor-pointer" data-seconds="45">45s</button>
+            <button type="button" class="time-pill font-mono-math text-sm font-bold px-4 py-2 cursor-pointer" data-seconds="60">60s</button>
+
+            <div class="flex items-center gap-2 ml-auto sm:ml-2">
+              <label id="lblCustomSec" for="customTimerInput" class="text-xs font-semibold text-slate-600">Tersuai:</label>
+              <div class="relative flex items-center">
+                <input
+                  id="customTimerInput"
+                  type="number"
+                  min="5"
+                  max="300"
+                  step="1"
+                  value="35"
+                  class="font-mono-math w-24 px-3 py-2 pr-8 text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+                />
+                <span class="absolute right-2.5 text-xs font-mono-math font-semibold text-slate-400 pointer-events-none">s</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="practiceTimerNote" class="hidden mt-3 text-xs font-medium text-slate-500 bg-white border border-slate-200 rounded-lg px-3 py-2">
+            Nota: Mod Latihan tidak menggunakan pemasa. Tetapan masa di atas akan digunakan apabila Mod Cabaran dipilih.
+          </p>
+        </div>
+
+        <!-- Start Button -->
+        <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button id="btnSetupNotes" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold transition cursor-pointer">
+            <span id="txtBtnSetupNotes">📖 Baca Nota Bab Dahulu</span>
+          </button>
+          <button
+            id="btnStartQuiz"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 bg-indigo-950 hover:bg-indigo-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-sm transition cursor-pointer shrink-0"
+          >
+            <span id="txtBtnStart">Jom Mulakan!</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ACTIVE QUIZ SECTION                                                -->
+    <!-- ===================================================================== -->
+    <section id="quizSection" class="hidden space-y-4">
+
+      <!-- Top Quiz HUD: Question Meta + Big Timer -->
+      <div class="sm-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="quizModeBadge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">
+                Mod Cabaran
+              </span>
+              <span id="quizSubtopicBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                Subtopik
+              </span>
+              <span id="quizDifficultyBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                Asas
+              </span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <h2 id="quizQuestionCounter" class="text-base sm:text-lg font-extrabold text-slate-900">
+                Soalan 1 daripada 20
+              </h2>
+            </div>
+          </div>
+
+          <!-- BIG TIMER (CHALLENGE MODE) -->
+          <div id="bigTimerContainer" class="flex items-center gap-3">
+            <div id="bigTimerBox" class="flex items-center gap-3 px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50/70 text-indigo-950 transition-colors">
+              <div class="text-right">
+                <div id="lblTimerCaption" class="text-[10px] font-bold uppercase tracking-wider opacity-75">Baki Masa</div>
+                <div id="lblTimerSubState" class="text-[11px] font-semibold opacity-80 hidden sm:block">Aktif</div>
+              </div>
+              <div id="challengeTimerValue" class="font-mono-math text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">
+                35s
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Mode Pill -->
+          <div id="practiceHudBadge" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold">
+            <span>∞</span>
+            <span id="lblPracticeHud">Mod Latihan • Tanpa Had Masa</span>
+          </div>
+        </div>
+
+        <!-- Timer Bar (Challenge Mode) -->
+        <div id="timerBarTrack" class="mt-3.5 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div id="timerBarFill" class="h-full bg-indigo-600 transition-all duration-300 ease-linear" style="width: 100%;"></div>
+        </div>
+
+        <!-- Segmented Progress Strip -->
+        <div id="progressStrip" class="progress-strip mt-3.5"></div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div id="quizCard" class="sm-card p-5 sm:p-7 space-y-5 transition-colors">
+
+        <!-- Question Header + Scratchpad & Notes Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="questionLabelBadge" class="text-xs font-bold uppercase tracking-wider text-indigo-700">Soalan 1</span>
+          <div class="flex items-center gap-2">
+            <button id="btnQuizNotes" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
+              <span id="txtQuizNotes">📖 Nota Konsep</span>
+            </button>
+            <button id="btnToggleScratch" type="button" class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-indigo-900 transition cursor-pointer">
+              <span id="txtToggleScratch">✏️ Buka Kertas Conteng</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="questionPrompt" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></p>
+
+        <!-- Canonical DOM Order: #visualContainer -> #optionsGrid -> #feedbackBanner -> #scratchpadDrawer -->
+        <div id="visualContainer" class="hidden bg-slate-50/70 border border-slate-200/80 rounded-xl p-3 sm:p-4 flex items-center justify-center overflow-x-auto"></div>
+
+        <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div id="feedbackBanner" class="hidden rounded-xl border p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="feedbackStatus" class="text-sm sm:text-base font-bold"></div>
+            <div id="feedbackCorrectAnswer" class="font-mono-math text-xs sm:text-sm font-bold px-2.5 py-1 rounded-md"></div>
+          </div>
+          <p id="feedbackExplain" class="text-xs sm:text-sm leading-relaxed text-slate-700"></p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="btnOpenSteps" type="button" class="hidden px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+              <span id="txtOpenSteps">🔍 Lihat Jalan Kira Langkah Demi Langkah</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Two-Layer Scrollable Scratchpad Drawer -->
+        <div id="scratchpadDrawer" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="scratchTitle" class="text-xs sm:text-sm font-bold text-slate-900">✏️ Kertas Conteng Matematik</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnPenIndigo" class="w-7 h-7 rounded-full bg-indigo-600 border-2 border-white ring-2 ring-indigo-600 shadow-sm cursor-pointer" title="Indigo"></button>
+              <button type="button" id="btnPenRed" class="w-7 h-7 rounded-full bg-rose-600 border-2 border-white shadow-sm cursor-pointer" title="Merah"></button>
+              <button type="button" id="btnPenBlack" class="w-7 h-7 rounded-full bg-slate-900 border-2 border-white shadow-sm cursor-pointer" title="Hitam"></button>
+              <button type="button" id="btnEraser" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Pemadam</button>
+              <button type="button" id="btnClearScratch" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition cursor-pointer">Padam Contengan</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p id="scratchHint" class="text-xs text-slate-600 leading-relaxed"></p>
+            <div class="flex items-center gap-1.5 ml-auto shrink-0">
+              <button type="button" id="btnScratchTop" class="px-2 py-1 rounded-md bg-white border border-slate-300 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">↑ Atas</button>
+              <button type="button" id="btnScratchBottom" class="px-2 py-1 rounded-md bg-white border border-slate-300 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">↓ Bawah</button>
+            </div>
+          </div>
+
+          <div id="scratchViewport" class="scratch-viewport shadow-inner">
+            <div id="scratchStage" class="scratch-stage">
+              <canvas id="templateCanvas"></canvas>
+              <canvas id="drawCanvas"></canvas>
+            </div>
+            <div id="scratchScrollRail" class="scratch-scroll-rail" aria-hidden="true">
+              <span>▲</span>
+              <span>↕</span>
+              <span>↕</span>
+              <span>▼</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="btnQuitToSetup" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition cursor-pointer">
+            ← Tukar Mod / Tetapan
+          </button>
+
+          <button id="btnNextQuestion" type="button" disabled class="inline-flex items-center gap-2 bg-indigo-950 hover:bg-indigo-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold text-sm px-6 py-2.5 rounded-xl transition cursor-pointer">
+            <span id="txtBtnNext">Soalan Seterusnya</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. RESULT, SUBTOPIC MASTERY & MISTAKE REVIEW SECTION                  -->
+    <!-- ===================================================================== -->
+    <section id="resultSection" class="hidden space-y-5">
+      <div class="sm-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span id="resModeTag" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 mb-2">
+              Mod Cabaran
+            </span>
+            <h2 id="resHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Sesi Kuiz Selesai
+            </h2>
+            <p id="resSubMsg" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <div id="resScoreBig" class="font-mono-math text-4xl sm:text-5xl font-extrabold text-indigo-950">0 / 20</div>
+            <div id="resAccuracyTag" class="text-xs font-bold text-indigo-700 mt-1">0% Ketepatan</div>
+          </div>
+        </div>
+
+        <!-- Telemetry Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="lblStatCorrect" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Betul</div>
+            <div id="valStatCorrect" class="font-mono-math text-xl font-bold text-emerald-700 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="lblStatWrong" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Salah / Tamat</div>
+            <div id="valStatWrong" class="font-mono-math text-xl font-bold text-rose-700 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="lblStatTime" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jumlah Masa</div>
+            <div id="valStatTime" class="font-mono-math text-xl font-bold text-slate-900 mt-0.5">0s</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="lblStatAvg" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Purata / Soalan</div>
+            <div id="valStatAvg" class="font-mono-math text-xl font-bold text-indigo-700 mt-0.5">0s</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btnPlayAgain" type="button" class="inline-flex items-center justify-center gap-2 bg-indigo-950 hover:bg-indigo-800 text-white font-bold text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+            <span>↻</span>
+            <span id="txtBtnPlayAgain">Ulang Set Ini</span>
+          </button>
+          <button id="btnBackToSetup" type="button" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+            <span id="txtBtnChangeSetup">Tukar Mod / Masa</span>
+          </button>
+          <button id="btnShareWhatsApp" type="button" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+            <span id="txtBtnShareWA">Kongsi ke WhatsApp</span>
+          </button>
+          <a id="btnResultDash" href="dashboard.html" class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-slate-600 hover:text-indigo-700 px-3 py-3 ml-auto">
+            <span id="txtBtnResultDash">← Lobi Sekolah</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mastery Breakdown by Subtopic -->
+      <div id="subtopicMasteryBox" class="sm-card p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="subtopicMasteryTitle" class="text-base sm:text-lg font-extrabold text-slate-900">
+            Tahap Penguasaan Mengikut Subtopik
+          </h3>
+          <span id="subtopicMasterySubtitle" class="text-xs font-medium text-slate-500">
+            Berdasarkan soalan dalam sesi ini
+          </span>
+        </div>
+        <div id="subtopicMasteryList" class="space-y-3"></div>
+      </div>
+
+      <!-- Review Mistakes Section -->
+      <div id="reviewMistakesBox" class="hidden sm-card p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="reviewMistakesTitle" class="text-base sm:text-lg font-extrabold text-slate-900">
+            Semakan Kesilapan &amp; Langkah Penyelesaian
+          </h3>
+          <span id="reviewMistakesCount" class="font-mono-math text-xs font-bold px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-200"></span>
+        </div>
+        <div id="reviewMistakesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: NOTA KONSEP BAB                                              -->
+  <!-- ===================================================================== -->
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+        <h3 id="notesModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Nota Konsep Bab</h3>
+        <button id="btnCloseNotes" type="button" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="notesModalBody" class="p-5 sm:p-6 overflow-y-auto space-y-5"></div>
+      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button id="btnCloseNotesBottom" type="button" class="px-5 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-800 text-white text-sm font-bold transition cursor-pointer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: TUTORIAL BERGAMBAR STEP-BY-STEP (PRACTICE CORRECTION)        -->
+  <!-- ===================================================================== -->
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+        <span id="modalErrBadge" class="text-xs sm:text-sm font-extrabold text-rose-700">✗ Semak Jalan Kerja Langkah Demi Langkah</span>
+        <button id="btnCloseModalTop" type="button" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <!-- Original Question Context + Selected Answer -->
+        <div id="modalQuestionContext" class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm"></div>
+
+        <!-- Step Pills -->
+        <div id="stepPillsRow" class="flex flex-wrap items-center gap-2"></div>
+
+        <!-- Illustrated SVG Highlight Stage -->
+        <div id="modalSvgStage" class="rounded-xl overflow-hidden bg-slate-900 p-2 flex items-center justify-center"></div>
+
+        <!-- Typewriter Explanation Box -->
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="activeStepTitle" class="font-mono-math text-xs font-bold text-indigo-300 uppercase tracking-wider">Langkah 1</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnPauseResume" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">⏸ Jeda</button>
+              <button id="btnReplayStep" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">↻ Ulang Langkah</button>
+              <button id="btnReplayAll" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">↻ Ulang Animasi</button>
+              <button id="btnSkipText" type="button" class="px-2.5 py-1 rounded-md bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold transition cursor-pointer">⏭ Langkau</button>
+            </div>
+          </div>
+          <p id="modalTypewriterText" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[54px]"></p>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button id="btnCloseModalBottom" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-800 text-white text-sm font-bold transition cursor-pointer">
+          Faham, Teruskan →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BUILT-IN DATASET FALLBACK (SEAMLESS LOCAL SUPPORT)
+    // =========================================================================
+    const BUILTIN_FALLBACK_DATA = {
+      meta: {
+        id: 'math-f1-linear-eq-1',
+        grade: { bm: 'Tingkatan 1', en: 'Form 1' },
+        subject: { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+        title: {
+          bm: 'Bab 6: Persamaan Linear dalam Satu Pemboleh Ubah',
+          en: 'Chapter 6: Linear Equations in One Variable'
+        },
+        subtitle: {
+          bm: 'Kuasai konsep kesamaan, penukaran tanda, kurungan, pecahan dan aplikasi masalah harian.',
+          en: 'Master equality concepts, sign transposition, brackets, fractions, and real-world problem solving.'
+        },
+        notes: {
+          title: {
+            bm: 'Nota Konsep: Persamaan Linear Satu Pemboleh Ubah',
+            en: 'Concept Notes: Linear Equations in One Variable'
+          },
+          sections: [
+            {
+              heading: {
+                bm: '1. Ciri-Ciri Persamaan Linear Satu Pemboleh Ubah',
+                en: '1. Characteristics of a Linear Equation in One Variable'
+              },
+              body: {
+                bm: 'Bentuk am ialah ax + b = c (a ≠ 0). Hanya ada SATU jenis pemboleh ubah (contohnya x sahaja) dan kuasa tertinggi pemboleh ubah tersebut mestilah 1 (bukan x², bukan 1/x).',
+                en: 'The general form is ax + b = c (a ≠ 0). There is only ONE variable (e.g. x only) and its highest power must be 1 (not x², not 1/x).'
+              },
+              highlight: {
+                bm: 'PENTING: Jika ada xy, x², atau x di penyebut (seperti 5/x), ia BUKAN persamaan linear!',
+                en: 'IMPORTANT: If there is xy, x², or x in the denominator (such as 5/x), it is NOT a linear equation!'
+              },
+              svg: '<svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="8" y="8" width="424" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="24" y="22" width="184" height="76" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/><text x="116" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#065f46">✓ LINEAR (1 VAR)</text><text x="116" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#064e3b">3x − 7 = 11</text><rect x="232" y="22" width="184" height="76" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/><text x="324" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#991b1b">✗ BUKAN / NOT</text><text x="324" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#7f1d1d">x² + 4 = 13 • 2x + y = 9</text></svg>'
+            },
+            {
+              heading: {
+                bm: '2. Prinsip Neraca Seimbang (Operasi Songsangan)',
+                en: '2. Balanced Scale Principle (Inverse Operations)'
+              },
+              body: {
+                bm: 'Apa sahaja operasi yang dilakukan pada sebelah kiri tanda "=" mesti dilakukan juga pada sebelah kanan supaya persamaan kekal seimbang: (+) songsangannya (−), dan (×) songsangannya (÷).',
+                en: 'Any operation applied to the left side of "=" must also be applied to the right side to keep balance: (+) reverses with (−), and (×) reverses with (÷).'
+              },
+              highlight: {
+                bm: 'PETUA CEPAT: Selesaikan tambah/tolak dahulu sebelum bahagi/darab pekali x (kecuali jika ada kurungan atau pecahan penuh).',
+                en: 'QUICK TIP: Undo addition/subtraction before dividing/multiplying the coefficient of x (unless brackets or a full fraction bar come first).'
+              },
+              svg: '<svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="8" y="8" width="424" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="220" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#1e1b4b">2x + 5 = 19</text><text x="220" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#4338ca">(−5 kedua belah) → 2x = 14</text><text x="220" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#059669">(÷2 kedua belah) → x = 7</text></svg>'
+            },
+            {
+              heading: {
+                bm: '3. Kurungan, Pecahan & Aplikasi Harian',
+                en: '3. Brackets, Fractions & Real-World Applications'
+              },
+              body: {
+                bm: 'Bagi kurungan a(x + b) = c, kembangkan kurungan menjadi ax + ab = c atau bahagikan terus dengan a. Bagi pecahan (x + b)/d = c, darabkan kedua-dua belah dengan penyebut d dahulu. Untuk soalan geometri, ingat rumus Perimeter = 2(panjang + lebar) dan jumlah sudut garis lurus = 180°.',
+                en: 'For brackets a(x + b) = c, expand into ax + ab = c or divide both sides by a. For fractions (x + b)/d = c, multiply both sides by denominator d first. In geometry, remember Perimeter = 2(length + width) and angles on a straight line sum to 180°.'
+              },
+              highlight: {
+                bm: 'AMARAN TANDA NEGATIF: Apabila membahagi atau mendarab dengan nombor negatif (contohnya −2x = −12), (−) ÷ (−) menghasilkan nilai POSITIF (+6).',
+                en: 'NEGATIVE SIGN ALERT: When dividing or multiplying by a negative number (e.g. −2x = −12), (−) ÷ (−) gives a POSITIVE result (+6).'
+              },
+              svg: '<svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="8" y="8" width="424" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="24" y="24" width="184" height="72" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/><text x="116" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#1e1b4b">a(x + b) = ax + ab</text><text x="116" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#4338ca">Kembang kurungan / Expand</text><rect x="232" y="24" width="184" height="72" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/><text x="324" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#1e1b4b">Garis Lurus = 180°</text><text x="324" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#4338ca">Perimeter = 2(p + l)</text></svg>'
+            }
+          ]
+        }
+      },
+      questions: [
+        {
+          id: 'sm-f1-le-01',
+          subtopic_id: 'konsep-asas',
+          subtopic_label: { bm: 'Konsep & Persamaan 1 Langkah', en: 'Concepts & 1-Step Equations' },
+          difficulty: 'easy',
+          prompt: { bm: 'Antara berikut, yang manakah merupakan persamaan linear dalam satu pemboleh ubah?', en: 'Which of the following is a linear equation in one variable?' },
+          svg: '<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="126" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="220" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#475569">SYARAT PERSAMAAN LINEAR (1 PEMBOLEH UBAH)</text><rect x="58" y="60" width="324" height="44" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/><text x="220" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#1e1b4b">ax + b = c   (a ≠ 0)</text><text x="220" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#334155">1 jenis pemboleh ubah sahaja • Kuasa tertinggi = 1</text></svg>',
+          options: [
+            { bm: '3x − 7 = 11', en: '3x − 7 = 11' },
+            { bm: 'x² + 4 = 13', en: 'x² + 4 = 13' },
+            { bm: '2x + y = 9', en: '2x + y = 9' },
+            { bm: '5/x + 1 = 6', en: '5/x + 1 = 6' }
+          ],
+          answerIndex: 0,
+          explain: {
+            bm: 'Persamaan linear dalam satu pemboleh ubah mempunyai tepat satu pemboleh ubah berkuasa 1. Hanya 3x − 7 = 11 memenuhi syarat ini.',
+            en: 'A linear equation in one variable has exactly one variable raised to the power of 1. Only 3x − 7 = 11 satisfies this condition.'
+          },
+          steps: [
+            { bm: 'Langkah 1: Semak bilangan pemboleh ubah. Pilihan 2x + y = 9 ditolak kerana mempunyai DUA pemboleh ubah (x dan y).', en: 'Step 1: Check the number of variables. 2x + y = 9 is rejected because it has TWO variables (x and y).' },
+            { bm: 'Langkah 2: Semak kuasa pemboleh ubah. x² + 4 = 13 berkuasa 2 dan 5/x berkuasa −1, jadi kedua-duanya bukan linear.', en: 'Step 2: Check the power of the variable. x² + 4 = 13 has power 2 and 5/x has power −1, so neither is linear.' },
+            { bm: 'Langkah 3: Hanya 3x − 7 = 11 mempunyai satu pemboleh ubah (x) dengan kuasa 1.', en: 'Step 3: Only 3x − 7 = 11 has one variable (x) to the power of 1.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-02',
+          subtopic_id: 'konsep-asas',
+          subtopic_label: { bm: 'Konsep & Persamaan 1 Langkah', en: 'Concepts & 1-Step Equations' },
+          difficulty: 'easy',
+          prompt: { bm: 'Berdasarkan rajah neraca seimbang di atas, cari nilai x bagi persamaan x + 5 = 12.', en: 'Based on the balanced scale above, find the value of x for the equation x + 5 = 12.' },
+          svg: '<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="10" width="416" height="140" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><polygon points="220,104 202,138 238,138" fill="#334155"/><line x1="84" y1="104" x2="356" y2="104" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><rect x="58" y="52" width="54" height="36" rx="6" fill="#4f46e5"/><text x="85" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#ffffff">x</text><rect x="118" y="52" width="54" height="36" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><text x="145" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#0f172a">+5</text><rect x="285" y="52" width="80" height="36" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/><text x="325" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#1e1b4b">12</text><text x="220" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#4338ca">x + 5 = 12</text></svg>',
+          options: [
+            { bm: 'x = 7', en: 'x = 7' },
+            { bm: 'x = 17', en: 'x = 17' },
+            { bm: 'x = 6', en: 'x = 6' },
+            { bm: 'x = 8', en: 'x = 8' }
+          ],
+          answerIndex: 0,
+          explain: { bm: 'Tolakkan 5 daripada kedua-dua belah persamaan: x = 12 − 5 = 7.', en: 'Subtract 5 from both sides of the equation: x = 12 − 5 = 7.' },
+          steps: [
+            { bm: 'Langkah 1: Kenal pasti operasi + 5 bersama x di sebelah kiri.', en: 'Step 1: Identify + 5 beside x on the left side.' },
+            { bm: 'Langkah 2: Tolakkan 5 daripada kedua-dua belah: x = 12 − 5.', en: 'Step 2: Subtract 5 from both sides: x = 12 − 5.' },
+            { bm: 'Langkah 3: 12 − 5 = 7. Maka x = 7.', en: 'Step 3: 12 − 5 = 7. Therefore x = 7.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-03',
+          subtopic_id: 'konsep-asas',
+          subtopic_label: { bm: 'Konsep & Persamaan 1 Langkah', en: 'Concepts & 1-Step Equations' },
+          difficulty: 'easy',
+          prompt: { bm: 'Selesaikan persamaan linear berikut: m − 9 = 14', en: 'Solve the following linear equation: m − 9 = 14' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="48" y="34" width="136" height="42" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/><text x="116" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#1e1b4b">m − 9</text><text x="220" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#334155">=</text><rect x="256" y="34" width="136" height="42" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="324" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#0f172a">14</text><text x="220" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4338ca">Tambah 9 pada kedua-dua belah • Add 9 to both sides</text></svg>',
+          options: [
+            { bm: 'm = 5', en: 'm = 5' },
+            { bm: 'm = 23', en: 'm = 23' },
+            { bm: 'm = −5', en: 'm = −5' },
+            { bm: 'm = 21', en: 'm = 21' }
+          ],
+          answerIndex: 1,
+          explain: { bm: 'Tambahkan 9 pada kedua-dua belah: m = 14 + 9 = 23.', en: 'Add 9 to both sides: m = 14 + 9 = 23.' },
+          steps: [
+            { bm: 'Langkah 1: Kenal pasti − 9 di sebelah kiri. Songsangannya ialah + 9.', en: 'Step 1: Identify − 9 on the left. Its inverse is + 9.' },
+            { bm: 'Langkah 2: Tambahkan 9 pada kedua-dua belah: m = 14 + 9.', en: 'Step 2: Add 9 to both sides: m = 14 + 9.' },
+            { bm: 'Langkah 3: 14 + 9 = 23. Jadi m = 23.', en: 'Step 3: 14 + 9 = 23. Thus m = 23.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-04',
+          subtopic_id: 'konsep-asas',
+          subtopic_label: { bm: 'Konsep & Persamaan 1 Langkah', en: 'Concepts & 1-Step Equations' },
+          difficulty: 'easy',
+          prompt: { bm: 'Cari nilai y jika 4y = 36.', en: 'Find the value of y if 4y = 36.' },
+          svg: '<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="126" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="40" y="42" width="90" height="42" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/><rect x="130" y="42" width="90" height="42" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/><rect x="220" y="42" width="90" height="42" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/><rect x="310" y="42" width="90" height="42" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/><text x="85" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#ffffff">y</text><text x="175" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#ffffff">y</text><text x="265" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#ffffff">y</text><text x="355" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#ffffff">y</text><text x="220" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#0f172a">Jumlah / Total = 36</text></svg>',
+          options: [
+            { bm: 'y = 32', en: 'y = 32' },
+            { bm: 'y = 144', en: 'y = 144' },
+            { bm: 'y = 9', en: 'y = 9' },
+            { bm: 'y = 8', en: 'y = 8' }
+          ],
+          answerIndex: 2,
+          explain: { bm: 'Bahagikan kedua-dua belah dengan 4: y = 36 ÷ 4 = 9.', en: 'Divide both sides by 4: y = 36 ÷ 4 = 9.' },
+          steps: [
+            { bm: 'Langkah 1: 4y bermaksud 4 × y.', en: 'Step 1: 4y means 4 × y.' },
+            { bm: 'Langkah 2: Bahagikan kedua-dua belah dengan 4: y = 36 ÷ 4.', en: 'Step 2: Divide both sides by 4: y = 36 ÷ 4.' },
+            { bm: 'Langkah 3: 36 ÷ 4 = 9. Maka y = 9.', en: 'Step 3: 36 ÷ 4 = 9. So y = 9.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-05',
+          subtopic_id: 'konsep-asas',
+          subtopic_label: { bm: 'Konsep & Persamaan 1 Langkah', en: 'Concepts & 1-Step Equations' },
+          difficulty: 'easy',
+          prompt: { bm: 'Diberi p / 5 = 6. Tentukan nilai p.', en: 'Given p / 5 = 6. Determine the value of p.' },
+          svg: '<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="126" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="220" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#1e1b4b">p = ? (5 bahagian sama / 5 equal parts)</text><rect x="45" y="48" width="70" height="42" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/><rect x="115" y="48" width="70" height="42" fill="#e0e7ff" stroke="#ffffff" stroke-width="2"/><rect x="185" y="48" width="70" height="42" fill="#e0e7ff" stroke="#ffffff" stroke-width="2"/><rect x="255" y="48" width="70" height="42" fill="#e0e7ff" stroke="#ffffff" stroke-width="2"/><rect x="325" y="48" width="70" height="42" fill="#e0e7ff" stroke="#ffffff" stroke-width="2"/><text x="80" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#ffffff">6</text><text x="220" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#475569">1 daripada 5 bahagian = 6</text></svg>',
+          options: [
+            { bm: 'p = 11', en: 'p = 11' },
+            { bm: 'p = 1.2', en: 'p = 1.2' },
+            { bm: 'p = 25', en: 'p = 25' },
+            { bm: 'p = 30', en: 'p = 30' }
+          ],
+          answerIndex: 3,
+          explain: { bm: 'Darabkan kedua-dua belah dengan 5: p = 6 × 5 = 30.', en: 'Multiply both sides by 5: p = 6 × 5 = 30.' },
+          steps: [
+            { bm: 'Langkah 1: p / 5 bermaksud p dibahagi 5.', en: 'Step 1: p / 5 means p divided by 5.' },
+            { bm: 'Langkah 2: Darabkan kedua-dua belah dengan 5: p = 6 × 5.', en: 'Step 2: Multiply both sides by 5: p = 6 × 5.' },
+            { bm: 'Langkah 3: 6 × 5 = 30. Jadi p = 30.', en: 'Step 3: 6 × 5 = 30. Therefore p = 30.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-06',
+          subtopic_id: 'konsep-asas',
+          subtopic_label: { bm: 'Konsep & Persamaan 1 Langkah', en: 'Concepts & 1-Step Equations' },
+          difficulty: 'easy',
+          prompt: { bm: 'Selesaikan persamaan berikut: x + 11 = 4', en: 'Solve the following equation: x + 11 = 4' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><line x1="44" y1="86" x2="396" y2="86" stroke="#64748b" stroke-width="2"/><circle cx="330" cy="86" r="5" fill="#0f172a"/><text x="330" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#0f172a">4</text><circle cx="245" cy="86" r="4" fill="#94a3b8"/><text x="245" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#475569">0</text><circle cx="115" cy="86" r="5" fill="#4f46e5"/><text x="115" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#4338ca">x = ?</text><path d="M330,78 Q222,28 115,78" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5,4"/><text x="222" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#4338ca">− 11</text></svg>',
+          options: [
+            { bm: 'x = −7', en: 'x = −7' },
+            { bm: 'x = 7', en: 'x = 7' },
+            { bm: 'x = 15', en: 'x = 15' },
+            { bm: 'x = −15', en: 'x = −15' }
+          ],
+          answerIndex: 0,
+          explain: { bm: 'Tolakkan 11 daripada kedua-dua belah: x = 4 − 11 = −7.', en: 'Subtract 11 from both sides: x = 4 − 11 = −7.' },
+          steps: [
+            { bm: 'Langkah 1: Tolakkan 11 daripada kedua-dua belah: x = 4 − 11.', en: 'Step 1: Subtract 11 from both sides: x = 4 − 11.' },
+            { bm: 'Langkah 2: Kerana 11 lebih besar daripada 4, hasilnya bernilai negatif.', en: 'Step 2: Since 11 is larger than 4, the result is negative.' },
+            { bm: 'Langkah 3: 4 − 11 = −7. Maka x = −7.', en: 'Step 3: 4 − 11 = −7. Thus x = −7.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-07',
+          subtopic_id: 'persamaan-dua-langkah',
+          subtopic_label: { bm: 'Persamaan 2 Langkah & Pecahan', en: '2-Step & Fraction Equations' },
+          difficulty: 'medium',
+          prompt: { bm: 'Rajah menunjukkan neraca yang seimbang. Hitung nilai x bagi 2x + 5 = 19.', en: 'The diagram shows a balanced scale. Calculate the value of x for 2x + 5 = 19.' },
+          svg: '<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="10" width="416" height="140" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><polygon points="220,106 202,138 238,138" fill="#334155"/><line x1="70" y1="106" x2="370" y2="106" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><rect x="48" y="56" width="44" height="36" rx="6" fill="#4f46e5"/><text x="70" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">x</text><rect x="96" y="56" width="44" height="36" rx="6" fill="#4f46e5"/><text x="118" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">x</text><rect x="144" y="56" width="46" height="36" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><text x="167" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0f172a">+5</text><rect x="285" y="56" width="82" height="36" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/><text x="326" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#1e1b4b">19</text><text x="220" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#4338ca">2x + 5 = 19</text></svg>',
+          options: [
+            { bm: 'x = 12', en: 'x = 12' },
+            { bm: 'x = 7', en: 'x = 7' },
+            { bm: 'x = 14', en: 'x = 14' },
+            { bm: 'x = 6', en: 'x = 6' }
+          ],
+          answerIndex: 1,
+          explain: { bm: 'Langkah 1: 2x = 19 − 5 = 14. Langkah 2: x = 14 ÷ 2 = 7.', en: 'Step 1: 2x = 19 − 5 = 14. Step 2: x = 14 ÷ 2 = 7.' },
+          steps: [
+            { bm: 'Langkah 1: Tolakkan 5 daripada kedua-dua belah: 2x = 19 − 5 = 14.', en: 'Step 1: Subtract 5 from both sides: 2x = 19 − 5 = 14.' },
+            { bm: 'Langkah 2: Bahagikan dengan 2: x = 14 ÷ 2.', en: 'Step 2: Divide by 2: x = 14 ÷ 2.' },
+            { bm: 'Langkah 3: x = 7.', en: 'Step 3: x = 7.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-08',
+          subtopic_id: 'persamaan-dua-langkah',
+          subtopic_label: { bm: 'Persamaan 2 Langkah & Pecahan', en: '2-Step & Fraction Equations' },
+          difficulty: 'medium',
+          prompt: { bm: 'Selesaikan persamaan linear: 3k − 7 = 17', en: 'Solve the linear equation: 3k − 7 = 17' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="34" y="48" width="54" height="42" rx="8" fill="#4f46e5"/><text x="61" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#fff">k</text><line x1="92" y1="69" x2="116" y2="69" stroke="#475569" stroke-width="2"/><polygon points="116,64 124,69 116,74" fill="#475569"/><rect x="126" y="48" width="72" height="42" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/><text x="162" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#1e1b4b">× 3</text><line x1="202" y1="69" x2="226" y2="69" stroke="#475569" stroke-width="2"/><polygon points="226,64 234,69 226,74" fill="#475569"/><rect x="236" y="48" width="72" height="42" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/><text x="272" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#1e1b4b">− 7</text><line x1="312" y1="69" x2="336" y2="69" stroke="#475569" stroke-width="2"/><polygon points="336,64 344,69 336,74" fill="#475569"/><rect x="346" y="48" width="60" height="42" rx="8" fill="#0f172a"/><text x="376" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#fff">17</text></svg>',
+          options: [
+            { bm: 'k = 10', en: 'k = 10' },
+            { bm: 'k = 6', en: 'k = 6' },
+            { bm: 'k = 8', en: 'k = 8' },
+            { bm: 'k = 24', en: 'k = 24' }
+          ],
+          answerIndex: 2,
+          explain: { bm: 'Langkah 1: 3k = 17 + 7 = 24. Langkah 2: k = 24 ÷ 3 = 8.', en: 'Step 1: 3k = 17 + 7 = 24. Step 2: k = 24 ÷ 3 = 8.' },
+          steps: [
+            { bm: 'Langkah 1: Tambahkan 7 pada kedua-dua belah: 3k = 17 + 7 = 24.', en: 'Step 1: Add 7 to both sides: 3k = 17 + 7 = 24.' },
+            { bm: 'Langkah 2: Bahagikan dengan 3: k = 24 ÷ 3.', en: 'Step 2: Divide by 3: k = 24 ÷ 3.' },
+            { bm: 'Langkah 3: k = 8.', en: 'Step 3: k = 8.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-09',
+          subtopic_id: 'persamaan-dua-langkah',
+          subtopic_label: { bm: 'Persamaan 2 Langkah & Pecahan', en: '2-Step & Fraction Equations' },
+          difficulty: 'medium',
+          prompt: { bm: 'Cari nilai x bagi persamaan 15 − 2x = 3.', en: 'Find the value of x for the equation 15 − 2x = 3.' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="48" y="38" width="344" height="36" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><rect x="48" y="38" width="114" height="36" rx="6" fill="#0f172a"/><text x="105" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">3</text><rect x="162" y="38" width="115" height="36" fill="#4f46e5" stroke="#fff" stroke-width="1.5"/><text x="219" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">x</text><rect x="277" y="38" width="115" height="36" fill="#4f46e5" stroke="#fff" stroke-width="1.5"/><text x="334" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">x</text><text x="220" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#334155">Jumlah panjang / Total = 15</text></svg>',
+          options: [
+            { bm: 'x = 9', en: 'x = 9' },
+            { bm: 'x = −6', en: 'x = −6' },
+            { bm: 'x = 12', en: 'x = 12' },
+            { bm: 'x = 6', en: 'x = 6' }
+          ],
+          answerIndex: 3,
+          explain: { bm: '−2x = 3 − 15 = −12, maka x = (−12) ÷ (−2) = 6.', en: '−2x = 3 − 15 = −12, so x = (−12) ÷ (−2) = 6.' },
+          steps: [
+            { bm: 'Langkah 1: Tolakkan 15 daripada kedua-dua belah: −2x = 3 − 15 = −12.', en: 'Step 1: Subtract 15 from both sides: −2x = 3 − 15 = −12.' },
+            { bm: 'Langkah 2: Bahagikan dengan −2: (−12) ÷ (−2) menjadi positif.', en: 'Step 2: Divide by −2: (−12) ÷ (−2) becomes positive.' },
+            { bm: 'Langkah 3: x = 6.', en: 'Step 3: x = 6.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-10',
+          subtopic_id: 'persamaan-dua-langkah',
+          subtopic_label: { bm: 'Persamaan 2 Langkah & Pecahan', en: '2-Step & Fraction Equations' },
+          difficulty: 'medium',
+          prompt: { bm: 'Selesaikan persamaan berikut: n / 3 + 4 = 9', en: 'Solve the following equation: n / 3 + 4 = 9' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="48" y="38" width="110" height="48" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/><text x="103" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#1e1b4b">n</text><line x1="83" y1="63" x2="123" y2="63" stroke="#1e1b4b" stroke-width="2"/><text x="103" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#1e1b4b">3</text><text x="188" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#334155">+ 4 = 9</text><text x="220" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569">Asingkan sebutan pecahan dahulu • Isolate the fraction term first</text></svg>',
+          options: [
+            { bm: 'n = 15', en: 'n = 15' },
+            { bm: 'n = 39', en: 'n = 39' },
+            { bm: 'n = 5/3', en: 'n = 5/3' },
+            { bm: 'n = 12', en: 'n = 12' }
+          ],
+          answerIndex: 0,
+          explain: { bm: 'n/3 = 9 − 4 = 5, maka n = 5 × 3 = 15.', en: 'n/3 = 9 − 4 = 5, so n = 5 × 3 = 15.' },
+          steps: [
+            { bm: 'Langkah 1: Tolakkan 4 daripada kedua-dua belah: n/3 = 9 − 4 = 5.', en: 'Step 1: Subtract 4 from both sides: n/3 = 9 − 4 = 5.' },
+            { bm: 'Langkah 2: Darabkan kedua-dua belah dengan 3: n = 5 × 3.', en: 'Step 2: Multiply both sides by 3: n = 5 × 3.' },
+            { bm: 'Langkah 3: n = 15.', en: 'Step 3: n = 15.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-11',
+          subtopic_id: 'persamaan-dua-langkah',
+          subtopic_label: { bm: 'Persamaan 2 Langkah & Pecahan', en: '2-Step & Fraction Equations' },
+          difficulty: 'medium',
+          prompt: { bm: 'Diberi (x + 2) / 4 = 5. Cari nilai x.', en: 'Given (x + 2) / 4 = 5. Find the value of x.' },
+          svg: '<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="126" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="220" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#4338ca">Jumlah 4 bahagian = x + 2</text><rect x="60" y="52" width="80" height="40" fill="#4f46e5" stroke="#fff" stroke-width="2"/><rect x="140" y="52" width="80" height="40" fill="#4f46e5" stroke="#fff" stroke-width="2"/><rect x="220" y="52" width="80" height="40" fill="#4f46e5" stroke="#fff" stroke-width="2"/><rect x="300" y="52" width="80" height="40" fill="#4f46e5" stroke="#fff" stroke-width="2"/><text x="100" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">5</text><text x="180" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">5</text><text x="260" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">5</text><text x="340" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">5</text><text x="220" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#334155">Darab kedua-dua belah dengan 4 • Multiply both sides by 4</text></svg>',
+          options: [
+            { bm: 'x = 22', en: 'x = 22' },
+            { bm: 'x = 18', en: 'x = 18' },
+            { bm: 'x = 12', en: 'x = 12' },
+            { bm: 'x = 3', en: 'x = 3' }
+          ],
+          answerIndex: 1,
+          explain: { bm: 'x + 2 = 5 × 4 = 20, maka x = 20 − 2 = 18.', en: 'x + 2 = 5 × 4 = 20, so x = 20 − 2 = 18.' },
+          steps: [
+            { bm: 'Langkah 1: Darabkan kedua-dua belah dengan 4: x + 2 = 5 × 4 = 20.', en: 'Step 1: Multiply both sides by 4: x + 2 = 5 × 4 = 20.' },
+            { bm: 'Langkah 2: Tolakkan 2 daripada kedua-dua belah: x = 20 − 2.', en: 'Step 2: Subtract 2 from both sides: x = 20 − 2.' },
+            { bm: 'Langkah 3: x = 18.', en: 'Step 3: x = 18.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-12',
+          subtopic_id: 'kurungan-dua-belah',
+          subtopic_label: { bm: 'Kurungan & Pemboleh Ubah Kedua Belah', en: 'Brackets & Both-Side Variables' },
+          difficulty: 'medium',
+          prompt: { bm: 'Selesaikan persamaan dengan kurungan: 3(x + 4) = 27', en: 'Solve the equation with brackets: 3(x + 4) = 27' },
+          svg: '<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="126" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="68" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#0f172a">3</text><rect x="94" y="48" width="140" height="56" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><rect x="234" y="48" width="110" height="56" fill="#e2e8f0" stroke="#4f46e5" stroke-width="2"/><text x="164" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#4338ca">x</text><text x="289" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#334155">+ 4</text><text x="164" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#1e1b4b">3x</text><text x="289" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#0f172a">12</text><text x="220" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#334155">Jumlah luas / Total area = 27</text></svg>',
+          options: [
+            { bm: 'x = 23', en: 'x = 23' },
+            { bm: 'x = 7.67', en: 'x = 7.67' },
+            { bm: 'x = 5', en: 'x = 5' },
+            { bm: 'x = 13', en: 'x = 13' }
+          ],
+          answerIndex: 2,
+          explain: { bm: 'Kembangkan kurungan: 3x + 12 = 27 → 3x = 15 → x = 5.', en: 'Expand the bracket: 3x + 12 = 27 → 3x = 15 → x = 5.' },
+          steps: [
+            { bm: 'Langkah 1: Kembangkan kurungan: 3x + 12 = 27.', en: 'Step 1: Expand the bracket: 3x + 12 = 27.' },
+            { bm: 'Langkah 2: Tolakkan 12 daripada kedua-dua belah: 3x = 27 − 12 = 15.', en: 'Step 2: Subtract 12 from both sides: 3x = 27 − 12 = 15.' },
+            { bm: 'Langkah 3: x = 15 ÷ 3 = 5.', en: 'Step 3: x = 15 ÷ 3 = 5.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-13',
+          subtopic_id: 'kurungan-dua-belah',
+          subtopic_label: { bm: 'Kurungan & Pemboleh Ubah Kedua Belah', en: 'Brackets & Both-Side Variables' },
+          difficulty: 'medium',
+          prompt: { bm: 'Cari nilai x bagi persamaan 5x − 2 = 3x + 18.', en: 'Find the value of x for the equation 5x − 2 = 3x + 18.' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="38" y="36" width="150" height="46" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><text x="113" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#1e1b4b">5x − 2</text><text x="220" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#334155">=</text><rect x="252" y="36" width="150" height="46" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><text x="327" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#0f172a">3x + 18</text><text x="220" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4338ca">Kumpulkan sebutan x di satu belah • Group x terms on one side</text></svg>',
+          options: [
+            { bm: 'x = 8', en: 'x = 8' },
+            { bm: 'x = 2', en: 'x = 2' },
+            { bm: 'x = 16', en: 'x = 16' },
+            { bm: 'x = 10', en: 'x = 10' }
+          ],
+          answerIndex: 3,
+          explain: { bm: '5x − 3x = 18 + 2 → 2x = 20 → x = 10.', en: '5x − 3x = 18 + 2 → 2x = 20 → x = 10.' },
+          steps: [
+            { bm: 'Langkah 1: Kumpulkan sebutan x di kiri: 5x − 3x − 2 = 18 → 2x − 2 = 18.', en: 'Step 1: Group x terms on the left: 5x − 3x − 2 = 18 → 2x − 2 = 18.' },
+            { bm: 'Langkah 2: Tambahkan 2 pada kedua-dua belah: 2x = 18 + 2 = 20.', en: 'Step 2: Add 2 to both sides: 2x = 18 + 2 = 20.' },
+            { bm: 'Langkah 3: x = 20 ÷ 2 = 10.', en: 'Step 3: x = 20 ÷ 2 = 10.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-14',
+          subtopic_id: 'geometri-aplikasi',
+          subtopic_label: { bm: 'Aplikasi Geometri & Masalah Harian', en: 'Geometry & Word Problems' },
+          difficulty: 'medium',
+          prompt: { bm: 'Rajah menunjukkan sebuah segi empat tepat dengan panjang (2x + 3) cm dan lebar 4 cm. Jika perimeternya ialah 30 cm, cari nilai x.', en: 'The diagram shows a rectangle with length (2x + 3) cm and width 4 cm. If its perimeter is 30 cm, find the value of x.' },
+          svg: '<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="10" width="416" height="140" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="108" y="42" width="204" height="66" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><text x="210" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#1e1b4b">(2x + 3) cm</text><text x="352" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0f172a">4 cm</text><text x="220" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#4338ca">Perimeter = 30 cm</text></svg>',
+          options: [
+            { bm: 'x = 4', en: 'x = 4' },
+            { bm: 'x = 11.5', en: 'x = 11.5' },
+            { bm: 'x = 7.5', en: 'x = 7.5' },
+            { bm: 'x = 8', en: 'x = 8' }
+          ],
+          answerIndex: 0,
+          explain: { bm: 'Perimeter = 2[(2x + 3) + 4] = 30 → 2x + 7 = 15 → 2x = 8 → x = 4.', en: 'Perimeter = 2[(2x + 3) + 4] = 30 → 2x + 7 = 15 → 2x = 8 → x = 4.' },
+          steps: [
+            { bm: 'Langkah 1: Bentukkan persamaan perimeter: 2(2x + 3 + 4) = 30 → 2(2x + 7) = 30.', en: 'Step 1: Form the perimeter equation: 2(2x + 3 + 4) = 30 → 2(2x + 7) = 30.' },
+            { bm: 'Langkah 2: Bahagikan dengan 2 → 2x + 7 = 15, kemudian tolak 7 → 2x = 8.', en: 'Step 2: Divide by 2 → 2x + 7 = 15, then subtract 7 → 2x = 8.' },
+            { bm: 'Langkah 3: x = 8 ÷ 2 = 4.', en: 'Step 3: x = 8 ÷ 2 = 4.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-15',
+          subtopic_id: 'geometri-aplikasi',
+          subtopic_label: { bm: 'Aplikasi Geometri & Masalah Harian', en: 'Geometry & Word Problems' },
+          difficulty: 'hard',
+          prompt: { bm: 'Tiga sudut pada satu garis lurus ialah (x + 10)°, 2x° dan 50°. Hitung nilai x.', en: 'Three angles on a straight line are (x + 10)°, 2x° and 50°. Calculate the value of x.' },
+          svg: '<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="10" width="416" height="140" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><line x1="55" y1="122" x2="385" y2="122" stroke="#0f172a" stroke-width="3"/><line x1="220" y1="122" x2="135" y2="38" stroke="#4f46e5" stroke-width="2.5"/><line x1="220" y1="122" x2="320" y2="54" stroke="#4f46e5" stroke-width="2.5"/><text x="108" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#4338ca">(x + 10)°</text><text x="226" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0f172a">2x°</text><text x="325" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#334155">50°</text></svg>',
+          options: [
+            { bm: 'x = 30', en: 'x = 30' },
+            { bm: 'x = 40', en: 'x = 40' },
+            { bm: 'x = 60', en: 'x = 60' },
+            { bm: 'x = 45', en: 'x = 45' }
+          ],
+          answerIndex: 1,
+          explain: { bm: '(x + 10) + 2x + 50 = 180 → 3x + 60 = 180 → 3x = 120 → x = 40.', en: '(x + 10) + 2x + 50 = 180 → 3x + 60 = 180 → 3x = 120 → x = 40.' },
+          steps: [
+            { bm: 'Langkah 1: Jumlah sudut garis lurus = 180°, maka 3x + 60 = 180.', en: 'Step 1: Angles on a straight line sum to 180°, so 3x + 60 = 180.' },
+            { bm: 'Langkah 2: Tolakkan 60 → 3x = 120.', en: 'Step 2: Subtract 60 → 3x = 120.' },
+            { bm: 'Langkah 3: x = 120 ÷ 3 = 40.', en: 'Step 3: x = 120 ÷ 3 = 40.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-16',
+          subtopic_id: 'kurungan-dua-belah',
+          subtopic_label: { bm: 'Kurungan & Pemboleh Ubah Kedua Belah', en: 'Brackets & Both-Side Variables' },
+          difficulty: 'hard',
+          prompt: { bm: 'Selesaikan persamaan berikut: 2(3x − 1) = 4(x + 5)', en: 'Solve the following equation: 2(3x − 1) = 4(x + 5)' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="36" y="36" width="156" height="46" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><text x="114" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#1e1b4b">2(3x − 1)</text><text x="220" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#334155">=</text><rect x="248" y="36" width="156" height="46" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><text x="326" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#0f172a">4(x + 5)</text><text x="220" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4338ca">Kembangkan kurungan di kedua-dua belah • Expand brackets on both sides</text></svg>',
+          options: [
+            { bm: 'x = 5', en: 'x = 5' },
+            { bm: 'x = 9', en: 'x = 9' },
+            { bm: 'x = 11', en: 'x = 11' },
+            { bm: 'x = 7', en: 'x = 7' }
+          ],
+          answerIndex: 2,
+          explain: { bm: '6x − 2 = 4x + 20 → 2x = 22 → x = 11.', en: '6x − 2 = 4x + 20 → 2x = 22 → x = 11.' },
+          steps: [
+            { bm: 'Langkah 1: Kembangkan kedua-dua kurungan: 6x − 2 = 4x + 20.', en: 'Step 1: Expand both brackets: 6x − 2 = 4x + 20.' },
+            { bm: 'Langkah 2: Kumpulkan sebutan serupa: 6x − 4x = 20 + 2 → 2x = 22.', en: 'Step 2: Group like terms: 6x − 4x = 20 + 2 → 2x = 22.' },
+            { bm: 'Langkah 3: x = 22 ÷ 2 = 11.', en: 'Step 3: x = 22 ÷ 2 = 11.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-17',
+          subtopic_id: 'kurungan-dua-belah',
+          subtopic_label: { bm: 'Kurungan & Pemboleh Ubah Kedua Belah', en: 'Brackets & Both-Side Variables' },
+          difficulty: 'hard',
+          prompt: { bm: 'Cari nilai x jika (2x − 5) / 3 = −3.', en: 'Find the value of x if (2x − 5) / 3 = −3.' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="165" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#1e1b4b">2x − 5</text><line x1="115" y1="66" x2="215" y2="66" stroke="#1e1b4b" stroke-width="2.5"/><text x="165" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#1e1b4b">3</text><text x="246" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#334155">=</text><text x="292" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="19" font-weight="700" fill="#b91c1c">−3</text><text x="220" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569">Hapuskan penyebut 3 dahulu • Clear denominator 3 first</text></svg>',
+          options: [
+            { bm: 'x = 2', en: 'x = 2' },
+            { bm: 'x = −7', en: 'x = −7' },
+            { bm: 'x = 7', en: 'x = 7' },
+            { bm: 'x = −2', en: 'x = −2' }
+          ],
+          answerIndex: 3,
+          explain: { bm: '2x − 5 = −9 → 2x = −4 → x = −2.', en: '2x − 5 = −9 → 2x = −4 → x = −2.' },
+          steps: [
+            { bm: 'Langkah 1: Darabkan kedua-dua belah dengan 3: 2x − 5 = −9.', en: 'Step 1: Multiply both sides by 3: 2x − 5 = −9.' },
+            { bm: 'Langkah 2: Tambahkan 5: 2x = −9 + 5 = −4.', en: 'Step 2: Add 5: 2x = −9 + 5 = −4.' },
+            { bm: 'Langkah 3: x = (−4) ÷ 2 = −2.', en: 'Step 3: x = (−4) ÷ 2 = −2.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-18',
+          subtopic_id: 'geometri-aplikasi',
+          subtopic_label: { bm: 'Aplikasi Geometri & Masalah Harian', en: 'Geometry & Word Problems' },
+          difficulty: 'hard',
+          prompt: { bm: 'Umur Amir ialah x tahun. Umur kakaknya ialah 4 tahun lebih tua daripada dua kali umur Amir. Jika jumlah umur mereka berdua ialah 40 tahun, berapakah umur Amir?', en: "Amir's age is x years. His sister is 4 years older than twice Amir's age. If the sum of their ages is 40 years, how old is Amir?" },
+          svg: '<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="10" width="416" height="130" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="65" y="52" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#334155">Amir</text><rect x="78" y="32" width="82" height="30" rx="4" fill="#4f46e5"/><text x="119" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fff">x</text><text x="65" y="96" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#334155">Kakak</text><rect x="78" y="76" width="82" height="30" rx="4" fill="#6366f1"/><text x="119" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fff">x</text><rect x="164" y="76" width="82" height="30" rx="4" fill="#6366f1"/><text x="205" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fff">x</text><rect x="250" y="76" width="54" height="30" rx="4" fill="#cbd5e1"/><text x="277" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0f172a">+4</text><text x="384" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0f172a">= 40</text><text x="220" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#475569">x + (2x + 4) = 40</text></svg>',
+          options: [
+            { bm: '12 tahun', en: '12 years' },
+            { bm: '14 tahun', en: '14 years' },
+            { bm: '18 tahun', en: '18 years' },
+            { bm: '10 tahun', en: '10 years' }
+          ],
+          answerIndex: 0,
+          explain: { bm: '3x + 4 = 40 → 3x = 36 → x = 12 tahun.', en: '3x + 4 = 40 → 3x = 36 → x = 12 years.' },
+          steps: [
+            { bm: 'Langkah 1: Bentukkan persamaan: x + (2x + 4) = 40 → 3x + 4 = 40.', en: 'Step 1: Form equation: x + (2x + 4) = 40 → 3x + 4 = 40.' },
+            { bm: 'Langkah 2: Tolakkan 4 → 3x = 36.', en: 'Step 2: Subtract 4 → 3x = 36.' },
+            { bm: 'Langkah 3: x = 36 ÷ 3 = 12 tahun.', en: 'Step 3: x = 36 ÷ 3 = 12 years.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-19',
+          subtopic_id: 'geometri-aplikasi',
+          subtopic_label: { bm: 'Aplikasi Geometri & Masalah Harian', en: 'Geometry & Word Problems' },
+          difficulty: 'hard',
+          prompt: { bm: 'Farah membeli 4 buah buku tulis berharga RMx setiap satu dan sebatang pen berharga RM3. Jumlah bayarannya ialah RM27. Berapakah harga sebuah buku tulis?', en: 'Farah buys 4 notebooks costing RMx each and one pen costing RM3. Her total payment is RM27. What is the price of one notebook?' },
+          svg: '<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="12" width="416" height="116" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="32" y="42" width="62" height="42" rx="6" fill="#4f46e5"/><text x="63" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">RMx</text><rect x="98" y="42" width="62" height="42" rx="6" fill="#4f46e5"/><text x="129" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">RMx</text><rect x="164" y="42" width="62" height="42" rx="6" fill="#4f46e5"/><text x="195" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">RMx</text><rect x="230" y="42" width="62" height="42" rx="6" fill="#4f46e5"/><text x="261" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">RMx</text><rect x="300" y="42" width="54" height="42" rx="6" fill="#cbd5e1"/><text x="327" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#0f172a">RM3</text><text x="385" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0f172a">= 27</text><text x="220" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#4338ca">4x + 3 = 27</text></svg>',
+          options: [
+            { bm: 'RM5', en: 'RM5' },
+            { bm: 'RM6', en: 'RM6' },
+            { bm: 'RM7', en: 'RM7' },
+            { bm: 'RM8', en: 'RM8' }
+          ],
+          answerIndex: 1,
+          explain: { bm: '4x + 3 = 27 → 4x = 24 → x = RM6.', en: '4x + 3 = 27 → 4x = 24 → x = RM6.' },
+          steps: [
+            { bm: 'Langkah 1: Tolakkan RM3 daripada jumlah bayaran: 4x = 27 − 3 = 24.', en: 'Step 1: Subtract RM3 from total payment: 4x = 27 − 3 = 24.' },
+            { bm: 'Langkah 2: Bahagikan dengan 4: x = 24 ÷ 4.', en: 'Step 2: Divide by 4: x = 24 ÷ 4.' },
+            { bm: 'Langkah 3: Harga sebuah buku tulis ialah RM6.', en: 'Step 3: The price of one notebook is RM6.' }
+          ]
+        },
+        {
+          id: 'sm-f1-le-20',
+          subtopic_id: 'geometri-aplikasi',
+          subtopic_label: { bm: 'Aplikasi Geometri & Masalah Harian', en: 'Geometry & Word Problems' },
+          difficulty: 'hard',
+          prompt: { bm: 'Sebuah tangki mengandungi 65 liter air dan mengalir keluar pada kadar x liter seminit. Selepas 4 minit, baki air di dalam tangki ialah 13 liter. Cari nilai x.', en: 'A tank contains 65 litres of water and drains at a rate of x litres per minute. After 4 minutes, 13 litres of water remain in the tank. Find the value of x.' },
+          svg: '<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="12" y="10" width="416" height="130" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="48" y="34" width="110" height="82" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><rect x="48" y="92" width="110" height="24" rx="4" fill="#4f46e5"/><text x="103" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#1e1b4b">Asal / Initial</text><text x="103" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#4338ca">65 L</text><text x="103" y="109" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#fff">Baki: 13 L</text><path d="M174,74 L250,74" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,4"/><text x="212" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#dc2626">− 4x</text><rect x="264" y="46" width="140" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="334" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#0f172a">65 − 4x = 13</text><text x="334" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#475569">4 minit / minutes</text></svg>',
+          options: [
+            { bm: '11 liter/min', en: '11 litres/min' },
+            { bm: '12 liter/min', en: '12 litres/min' },
+            { bm: '13 liter/min', en: '13 litres/min' },
+            { bm: '15 liter/min', en: '15 litres/min' }
+          ],
+          answerIndex: 2,
+          explain: { bm: '65 − 4x = 13 → 4x = 52 → x = 13 liter/min.', en: '65 − 4x = 13 → 4x = 52 → x = 13 litres/min.' },
+          steps: [
+            { bm: 'Langkah 1: Air yang keluar ialah 65 − 13 = 52 liter, jadi 4x = 52.', en: 'Step 1: Drained water is 65 − 13 = 52 litres, so 4x = 52.' },
+            { bm: 'Langkah 2: Bahagikan dengan 4 minit: x = 52 ÷ 4.', en: 'Step 2: Divide by 4 minutes: x = 52 ÷ 4.' },
+            { bm: 'Langkah 3: x = 13 liter/min.', en: 'Step 3: x = 13 litres/min.' }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. CORE STATE & HELPERS
+    // =========================================================================
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    let currentLang = 'bm';
+    let currentView = 'setup'; // 'setup' | 'quiz' | 'result'
+    let currentMode = 'challenge'; // 'practice' | 'challenge'
+    let timerSecondsSetting = 35;
+
+    let topicData = null;
+    let requestedTopicPath = 'data-sm/sample-sm.json';
+
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let hasAnsweredCurrent = false;
+    let lastSelectedIdx = -1;
+    let lastTimedOut = false;
+
+    let sessionStartTime = 0;
+    let totalDurationSeconds = 0;
+    let challengeInterval = null;
+    let challengeTimeLeft = 35;
+
+    // Tutorial Modal State
+    let modalQuestionIdx = 0;
+    let modalStepIdx = 0;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    // Two-Layer Scrollable Scratchpad State
+    let scratchOpen = false;
+    let penColor = '#4f46e5';
+    let isEraser = false;
+    let isDrawing = false;
+    let lastScratchQuestionKey = '';
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function setText(id, text) {
+      const node = el(id);
+      if (node) node.textContent = text;
+    }
+
+    function safeIndex(idx, len) {
+      if (!len || len <= 0) return 0;
+      return ((idx % len) + len) % len;
+    }
+
+    function getBiText(field, lang) {
+      if (field == null) return '';
+      if (typeof field === 'string' || typeof field === 'number') return String(field);
+      const primary = lang === 'bm' ? field.bm : field.en;
+      const backup = lang === 'bm' ? field.en : field.bm;
+      return String(primary != null ? primary : (backup != null ? backup : ''));
+    }
+
+    function sanitizeSvg(rawSvg) {
+      if (typeof rawSvg !== 'string' || !rawSvg.trim()) return '';
+      const trimmed = rawSvg.trim();
+      if (!trimmed.toLowerCase().startsWith('<svg')) return '';
+      try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(trimmed, 'image/svg+xml');
+        if (doc.querySelector('parsererror') || !doc.documentElement) return '';
+        doc.querySelectorAll('script, foreignObject').forEach((n) => n.remove());
+        doc.querySelectorAll('*').forEach((node) => {
+          Array.from(node.attributes).forEach((attr) => {
+            if (/^on/i.test(attr.name) || /javascript:/i.test(attr.value)) {
+              node.removeAttribute(attr.name);
+            }
+          });
+        });
+        return new XMLSerializer().serializeToString(doc.documentElement);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function clearChallengeTimer() {
+      if (challengeInterval !== null) {
+        clearInterval(challengeInterval);
+        challengeInterval = null;
+      }
+      const quizCard = el('quizCard');
+      const timerBox = el('bigTimerBox');
+      if (quizCard) quizCard.classList.remove('danger-pulse-tick', 'danger-active-card');
+      if (timerBox) timerBox.classList.remove('timer-danger-box', 'timer-danger-tick');
+    }
+
+    function clearAllModalTimers() {
+      if (typewriterTimer !== null) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+      if (autoAdvanceStepTimer !== null) {
+        clearTimeout(autoAdvanceStepTimer);
+        autoAdvanceStepTimer = null;
+      }
+    }
+
+    function clampSeconds(val) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num)) return 35;
+      return Math.max(5, Math.min(300, num));
+    }
+
+    // =========================================================================
+    // 3. DATA LOADING, buildUniqueOptions & BALANCED DECK
+    // =========================================================================
+    function buildUniqueOptions(rawOptions, rawAnswerIndex) {
+      if (!Array.isArray(rawOptions) || rawOptions.length < 4) return null;
+      const seen = new Set();
+      const uniqueList = [];
+
+      rawOptions.forEach((opt, origIdx) => {
+        const key = (getBiText(opt, 'bm') + '||' + getBiText(opt, 'en')).trim();
+        if (!seen.has(key) && uniqueList.length < 4) {
+          seen.add(key);
+          uniqueList.push({
+            opt,
+            isCorrect: origIdx === rawAnswerIndex
+          });
+        }
+      });
+
+      if (uniqueList.length !== 4 || !uniqueList.some((x) => x.isCorrect)) return null;
+      return uniqueList;
+    }
+
+    function normalizeTopicData(raw) {
+      if (!raw || typeof raw !== 'object' || !Array.isArray(raw.questions) || raw.questions.length === 0) {
+        return null;
+      }
+      const meta = raw.meta && typeof raw.meta === 'object' ? raw.meta : {};
+      const validQuestions = [];
+
+      raw.questions.forEach((q, idx) => {
+        if (!q) return;
+        const ansIdx = typeof q.answerIndex === 'number' && q.answerIndex >= 0 && q.answerIndex < 4 ? q.answerIndex : 0;
+        const uniqueTagged = buildUniqueOptions(q.options, ansIdx);
+        if (!uniqueTagged) return;
+
+        const rawSteps = Array.isArray(q.steps) && q.steps.length > 0
+          ? q.steps.map((st) => ({
+              bm: getBiText(st.bm != null ? st.bm : st, 'bm'),
+              en: getBiText(st.en != null ? st.en : st, 'en'),
+              svg: sanitizeSvg(st.svg || '')
+            }))
+          : [
+              {
+                bm: getBiText(q.explain, 'bm'),
+                en: getBiText(q.explain, 'en'),
+                svg: ''
+              }
+            ];
+
+        validQuestions.push({
+          id: q.id || `sm-q-${idx + 1}`,
+          subtopic_id: q.subtopic_id || 'umum',
+          subtopic_label: q.subtopic_label || { bm: 'Umum', en: 'General' },
+          difficulty: (q.difficulty || 'medium').toLowerCase(),
+          prompt: q.prompt || { bm: '', en: '' },
+          svg: sanitizeSvg(q.svg || ''),
+          taggedOptions: uniqueTagged,
+          explain: q.explain || { bm: '', en: '' },
+          steps: rawSteps
+        });
+      });
+
+      if (validQuestions.length === 0) return null;
+
+      const notesRaw = meta.notes && typeof meta.notes === 'object' ? meta.notes : BUILTIN_FALLBACK_DATA.meta.notes;
+      return {
+        meta: {
+          id: meta.id || 'sm-topic',
+          grade: meta.grade || { bm: 'Sekolah Menengah', en: 'Secondary' },
+          subject: meta.subject || { bm: 'Matematik (KSSM)', en: 'Mathematics (KSSM)' },
+          title: meta.title || { bm: 'Latihan Interaktif', en: 'Interactive Practice' },
+          subtitle: meta.subtitle || { bm: '', en: '' },
+          notes: notesRaw
+        },
+        questions: validQuestions
+      };
+    }
+
+    async function loadTopicData() {
+      const params = new URLSearchParams(window.location.search);
+      const rawParam = (params.get('topic') || '').trim();
+      requestedTopicPath = (rawParam && /^[a-zA-Z0-9_.\-\/]+\.json$/.test(rawParam) && !rawParam.includes('..'))
+        ? rawParam
+        : 'data-sm/sample-sm.json';
+
+      try {
+        const res = await fetch(requestedTopicPath, { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = normalizeTopicData(await res.json());
+          if (parsed) {
+            topicData = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        // Silent fallback when opened directly via file:// or offline
+      }
+      topicData = normalizeTopicData(BUILTIN_FALLBACK_DATA);
+    }
+
+    function buildSessionDeck() {
+      if (!topicData || !Array.isArray(topicData.questions)) return [];
+      const shuffled = fisherYatesShuffle(topicData.questions).slice(0, 20);
+      const prevCorrectPositions = [];
+
+      return shuffled.map((q) => {
+        let arranged = fisherYatesShuffle(q.taggedOptions);
+        let correctIdx = arranged.findIndex((item) => item.isCorrect);
+
+        // Balance answer letters A/B/C/D: max 2 consecutive identical letters
+        const lenPrev = prevCorrectPositions.length;
+        if (lenPrev >= 2 && prevCorrectPositions[lenPrev - 1] === prevCorrectPositions[lenPrev - 2]) {
+          const forbiddenIdx = prevCorrectPositions[lenPrev - 1];
+          let guard = 0;
+          while (correctIdx === forbiddenIdx && guard < 12) {
+            arranged = fisherYatesShuffle(q.taggedOptions);
+            correctIdx = arranged.findIndex((item) => item.isCorrect);
+            guard++;
+          }
+        }
+        prevCorrectPositions.push(correctIdx);
+
+        return {
+          id: q.id,
+          subtopic_id: q.subtopic_id,
+          subtopic_label: q.subtopic_label,
+          difficulty: q.difficulty,
+          prompt: q.prompt,
+          svg: q.svg,
+          options: arranged.map((item) => item.opt),
+          correctIdx,
+          explain: q.explain,
+          steps: q.steps
+        };
+      });
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING & BILINGUAL SYNC (NON-DESTRUCTIVE)
+    // =========================================================================
+    function getDifficultyLabel(diff) {
+      const isBM = currentLang === 'bm';
+      if (diff === 'easy') return isBM ? 'Asas' : 'Basic';
+      if (diff === 'hard') return isBM ? 'Cabaran KBAT' : 'HOTS Challenge';
+      return isBM ? 'Sederhana' : 'Intermediate';
+    }
+
+    function renderSetupMetadata() {
+      if (!topicData) return;
+      const isBM = currentLang === 'bm';
+      const meta = topicData.meta;
+      const totalQ = Math.min(20, topicData.questions.length);
+
+      setText('metaGradeBadge', getBiText(meta.grade, currentLang));
+      setText('metaSubjectBadge', getBiText(meta.subject, currentLang));
+      setText('metaQuestionCountBadge', isBM ? `${totalQ} Soalan` : `${totalQ} Questions`);
+      setText('metaTitle', getBiText(meta.title, currentLang));
+      setText('metaSubtitle', getBiText(meta.subtitle, currentLang));
+
+      document.title = `${getBiText(meta.title, currentLang)} — DigiSchool.my`;
+
+      const counts = { easy: 0, medium: 0, hard: 0 };
+      topicData.questions.forEach((q) => {
+        if (q.difficulty === 'easy') counts.easy++;
+        else if (q.difficulty === 'hard') counts.hard++;
+        else counts.medium++;
+      });
+
+      const strip = el('metaDifficultyStrip');
+      if (strip) {
+        strip.innerHTML = '';
+        const items = [
+          { label: isBM ? 'Asas' : 'Basic', count: counts.easy, dot: 'bg-emerald-500' },
+          { label: isBM ? 'Sederhana' : 'Intermediate', count: counts.medium, dot: 'bg-indigo-500' },
+          { label: isBM ? 'Cabaran KBAT' : 'HOTS', count: counts.hard, dot: 'bg-amber-500' }
+        ];
+        items.forEach((it) => {
+          const span = document.createElement('span');
+          span.className = 'inline-flex items-center gap-1.5';
+          span.innerHTML = `<span class="w-2 h-2 rounded-full ${it.dot}"></span><span>${it.label}: <strong class="font-mono-math text-slate-700">${it.count}</strong></span>`;
+          strip.appendChild(span);
+        });
+      }
+    }
+
+    function updateNotesButtonsState() {
+      const isBM = currentLang === 'bm';
+      const isLocked = currentView === 'quiz' && currentMode === 'challenge';
+
+      ['btnHeaderNotes', 'btnQuizNotes'].forEach((btnId) => {
+        const btn = el(btnId);
+        if (!btn) return;
+        btn.disabled = isLocked;
+        btn.className = isLocked
+          ? 'px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-100 text-slate-400 text-xs font-semibold cursor-not-allowed'
+          : 'px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition cursor-pointer';
+      });
+
+      const labelTxt = isLocked
+        ? (isBM ? '🔒 Nota Konsep' : '🔒 Concept Notes')
+        : (isBM ? '📖 Nota Konsep' : '📖 Concept Notes');
+      setText('txtHeaderNotes', labelTxt);
+      setText('txtQuizNotes', labelTxt);
+    }
+
+    function updateModeAndTimerUI() {
+      const isBM = currentLang === 'bm';
+      const practiceCard = el('cardModePractice');
+      const challengeCard = el('cardModeChallenge');
+      const timerPanel = el('timerConfigPanel');
+      const practiceNote = el('practiceTimerNote');
+
+      if (practiceCard && challengeCard) {
+        practiceCard.classList.toggle('active', currentMode === 'practice');
+        challengeCard.classList.toggle('active', currentMode === 'challenge');
+      }
+
+      if (timerPanel) timerPanel.classList.toggle('opacity-75', currentMode === 'practice');
+      if (practiceNote) practiceNote.classList.toggle('hidden', currentMode !== 'practice');
+
+      document.querySelectorAll('.time-pill').forEach((btn) => {
+        const sec = parseInt(btn.getAttribute('data-seconds'), 10);
+        btn.classList.toggle('active', sec === timerSecondsSetting);
+      });
+
+      const input = el('customTimerInput');
+      if (input && document.activeElement !== input) {
+        input.value = String(timerSecondsSetting);
+      }
+
+      setText(
+        'lblSelectedTimePreview',
+        isBM ? `${timerSecondsSetting}s / soalan` : `${timerSecondsSetting}s / question`
+      );
+    }
+
+    function updateStaticTexts() {
+      const isBM = currentLang === 'bm';
+      document.documentElement.lang = isBM ? 'ms' : 'en';
+
+      const btnBM = el('btnLangBM');
+      const btnEN = el('btnLangEN');
+      if (btnBM && btnEN) {
+        btnBM.className = isBM
+          ? 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-indigo-950 shadow-sm cursor-pointer'
+          : 'px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        btnEN.className = !isBM
+          ? 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-indigo-950 shadow-sm cursor-pointer'
+          : 'px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
+
+      setText('txtBackDash', isBM ? 'Lobi Sekolah' : 'School Lobby');
+      setText('lblChooseMode', isBM ? '1. Pilih Mod Pembelajaran' : '1. Choose Learning Mode');
+      setText('lblPracticeTitle', isBM ? 'Mod Latihan' : 'Practice Mode');
+      setText('badgePracticeTag', isBM ? 'Tanpa Had Masa' : 'Untimed');
+      setText(
+        'lblPracticeDesc',
+        isBM
+          ? 'Fokus penguasaan konsep dengan Nota Bab, Kertas Conteng berpandu, dan tutorial langkah demi langkah jika tersilap.'
+          : 'Focus on conceptual mastery with Chapter Notes, guided Scratchpad, and step-by-step tutorials when wrong.'
+      );
+      setText('lblChallengeTitle', isBM ? 'Mod Cabaran' : 'Challenge Mode');
+      setText('badgeChallengeTag', isBM ? 'Pemasa Aktif' : 'Timed Exam');
+      setText(
+        'lblChallengeDesc',
+        isBM
+          ? 'Simulasi peperiksaan dengan pemasa besar, amaran denyutan merah 10 saat terakhir, nota dikunci, dan grid conteng kosong.'
+          : 'Exam simulation with large countdown timer, final-10s red pulse warning, locked notes, and blank grid scratchpad.'
+      );
+      setText('lblTimerHeading', isBM ? '2. Tetapan Masa Per Soalan (Mod Cabaran)' : '2. Time Per Question (Challenge Mode)');
+      setText(
+        'lblTimerSub',
+        isBM
+          ? 'Pilih pil pantas atau masukkan tempoh saat tersuai (5 – 300 saat).'
+          : 'Choose a quick preset or enter custom seconds (5 – 300 seconds).'
+      );
+      setText('lblCustomSec', isBM ? 'Tersuai:' : 'Custom:');
+      setText(
+        'practiceTimerNote',
+        isBM
+          ? 'Nota: Mod Latihan tidak menggunakan pemasa. Tetapan masa di atas akan digunakan apabila Mod Cabaran dipilih.'
+          : 'Note: Practice Mode is untimed. The timer setting above will apply when Challenge Mode is selected.'
+      );
+      setText('txtBtnSetupNotes', isBM ? '📖 Baca Nota Bab Dahulu' : '📖 Read Chapter Notes First');
+      setText('txtBtnStart', isBM ? 'Jom Mulakan!' : "Let's Begin!");
+
+      setText('lblTimerCaption', isBM ? 'Baki Masa' : 'Time Left');
+      setText('lblPracticeHud', isBM ? 'Mod Latihan • Tanpa Had Masa' : 'Practice Mode • Untimed');
+      setText('btnQuitToSetup', isBM ? '← Tukar Mod / Tetapan' : '← Change Mode / Setup');
+      setText('txtOpenSteps', isBM ? '🔍 Lihat Jalan Kira Langkah Demi Langkah' : '🔍 View Step-by-Step Solution');
+
+      // Scratchpad texts
+      setText('scratchTitle', isBM ? '✏️ Kertas Conteng Matematik' : '✏️ Math Scratchpad');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Ink');
+      setText('btnScratchTop', isBM ? '↑ Atas' : '↑ Top');
+      setText('btnScratchBottom', isBM ? '↓ Bawah' : '↓ Bottom');
+      setText(
+        'txtToggleScratch',
+        scratchOpen ? (isBM ? '✖ Tutup Kertas Conteng' : '✖ Close Scratchpad') : (isBM ? '✏️ Buka Kertas Conteng' : '✏️ Open Scratchpad')
+      );
+
+      renderSetupMetadata();
+      updateModeAndTimerUI();
+      updateNotesButtonsState();
+
+      if (currentView === 'quiz' && sessionDeck.length > 0) {
+        renderCurrentQuestion(true);
+        if (scratchOpen) drawScratchTemplateLayer();
+      } else if (currentView === 'result') {
+        renderResultScreen();
+      }
+
+      const notesM = el('notesModal');
+      if (notesM && !notesM.classList.contains('hidden')) renderNotesModalBody();
+
+      const corrM = el('correctionModal');
+      if (corrM && !corrM.classList.contains('hidden')) renderModalStep(true);
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'bm' && lang !== 'en') return;
+      currentLang = lang;
+      updateStaticTexts();
+    }
+
+    // =========================================================================
+    // 5. QUIZ FLOW & CHALLENGE TIMER (WITH 10s RED PULSE)
+    // =========================================================================
+    function showView(viewName) {
+      currentView = viewName;
+      const setupSec = el('setupSection');
+      const quizSec = el('quizSection');
+      const resSec = el('resultSection');
+      const scorePill = el('headerScorePill');
+
+      if (setupSec) setupSec.classList.toggle('hidden', viewName !== 'setup');
+      if (quizSec) quizSec.classList.toggle('hidden', viewName !== 'quiz');
+      if (resSec) resSec.classList.toggle('hidden', viewName !== 'result');
+      if (scorePill) {
+        scorePill.classList.toggle('hidden', viewName !== 'quiz');
+        scorePill.classList.toggle('inline-flex', viewName === 'quiz');
+      }
+      updateNotesButtonsState();
+    }
+
+    function startQuiz() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+
+      const input = el('customTimerInput');
+      if (input) {
+        timerSecondsSetting = clampSeconds(input.value);
+        input.value = String(timerSecondsSetting);
+      }
+
+      sessionDeck = buildSessionDeck();
+      if (sessionDeck.length === 0) return;
+
+      currentIdx = 0;
+      score = 0;
+      answersHistory = [];
+      hasAnsweredCurrent = false;
+      lastSelectedIdx = -1;
+      lastTimedOut = false;
+      sessionStartTime = Date.now();
+      clearScratchpad();
+
+      showView('quiz');
+      renderCurrentQuestion(false);
+    }
+
+    function renderProgressStrip() {
+      const strip = el('progressStrip');
+      if (!strip || sessionDeck.length === 0) return;
+      strip.style.gridTemplateColumns = `repeat(${sessionDeck.length}, minmax(0, 1fr))`;
+      strip.innerHTML = '';
+
+      for (let i = 0; i < sessionDeck.length; i++) {
+        const seg = document.createElement('div');
+        const record = answersHistory.find((a) => a.qIndex === i);
+        let cls = 'h-1.5 rounded-full transition-colors ';
+        if (record) cls += record.isCorrect ? 'bg-emerald-500' : 'bg-rose-500';
+        else if (i === currentIdx) cls += 'bg-indigo-600';
+        else cls += 'bg-slate-200';
+        seg.className = cls;
+        strip.appendChild(seg);
+      }
+    }
+
+    function updateHeaderScorePill() {
+      const isBM = currentLang === 'bm';
+      const total = sessionDeck.length;
+      setText('txtHeaderScore', isBM ? `Skor: ${score} / ${total}` : `Score: ${score} / ${total}`);
+      setText('txtHeaderProgress', `${currentIdx + 1}/${total}`);
+    }
+
+    function triggerLast10sRedPulse() {
+      const quizCard = el('quizCard');
+      const timerBox = el('bigTimerBox');
+
+      if (quizCard) {
+        quizCard.classList.add('danger-active-card');
+        quizCard.classList.remove('danger-pulse-tick');
+        void quizCard.offsetWidth;
+        quizCard.classList.add('danger-pulse-tick');
+      }
+
+      if (timerBox) {
+        timerBox.classList.add('timer-danger-box');
+        timerBox.classList.remove('timer-danger-tick');
+        void timerBox.offsetWidth;
+        timerBox.classList.add('timer-danger-tick');
+      }
+    }
+
+    function updateTimerDisplay() {
+      const isBM = currentLang === 'bm';
+      setText('challengeTimerValue', `${challengeTimeLeft}s`);
+
+      const pct = timerSecondsSetting > 0 ? Math.max(0, Math.min(100, (challengeTimeLeft / timerSecondsSetting) * 100)) : 0;
+      const bar = el('timerBarFill');
+      if (bar) {
+        bar.style.width = `${pct}%`;
+        bar.className = challengeTimeLeft <= 10
+          ? 'h-full bg-rose-600 transition-all duration-300 ease-linear'
+          : 'h-full bg-indigo-600 transition-all duration-300 ease-linear';
+      }
+
+      if (challengeTimeLeft <= 10 && challengeTimeLeft > 0) {
+        setText('lblTimerSubState', isBM ? 'Segera!' : 'Hurry!');
+        triggerLast10sRedPulse();
+      } else if (challengeTimeLeft === 0) {
+        setText('lblTimerSubState', isBM ? 'Tamat' : "Time's Up");
+      } else {
+        setText('lblTimerSubState', isBM ? 'Aktif' : 'Active');
+      }
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer();
+      if (currentMode !== 'challenge') return;
+
+      challengeTimeLeft = timerSecondsSetting;
+      updateTimerDisplay();
+
+      challengeInterval = setInterval(() => {
+        if (hasAnsweredCurrent) {
+          clearChallengeTimer();
+          return;
+        }
+        challengeTimeLeft = Math.max(0, challengeTimeLeft - 1);
+        updateTimerDisplay();
+
+        if (challengeTimeLeft <= 0) {
+          clearChallengeTimer();
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function renderCurrentQuestion(preserveState) {
+      if (!preserveState) {
+        clearChallengeTimer();
+        clearAllModalTimers();
+        closeCorrectionModal();
+        hasAnsweredCurrent = false;
+        lastSelectedIdx = -1;
+        lastTimedOut = false;
+        clearScratchpad();
+      }
+
+      const isBM = currentLang === 'bm';
+      const idx = safeIndex(currentIdx, sessionDeck.length);
+      const card = sessionDeck[idx];
+      if (!card) return;
+
+      updateHeaderScorePill();
+      renderProgressStrip();
+
+      const bigTimerCont = el('bigTimerContainer');
+      const timerTrack = el('timerBarTrack');
+      const practiceHud = el('practiceHudBadge');
+      if (bigTimerCont) bigTimerCont.classList.toggle('hidden', currentMode !== 'challenge');
+      if (timerTrack) timerTrack.classList.toggle('hidden', currentMode !== 'challenge');
+      if (practiceHud) {
+        practiceHud.classList.toggle('hidden', currentMode !== 'practice');
+        practiceHud.classList.toggle('inline-flex', currentMode === 'practice');
+      }
+
+      setText('quizModeBadge', currentMode === 'challenge' ? (isBM ? 'Mod Cabaran' : 'Challenge Mode') : (isBM ? 'Mod Latihan' : 'Practice Mode'));
+      setText('quizSubtopicBadge', getBiText(card.subtopic_label, currentLang));
+      setText('quizDifficultyBadge', getDifficultyLabel(card.difficulty));
+      setText(
+        'quizQuestionCounter',
+        isBM ? `Soalan ${idx + 1} daripada ${sessionDeck.length}` : `Question ${idx + 1} of ${sessionDeck.length}`
+      );
+      setText('questionLabelBadge', isBM ? `Soalan ${idx + 1}` : `Question ${idx + 1}`);
+      setText('questionPrompt', getBiText(card.prompt, currentLang));
+
+      // Visual SVG
+      const visBox = el('visualContainer');
+      if (visBox) {
+        if (card.svg) {
+          visBox.innerHTML = card.svg;
+          visBox.classList.remove('hidden');
+        } else {
+          visBox.innerHTML = '';
+          visBox.classList.add('hidden');
+        }
+      }
+
+      // Options Grid
+      const grid = el('optionsGrid');
+      if (grid) {
+        grid.innerHTML = '';
+        card.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn text-left p-3.5 sm:p-4 flex items-center gap-3 cursor-pointer';
+          btn.setAttribute('data-opt-idx', String(optIdx));
+
+          const keycap = document.createElement('span');
+          keycap.className = 'font-mono-math w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold inline-flex items-center justify-center shrink-0';
+          keycap.textContent = LETTERS[optIdx];
+
+          const label = document.createElement('span');
+          label.className = 'font-mono-math text-sm sm:text-base font-semibold text-slate-900 break-words';
+          label.textContent = getBiText(opt, currentLang);
+
+          btn.appendChild(keycap);
+          btn.appendChild(label);
+
+          if (hasAnsweredCurrent) {
+            btn.disabled = true;
+            if (optIdx === card.correctIdx) {
+              btn.classList.add('correct');
+              keycap.className = 'font-mono-math w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0';
+            } else if (optIdx === lastSelectedIdx) {
+              btn.classList.add('wrong');
+              keycap.className = 'font-mono-math w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          } else {
+            btn.addEventListener('click', () => selectOption(optIdx));
+          }
+
+          grid.appendChild(btn);
+        });
+      }
+
+      if (hasAnsweredCurrent) {
+        renderFeedbackBanner(card, lastSelectedIdx === card.correctIdx, lastTimedOut);
+      } else {
+        const fb = el('feedbackBanner');
+        if (fb) fb.classList.add('hidden');
+      }
+
+      const nextBtn = el('btnNextQuestion');
+      if (nextBtn) nextBtn.disabled = !hasAnsweredCurrent;
+
+      const isLast = idx === sessionDeck.length - 1;
+      setText(
+        'txtBtnNext',
+        isLast ? (isBM ? 'Lihat Keputusan' : 'View Results') : (isBM ? 'Soalan Seterusnya' : 'Next Question')
+      );
+
+      if (scratchOpen) {
+        requestAnimationFrame(() => setupTwoLayerScratchpad(!preserveState));
+      }
+
+      if (!preserveState && currentMode === 'challenge') {
+        startChallengeTimer();
+      } else if (preserveState && currentMode === 'challenge') {
+        setText('challengeTimerValue', `${challengeTimeLeft}s`);
+        setText('lblTimerSubState', challengeTimeLeft <= 10 && challengeTimeLeft > 0 ? (isBM ? 'Segera!' : 'Hurry!') : (challengeTimeLeft === 0 ? (isBM ? 'Tamat' : "Time's Up") : (isBM ? 'Aktif' : 'Active')));
+      }
+    }
+
+    function renderFeedbackBanner(card, isCorrect, timedOut) {
+      const fb = el('feedbackBanner');
+      const statusEl = el('feedbackStatus');
+      const ansEl = el('feedbackCorrectAnswer');
+      const expEl = el('feedbackExplain');
+      const openStepsBtn = el('btnOpenSteps');
+      if (!fb || !statusEl || !ansEl || !expEl) return;
+
+      const isBM = currentLang === 'bm';
+      const correctText = getBiText(card.options[card.correctIdx], currentLang);
+
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'rounded-xl border border-emerald-200 bg-emerald-50/90 p-4 sm:p-5 space-y-2.5';
+        statusEl.className = 'text-sm sm:text-base font-bold text-emerald-800';
+        statusEl.textContent = isBM ? '✓ Jawapan Tepat!' : '✓ Correct Answer!';
+        ansEl.className = 'font-mono-math text-xs sm:text-sm font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900';
+        if (openStepsBtn) openStepsBtn.classList.add('hidden');
+      } else {
+        fb.className = 'rounded-xl border border-rose-200 bg-rose-50/90 p-4 sm:p-5 space-y-2.5';
+        statusEl.className = 'text-sm sm:text-base font-bold text-rose-800';
+        statusEl.textContent = timedOut
+          ? (isBM ? '⏱ Masa Tamat!' : "⏱ Time's Up!")
+          : (isBM ? '✗ Jawapan Kurang Tepat' : '✗ Incorrect Answer');
+        ansEl.className = 'font-mono-math text-xs sm:text-sm font-bold px-2.5 py-1 rounded-md bg-white border border-rose-200 text-slate-900';
+        if (openStepsBtn) {
+          openStepsBtn.classList.toggle('hidden', currentMode !== 'practice');
+        }
+      }
+
+      ansEl.textContent = `${isBM ? 'Jawapan' : 'Answer'}: ${LETTERS[card.correctIdx]} (${correctText})`;
+      expEl.textContent = getBiText(card.explain, currentLang);
+    }
+
+    function selectOption(optIdx) {
+      if (hasAnsweredCurrent) return;
+      clearChallengeTimer();
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+
+      hasAnsweredCurrent = true;
+      lastSelectedIdx = optIdx;
+      lastTimedOut = false;
+
+      const isCorrect = optIdx === card.correctIdx;
+      if (isCorrect) score++;
+
+      answersHistory.push({
+        qIndex: currentIdx,
+        selectedIdx: optIdx,
+        isCorrect,
+        timedOut: false
+      });
+
+      renderCurrentQuestion(true);
+
+      // In Practice Mode, automatically open step-by-step tutorial when answer is wrong
+      if (currentMode === 'practice' && !isCorrect) {
+        openCorrectionModal(currentIdx);
+      }
+    }
+
+    function handleTimeOut() {
+      if (hasAnsweredCurrent) return;
+      clearChallengeTimer();
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+
+      hasAnsweredCurrent = true;
+      lastSelectedIdx = -1;
+      lastTimedOut = true;
+
+      answersHistory.push({
+        qIndex: currentIdx,
+        selectedIdx: -1,
+        isCorrect: false,
+        timedOut: true
+      });
+
+      renderCurrentQuestion(true);
+    }
+
+    function nextQuestion() {
+      if (!hasAnsweredCurrent) return;
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+
+      if (currentIdx + 1 >= sessionDeck.length) {
+        finishSession();
+      } else {
+        currentIdx++;
+        renderCurrentQuestion(false);
+      }
+    }
+
+    function quitToSetup() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+      showView('setup');
+      updateStaticTexts();
+    }
+
+    // =========================================================================
+    // 6. RESULT SCREEN, SUBTOPIC MASTERY BREAKDOWN & TELEMETRY
+    // =========================================================================
+    function computeSubtopicBreakdown() {
+      const map = new Map();
+      sessionDeck.forEach((card, qIdx) => {
+        const sid = card.subtopic_id || 'umum';
+        if (!map.has(sid)) {
+          map.set(sid, {
+            id: sid,
+            label: card.subtopic_label || { bm: 'Umum', en: 'General' },
+            correct: 0,
+            total: 0
+          });
+        }
+        const entry = map.get(sid);
+        entry.total++;
+        const ans = answersHistory.find((a) => a.qIndex === qIdx);
+        if (ans && ans.isCorrect) entry.correct++;
+      });
+      return Array.from(map.values());
+    }
+
+    function finishSession() {
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+      totalDurationSeconds = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+
+      const subtopicStats = computeSubtopicBreakdown().map((s) => ({
+        subtopic_id: s.id,
+        correct: s.correct,
+        total: s.total,
+        percentage: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0
+      }));
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: topicData && topicData.meta ? topicData.meta.id : 'sm-quiz',
+          grade_level: topicData && topicData.meta ? getBiText(topicData.meta.grade, 'bm') : 'Sekolah Menengah',
+          mode: currentMode,
+          timer_seconds: currentMode === 'challenge' ? timerSecondsSetting : null,
+          score,
+          total: sessionDeck.length,
+          duration_seconds: totalDurationSeconds,
+          subtopic_breakdown: subtopicStats,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {
+        console.warn('Could not save ds_attempts:', e);
+      }
+
+      showView('result');
+      renderResultScreen();
+    }
+
+    function renderResultScreen() {
+      const isBM = currentLang === 'bm';
+      const total = sessionDeck.length || 1;
+      const pct = Math.round((score / total) * 100);
+      const wrongCount = total - score;
+      const avgSec = Math.round(totalDurationSeconds / total);
+
+      setText(
+        'resModeTag',
+        currentMode === 'challenge'
+          ? (isBM ? `Mod Cabaran (${timerSecondsSetting}s)` : `Challenge Mode (${timerSecondsSetting}s)`)
+          : (isBM ? 'Mod Latihan' : 'Practice Mode')
+      );
+      setText(
+        'resHeading',
+        pct >= 80
+          ? (isBM ? 'Cemerlang! Penguasaan Mantap' : 'Excellent! Strong Mastery')
+          : (isBM ? 'Sesi Latihan Selesai' : 'Quiz Session Complete')
+      );
+      setText(
+        'resSubMsg',
+        topicData && topicData.meta ? getBiText(topicData.meta.title, currentLang) : ''
+      );
+      setText('resScoreBig', `${score} / ${total}`);
+      setText('resAccuracyTag', isBM ? `${pct}% Ketepatan` : `${pct}% Accuracy`);
+
+      setText('lblStatCorrect', isBM ? 'Betul' : 'Correct');
+      setText('lblStatWrong', isBM ? 'Salah / Tamat' : 'Wrong / Timeout');
+      setText('lblStatTime', isBM ? 'Jumlah Masa' : 'Total Time');
+      setText('lblStatAvg', isBM ? 'Purata / Soalan' : 'Avg / Question');
+
+      setText('valStatCorrect', String(score));
+      setText('valStatWrong', String(wrongCount));
+      setText('valStatTime', `${totalDurationSeconds}s`);
+      setText('valStatAvg', `${avgSec}s`);
+
+      setText('txtBtnPlayAgain', isBM ? 'Ulang Set Ini' : 'Play Again');
+      setText('txtBtnChangeSetup', isBM ? 'Tukar Mod / Masa' : 'Change Mode / Timer');
+      setText('txtBtnShareWA', isBM ? 'Kongsi ke WhatsApp' : 'Share on WhatsApp');
+      setText('txtBtnResultDash', isBM ? '← Lobi Sekolah' : '← School Lobby');
+
+      // Subtopic Mastery Breakdown
+      setText('subtopicMasteryTitle', isBM ? 'Tahap Penguasaan Mengikut Subtopik' : 'Mastery by Subtopic');
+      setText('subtopicMasterySubtitle', isBM ? 'Berdasarkan soalan dalam sesi ini' : 'Based on questions in this session');
+
+      const subList = el('subtopicMasteryList');
+      if (subList) {
+        subList.innerHTML = '';
+        const breakdown = computeSubtopicBreakdown();
+        breakdown.forEach((item) => {
+          const itemPct = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
+          let barColor = 'bg-indigo-600';
+          let badgeCls = 'bg-indigo-50 text-indigo-800 border-indigo-200';
+          let statusLabel = isBM ? 'Sederhana' : 'Developing';
+
+          if (itemPct >= 80) {
+            barColor = 'bg-emerald-600';
+            badgeCls = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+            statusLabel = isBM ? 'Menguasai' : 'Mastered';
+          } else if (itemPct < 50) {
+            barColor = 'bg-rose-600';
+            badgeCls = 'bg-rose-50 text-rose-800 border-rose-200';
+            statusLabel = isBM ? 'Perlu Ulang Kaji' : 'Needs Review';
+          }
+
+          const row = document.createElement('div');
+          row.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5';
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-bold text-slate-900">${getBiText(item.label, currentLang)}</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono-math text-sm font-extrabold text-slate-900">${item.correct} / ${item.total}</span>
+                <span class="font-mono-math text-xs font-bold text-slate-500">(${itemPct}%)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${badgeCls}">${statusLabel}</span>
+              </div>
+            </div>
+            <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%;"></div>
+            </div>
+          `;
+          subList.appendChild(row);
+        });
+      }
+
+      // Mistakes Review
+      const mistakes = answersHistory.filter((a) => !a.isCorrect);
+      const revBox = el('reviewMistakesBox');
+      const revList = el('reviewMistakesList');
+      if (revBox && revList) {
+        if (mistakes.length === 0) {
+          revBox.classList.add('hidden');
+        } else {
+          revBox.classList.remove('hidden');
+          setText(
+            'reviewMistakesTitle',
+            isBM ? 'Semakan Kesilapan & Langkah Penyelesaian' : 'Mistake Review & Step-by-Step Solutions'
+          );
+          setText(
+            'reviewMistakesCount',
+            isBM ? `${mistakes.length} soalan` : `${mistakes.length} questions`
+          );
+
+          revList.innerHTML = '';
+          mistakes.forEach((m) => {
+            const card = sessionDeck[m.qIndex];
+            if (!card) return;
+            const userAnsText = m.selectedIdx >= 0
+              ? `${LETTERS[m.selectedIdx]} (${getBiText(card.options[m.selectedIdx], currentLang)})`
+              : (isBM ? 'Masa Tamat' : "Time's Up");
+            const correctAnsText = `${LETTERS[card.correctIdx]} (${getBiText(card.options[card.correctIdx], currentLang)})`;
+
+            const item = document.createElement('div');
+            item.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5';
+
+            const topRow = document.createElement('div');
+            topRow.className = 'flex flex-wrap items-start justify-between gap-3';
+
+            const leftDiv = document.createElement('div');
+            leftDiv.className = 'space-y-1 flex-1 min-w-0';
+            leftDiv.innerHTML = `
+              <p class="text-sm font-bold text-slate-900">${m.qIndex + 1}. ${getBiText(card.prompt, currentLang)}</p>
+              <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                <span class="text-rose-700">${isBM ? 'Jawapan anda' : 'Your answer'}: <span class="font-mono-math">${userAnsText}</span></span>
+                <span class="text-slate-300">•</span>
+                <span class="text-emerald-700">${isBM ? 'Tepat' : 'Correct'}: <span class="font-mono-math">${correctAnsText}</span></span>
+              </div>
+            `;
+
+            const stepBtn = document.createElement('button');
+            stepBtn.type = 'button';
+            stepBtn.className = 'px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold shrink-0 transition cursor-pointer';
+            stepBtn.textContent = isBM ? '💡 Lihat Langkah →' : '💡 View Steps →';
+            stepBtn.addEventListener('click', () => openCorrectionModal(m.qIndex));
+
+            topRow.appendChild(leftDiv);
+            topRow.appendChild(stepBtn);
+
+            const expBox = document.createElement('p');
+            expBox.className = 'text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-lg p-3 leading-relaxed';
+            expBox.textContent = getBiText(card.explain, currentLang);
+
+            item.appendChild(topRow);
+            item.appendChild(expBox);
+            revList.appendChild(item);
+          });
+        }
+      }
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const title = topicData && topicData.meta ? getBiText(topicData.meta.title, currentLang) : 'Kuiz DigiSchool';
+      const grade = topicData && topicData.meta ? getBiText(topicData.meta.grade, currentLang) : '';
+      const total = sessionDeck.length;
+      const msg = isBM
+        ? `Saya telah melengkapkan kuiz ${grade} (${title}) di DigiSchool.my dengan skor ${score}/${total} dalam masa ${totalDurationSeconds}s!`
+        : `I completed the ${grade} quiz (${title}) on DigiSchool.my with a score of ${score}/${total} in ${totalDurationSeconds}s!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    // =========================================================================
+    // 7. NOTA KONSEP BAB MODAL (LOCKED IN CHALLENGE MODE)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentView === 'quiz' && currentMode === 'challenge') return;
+      renderNotesModalBody();
+      const m = el('notesModal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const m = el('notesModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function renderNotesModalBody() {
+      if (!topicData || !topicData.meta || !topicData.meta.notes) return;
+      const isBM = currentLang === 'bm';
+      const notes = topicData.meta.notes;
+
+      setText('notesModalTitle', getBiText(notes.title, currentLang));
+      setText('btnCloseNotesBottom', isBM ? 'Tutup' : 'Close');
+
+      const body = el('notesModalBody');
+      if (!body) return;
+      body.innerHTML = '';
+
+      const sections = Array.isArray(notes.sections) ? notes.sections : [];
+      sections.forEach((sec) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
+
+        const h4 = document.createElement('h4');
+        h4.className = 'text-sm sm:text-base font-extrabold text-indigo-950';
+        h4.textContent = getBiText(sec.heading, currentLang);
+        card.appendChild(h4);
+
+        const safeSvg = sanitizeSvg(sec.svg || '');
+        if (safeSvg) {
+          const svgWrap = document.createElement('div');
+          svgWrap.className = 'bg-white border border-slate-200 rounded-lg p-2.5 flex justify-center overflow-x-auto';
+          svgWrap.innerHTML = safeSvg;
+          card.appendChild(svgWrap);
+        }
+
+        const pBody = document.createElement('p');
+        pBody.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed';
+        pBody.textContent = getBiText(sec.body, currentLang);
+        card.appendChild(pBody);
+
+        if (sec.highlight) {
+          const hlBox = document.createElement('div');
+          hlBox.className = 'p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm font-bold text-amber-950';
+          hlBox.textContent = getBiText(sec.highlight, currentLang);
+          card.appendChild(hlBox);
+        }
+
+        body.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. STEP-BY-STEP TUTORIAL MODAL (TYPEWRITER + SVG HIGHLIGHT)
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalQuestionIdx = safeIndex(qIdx, sessionDeck.length);
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      const m = el('correctionModal');
+      if (m) m.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const m = el('correctionModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+      if (isTypewriterPaused) {
+        clearAllModalTimers();
+      } else {
+        if (currentTypedCharIdx < currentFullStepText.length) startTypewriterInterval();
+        else scheduleAutoNextStep();
+      }
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      currentTypedCharIdx = currentFullStepText.length;
+      const out = el('modalTypewriterText');
+      if (out) out.textContent = currentFullStepText;
+      if (!isTypewriterPaused) scheduleAutoNextStep();
+    }
+
+    function buildDynamicStepSvg(card, stepIdx) {
+      const stepObj = card.steps[stepIdx];
+      if (stepObj && stepObj.svg) return stepObj.svg;
+
+      const isBM = currentLang === 'bm';
+      const stepTxt = stepObj ? (isBM ? stepObj.bm : stepObj.en) : '';
+      const totalSteps = card.steps.length;
+      const eqLabel = getBiText(card.prompt, currentLang);
+      const shortPrompt = eqLabel.length > 64 ? eqLabel.slice(0, 61) + '...' : eqLabel;
+
+      const safeText = (str) => String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      return `<svg viewBox="0 0 440 135" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;">
+        <rect x="8" y="8" width="424" height="119" rx="10" fill="#0f172a"/>
+        <rect x="20" y="18" width="120" height="24" rx="6" fill="#312e81" stroke="#6366f1" stroke-width="1"/>
+        <text x="80" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#c7d2fe">${isBM ? `LANGKAH ${stepIdx + 1}/${totalSteps}` : `STEP ${stepIdx + 1}/${totalSteps}`}</text>
+        <text x="220" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#94a3b8">${safeText(shortPrompt)}</text>
+        <rect x="20" y="78" width="400" height="38" rx="8" fill="#1e293b" stroke="${stepIdx === totalSteps - 1 ? '#10b981' : '#6366f1'}" stroke-width="1.5"/>
+        <text x="220" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">${safeText(stepTxt.length > 54 ? stepTxt.slice(0, 51) + '...' : stepTxt)}</text>
+      </svg>`;
+    }
+
+    function renderModalStep(instantText) {
+      clearAllModalTimers();
+      const card = sessionDeck[safeIndex(modalQuestionIdx, sessionDeck.length)];
+      if (!card || !Array.isArray(card.steps) || card.steps.length === 0) return;
+
+      const isBM = currentLang === 'bm';
+      modalStepIdx = Math.max(0, Math.min(modalStepIdx, card.steps.length - 1));
+
+      setText('modalErrBadge', isBM ? '✗ Semak Jalan Kerja Langkah Demi Langkah' : '✗ Step-by-Step Solution Walkthrough');
+      setText('btnReplayAll', isBM ? '↻ Ulang Animasi' : '↻ Replay Animation');
+      setText('btnReplayStep', isBM ? '↻ Ulang Langkah' : '↻ Replay Step');
+      setText('btnSkipText', isBM ? '⏭ Langkau' : '⏭ Skip');
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? '▶ Sambung' : '▶ Resume') : (isBM ? '⏸ Jeda' : '⏸ Pause'));
+
+      const isAtEndScreen = currentView === 'result';
+      setText('btnCloseModalBottom', isAtEndScreen ? (isBM ? 'Tutup' : 'Close') : (isBM ? 'Faham, Teruskan →' : 'Got It, Continue →'));
+
+      // Context Box: Original Prompt + Selected Answer
+      const ctxBox = el('modalQuestionContext');
+      if (ctxBox) {
+        const ansEntry = answersHistory.find((a) => a.qIndex === modalQuestionIdx);
+        let pickedHtml = '';
+        if (ansEntry) {
+          const pickedTxt = ansEntry.selectedIdx >= 0 && card.options[ansEntry.selectedIdx]
+            ? `${LETTERS[ansEntry.selectedIdx]} (${getBiText(card.options[ansEntry.selectedIdx], currentLang)})`
+            : (isBM ? 'Masa Tamat' : "Time's Up");
+          pickedHtml = `<span class="font-semibold text-rose-700">${isBM ? 'Jawapan dipilih' : 'Selected answer'}: <span class="font-mono-math underline">${pickedTxt}</span></span>`;
+        }
+        ctxBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-indigo-950">${isBM ? `Soalan ${modalQuestionIdx + 1}` : `Question ${modalQuestionIdx + 1}`} • ${getBiText(card.subtopic_label, currentLang)}</span>
+            ${pickedHtml}
+          </div>
+          <p class="font-semibold text-slate-800 leading-snug">${getBiText(card.prompt, currentLang)}</p>
+        `;
+      }
+
+      // Step Pills
+      const pillsRow = el('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        card.steps.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1 rounded-lg border text-xs font-bold cursor-pointer ${idx === modalStepIdx ? 'active' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.addEventListener('click', () => {
+            clearAllModalTimers();
+            modalStepIdx = idx;
+            isTypewriterPaused = false;
+            renderModalStep(false);
+          });
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      // SVG Stage
+      const stage = el('modalSvgStage');
+      if (stage) {
+        stage.innerHTML = buildDynamicStepSvg(card, modalStepIdx);
+      }
+
+      setText(
+        'activeStepTitle',
+        isBM ? `Langkah ${modalStepIdx + 1} daripada ${card.steps.length}` : `Step ${modalStepIdx + 1} of ${card.steps.length}`
+      );
+
+      const stepObj = card.steps[modalStepIdx];
+      currentFullStepText = stepObj ? (isBM ? stepObj.bm : stepObj.en) : '';
+
+      const out = el('modalTypewriterText');
+      if (!out) return;
+      if (instantText) {
+        currentTypedCharIdx = currentFullStepText.length;
+        out.textContent = currentFullStepText;
+        return;
+      }
+
+      currentTypedCharIdx = 0;
+      out.innerHTML = '<span class="cursor-blink"></span>';
+      if (!isTypewriterPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        const out = el('modalTypewriterText');
+        if (!out) {
+          clearAllModalTimers();
+          return;
+        }
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          out.innerHTML = `${currentFullStepText.slice(0, currentTypedCharIdx)}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.textContent = currentFullStepText;
+          scheduleAutoNextStep();
+        }
+      }, 22);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (isTypewriterPaused) return;
+      const card = sessionDeck[safeIndex(modalQuestionIdx, sessionDeck.length)];
+      if (card && Array.isArray(card.steps) && modalStepIdx < card.steps.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2200);
+      }
+    }
+
+    // =========================================================================
+    // 9. TWO-LAYER SCROLLABLE SCRATCHPAD ENGINE
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const drawer = el('scratchpadDrawer');
+      if (!drawer) return;
+
+      if (scratchOpen) {
+        drawer.classList.remove('hidden');
+        const curKey = `${sessionStartTime}_${currentIdx}`;
+        const isNewQ = lastScratchQuestionKey !== curKey;
+        lastScratchQuestionKey = curKey;
+        requestAnimationFrame(() => setupTwoLayerScratchpad(isNewQ));
+      } else {
+        drawer.classList.add('hidden');
+      }
+      updateStaticTexts();
+    }
+
+    function scrollScratchpadTo(pos) {
+      const vp = el('scratchViewport');
+      if (!vp) return;
+      vp.scrollTo({ top: pos === 'bottom' ? vp.scrollHeight : 0, behavior: 'smooth' });
+    }
+
+    function setPenColor(color, eraserMode) {
+      penColor = color;
+      isEraser = Boolean(eraserMode);
+
+      const pInd = el('btnPenIndigo');
+      const pRed = el('btnPenRed');
+      const pBlk = el('btnPenBlack');
+      const pEr = el('btnEraser');
+
+      [pInd, pRed, pBlk].forEach((b) => {
+        if (b) b.classList.remove('ring-2', 'ring-offset-1', 'ring-indigo-600', 'ring-rose-600', 'ring-slate-900', 'scale-110');
+      });
+      if (pEr) pEr.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+
+      if (isEraser && pEr) {
+        pEr.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      } else if (color === '#4f46e5' && pInd) {
+        pInd.classList.add('ring-2', 'ring-offset-1', 'ring-indigo-600', 'scale-110');
+      } else if (color === '#dc2626' && pRed) {
+        pRed.classList.add('ring-2', 'ring-offset-1', 'ring-rose-600', 'scale-110');
+      } else if (pBlk) {
+        pBlk.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+      }
+    }
+
+    function clearScratchpad() {
+      const d = el('drawCanvas');
+      if (!d) return;
+      const ctx = d.getContext('2d');
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, d.width, d.height);
+      ctx.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk) {
+      const vp = el('scratchViewport');
+      const stage = el('scratchStage');
+      const tplCanvas = el('templateCanvas');
+      const drawCanvas = el('drawCanvas');
+      const drawer = el('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+
+      const stageHeight = 640;
+      stage.style.height = `${stageHeight}px`;
+      const rail = el('scratchScrollRail');
+      if (rail) rail.style.height = `${stageHeight}px`;
+
+      const cssW = Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      let savedCssW = cssW;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        const prevDpr = parseFloat(drawCanvas.dataset.dpr || String(dpr)) || dpr;
+        savedCssW = drawCanvas.width / prevDpr;
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr;
+      tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr;
+      drawCanvas.height = cssH * dpr;
+      drawCanvas.dataset.dpr = String(dpr);
+
+      const tCtx = tplCanvas.getContext('2d');
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (savedInk) {
+        dCtx.drawImage(savedInk, 0, 0, savedCssW, cssH);
+      }
+      if (clearUserInk && vp) {
+        vp.scrollTop = 0;
+      }
+
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = el('templateCanvas');
+      const stage = el('scratchStage');
+      if (!tplCanvas || !stage) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(260, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '640', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Subtle math grid lines
+      ctx.strokeStyle = '#eef2f7';
+      ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, cssH);
+        ctx.stroke();
+      }
+      for (let y = 24; y < cssH; y += 24) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(cssW, y);
+        ctx.stroke();
+      }
+
+      // Major 96px grid accent
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let x = 96; x < cssW; x += 96) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, cssH);
+        ctx.stroke();
+      }
+      for (let y = 96; y < cssH; y += 96) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(cssW, y);
+        ctx.stroke();
+      }
+
+      const isBM = currentLang === 'bm';
+      const hintEl = el('scratchHint');
+
+      // Challenge Mode: Blank math grid only
+      if (currentMode === 'challenge') {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Mod Cabaran: Grid matematik kosong — tulis jalan kerja anda di sini.'
+            : 'Challenge Mode: Blank math grid — write your working steps here.';
+        }
+        return;
+      }
+
+      // Practice Mode: Structured algebraic working guide (clean, zero answer leak)
+      if (hintEl) {
+        hintEl.textContent = isBM
+          ? 'Mod Latihan: Gunakan ruang berpandu di bawah untuk menyusun persamaan dan langkah kiraan. Skrol jalur kanan untuk ruang tambahan.'
+          : 'Practice Mode: Use the structured space below to organize your equation and steps. Scroll the right rail for more space.';
+      }
+
+      ctx.save();
+      ctx.strokeStyle = '#c7d2fe';
+      ctx.fillStyle = 'rgba(238, 242, 255, 0.35)';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 4]);
+
+      const pad = 20;
+      const boxW = Math.max(200, cssW - pad * 2);
+
+      // Step 1 Guide Box
+      if (ctx.roundRect) {
+        ctx.beginPath(); ctx.roundRect(pad, 24, boxW, 110, 10); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(pad, 152, boxW, 200, 10); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(pad, 370, boxW, 140, 10); ctx.stroke();
+      } else {
+        ctx.strokeRect(pad, 24, boxW, 110);
+        ctx.strokeRect(pad, 152, boxW, 200);
+        ctx.strokeRect(pad, 370, boxW, 140);
+      }
+
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#4338ca';
+      ctx.font = '700 11px "Inter", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(isBM ? '1. Tulis Persamaan Asal / Maklumat Diberi' : '1. Write Original Equation / Given Info', pad + 12, 44, boxW - 24);
+      ctx.fillText(isBM ? '2. Jalan Kira Langkah Demi Langkah (Kiri = Kanan)' : '2. Step-by-Step Working (Left = Right)', pad + 12, 172, boxW - 24);
+      ctx.fillText(isBM ? '3. Semakan Jawapan Akhir' : '3. Final Answer Check', pad + 12, 390, boxW - 24);
+      ctx.restore();
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = el('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+
+      function getCoords(e) {
+        const r = drawCanvas.getBoundingClientRect();
+        const dpr = parseFloat(drawCanvas.dataset.dpr || '1') || 1;
+        const logicalW = drawCanvas.width / dpr;
+        const logicalH = drawCanvas.height / dpr;
+        return {
+          x: (e.clientX - r.left) * (logicalW / Math.max(1, r.width)),
+          y: (e.clientY - r.top) * (logicalH / Math.max(1, r.height))
+        };
+      }
+
+      drawCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        if (drawCanvas.setPointerCapture) drawCanvas.setPointerCapture(e.pointerId);
+        const p = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+
+      drawCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const p = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = penColor;
+        }
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+
+      const stopDraw = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        ctx.closePath();
+        ctx.globalCompositeOperation = 'source-over';
+      };
+
+      drawCanvas.addEventListener('pointerup', stopDraw);
+      drawCanvas.addEventListener('pointercancel', stopDraw);
+      drawCanvas.addEventListener('pointerleave', stopDraw);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION & EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      const btnBM = el('btnLangBM');
+      const btnEN = el('btnLangEN');
+      if (btnBM) btnBM.addEventListener('click', () => setLanguage('bm'));
+      if (btnEN) btnEN.addEventListener('click', () => setLanguage('en'));
+
+      const cardPractice = el('cardModePractice');
+      const cardChallenge = el('cardModeChallenge');
+      if (cardPractice) {
+        cardPractice.addEventListener('click', () => {
+          currentMode = 'practice';
+          updateModeAndTimerUI();
+        });
+      }
+      if (cardChallenge) {
+        cardChallenge.addEventListener('click', () => {
+          currentMode = 'challenge';
+          updateModeAndTimerUI();
+        });
+      }
+
+      document.querySelectorAll('.time-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const sec = clampSeconds(pill.getAttribute('data-seconds'));
+          timerSecondsSetting = sec;
+          const input = el('customTimerInput');
+          if (input) input.value = String(sec);
+          updateModeAndTimerUI();
+        });
+      });
+
+      const customInput = el('customTimerInput');
+      if (customInput) {
+        customInput.addEventListener('input', () => {
+          const raw = parseInt(customInput.value, 10);
+          if (!Number.isNaN(raw) && raw >= 5 && raw <= 300) {
+            timerSecondsSetting = raw;
+            updateModeAndTimerUI();
+          }
+        });
+        customInput.addEventListener('blur', () => {
+          timerSecondsSetting = clampSeconds(customInput.value);
+          customInput.value = String(timerSecondsSetting);
+          updateModeAndTimerUI();
+        });
+      }
+
+      const btnStart = el('btnStartQuiz');
+      if (btnStart) btnStart.addEventListener('click', startQuiz);
+
+      const btnNext = el('btnNextQuestion');
+      if (btnNext) btnNext.addEventListener('click', nextQuestion);
+
+      const btnQuit = el('btnQuitToSetup');
+      if (btnQuit) btnQuit.addEventListener('click', quitToSetup);
+
+      const btnPlayAgain = el('btnPlayAgain');
+      if (btnPlayAgain) btnPlayAgain.addEventListener('click', startQuiz);
+
+      const btnBackSetup = el('btnBackToSetup');
+      if (btnBackSetup) btnBackSetup.addEventListener('click', quitToSetup);
+
+      const btnWA = el('btnShareWhatsApp');
+      if (btnWA) btnWA.addEventListener('click', shareWhatsApp);
+
+      // Notes Modal Bindings
+      ['btnHeaderNotes', 'btnSetupNotes', 'btnQuizNotes'].forEach((id) => {
+        const b = el(id);
+        if (b) b.addEventListener('click', openNotesModal);
+      });
+      ['btnCloseNotes', 'btnCloseNotesBottom'].forEach((id) => {
+        const b = el(id);
+        if (b) b.addEventListener('click', closeNotesModal);
+      });
+
+      // Step-by-Step Correction Modal Bindings (closing stays on current question)
+      const btnOpenSteps = el('btnOpenSteps');
+      if (btnOpenSteps) btnOpenSteps.addEventListener('click', () => openCorrectionModal(currentIdx));
+
+      ['btnCloseModalTop', 'btnCloseModalBottom'].forEach((id) => {
+        const b = el(id);
+        if (b) b.addEventListener('click', closeCorrectionModal);
+      });
+
+      const btnPause = el('btnPauseResume');
+      if (btnPause) btnPause.addEventListener('click', togglePauseTypewriter);
+
+      const btnRepStep = el('btnReplayStep');
+      if (btnRepStep) {
+        btnRepStep.addEventListener('click', () => {
+          clearAllModalTimers();
+          isTypewriterPaused = false;
+          renderModalStep(false);
+        });
+      }
+
+      const btnRepAll = el('btnReplayAll');
+      if (btnRepAll) {
+        btnRepAll.addEventListener('click', () => {
+          clearAllModalTimers();
+          modalStepIdx = 0;
+          isTypewriterPaused = false;
+          renderModalStep(false);
+        });
+      }
+
+      const btnSkip = el('btnSkipText');
+      if (btnSkip) btnSkip.addEventListener('click', skipTypewriter);
+
+      // Scratchpad Bindings
+      const btnScratch = el('btnToggleScratch');
+      if (btnScratch) btnScratch.addEventListener('click', toggleScratchpad);
+
+      const btnPenInd = el('btnPenIndigo');
+      const btnPenRed = el('btnPenRed');
+      const btnPenBlk = el('btnPenBlack');
+      const btnEr = el('btnEraser');
+      const btnClr = el('btnClearScratch');
+      const btnTop = el('btnScratchTop');
+      const btnBot = el('btnScratchBottom');
+
+      if (btnPenInd) btnPenInd.addEventListener('click', () => setPenColor('#4f46e5', false));
+      if (btnPenRed) btnPenRed.addEventListener('click', () => setPenColor('#dc2626', false));
+      if (btnPenBlk) btnPenBlk.addEventListener('click', () => setPenColor('#0f172a', false));
+      if (btnEr) btnEr.addEventListener('click', () => setPenColor('#ffffff', true));
+      if (btnClr) btnClr.addEventListener('click', clearScratchpad);
+      if (btnTop) btnTop.addEventListener('click', () => scrollScratchpadTo('top'));
+      if (btnBot) btnBot.addEventListener('click', () => scrollScratchpadTo('bottom'));
+
+      bindCanvasEvents();
+
+      window.addEventListener('resize', () => {
+        if (scratchOpen) setupTwoLayerScratchpad(false);
+      });
+    }
+
+    async function initApp() {
+      bindEvents();
+      await loadTopicData();
+      updateStaticTexts();
+      showView('setup');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

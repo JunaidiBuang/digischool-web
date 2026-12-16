@@ -9040,6 +9040,8 @@
         subtopic_id: q.subtopic_id || 'umum',
         subtopic_label: q.subtopic_label || { bm: 'Umum', en: 'General' },
         difficulty: (q.difficulty || 'medium').toLowerCase(),
+        mode: q.mode ? String(q.mode).toLowerCase() : 'all',
+        challengeOnly: Boolean(q.challengeOnly === true || String(q.mode || '').toLowerCase() === 'challenge'),
         scratchEquation: q.scratchEquation || q.prompt || { bm: '', en: '' },
         practiceGuide: q.practiceGuide || null,
         prompt: q.prompt || { bm: '', en: '' },
@@ -9218,6 +9220,8 @@
               subtopic_id: gen.subtopic_id,
               subtopic_label: gen.subtopic_label,
               difficulty: gen.difficulty,
+              mode: gen.mode || 'all',
+              challengeOnly: Boolean(gen.challengeOnly === true || String(gen.mode || '').toLowerCase() === 'challenge'),
               scratchEquation: interpolateTemplate(gen.scratchEquation, env),
               practiceGuide: gen.practiceGuide ? interpolateTemplate(gen.practiceGuide, env) : null,
               prompt: interpolateTemplate(gen.prompt, env),
@@ -9408,6 +9412,9 @@
       const combinedPool = [];
       const seenPrompts = new Set();
       staticPool.concat(generatedPool).forEach((card) => {
+        if (currentMode !== 'challenge' && (card.mode === 'challenge' || card.challengeOnly === true)) {
+          return;
+        }
         const key = getBiText(card.prompt, 'bm').trim();
         if (!seenPrompts.has(key)) {
           seenPrompts.add(key);

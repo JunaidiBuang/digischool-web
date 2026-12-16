@@ -89,20 +89,22 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 ### C. Piawaian Sekolah Menengah (`quiz-engine-sm.html` + `data-sm/*.json`)
 1. **Pemisahan Enjin & Data serta Alat Semakan:**
    - Asingkan logik enjin (`quiz-engine-sm.html`) daripada fail data modul (`data-sm/*.json`).
-   - Setiap modul JSON wajib melalui semakan struktur dan kualiti menggunakan `scripts/verify-sm-json.js` dan `semak-sm.html` sebelum disahkan siap.
+   - Setiap modul JSON wajib melalui semakan struktur dan kualiti menggunakan `scripts/verify-sm-json.js` dan `semak-sm.html` sebelum disahkan siap, dan modul baharu yang diuruskan secara eksplisit didaftarkan dalam senarai `KNOWN_MODULES` di `semak-sm.html`.
 2. **Titik Mula Soalan & Bimbingan Berperingkat (*Baby Step*):**
    - Paparan panduan awal Mod Latihan dan Kertas Conteng wajib menggunakan format `PERSAMAAN / SOALAN ASAL` + `LANGKAH AWAL (SEBELUM MENGIRA)` + `RUANG JALAN KIRA` daripada persamaan/soalan asal tanpa sebarang langkah pengiraan pertengahan, kesimpulan magnitud, petua rumusan, atau separa jawapan pada kad visual/pengenalan soalan (`svg`), `scratchEquation`, atau `practiceGuide`.
-3. **Kebersihan Sempadan & Teks Murid:**
+3. **Kebersihan Sempadan, Teks Murid & Gaya Liter (`l` / `ml`):**
    - Pastikan tiada teks, formula, lencana, atau rajah/kotak SVG melimpah keluar (`overflow`) atau bertindih.
    - Dilarang meletakkan `\n` mentah dalam string yang dirender sebagai teks sebaris tanpa pemecahan baris sebenar (termasuk dalam teks nota, petua, pilihan, dan langkah tutorial).
    - Jangan paparkan maklumat mekanisme dalaman kepada murid (seperti notis `file://` atau data contoh terbina dalam), jangan dedahkan ID teknikal/kod soalan atau teks pintasan papan kekunci, dan jangan guna frasa teknikal seperti *"tanpa bocor jawapan"* pada teks arahan yang dibaca murid.
-4. **Strategi Modul *Baby Step* & *Expandable Question Set*:**
+   - Kekalkan gaya huruf *cursive* bagi simbol singkatan unit liter (`l` & `ml`, melalui `.lit-cursive` / `<tspan class="lit-cursive">`) supaya tidak keliru dengan nombor `1`.
+4. **Strategi Modul *Baby Step*, *Expandable Set* & Penapisan Mod Cabaran:**
    - Pecahkan topik bercabang atau mudah keliru kepada modul *baby step* (contohnya Bab 1A/1B, Bab 2A/2B, Bab 3A/3B, Bab 6A/6B, Bab 8A/8B, Bab 9A/9B, Bab 10A/10B), manakala topik berangkai/fokus dikekalkan sebagai modul berperingkat.
-   - Gabungkan bank kad unik (`questions`) yang mencukupi dengan penjana variasi (`generators`) serta susun kunci `params` mengikut urutan kebergantungan (`Object.keys`) supaya butang `↻ Jana Semula` menghasilkan set soalan yang boleh berkembang tanpa ulangan ketara atau ralat kebergantungan.
+   - Gabungkan bank kad unik (`questions[]`, disyorkan sekurang-kurangnya 30 kad unik) dengan penjana variasi (`generators[]`) serta susun kunci `params` mengikut urutan kebergantungan (`Object.keys`) supaya butang `↻ Jana Semula` menghasilkan set soalan yang boleh berkembang tanpa ulangan ketara atau ralat kebergantungan.
    - Enjin menyusun sesi melalui `fisherYatesShuffle()`, `buildUniqueOptions()` (`Set()`), pengimbang `prevCorrectPositions` (maksimum 2 kali berturut-turut pada huruf sama), dan `DOMContentLoaded`.
+   - Item yang dikhaskan untuk ujian lanjutan (seperti soalan perpuluhan dalam Bab 4) wajib bertanda `mode: "challenge"` / `challengeOnly: true` dan ditapis oleh `quiz-engine-sm.html` supaya **hanya muncul dalam Mod Cabaran** dan tidak muncul dalam Mod Latihan.
 5. **Piawaian `notaKonsep` (`meta.notes`) & Tutorial 2 Kaedah Bertangga (`methods.m1` & `methods.m2`):**
    - `meta.notes` wajib menerangkan istilah/jargon dalam bahasa mudah difahami, menyertakan contoh konkrit bagi setiap kad/poin, analogi atau aplikasi harian, petua ingatan ringkas (seperti **KUTB** untuk tertib operasi), serta susunan rajah/kotak SVG yang kemas tanpa melimpah keluar (`overflow`) atau bertindih. Setiap istilah, format jawapan (seperti *pemfaktoran perdana berindeks*), atau simbol/tanda kurung penanda (seperti `[2]`) yang diuji dalam soalan wajib diterangkan maksudnya secara eksplisit dalam `notes` modul tersebut.
-   - Setiap langkah dalam `methods.m1` dan `methods.m2` wajib menunjukkan asal-usul nombor dan operasi daripada langkah sebelumnya (**sekurang-kurangnya 4 langkah *baby step* berperingkat**, tiada nilai "muncul tiba-tiba" atau lompatan terus ke hasil akhir), lengkap dengan kapsyen mengikut bahasa aktif (`BM`/`EN`) serta koordinat sorotan SVG yang tepat.
+   - Setiap langkah dalam `methods.m1` dan `methods.m2` wajib menunjukkan asal-usul nombor dan operasi daripada langkah sebelumnya (**sekurang-kurangnya 4 langkah *baby step* berperingkat**, tiada nilai "muncul tiba-tiba" atau lompatan terus ke hasil akhir, dan tanpa mendedahkan jawapan akhir pada langkah awal), lengkap dengan kapsyen mengikut bahasa aktif (`BM`/`EN`) serta koordinat sorotan kotak SVG yang tepat.
 
 ---
 
@@ -167,7 +169,15 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
   - Keselarasan soalan & rajah (penanda `?` / `[ ? ]` bagi kategori belum diketahui, bebas kebocoran jawapan), tafsiran data mengikut tahap silibus (tanpa peratus pada carta pai mudah Tahun 3), serta penapisan 4 pilihan unik bebas artefak dan susunan DOM + Kertas Conteng 2 lapisan boleh skrol.
 - **Matematik Tahun 4 (Permulaan):** `Kuiz/kuiz_nombor_bundar_tahun4.html` *(Siap v4.0)*.
 - **Sekolah Menengah (KSSM — Seni Bina `Enjin + JSON`):**
-  - **Enjin & Alat Semakan:** `quiz-engine-sm.html`, `semak-sm.html`, `scripts/verify-sm-json.js`.
-  - **Modul & Contoh JSON (`data-sm/`):** `data-sm/sample-sm.json`, `data-sm/tingkatan1-bab1a-integer-operasi.json` (Bab 1A: Integer & Operasi), `data-sm/tingkatan1-bab1b-nombor-nisbah.json` (Bab 1B: Nombor Nisbah).
+  - **Enjin & Alat Semakan:** `quiz-engine-sm.html` (termasuk penapisan `mode: "challenge"` / `challengeOnly: true`), `semak-sm.html`, `scripts/verify-sm-json.js`.
+  - **Modul JSON Tingkatan 1 (`data-sm/`):**
+    - `data-sm/tingkatan1-bab1a-integer-operasi.json` (Bab 1A: Integer & Operasi — 32 kad statik + 4 penjana / 8 slot = 40 pool)
+    - `data-sm/tingkatan1-bab1b-nombor-nisbah.json` (Bab 1B: Nombor Nisbah — 35 kad statik + 5 penjana / 10 slot = 45 pool)
+    - `data-sm/tingkatan1-bab2a-faktor-fstb.json` (Bab 2A: Faktor & FSTB — 34 kad statik + 5 penjana / 10 slot = 44 pool)
+    - `data-sm/tingkatan1-bab2b-gandaan-gstk.json` (Bab 2B: Gandaan & GSTK — 35 kad statik + 5 penjana / 11 slot = 46 pool)
+    - `data-sm/tingkatan1-bab3a-kuasa-dua-punca.json` (Bab 3A: Kuasa Dua & Punca Kuasa Dua — 35 kad statik + 5 penjana / 10 slot = 45 pool)
+    - `data-sm/tingkatan1-bab3b-kuasa-tiga-punca.json` (Bab 3B: Kuasa Tiga & Punca Kuasa Tiga — 30 kad statik)
+    - `data-sm/tingkatan1-bab4-nisbah-kadar-kadaran.json` (Bab 4: Nisbah, Kadar & Kadaran — 32 kad statik + 6 penjana / 16 slot = 48 pool, termasuk soalan perpuluhan khas Mod Cabaran)
+    - `data-sm/sample-sm.json` (Bab 6: Persamaan Linear dalam Satu Pemboleh Ubah — 28 kad statik + 4 penjana / 8 slot = 36 pool)
 - **Turutan Pembangunan Seterusnya:**
   - Melengkapkan modul Matematik Tahun 4–6 (v4.0) dan siri modul JSON Sekolah Menengah (Tingkatan 1–5) + bahan pemasaran → Fasa Tutorial Pra-Kuiz, Narasi Suara Opt-In (`🔊`), Bilik Peperiksaan Multi-Topik (UASA Tahun 6, UASA Tingkatan 3, SPM) → Kurikulum **KAFA / UPKK**.

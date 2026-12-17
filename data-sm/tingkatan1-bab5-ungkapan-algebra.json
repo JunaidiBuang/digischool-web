@@ -1,0 +1,3398 @@
+{
+  "meta": {
+    "id": "math-f1-bab5-ungkapan-algebra",
+    "grade": {
+      "bm": "Tingkatan 1",
+      "en": "Form 1"
+    },
+    "subject": {
+      "bm": "Matematik (KSSM)",
+      "en": "Mathematics (KSSM)"
+    },
+    "chapterNo": "5",
+    "chapter": {
+      "bm": "Bab 5",
+      "en": "Chapter 5"
+    },
+    "chapterTitle": {
+      "bm": "Ungkapan Algebra",
+      "en": "Algebraic Expressions"
+    },
+    "title": {
+      "bm": "Ungkapan Algebra",
+      "en": "Algebraic Expressions"
+    },
+    "subtitle": {
+      "bm": "Kuasai pemboleh ubah, sebutan algebra, pekali, sebutan serupa dan tidak serupa, tambah/tolak/darab/bahagi algebra, serta kembangan asas.",
+      "en": "Master variables, algebraic terms, coefficients, like and unlike terms, addition/subtraction/multiplication/division of algebra, and basic expansion."
+    },
+    "notes": {
+      "title": {
+        "bm": "📖 Nota Konsep: Ungkapan Algebra",
+        "en": "📖 Concept Notes: Algebraic Expressions"
+      },
+      "sections": [
+        {
+          "heading": {
+            "bm": "1. Pemboleh Ubah & Pembentukan Ungkapan Algebra",
+            "en": "1. Variables & Forming Algebraic Expressions"
+          },
+          "body": {
+            "bm": "Pemboleh ubah ialah huruf (seperti x, y, m, n) yang mewakili sesuatu kuantiti atau nilai yang belum diketahui atau boleh berubah. Ungkapan algebra menggabungkan pemboleh ubah, nombor, dan operasi matematik (+, −, ×, ÷) tanpa tanda sama dengan (=).",
+            "en": "A variable is a letter (such as x, y, m, n) representing an unknown or changing quantity. An algebraic expression combines variables, numbers, and math operations (+, −, ×, ÷) without an equals sign (=)."
+          },
+          "example": {
+            "bm": "Jika harga sebiji epal ialah RMx, maka 5 biji epal berharga 5x (bukan 5 + x). Jumlah harga 5 biji epal dan RM3 ialah 5x + 3. Kuantiti 8 kurang daripada y ditulis sebagai y − 8 (bukan 8 − y).",
+            "en": "If one apple costs RMx, 5 apples cost 5x (not 5 + x). Total cost of 5 apples and RM3 is 5x + 3. 8 less than y is written as y − 8 (not 8 − y)."
+          },
+          "tip": {
+            "bm": "Dalam algebra, 3 × x ditulis ringkas sebagai 3x, dan 1 × y ditulis sebagai y. '8 kurang daripada y' bermaksud mula dengan y lalu tolak 8 menjadi y − 8.",
+            "en": "In algebra, 3 × x is written simply as 3x, and 1 × y is written as y. '8 less than y' means start with y and subtract 8 to get y − 8."
+          },
+          "highlight": {
+            "bm": "INGAT: Ungkapan algebra TIADA tanda '='. Urutan tolak ('kurang daripada') mesti disusun betul!",
+            "en": "REMEMBER: An algebraic expression has NO '=' sign. Subtraction order ('less than') must be arranged properly!"
+          }
+        },
+        {
+          "heading": {
+            "bm": "2. Sebutan Algebra & Pekali",
+            "en": "2. Algebraic Terms & Coefficients"
+          },
+          "body": {
+            "bm": "Sebutan algebra ialah hasil darab nombor dan pemboleh ubah (atau pemboleh ubah sahaja) yang dipisahkan oleh tanda tambah (+) atau tolak (−) dalam suatu ungkapan. Pekali bagi pemboleh ubah tertentu ialah faktor yang mendarab pemboleh ubah tersebut (termasuk tanda di hadapannya).",
+            "en": "An algebraic term is a product of numbers and variables (or a variable alone) separated by plus (+) or minus (−) signs in an expression. The coefficient of a specified variable is the factor multiplying that variable (including its sign)."
+          },
+          "example": {
+            "bm": "Dalam ungkapan 4x − 7y + 5, terdapat 3 sebutan: 4x, −7y, dan +5. Pekali bagi x ialah 4, manakala pekali bagi y ialah −7. Dalam sebutan −m, pekali bagi m ialah −1.",
+            "en": "In the expression 4x − 7y + 5, there are 3 terms: 4x, −7y, and +5. The coefficient of x is 4, while the coefficient of y is −7. In the term −m, the coefficient of m is −1."
+          },
+          "highlight": {
+            "bm": "PENTING: Tanda di hadapan sebutan (seperti −7y) milik sebutan tersebut. Jika tiada angka di depan pemboleh ubah, pekalinya ialah 1 atau −1.",
+            "en": "IMPORTANT: The sign in front of a term (like −7y) belongs to that term. If no number is shown in front of a variable, the coefficient is 1 or −1."
+          }
+        },
+        {
+          "heading": {
+            "bm": "3. Sebutan Serupa vs Sebutan Tidak Serupa",
+            "en": "3. Like Terms vs Unlike Terms"
+          },
+          "body": {
+            "bm": "Sebutan serupa mempunyai PEMBOLEH UBAH YANG SAMA dengan KUASA (INDEKS) YANG SAMA (walaupun pekalinya berbeza). Sebutan tidak serupa mempunyai pemboleh ubah berbeza atau kuasa yang berbeza.",
+            "en": "Like terms have the SAME VARIABLES raised to the SAME POWERS (even with different coefficients). Unlike terms have different variables or different powers."
+          },
+          "example": {
+            "bm": "Sebutan serupa: 3a, −5a, dan 8a (sama-sama a kuasa 1); atau 2xy dan −7yx (pemboleh ubah sama). Sebutan tidak serupa: 3x dan 3y (huruf berbeza), serta 4x dan 4x² (kuasa berbeza).",
+            "en": "Like terms: 3a, −5a, and 8a (all a to power 1); or 2xy and −7yx (same variables). Unlike terms: 3x and 3y (different letters), and 4x and 4x² (different powers)."
+          },
+          "highlight": {
+            "bm": "AWAS: x dan x² BUKAN sebutan serupa kerana kuasanya berbeza (1 dan 2)!",
+            "en": "WATCH OUT: x and x² are NOT like terms because their powers differ (1 and 2)!"
+          }
+        },
+        {
+          "heading": {
+            "bm": "4. Operasi Asas Algebra (+, −, ×, ÷)",
+            "en": "4. Basic Algebraic Operations (+, −, ×, ÷)"
+          },
+          "body": {
+            "bm": "Hanya SEBUTAN SERUPA boleh dicampur atau ditolak dengan mengira pekalinya sambil mengekalkan pemboleh ubah. Untuk darab dan bahagi sebutan algebra, darab atau bahagi nombor dengan nombor, dan gunakan hukum kuasa bagi pemboleh ubah yang sama (x × x = x², x² ÷ x = x).",
+            "en": "Only LIKE TERMS can be added or subtracted by combining their coefficients while keeping the variable. For multiplying and dividing algebraic terms, multiply or divide numbers with numbers, and apply power rules to identical variables (x × x = x², x² ÷ x = x)."
+          },
+          "example": {
+            "bm": "Tambah/tolak: 6m − 2m + 3m = 7m; tetapi 4x + 3y tidak boleh digabungkan lagi. Darab/bahagi: 3a × 4a = 12a²; 12p² ÷ 4p = 3p.",
+            "en": "Add/subtract: 6m − 2m + 3m = 7m; but 4x + 3y cannot be combined further. Multiply/divide: 3a × 4a = 12a²; 12p² ÷ 4p = 3p."
+          },
+          "highlight": {
+            "bm": "PETUA: Sebutan tidak serupa kekal berasingan. Dalam darab/bahagi, nombor dan pemboleh ubah diuruskan dengan kemas.",
+            "en": "TIP: Unlike terms stay separate. In multiplication/division, numbers and variables are handled cleanly."
+          }
+        },
+        {
+          "heading": {
+            "bm": "5. Kembangan Asas a(b + c) & Nilai Ungkapan",
+            "en": "5. Basic Expansion a(b + c) & Evaluating Expressions"
+          },
+          "body": {
+            "bm": "Kembangan bermaksud mendarabkan sebutan di luar kurungan dengan SETIAP sebutan di dalam kurungan: a(b + c) = ab + ac dan a(b − c) = ab − ac. Untuk mencari nilai ungkapan, gantikan pemboleh ubah dengan nilai yang diberi dalam tanda kurung.",
+            "en": "Expansion means multiplying the term outside the brackets by EVERY term inside the brackets: a(b + c) = ab + ac and a(b − c) = ab − ac. To evaluate an expression, substitute the given value for the variable inside brackets."
+          },
+          "example": {
+            "bm": "Kembangan: 3(x + 4) = 3(x) + 3(4) = 3x + 12; dan −2(y − 5) = (−2)(y) + (−2)(−5) = −2y + 10. Nilai: jika k = 3, maka 2k + 5 = 2(3) + 5 = 11.",
+            "en": "Expansion: 3(x + 4) = 3(x) + 3(4) = 3x + 12; and −2(y − 5) = (−2)(y) + (−2)(−5) = −2y + 10. Evaluation: if k = 3, then 2k + 5 = 2(3) + 5 = 11."
+          },
+          "highlight": {
+            "bm": "LANGKAH KEMBANGAN: Darab sebutan luar dengan sebutan pertama, kemudian darab dengan sebutan kedua (perhatikan tanda −!).",
+            "en": "EXPANSION FLOW: Multiply outer term by first term, then multiply by second term (watch out for − signs!)."
+          }
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "sm-f1-ua-01",
+      "subtopic_id": "pemboleh-ubah-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 1: Pemboleh Ubah & Ungkapan Algebra",
+        "en": "Step 1: Variables & Algebraic Expressions"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "1 batang pen = RMp → 6 batang pen = ?",
+        "en": "1 pen = RMp → 6 pens = ?"
+      },
+      "prompt": {
+        "bm": "Harga sebatang pen ialah RMp. Ungkapkan jumlah harga bagi 6 batang pen yang sama dalam sebutan p.",
+        "en": "One pen costs RMp. Express the total cost of 6 identical pens in terms of p."
+      },
+      "options": [
+        { "bm": "6p", "en": "6p" },
+        { "bm": "p + 6", "en": "p + 6" },
+        { "bm": "p − 6", "en": "p − 6" },
+        { "bm": "p/6", "en": "p/6" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Harga 6 batang pen ialah 6 × p = 6p.",
+        "en": "The cost of 6 pens is 6 × p = 6p."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Pendaraban Terus",
+            "en": "Method 1: Direct Multiplication"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti harga 1 batang pen diwakili oleh pemboleh ubah p.",
+              "en": "Step 1: Identify that 1 pen is represented by the variable p."
+            },
+            {
+              "bm": "Langkah 2: Untuk 6 batang pen yang sama, nilai p perlu didarabkan dengan 6.",
+              "en": "Step 2: For 6 identical pens, p needs to be multiplied by 6."
+            },
+            {
+              "bm": "Langkah 3: Tulis hasil darab dalam bentuk operasi: 6 × p.",
+              "en": "Step 3: Write the product in operation form: 6 × p."
+            },
+            {
+              "bm": "Langkah 4: Dalam algebra, tanda darab digugurkan menjadi 6p.",
+              "en": "Step 4: In algebra, omit the multiplication sign to get 6p."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Nilai Contoh",
+            "en": "Method 2: Test With a Sample Value"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Andaikan harga 1 batang pen (p) ialah RM2.",
+              "en": "Step 1: Suppose 1 pen (p) costs RM2."
+            },
+            {
+              "bm": "Langkah 2: Kira kos 6 batang pen secara langsung: 6 × RM2 = RM12.",
+              "en": "Step 2: Calculate the cost of 6 pens directly: 6 × RM2 = RM12."
+            },
+            {
+              "bm": "Langkah 3: Gantikan p = 2 ke dalam pilihan: 6(2) = 12, manakala p + 6 = 8.",
+              "en": "Step 3: Substitute p = 2 into options: 6(2) = 12, while p + 6 = 8."
+            },
+            {
+              "bm": "Langkah 4: Pilihan yang sepadan dengan RM12 ialah 6p.",
+              "en": "Step 4: The option matching RM12 is 6p."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-02",
+      "subtopic_id": "pemboleh-ubah-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 1: Pemboleh Ubah & Ungkapan Algebra",
+        "en": "Step 1: Variables & Algebraic Expressions"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Mulakan dengan k, kemudian kurangkan 9",
+        "en": "Start with k, then decrease by 9"
+      },
+      "prompt": {
+        "bm": "Tulis ungkapan algebra bagi '9 kurang daripada k'.",
+        "en": "Write an algebraic expression for '9 less than k'."
+      },
+      "options": [
+        { "bm": "9 − k", "en": "9 − k" },
+        { "bm": "k − 9", "en": "k − 9" },
+        { "bm": "9k", "en": "9k" },
+        { "bm": "k + 9", "en": "k + 9" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "'9 kurang daripada k' bermaksud nilai asal ialah k dan ditolak 9, iaitu k − 9.",
+        "en": "'9 less than k' means starting with k and subtracting 9, giving k − 9."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Terjemah Frasa Mengikut Urutan",
+            "en": "Method 1: Translate Phrase in Order"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti nilai rujukan asal dalam frasa 'kurang daripada k' ialah k.",
+              "en": "Step 1: Identify the starting reference in 'less than k' is k."
+            },
+            {
+              "bm": "Langkah 2: Perkataan 'kurang daripada' menunjukkan operasi tolak (−).",
+              "en": "Step 2: The phrase 'less than' indicates subtraction (−)."
+            },
+            {
+              "bm": "Langkah 3: Kurangkan 9 daripada nilai asal k.",
+              "en": "Step 3: Subtract 9 from the starting value k."
+            },
+            {
+              "bm": "Langkah 4: Susunan ungkapan yang tepat ialah k − 9.",
+              "en": "Step 4: The correct expression order is k − 9."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Guna Nombor Contoh",
+            "en": "Method 2: Use a Sample Number"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Gantikan k dengan nombor mudah, katakan k = 15.",
+              "en": "Step 1: Replace k with a simple number, say k = 15."
+            },
+            {
+              "bm": "Langkah 2: Cari nilai bagi '9 kurang daripada 15', iaitu 15 − 9 = 6.",
+              "en": "Step 2: Find '9 less than 15', which is 15 − 9 = 6."
+            },
+            {
+              "bm": "Langkah 3: Uji pilihan: 9 − 15 = −6 (salah), manakala 15 − 9 = 6 (betul).",
+              "en": "Step 3: Test options: 9 − 15 = −6 (wrong), while 15 − 9 = 6 (right)."
+            },
+            {
+              "bm": "Langkah 4: Gantikan semula 15 dengan k untuk memperoleh k − 9.",
+              "en": "Step 4: Replace 15 back with k to obtain k − 9."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-03",
+      "subtopic_id": "sebutan-pekali",
+      "subtopic_label": {
+        "bm": "Tangga 2: Sebutan Algebra & Pekali",
+        "en": "Step 2: Algebraic Terms & Coefficients"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Ungkapan: 5x − 9y + 4 | Cari pekali bagi y",
+        "en": "Expression: 5x − 9y + 4 | Find coefficient of y"
+      },
+      "prompt": {
+        "bm": "Apakah pekali bagi y dalam ungkapan algebra 5x − 9y + 4?",
+        "en": "What is the coefficient of y in the algebraic expression 5x − 9y + 4?"
+      },
+      "options": [
+        { "bm": "9", "en": "9" },
+        { "bm": "5", "en": "5" },
+        { "bm": "−9", "en": "−9" },
+        { "bm": "4", "en": "4" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Sebutan yang mengandungi y ialah −9y. Oleh itu, pekali bagi y termasuk tandanya ialah −9.",
+        "en": "The term containing y is −9y. Therefore, the coefficient of y including its sign is −9."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Asingkan Sebutan Berkenaan",
+            "en": "Method 1: Isolate the Target Term"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Senaraikan semua sebutan dalam 5x − 9y + 4: iaitu 5x, −9y, dan +4.",
+              "en": "Step 1: List all terms in 5x − 9y + 4: namely 5x, −9y, and +4."
+            },
+            {
+              "bm": "Langkah 2: Pilih sebutan yang mengandungi pemboleh ubah y, iaitu −9y.",
+              "en": "Step 2: Select the term containing variable y, which is −9y."
+            },
+            {
+              "bm": "Langkah 3: Perhatikan faktor nombor di hadapan y bersama tanda tolaknya.",
+              "en": "Step 3: Note the number factor in front of y together with its minus sign."
+            },
+            {
+              "bm": "Langkah 4: Pekali bagi y ialah −9.",
+              "en": "Step 4: The coefficient of y is −9."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Tulis sebagai Hasil Darab",
+            "en": "Method 2: Rewrite as a Product"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tukarkan operasi tolak kepada tambah sebutan negatif: 5x + (−9y) + 4.",
+              "en": "Step 1: Rewrite subtraction as adding a negative term: 5x + (−9y) + 4."
+            },
+            {
+              "bm": "Langkah 2: Nyatakan sebutan y dalam bentuk (pekali) × y.",
+              "en": "Step 2: Express the y term in the form (coefficient) × y."
+            },
+            {
+              "bm": "Langkah 3: Kita peroleh (−9) × y.",
+              "en": "Step 3: We get (−9) × y."
+            },
+            {
+              "bm": "Langkah 4: Nilai di dalam kurungan itu ialah −9.",
+              "en": "Step 4: The value inside the brackets is −9."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-04",
+      "subtopic_id": "sebutan-serupa",
+      "subtopic_label": {
+        "bm": "Tangga 3: Sebutan Serupa vs Tidak Serupa",
+        "en": "Step 3: Like vs Unlike Terms"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Rujukan: 4m (huruf m, kuasa 1)",
+        "en": "Reference: 4m (letter m, power 1)"
+      },
+      "prompt": {
+        "bm": "Antara berikut, yang manakah merupakan sebutan serupa dengan 4m?",
+        "en": "Which of the following is a like term with 4m?"
+      },
+      "options": [
+        { "bm": "4n", "en": "4n" },
+        { "bm": "4m²", "en": "4m²" },
+        { "bm": "−7m", "en": "−7m" },
+        { "bm": "4mn", "en": "4mn" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Sebutan serupa mempunyai pemboleh ubah dan kuasa yang sama. −7m mempunyai huruf m berkuasa 1, sama seperti 4m.",
+        "en": "Like terms have the exact same variable and power. −7m has the letter m to the power of 1, just like 4m."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Semak Huruf & Kuasa",
+            "en": "Method 1: Check Letter & Power"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti bahagian pemboleh ubah bagi 4m ialah m (kuasa 1).",
+              "en": "Step 1: Identify the variable part of 4m is m (power 1)."
+            },
+            {
+              "bm": "Langkah 2: Abaikan pekali nombor dan fokus pada huruf serta kuasanya sahaja.",
+              "en": "Step 2: Ignore the number coefficients and focus only on letters and powers."
+            },
+            {
+              "bm": "Langkah 3: Semak pilihan: 4n ada n, 4m² ada m², 4mn ada mn, manakala −7m ada m.",
+              "en": "Step 3: Check options: 4n has n, 4m² has m², 4mn has mn, while −7m has m."
+            },
+            {
+              "bm": "Langkah 4: Hanya −7m mempunyai bahagian huruf yang sepadan dengan 4m.",
+              "en": "Step 4: Only −7m has the matching letter part as 4m."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Boleh Digabung atau Tidak",
+            "en": "Method 2: Test Whether Terms Can Combine"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Ingat bahawa hanya sebutan serupa boleh dicampur terus.",
+              "en": "Step 1: Recall that only like terms can be added directly."
+            },
+            {
+              "bm": "Langkah 2: 4m + 4n atau 4m + 4m² tidak boleh digabung menjadi satu sebutan.",
+              "en": "Step 2: 4m + 4n or 4m + 4m² cannot be combined into a single term."
+            },
+            {
+              "bm": "Langkah 3: Cuba gabungkan 4m + (−7m) = −3m (boleh digabung!).",
+              "en": "Step 3: Try combining 4m + (−7m) = −3m (can be combined!)."
+            },
+            {
+              "bm": "Langkah 4: Oleh itu, −7m ialah sebutan serupa dengan 4m.",
+              "en": "Step 4: Therefore, −7m is a like term with 4m."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-05",
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "7a − 2b + 3a + 5b → susun ikut huruf",
+        "en": "7a − 2b + 3a + 5b → group by letter"
+      },
+      "prompt": {
+        "bm": "Permudahkan ungkapan algebra 7a − 2b + 3a + 5b.",
+        "en": "Simplify the algebraic expression 7a − 2b + 3a + 5b."
+      },
+      "options": [
+        { "bm": "10a + 3b", "en": "10a + 3b" },
+        { "bm": "10a − 3b", "en": "10a − 3b" },
+        { "bm": "4a + 7b", "en": "4a + 7b" },
+        { "bm": "13ab", "en": "13ab" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Gabungkan sebutan a: 7a + 3a = 10a. Gabungkan sebutan b: −2b + 5b = +3b. Hasilnya ialah 10a + 3b.",
+        "en": "Combine a terms: 7a + 3a = 10a. Combine b terms: −2b + 5b = +3b. The result is 10a + 3b."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Susun Semula Sebutan Serupa",
+            "en": "Method 1: Rearrange Like Terms Together"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Pindahkan sebutan a bersebelahan dan sebutan b bersebelahan: 7a + 3a − 2b + 5b.",
+              "en": "Step 1: Place a terms together and b terms together: 7a + 3a − 2b + 5b."
+            },
+            {
+              "bm": "Langkah 2: Hitung sebutan a: 7a + 3a = 10a.",
+              "en": "Step 2: Compute the a terms: 7a + 3a = 10a."
+            },
+            {
+              "bm": "Langkah 3: Hitung sebutan b dengan tanda asalnya: −2b + 5b = +3b.",
+              "en": "Step 3: Compute the b terms with original signs: −2b + 5b = +3b."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan kedua-dua hasil menjadi 10a + 3b.",
+              "en": "Step 4: Combine both results into 10a + 3b."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Kira Pekali Mengikut Kategori",
+            "en": "Method 2: Combine Coefficients by Category"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Catat semua pekali bagi a: +7 dan +3.",
+              "en": "Step 1: Note all coefficients for a: +7 and +3."
+            },
+            {
+              "bm": "Langkah 2: Jumlahkan pekali a: 7 + 3 = 10, jadi 10a.",
+              "en": "Step 2: Add the a coefficients: 7 + 3 = 10, giving 10a."
+            },
+            {
+              "bm": "Langkah 3: Catat dan jumlahkan pekali b: −2 + 5 = +3, jadi +3b.",
+              "en": "Step 3: Note and add the b coefficients: −2 + 5 = +3, giving +3b."
+            },
+            {
+              "bm": "Langkah 4: Sebutan a dan b tidak serupa, maka jawapan kekal 10a + 3b.",
+              "en": "Step 4: Terms in a and b are unlike, so the answer stays 10a + 3b."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-06",
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "(4 × x) × (3 × x) → nombor × nombor, huruf × huruf",
+        "en": "(4 × x) × (3 × x) → numbers × numbers, letters × letters"
+      },
+      "prompt": {
+        "bm": "Permudahkan 4x × 3x.",
+        "en": "Simplify 4x × 3x."
+      },
+      "options": [
+        { "bm": "7x", "en": "7x" },
+        { "bm": "12x", "en": "12x" },
+        { "bm": "7x²", "en": "7x²" },
+        { "bm": "12x²", "en": "12x²" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "Darabkan pekali nombor (4 × 3 = 12) dan darabkan pemboleh ubah (x × x = x²) untuk mendapat 12x².",
+        "en": "Multiply the number coefficients (4 × 3 = 12) and multiply the variables (x × x = x²) to obtain 12x²."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Asingkan Nombor & Pemboleh Ubah",
+            "en": "Method 1: Separate Numbers & Variables"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kembangkan sebagai 4 × x × 3 × x.",
+              "en": "Step 1: Expand as 4 × x × 3 × x."
+            },
+            {
+              "bm": "Langkah 2: Darabkan bahagian nombor dahulu: 4 × 3 = 12.",
+              "en": "Step 2: Multiply the number parts first: 4 × 3 = 12."
+            },
+            {
+              "bm": "Langkah 3: Darabkan bahagian pemboleh ubah: x × x = x².",
+              "en": "Step 3: Multiply the variable parts: x × x = x²."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan hasil menjadi 12x².",
+              "en": "Step 4: Combine the results into 12x²."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Model Luas Segi Empat",
+            "en": "Method 2: Rectangle Area Model"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Bayangkan segi empat tepat dengan panjang 4x dan lebar 3x.",
+              "en": "Step 1: Picture a rectangle with length 4x and width 3x."
+            },
+            {
+              "bm": "Langkah 2: Pecahkan panjang kepada 4 petak bersaiz x dan lebar kepada 3 petak bersaiz x.",
+              "en": "Step 2: Split length into 4 units of x and width into 3 units of x."
+            },
+            {
+              "bm": "Langkah 3: Bilangan petak kecil ialah 4 × 3 = 12, setiap satu seluas x × x = x².",
+              "en": "Step 3: There are 4 × 3 = 12 small squares, each with area x × x = x²."
+            },
+            {
+              "bm": "Langkah 4: Jumlah luas ialah 12x².",
+              "en": "Step 4: The total area is 12x²."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-07",
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "hard",
+      "scratchEquation": {
+        "bm": "3(2y − 5) → darabkan 3 ke dalam kurungan",
+        "en": "3(2y − 5) → multiply 3 into brackets"
+      },
+      "prompt": {
+        "bm": "Kembangkan ungkapan 3(2y − 5).",
+        "en": "Expand the expression 3(2y − 5)."
+      },
+      "options": [
+        { "bm": "6y − 15", "en": "6y − 15" },
+        { "bm": "6y − 5", "en": "6y − 5" },
+        { "bm": "5y − 15", "en": "5y − 15" },
+        { "bm": "6y + 15", "en": "6y + 15" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Darabkan 3 dengan 2y (mendapat 6y) dan 3 dengan −5 (mendapat −15) → 6y − 15.",
+        "en": "Multiply 3 by 2y (giving 6y) and 3 by −5 (giving −15) → 6y − 15."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Anak Panah Kembangan",
+            "en": "Method 1: Distributive Arrows"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Darabkan nombor luar 3 dengan sebutan pertama 2y: 3 × 2y = 6y.",
+              "en": "Step 1: Multiply outer 3 by first term 2y: 3 × 2y = 6y."
+            },
+            {
+              "bm": "Langkah 2: Darabkan nombor luar 3 dengan sebutan kedua −5.",
+              "en": "Step 2: Multiply outer 3 by second term −5."
+            },
+            {
+              "bm": "Langkah 3: Hasil darab kedua ialah 3 × (−5) = −15.",
+              "en": "Step 3: The second product is 3 × (−5) = −15."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan kedua-dua sebutan menjadi 6y − 15.",
+              "en": "Step 4: Combine both terms to get 6y − 15."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Penambahan Berulang 3 Kali",
+            "en": "Method 2: Repeated Addition 3 Times"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: 3(2y − 5) bermaksud (2y − 5) ditambah sebanyak 3 kali.",
+              "en": "Step 1: 3(2y − 5) means (2y − 5) added 3 times."
+            },
+            {
+              "bm": "Langkah 2: Tulis sebagai (2y − 5) + (2y − 5) + (2y − 5).",
+              "en": "Step 2: Write as (2y − 5) + (2y − 5) + (2y − 5)."
+            },
+            {
+              "bm": "Langkah 3: Jumlahkan sebutan y: 2y + 2y + 2y = 6y.",
+              "en": "Step 3: Add the y terms: 2y + 2y + 2y = 6y."
+            },
+            {
+              "bm": "Langkah 4: Jumlahkan pemalar (−5 − 5 − 5 = −15) untuk mendapat 6y − 15.",
+              "en": "Step 4: Add the constants (−5 − 5 − 5 = −15) to get 6y − 15."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-08",
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "4x + 7 dengan x = 3 → 4(3) + 7",
+        "en": "4x + 7 with x = 3 → 4(3) + 7"
+      },
+      "prompt": {
+        "bm": "Cari nilai bagi ungkapan 4x + 7 apabila x = 3.",
+        "en": "Find the value of the expression 4x + 7 when x = 3."
+      },
+      "options": [
+        { "bm": "14", "en": "14" },
+        { "bm": "19", "en": "19" },
+        { "bm": "50", "en": "50" },
+        { "bm": "28", "en": "28" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Gantikan x = 3: 4(3) + 7 = 12 + 7 = 19.",
+        "en": "Substitute x = 3: 4(3) + 7 = 12 + 7 = 19."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Penggantian Terus dalam Kurungan",
+            "en": "Method 1: Direct Substitution in Brackets"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tulis ungkapan asal 4x + 7.",
+              "en": "Step 1: Write the original expression 4x + 7."
+            },
+            {
+              "bm": "Langkah 2: Gantikan huruf x dengan (3): 4(3) + 7.",
+              "en": "Step 2: Replace x with (3): 4(3) + 7."
+            },
+            {
+              "bm": "Langkah 3: Selesaikan pendaraban dahulu: 4 × 3 = 12.",
+              "en": "Step 3: Perform multiplication first: 4 × 3 = 12."
+            },
+            {
+              "bm": "Langkah 4: Tambahkan baki: 12 + 7 = 19.",
+              "en": "Step 4: Add the remaining term: 12 + 7 = 19."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Pecah Langkah Demi Operasi",
+            "en": "Method 2: Break Down Operation by Operation"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti operasi pada x ialah darab 4 dahulu, kemudian tambah 7.",
+              "en": "Step 1: Identify operations on x are multiply by 4 first, then add 7."
+            },
+            {
+              "bm": "Langkah 2: Darabkan nilai x = 3 dengan 4 untuk mendapat 12.",
+              "en": "Step 2: Multiply x = 3 by 4 to get 12."
+            },
+            {
+              "bm": "Langkah 3: Tambahkan 7 kepada hasil tersebut.",
+              "en": "Step 3: Add 7 to that result."
+            },
+            {
+              "bm": "Langkah 4: 12 + 7 = 19.",
+              "en": "Step 4: 12 + 7 = 19."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-09",
+      "subtopic_id": "pemboleh-ubah-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 1: Pemboleh Ubah & Ungkapan Algebra",
+        "en": "Step 1: Variables & Algebraic Expressions"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Umur Amir = t | Umur abang = 5 tahun lebih tua",
+        "en": "Amir's age = t | Brother's age = 5 years older"
+      },
+      "prompt": {
+        "bm": "Umur Amir ialah t tahun. Abangnya adalah 5 tahun lebih tua daripada Amir. Ungkapkan umur abangnya dalam sebutan t.",
+        "en": "Amir is t years old. His brother is 5 years older than Amir. Express his brother's age in terms of t."
+      },
+      "options": [
+        { "bm": "5t", "en": "5t" },
+        { "bm": "t − 5", "en": "t − 5" },
+        { "bm": "t + 5", "en": "t + 5" },
+        { "bm": "5 − t", "en": "5 − t" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "'5 tahun lebih tua' bermaksud tambah 5 kepada umur Amir, iaitu t + 5.",
+        "en": "'5 years older' means add 5 to Amir's age, giving t + 5."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kenal Pasti Kata Kunci Operasi",
+            "en": "Method 1: Identify Operation Keyword"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Catat umur Amir diwakili oleh pemboleh ubah t.",
+              "en": "Step 1: Note Amir's age is represented by variable t."
+            },
+            {
+              "bm": "Langkah 2: Frasa 'lebih tua' bermaksud umur abang lebih besar daripada t.",
+              "en": "Step 2: The phrase 'older than' means the brother's age is greater than t."
+            },
+            {
+              "bm": "Langkah 3: Operasi yang sesuai untuk '5 tahun lebih tua' ialah tambah 5.",
+              "en": "Step 3: The matching operation for '5 years older' is adding 5."
+            },
+            {
+              "bm": "Langkah 4: Maka umur abangnya ialah t + 5.",
+              "en": "Step 4: Thus his brother's age is t + 5."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji dengan Umur Contoh",
+            "en": "Method 2: Test With a Sample Age"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Andaikan umur Amir (t) ialah 12 tahun.",
+              "en": "Step 1: Suppose Amir's age (t) is 12 years."
+            },
+            {
+              "bm": "Langkah 2: Abang 5 tahun lebih tua, jadi umurnya ialah 12 + 5 = 17 tahun.",
+              "en": "Step 2: His brother is 5 years older, so he is 12 + 5 = 17 years old."
+            },
+            {
+              "bm": "Langkah 3: Semak pilihan dengan t = 12: 5(12) = 60, 12 − 5 = 7, 12 + 5 = 17.",
+              "en": "Step 3: Check options with t = 12: 5(12) = 60, 12 − 5 = 7, 12 + 5 = 17."
+            },
+            {
+              "bm": "Langkah 4: Ungkapan yang memberi jawapan 17 ialah t + 5.",
+              "en": "Step 4: The expression that gives 17 is t + 5."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-10",
+      "subtopic_id": "pemboleh-ubah-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 1: Pemboleh Ubah & Ungkapan Algebra",
+        "en": "Step 1: Variables & Algebraic Expressions"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Jumlah gula-gula = w | Dibahagi sama rata kepada 4 orang",
+        "en": "Total sweets = w | Shared equally among 4 people"
+      },
+      "prompt": {
+        "bm": "Sebanyak w biji gula-gula dibahagikan sama rata kepada 4 orang murid. Berapakah bilangan gula-gula yang diterima oleh setiap murid?",
+        "en": "A total of w sweets are shared equally among 4 students. How many sweets does each student receive?"
+      },
+      "options": [
+        { "bm": "4w", "en": "4w" },
+        { "bm": "w − 4", "en": "w − 4" },
+        { "bm": "4/w", "en": "4/w" },
+        { "bm": "w/4", "en": "w/4" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "Membahagikan w sama rata kepada 4 orang ditulis sebagai w ÷ 4 atau w/4.",
+        "en": "Sharing w equally among 4 people is written as w ÷ 4 or w/4."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Bahagi kepada Pecahan Algebra",
+            "en": "Method 1: Division as Algebraic Fraction"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti kuantiti asal yang hendak diagihkan ialah w.",
+              "en": "Step 1: Identify the total quantity to distribute is w."
+            },
+            {
+              "bm": "Langkah 2: Kuantiti itu dibahagi sama rata kepada 4 orang murid.",
+              "en": "Step 2: That quantity is divided equally among 4 students."
+            },
+            {
+              "bm": "Langkah 3: Tulis sebagai operasi bahagi: w ÷ 4.",
+              "en": "Step 3: Write as a division operation: w ÷ 4."
+            },
+            {
+              "bm": "Langkah 4: Dalam bentuk pecahan algebra, w ÷ 4 ditulis sebagai w/4.",
+              "en": "Step 4: In algebraic fraction form, w ÷ 4 is written as w/4."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Nilai Nombor Mudah",
+            "en": "Method 2: Test With a Simple Number"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Andaikan w = 20 biji gula-gula.",
+              "en": "Step 1: Suppose w = 20 sweets."
+            },
+            {
+              "bm": "Langkah 2: Setiap murid mendapat 20 ÷ 4 = 5 biji.",
+              "en": "Step 2: Each student gets 20 ÷ 4 = 5 sweets."
+            },
+            {
+              "bm": "Langkah 3: Bandingkan 4/20 = 0.2 (salah) dengan 20/4 = 5 (betul).",
+              "en": "Step 3: Compare 4/20 = 0.2 (wrong) with 20/4 = 5 (right)."
+            },
+            {
+              "bm": "Langkah 4: Jadi ungkapan yang tepat ialah w/4.",
+              "en": "Step 4: So the correct expression is w/4."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-11",
+      "subtopic_id": "pemboleh-ubah-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 1: Pemboleh Ubah & Ungkapan Algebra",
+        "en": "Step 1: Variables & Algebraic Expressions"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "3 buku (RMx setiap satu) + 2 pemadam (RMy setiap satu)",
+        "en": "3 books (RMx each) + 2 erasers (RMy each)"
+      },
+      "prompt": {
+        "bm": "Aina membeli 3 buah buku berharga RMx sebuah dan 2 ketul pemadam berharga RMy seketul. Tulis ungkapan bagi jumlah bayarannya.",
+        "en": "Aina buys 3 books at RMx each and 2 erasers at RMy each. Write an expression for her total payment."
+      },
+      "options": [
+        { "bm": "3x + 2y", "en": "3x + 2y" },
+        { "bm": "5xy", "en": "5xy" },
+        { "bm": "3x − 2y", "en": "3x − 2y" },
+        { "bm": "2x + 3y", "en": "2x + 3y" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Kos 3 buku ialah 3x dan kos 2 pemadam ialah 2y. Jumlah bayaran ialah 3x + 2y.",
+        "en": "Cost of 3 books is 3x and cost of 2 erasers is 2y. Total payment is 3x + 2y."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kira Kos Setiap Jenis Barang",
+            "en": "Method 1: Find Cost Per Item Type"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Cari kos 3 buah buku: 3 × x = 3x.",
+              "en": "Step 1: Find cost of 3 books: 3 × x = 3x."
+            },
+            {
+              "bm": "Langkah 2: Cari kos 2 ketul pemadam: 2 × y = 2y.",
+              "en": "Step 2: Find cost of 2 erasers: 2 × y = 2y."
+            },
+            {
+              "bm": "Langkah 3: Jumlah bayaran bermaksud tambahkan kedua-dua kos.",
+              "en": "Step 3: Total payment means adding both costs."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan menjadi ungkapan 3x + 2y (tidak boleh dicantum menjadi xy).",
+              "en": "Step 4: Combine into 3x + 2y (cannot merge into xy)."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Dengan Harga Contoh",
+            "en": "Method 2: Test With Sample Prices"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Andaikan buku (x) = RM4 dan pemadam (y) = RM1.",
+              "en": "Step 1: Suppose book (x) = RM4 and eraser (y) = RM1."
+            },
+            {
+              "bm": "Langkah 2: Kira jumlah sebenar: 3(4) + 2(1) = 12 + 2 = RM14.",
+              "en": "Step 2: Compute actual total: 3(4) + 2(1) = 12 + 2 = RM14."
+            },
+            {
+              "bm": "Langkah 3: Semak pilihan: 5(4)(1) = 20 (salah), 2(4) + 3(1) = 11 (salah).",
+              "en": "Step 3: Check options: 5(4)(1) = 20 (wrong), 2(4) + 3(1) = 11 (wrong)."
+            },
+            {
+              "bm": "Langkah 4: Hanya 3x + 2y memberi 3(4) + 2(1) = 14.",
+              "en": "Step 4: Only 3x + 2y gives 3(4) + 2(1) = 14."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-12",
+      "subtopic_id": "pemboleh-ubah-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 1: Pemboleh Ubah & Ungkapan Algebra",
+        "en": "Step 1: Variables & Algebraic Expressions"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "Wang asal = RM50 | Beli 4 botol air berharga RMh setiap satu",
+        "en": "Initial money = RM50 | Buys 4 bottles at RMh each"
+      },
+      "prompt": {
+        "bm": "Farid membawa RM50 ke kedai dan membeli 4 botol air mineral yang berharga RMh setiap satu. Nyatakan baki wang Farid dalam sebutan h.",
+        "en": "Farid brings RM50 to a shop and buys 4 bottles of mineral water costing RMh each. State Farid's remaining money in terms of h."
+      },
+      "options": [
+        { "bm": "4h − 50", "en": "4h − 50" },
+        { "bm": "50 − 4h", "en": "50 − 4h" },
+        { "bm": "50 + 4h", "en": "50 + 4h" },
+        { "bm": "46h", "en": "46h" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Jumlah harga 4 botol air ialah 4h. Baki wang diperoleh dengan menolak 4h daripada RM50, iaitu 50 − 4h.",
+        "en": "The total cost of 4 bottles is 4h. Remaining money is found by subtracting 4h from RM50, giving 50 − 4h."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Wang Asal Tolak Perbelanjaan",
+            "en": "Method 1: Initial Money Minus Spending"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Catat wang asal yang dibawa ialah 50.",
+              "en": "Step 1: Note the initial money brought is 50."
+            },
+            {
+              "bm": "Langkah 2: Hitung jumlah perbelanjaan bagi 4 botol air: 4 × h = 4h.",
+              "en": "Step 2: Calculate total spending for 4 bottles: 4 × h = 4h."
+            },
+            {
+              "bm": "Langkah 3: Baki wang ialah wang asal ditolak perbelanjaan.",
+              "en": "Step 3: Remaining money equals initial money minus spending."
+            },
+            {
+              "bm": "Langkah 4: Tulis ungkapan baki sebagai 50 − 4h.",
+              "en": "Step 4: Write the remaining expression as 50 − 4h."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Dengan Harga Sebotol",
+            "en": "Method 2: Test With a Bottle Price"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Andaikan harga sebotol air (h) ialah RM3.",
+              "en": "Step 1: Suppose one bottle (h) costs RM3."
+            },
+            {
+              "bm": "Langkah 2: Kos 4 botol ialah 4 × RM3 = RM12, maka baki ialah RM50 − RM12 = RM38.",
+              "en": "Step 2: Cost of 4 bottles is RM12, so change is RM50 − RM12 = RM38."
+            },
+            {
+              "bm": "Langkah 3: Uji pilihan: 4(3) − 50 = −38 (negatif, salah), 50 − 4(3) = 38 (betul).",
+              "en": "Step 3: Test options: 4(3) − 50 = −38 (negative, wrong), 50 − 4(3) = 38 (right)."
+            },
+            {
+              "bm": "Langkah 4: Maka ungkapan yang betul ialah 50 − 4h.",
+              "en": "Step 4: Therefore the correct expression is 50 − 4h."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-13",
+      "subtopic_id": "pemboleh-ubah-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 1: Pemboleh Ubah & Ungkapan Algebra",
+        "en": "Step 1: Variables & Algebraic Expressions"
+      },
+      "difficulty": "hard",
+      "scratchEquation": {
+        "bm": "Lebar = k cm | Panjang = 3 kali lebar, tambah 4 cm | Perimeter = ?",
+        "en": "Width = k cm | Length = 3 times width plus 4 cm | Perimeter = ?"
+      },
+      "prompt": {
+        "bm": "Sebuah segi empat tepat mempunyai lebar k cm. Panjangnya ialah 4 cm lebih daripada tiga kali lebarnya. Ungkapkan perimeter segi empat tepat itu dalam sebutan k.",
+        "en": "A rectangle has width k cm. Its length is 4 cm more than three times its width. Express the perimeter of the rectangle in terms of k."
+      },
+      "options": [
+        { "bm": "4k + 4", "en": "4k + 4" },
+        { "bm": "6k + 8", "en": "6k + 8" },
+        { "bm": "8k + 8", "en": "8k + 8" },
+        { "bm": "8k + 4", "en": "8k + 4" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Panjang = 3k + 4 dan lebar = k. Perimeter = 2(panjang + lebar) = 2(3k + 4 + k) = 2(4k + 4) = 8k + 8.",
+        "en": "Length = 3k + 4 and width = k. Perimeter = 2(length + width) = 2(3k + 4 + k) = 2(4k + 4) = 8k + 8."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Tambah Keempat-empat Sisi",
+            "en": "Method 1: Add All Four Sides"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Nyatakan lebar = k dan panjang = 3k + 4.",
+              "en": "Step 1: State width = k and length = 3k + 4."
+            },
+            {
+              "bm": "Langkah 2: Tulis hasil tambah semua sisi: k + (3k + 4) + k + (3k + 4).",
+              "en": "Step 2: Write the sum of all sides: k + (3k + 4) + k + (3k + 4)."
+            },
+            {
+              "bm": "Langkah 3: Kumpulkan sebutan k: k + 3k + k + 3k = 8k.",
+              "en": "Step 3: Combine k terms: k + 3k + k + 3k = 8k."
+            },
+            {
+              "bm": "Langkah 4: Tambahkan pemalar 4 + 4 = 8 untuk mendapat perimeter 8k + 8.",
+              "en": "Step 4: Add constants 4 + 4 = 8 to obtain perimeter 8k + 8."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Rumus Perimeter 2(p + l)",
+            "en": "Method 2: Perimeter Formula 2(l + w)"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Cari hasil tambah satu panjang dan satu lebar: (3k + 4) + k = 4k + 4.",
+              "en": "Step 1: Find the sum of one length and one width: (3k + 4) + k = 4k + 4."
+            },
+            {
+              "bm": "Langkah 2: Darabkan jumlah tersebut dengan 2: 2(4k + 4).",
+              "en": "Step 2: Multiply that sum by 2: 2(4k + 4)."
+            },
+            {
+              "bm": "Langkah 3: Kembangkan 2 × 4k = 8k dan 2 × 4 = 8.",
+              "en": "Step 3: Expand 2 × 4k = 8k and 2 × 4 = 8."
+            },
+            {
+              "bm": "Langkah 4: Perimeter ialah 8k + 8.",
+              "en": "Step 4: The perimeter is 8k + 8."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-14",
+      "subtopic_id": "sebutan-pekali",
+      "subtopic_label": {
+        "bm": "Tangga 2: Sebutan Algebra & Pekali",
+        "en": "Step 2: Algebraic Terms & Coefficients"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Ungkapan: 3a − 8b + 2c − 9 | Bilangan sebutan = ?",
+        "en": "Expression: 3a − 8b + 2c − 9 | Number of terms = ?"
+      },
+      "prompt": {
+        "bm": "Berapakah bilangan sebutan dalam ungkapan algebra 3a − 8b + 2c − 9?",
+        "en": "How many terms are there in the algebraic expression 3a − 8b + 2c − 9?"
+      },
+      "options": [
+        { "bm": "3", "en": "3" },
+        { "bm": "4", "en": "4" },
+        { "bm": "2", "en": "2" },
+        { "bm": "5", "en": "5" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Terdapat 4 sebutan yang dipisahkan oleh tanda + dan −, iaitu 3a, −8b, 2c, dan −9.",
+        "en": "There are 4 terms separated by + and − signs: 3a, −8b, 2c, and −9."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Asingkan Mengikut Tanda + dan −",
+            "en": "Method 1: Split by + and − Signs"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Sebutan dipisahkan oleh tanda tambah (+) atau tolak (−).",
+              "en": "Step 1: Terms are separated by plus (+) or minus (−) signs."
+            },
+            {
+              "bm": "Langkah 2: Senaraikan sebutan berhuruf: 3a, −8b, dan +2c (3 sebutan).",
+              "en": "Step 2: List variable terms: 3a, −8b, and +2c (3 terms)."
+            },
+            {
+              "bm": "Langkah 3: Jangan lupa nombor pemalar −9 juga dikira sebagai satu sebutan.",
+              "en": "Step 3: Remember the constant −9 also counts as one term."
+            },
+            {
+              "bm": "Langkah 4: Jumlah keseluruhan ialah 4 sebutan.",
+              "en": "Step 4: The total number of terms is 4."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Bilang Pemisah Operasi",
+            "en": "Method 2: Count Operation Separators"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti tanda + atau − di antara sebutan dalam 3a − 8b + 2c − 9.",
+              "en": "Step 1: Identify the + or − signs between terms in 3a − 8b + 2c − 9."
+            },
+            {
+              "bm": "Langkah 2: Terdapat 3 tanda pemisah (−, +, −).",
+              "en": "Step 2: There are 3 separator signs (−, +, −)."
+            },
+            {
+              "bm": "Langkah 3: Bilangan sebutan ialah bilangan pemisah ditambah 1.",
+              "en": "Step 3: Number of terms equals number of separators plus 1."
+            },
+            {
+              "bm": "Langkah 4: 3 + 1 = 4 sebutan.",
+              "en": "Step 4: 3 + 1 = 4 terms."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-15",
+      "subtopic_id": "sebutan-pekali",
+      "subtopic_label": {
+        "bm": "Tangga 2: Sebutan Algebra & Pekali",
+        "en": "Step 2: Algebraic Terms & Coefficients"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Sebutan: −p | Pekali tersirat di depan p = ?",
+        "en": "Term: −p | Implied coefficient in front of p = ?"
+      },
+      "prompt": {
+        "bm": "Apakah pekali bagi p dalam sebutan −p?",
+        "en": "What is the coefficient of p in the term −p?"
+      },
+      "options": [
+        { "bm": "0", "en": "0" },
+        { "bm": "1", "en": "1" },
+        { "bm": "−1", "en": "−1" },
+        { "bm": "p", "en": "p" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Sebutan −p bermaksud −1 × p. Oleh itu, pekalinya ialah −1.",
+        "en": "The term −p means −1 × p. Therefore, its coefficient is −1."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Dedahkan Angka 1 Tersirat",
+            "en": "Method 1: Reveal the Implied 1"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Dalam algebra, angka 1 di hadapan pemboleh ubah tidak ditulis.",
+              "en": "Step 1: In algebra, the number 1 in front of a variable is omitted."
+            },
+            {
+              "bm": "Langkah 2: Tanda tolak pada −p bermakna −1p.",
+              "en": "Step 2: The minus sign in −p means −1p."
+            },
+            {
+              "bm": "Langkah 3: Tulis dalam bentuk hasil darab: (−1) × p.",
+              "en": "Step 3: Write in product form: (−1) × p."
+            },
+            {
+              "bm": "Langkah 4: Faktor nombor di hadapan p ialah −1.",
+              "en": "Step 4: The number factor in front of p is −1."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Banding dengan Nilai Contoh",
+            "en": "Method 2: Compare Using a Sample Value"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Andaikan p = 5.",
+              "en": "Step 1: Suppose p = 5."
+            },
+            {
+              "bm": "Langkah 2: Maka nilai bagi −p ialah −5.",
+              "en": "Step 2: Then the value of −p is −5."
+            },
+            {
+              "bm": "Langkah 3: Nombor apakah yang didarab dengan 5 untuk mendapat −5? (0 × 5 = 0, 1 × 5 = 5, (−1) × 5 = −5).",
+              "en": "Step 3: What number times 5 gives −5? (0 × 5 = 0, 1 × 5 = 5, (−1) × 5 = −5)."
+            },
+            {
+              "bm": "Langkah 4: Nombor itu ialah −1.",
+              "en": "Step 4: That number is −1."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-16",
+      "subtopic_id": "sebutan-pekali",
+      "subtopic_label": {
+        "bm": "Tangga 2: Sebutan Algebra & Pekali",
+        "en": "Step 2: Algebraic Terms & Coefficients"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "Sebutan: 6xy | Tutup huruf x → baki faktor = ?",
+        "en": "Term: 6xy | Cover letter x → remaining factor = ?"
+      },
+      "prompt": {
+        "bm": "Dalam sebutan algebra 6xy, apakah pekali bagi x?",
+        "en": "In the algebraic term 6xy, what is the coefficient of x?"
+      },
+      "options": [
+        { "bm": "6", "en": "6" },
+        { "bm": "y", "en": "y" },
+        { "bm": "6x", "en": "6x" },
+        { "bm": "6y", "en": "6y" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "6xy = (6y) × x. Faktor yang mendarab x ialah 6y, maka pekali bagi x ialah 6y.",
+        "en": "6xy = (6y) × x. The factor multiplying x is 6y, so the coefficient of x is 6y."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Faktor selain x",
+            "en": "Method 1: Factors Other Than x"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kembangkan sebutan 6xy sebagai hasil darab faktor: 6 × x × y.",
+              "en": "Step 1: Expand 6xy as a product of factors: 6 × x × y."
+            },
+            {
+              "bm": "Langkah 2: Asingkan pemboleh ubah yang ditanya, iaitu x.",
+              "en": "Step 2: Separate out the asked variable, x."
+            },
+            {
+              "bm": "Langkah 3: Kumpulkan semua faktor yang tinggal: (6 × y) × x.",
+              "en": "Step 3: Group all remaining factors: (6 × y) × x."
+            },
+            {
+              "bm": "Langkah 4: Faktor yang mendarab x itu ialah 6y.",
+              "en": "Step 4: The factor multiplying x is 6y."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Bahagi Sebutan dengan x",
+            "en": "Method 2: Divide the Term by x"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Pekali bagi x boleh dicari dengan membahagikan sebutan asal dengan x.",
+              "en": "Step 1: The coefficient of x can be found by dividing the term by x."
+            },
+            {
+              "bm": "Langkah 2: Tulis 6xy ÷ x.",
+              "en": "Step 2: Write 6xy ÷ x."
+            },
+            {
+              "bm": "Langkah 3: Mansuhkan x di pengangka dan penyebut.",
+              "en": "Step 3: Cancel x in the numerator and denominator."
+            },
+            {
+              "bm": "Langkah 4: Baki yang tinggal ialah 6y.",
+              "en": "Step 4: What remains is 6y."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-17",
+      "subtopic_id": "sebutan-pekali",
+      "subtopic_label": {
+        "bm": "Tangga 2: Sebutan Algebra & Pekali",
+        "en": "Step 2: Algebraic Terms & Coefficients"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "Sebutan: −8m²n | Tutup mn → baki faktor = ?",
+        "en": "Term: −8m²n | Cover mn → remaining factor = ?"
+      },
+      "prompt": {
+        "bm": "Apakah pekali bagi mn dalam sebutan −8m²n?",
+        "en": "What is the coefficient of mn in the term −8m²n?"
+      },
+      "options": [
+        { "bm": "−8m", "en": "−8m" },
+        { "bm": "−8", "en": "−8" },
+        { "bm": "8m", "en": "8m" },
+        { "bm": "−8n", "en": "−8n" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "−8m²n = (−8m) × mn. Oleh itu, pekali bagi mn ialah −8m.",
+        "en": "−8m²n = (−8m) × mn. Therefore, the coefficient of mn is −8m."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kembangkan Kuasa Dua",
+            "en": "Method 1: Expand the Square"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tulis m² sebagai m × m, jadi −8m²n = −8 × m × m × n.",
+              "en": "Step 1: Write m² as m × m, so −8m²n = −8 × m × m × n."
+            },
+            {
+              "bm": "Langkah 2: Asingkan satu m dan satu n untuk membentuk mn.",
+              "en": "Step 2: Set aside one m and one n to form mn."
+            },
+            {
+              "bm": "Langkah 3: Baki faktor yang masih tinggal ialah −8 × m = −8m.",
+              "en": "Step 3: Remaining factors left are −8 × m = −8m."
+            },
+            {
+              "bm": "Langkah 4: Kerana −8m²n = (−8m)(mn), pekali bagi mn ialah −8m.",
+              "en": "Step 4: Since −8m²n = (−8m)(mn), the coefficient of mn is −8m."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Pembahagian Terus",
+            "en": "Method 2: Direct Division"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Bahagikan −8m²n dengan mn.",
+              "en": "Step 1: Divide −8m²n by mn."
+            },
+            {
+              "bm": "Langkah 2: Kekalkan tanda negatif dan angka 8 menjadi −8.",
+              "en": "Step 2: Keep the minus sign and 8 to get −8."
+            },
+            {
+              "bm": "Langkah 3: m² ÷ m = m dan n ÷ n = 1.",
+              "en": "Step 3: m² ÷ m = m and n ÷ n = 1."
+            },
+            {
+              "bm": "Langkah 4: Hasilnya ialah −8m.",
+              "en": "Step 4: The result is −8m."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-18",
+      "subtopic_id": "sebutan-pekali",
+      "subtopic_label": {
+        "bm": "Tangga 2: Sebutan Algebra & Pekali",
+        "en": "Step 2: Algebraic Terms & Coefficients"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "Ungkapan: x/5 − 3y + 2 | Cari pekali x",
+        "en": "Expression: x/5 − 3y + 2 | Find coefficient of x"
+      },
+      "prompt": {
+        "bm": "Nyatakan pekali bagi x dalam ungkapan (x/5) − 3y + 2.",
+        "en": "State the coefficient of x in the expression (x/5) − 3y + 2."
+      },
+      "options": [
+        { "bm": "5", "en": "5" },
+        { "bm": "1/5", "en": "1/5" },
+        { "bm": "−3", "en": "−3" },
+        { "bm": "1", "en": "1" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Sebutan x/5 boleh ditulis sebagai (1/5)x. Maka pekali bagi x ialah 1/5.",
+        "en": "The term x/5 can be written as (1/5)x. Thus the coefficient of x is 1/5."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Tukar Pecahan kepada Faktor × x",
+            "en": "Method 1: Rewrite Fraction as Factor × x"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti sebutan yang mengandungi x ialah x/5.",
+              "en": "Step 1: Identify the term containing x is x/5."
+            },
+            {
+              "bm": "Langkah 2: Ingat bahawa x sama dengan 1 × x, jadi x/5 = (1x)/5.",
+              "en": "Step 2: Recall x equals 1 × x, so x/5 = (1x)/5."
+            },
+            {
+              "bm": "Langkah 3: Asingkan pecahan nombor daripada x: (1/5) × x.",
+              "en": "Step 3: Separate the number fraction from x: (1/5) × x."
+            },
+            {
+              "bm": "Langkah 4: Pekali bagi x ialah 1/5.",
+              "en": "Step 4: The coefficient of x is 1/5."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Dengan Nilai x = 10",
+            "en": "Method 2: Test With x = 10"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Gantikan x = 10 ke dalam sebutan x/5: 10/5 = 2.",
+              "en": "Step 1: Substitute x = 10 into x/5: 10/5 = 2."
+            },
+            {
+              "bm": "Langkah 2: Cari nombor yang didarab dengan 10 menghasilkan 2.",
+              "en": "Step 2: Find the number that multiplies 10 to give 2."
+            },
+            {
+              "bm": "Langkah 3: Semak: 5 × 10 = 50 (salah), manakala (1/5) × 10 = 2 (betul).",
+              "en": "Step 3: Check: 5 × 10 = 50 (wrong), while (1/5) × 10 = 2 (right)."
+            },
+            {
+              "bm": "Langkah 4: Maka pekalinya ialah 1/5.",
+              "en": "Step 4: Therefore the coefficient is 1/5."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-19",
+      "subtopic_id": "sebutan-pekali",
+      "subtopic_label": {
+        "bm": "Tangga 2: Sebutan Algebra & Pekali",
+        "en": "Step 2: Algebraic Terms & Coefficients"
+      },
+      "difficulty": "hard",
+      "scratchEquation": {
+        "bm": "Ungkapan: 2p − 7q + r − 4 | Cari hasil tambah pekali q dan r",
+        "en": "Expression: 2p − 7q + r − 4 | Sum of coefficients of q and r"
+      },
+      "prompt": {
+        "bm": "Diberi ungkapan 2p − 7q + r − 4. Hitung hasil tambah pekali bagi q dan pekali bagi r.",
+        "en": "Given the expression 2p − 7q + r − 4. Calculate the sum of the coefficient of q and the coefficient of r."
+      },
+      "options": [
+        { "bm": "−8", "en": "−8" },
+        { "bm": "8", "en": "8" },
+        { "bm": "−6", "en": "−6" },
+        { "bm": "−5", "en": "−5" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Pekali bagi q ialah −7 dan pekali bagi r ialah +1. Hasil tambahnya ialah −7 + 1 = −6.",
+        "en": "The coefficient of q is −7 and the coefficient of r is +1. Their sum is −7 + 1 = −6."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Cari Pekali Satu Per Satu",
+            "en": "Method 1: Find Each Coefficient One by One"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti sebutan q ialah −7q, maka pekali bagi q ialah −7.",
+              "en": "Step 1: Identify the q term is −7q, so the coefficient of q is −7."
+            },
+            {
+              "bm": "Langkah 2: Kenal pasti sebutan r ialah +r (iaitu +1r), maka pekali bagi r ialah 1.",
+              "en": "Step 2: Identify the r term is +r (which is +1r), so the coefficient of r is 1."
+            },
+            {
+              "bm": "Langkah 3: Tambahkan kedua-dua pekali: (−7) + 1.",
+              "en": "Step 3: Add both coefficients: (−7) + 1."
+            },
+            {
+              "bm": "Langkah 4: −7 + 1 = −6.",
+              "en": "Step 4: −7 + 1 = −6."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Garis Nombor Integer",
+            "en": "Method 2: Integer Number Line"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Catat nilai pertama ialah −7 (daripada −7q).",
+              "en": "Step 1: Note the first value is −7 (from −7q)."
+            },
+            {
+              "bm": "Langkah 2: Catat nilai kedua ialah +1 (pekali tersirat bagi +r).",
+              "en": "Step 2: Note the second value is +1 (implied coefficient of +r)."
+            },
+            {
+              "bm": "Langkah 3: Pada garis nombor, bermula di −7 dan gerak 1 unit ke kanan.",
+              "en": "Step 3: On a number line, start at −7 and move 1 unit to the right."
+            },
+            {
+              "bm": "Langkah 4: Kedudukan akhir ialah −6.",
+              "en": "Step 4: The final position is −6."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-20",
+      "subtopic_id": "sebutan-serupa",
+      "subtopic_label": {
+        "bm": "Tangga 3: Sebutan Serupa vs Tidak Serupa",
+        "en": "Step 3: Like vs Unlike Terms"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Bandingkan huruf & kuasa setiap pasangan",
+        "en": "Compare letters & powers of each pair"
+      },
+      "prompt": {
+        "bm": "Pasangan manakah merupakan pasangan sebutan tidak serupa?",
+        "en": "Which pair is a pair of unlike terms?"
+      },
+      "options": [
+        { "bm": "5k dan −2k", "en": "5k and −2k" },
+        { "bm": "3x² dan 9x²", "en": "3x² and 9x²" },
+        { "bm": "7a dan −a", "en": "7a and −a" },
+        { "bm": "4y dan 4y²", "en": "4y and 4y²" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "4y mempunyai kuasa 1 manakala 4y² mempunyai kuasa 2. Kerana kuasanya berbeza, kedua-duanya adalah sebutan tidak serupa.",
+        "en": "4y has power 1 while 4y² has power 2. Since their powers differ, they are unlike terms."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Semak Indeks Pemboleh Ubah",
+            "en": "Method 1: Check Variable Exponents"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Pasangan 5k dan −2k kedua-duanya mempunyai k kuasa 1 (serupa).",
+              "en": "Step 1: Pair 5k and −2k both have k to power 1 (like)."
+            },
+            {
+              "bm": "Langkah 2: Pasangan 3x² dan 9x² kedua-duanya mempunyai x² (serupa).",
+              "en": "Step 2: Pair 3x² and 9x² both have x² (like)."
+            },
+            {
+              "bm": "Langkah 3: Pasangan 7a dan −a kedua-duanya mempunyai a kuasa 1 (serupa).",
+              "en": "Step 3: Pair 7a and −a both have a to power 1 (like)."
+            },
+            {
+              "bm": "Langkah 4: Pasangan 4y dan 4y² berbeza kuasa (y vs y²), maka tidak serupa.",
+              "en": "Step 4: Pair 4y and 4y² differ in power (y vs y²), so they are unlike."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Dengan Nilai y = 2",
+            "en": "Method 2: Test With y = 2"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Sebutan serupa mesti berkongsi unit algebra yang sama.",
+              "en": "Step 1: Like terms must share the exact same algebraic unit."
+            },
+            {
+              "bm": "Langkah 2: Jika y = 2, maka y = 2 (panjang) manakala y² = 4 (luas) — unit berbeza.",
+              "en": "Step 2: If y = 2, then y = 2 (length) while y² = 4 (area) — different units."
+            },
+            {
+              "bm": "Langkah 3: Pekali nombor yang sama (4 dan 4) tidak menjadikan sebutan itu serupa.",
+              "en": "Step 3: Having the same coefficient (4 and 4) does not make terms like."
+            },
+            {
+              "bm": "Langkah 4: Oleh itu, 4y dan 4y² ialah sebutan tidak serupa.",
+              "en": "Step 4: Therefore, 4y and 4y² are unlike terms."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-21",
+      "subtopic_id": "sebutan-serupa",
+      "subtopic_label": {
+        "bm": "Tangga 3: Sebutan Serupa vs Tidak Serupa",
+        "en": "Step 3: Like vs Unlike Terms"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "Rujukan: 5xy | Ingat sifat tukar tertib: x × y = y × x",
+        "en": "Reference: 5xy | Recall commutative rule: x × y = y × x"
+      },
+      "prompt": {
+        "bm": "Antara sebutan berikut, yang manakah sebutan serupa dengan 5xy?",
+        "en": "Which of the following is a like term with 5xy?"
+      },
+      "options": [
+        { "bm": "−3yx", "en": "−3yx" },
+        { "bm": "5x²y", "en": "5x²y" },
+        { "bm": "5x + y", "en": "5x + y" },
+        { "bm": "5xz", "en": "5xz" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Kerana x × y = y × x, sebutan −3yx adalah sama dengan −3xy, iaitu serupa dengan 5xy.",
+        "en": "Since x × y = y × x, the term −3yx is the same as −3xy, which is a like term with 5xy."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Susun Huruf Ikut Abjad",
+            "en": "Method 1: Sort Letters Alphabetically"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Bahagian huruf bagi 5xy ialah xy (satu x dan satu y).",
+              "en": "Step 1: The letter part of 5xy is xy (one x and one y)."
+            },
+            {
+              "bm": "Langkah 2: Susun huruf dalam −3yx mengikut abjad menjadi −3xy.",
+              "en": "Step 2: Sort letters in −3yx alphabetically to get −3xy."
+            },
+            {
+              "bm": "Langkah 3: Pilihan lain ada kuasa berbeza (x²y), huruf lain (xz), atau 2 sebutan (5x + y).",
+              "en": "Step 3: Other options have different powers (x²y), another letter (xz), or 2 terms (5x + y)."
+            },
+            {
+              "bm": "Langkah 4: Maka −3yx ialah sebutan serupa dengan 5xy.",
+              "en": "Step 4: Thus −3yx is a like term with 5xy."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Bandingkan Kuasa Setiap Huruf",
+            "en": "Method 2: Compare Power of Each Letter"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Dalam 5xy, kuasa bagi x ialah 1 dan kuasa bagi y ialah 1.",
+              "en": "Step 1: In 5xy, the power of x is 1 and the power of y is 1."
+            },
+            {
+              "bm": "Langkah 2: Dalam −3yx, kuasa bagi y ialah 1 dan kuasa bagi x ialah 1.",
+              "en": "Step 2: In −3yx, the power of y is 1 and the power of x is 1."
+            },
+            {
+              "bm": "Langkah 3: Kedua-duanya mempunyai set pemboleh ubah dan kuasa yang sama.",
+              "en": "Step 3: Both have the exact same set of variables and powers."
+            },
+            {
+              "bm": "Langkah 4: Oleh itu, −3yx ialah sebutan serupa.",
+              "en": "Step 4: Therefore, −3yx is a like term."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-22",
+      "subtopic_id": "sebutan-serupa",
+      "subtopic_label": {
+        "bm": "Tangga 3: Sebutan Serupa vs Tidak Serupa",
+        "en": "Step 3: Like vs Unlike Terms"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "Senarai: 2a²b, −4ab², 7ba², 9ab",
+        "en": "List: 2a²b, −4ab², 7ba², 9ab"
+      },
+      "prompt": {
+        "bm": "Antara senarai sebutan 2a²b, −4ab², 7ba², dan 9ab, pasangan manakah merupakan sebutan serupa?",
+        "en": "Among the terms 2a²b, −4ab², 7ba², and 9ab, which pair consists of like terms?"
+      },
+      "options": [
+        { "bm": "2a²b dan −4ab²", "en": "2a²b and −4ab²" },
+        { "bm": "2a²b dan 7ba²", "en": "2a²b and 7ba²" },
+        { "bm": "−4ab² dan 9ab", "en": "−4ab² and 9ab" },
+        { "bm": "7ba² dan 9ab", "en": "7ba² and 9ab" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "Dalam 2a²b dan 7ba², kedua-duanya mempunyai a kuasa 2 dan b kuasa 1 (ba² = a²b).",
+        "en": "In 2a²b and 7ba², both have a to power 2 and b to power 1 (ba² = a²b)."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Seragamkan Susunan Huruf",
+            "en": "Method 1: Standardize Letter Order"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tulis semula 7ba² dengan susunan abjad menjadi 7a²b.",
+              "en": "Step 1: Rewrite 7ba² in alphabetical order as 7a²b."
+            },
+            {
+              "bm": "Langkah 2: Bandingkan 2a²b dengan 7a²b: bahagian huruf kedua-duanya ialah a²b.",
+              "en": "Step 2: Compare 2a²b with 7a²b: both have letter part a²b."
+            },
+            {
+              "bm": "Langkah 3: Semak −4ab² (kuasa pada b) dan 9ab (kuasa 1 sahaja) — kedua-duanya berbeza.",
+              "en": "Step 3: Check −4ab² (square on b) and 9ab (power 1 only) — both differ."
+            },
+            {
+              "bm": "Langkah 4: Maka pasangan sebutan serupa ialah 2a²b dan 7ba².",
+              "en": "Step 4: Thus the pair of like terms is 2a²b and 7ba²."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Padankan Kuasa (a, b)",
+            "en": "Method 2: Match Powers of (a, b)"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Catat kuasa (a, b) bagi 2a²b ialah (2, 1).",
+              "en": "Step 1: Note powers (a, b) for 2a²b are (2, 1)."
+            },
+            {
+              "bm": "Langkah 2: Catat kuasa (a, b) bagi −4ab² ialah (1, 2) dan bagi 9ab ialah (1, 1).",
+              "en": "Step 2: Note powers (a, b) for −4ab² are (1, 2) and for 9ab are (1, 1)."
+            },
+            {
+              "bm": "Langkah 3: Bagi 7ba², a berkuasa 2 dan b berkuasa 1, iaitu (2, 1).",
+              "en": "Step 3: For 7ba², a has power 2 and b has power 1, which is (2, 1)."
+            },
+            {
+              "bm": "Langkah 4: Pasangan dengan (2, 1) yang sama ialah 2a²b dan 7ba².",
+              "en": "Step 4: The pair sharing (2, 1) is 2a²b and 7ba²."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-23",
+      "subtopic_id": "sebutan-serupa",
+      "subtopic_label": {
+        "bm": "Tangga 3: Sebutan Serupa vs Tidak Serupa",
+        "en": "Step 3: Like vs Unlike Terms"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "Rujukan: −6 (pemalar tanpa pemboleh ubah)",
+        "en": "Reference: −6 (constant with no variable)"
+      },
+      "prompt": {
+        "bm": "Antara berikut, yang manakah sebutan serupa dengan pemalar −6?",
+        "en": "Which of the following is a like term with the constant −6?"
+      },
+      "options": [
+        { "bm": "−6x", "en": "−6x" },
+        { "bm": "6y", "en": "6y" },
+        { "bm": "11", "en": "11" },
+        { "bm": "−6xy", "en": "−6xy" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "Semua nombor pemalar tanpa pemboleh ubah (seperti −6 dan 11) adalah sebutan serupa antara satu sama lain.",
+        "en": "All constant numbers without variables (such as −6 and 11) are like terms with one another."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kenal Pasti Sebutan Tanpa Huruf",
+            "en": "Method 1: Identify Terms Without Letters"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Perhatikan −6 ialah nombor sahaja tanpa sebarang huruf.",
+              "en": "Step 1: Notice −6 is a number only with no letters."
+            },
+            {
+              "bm": "Langkah 2: Pilihan −6x, 6y, dan −6xy semuanya mempunyai pemboleh ubah.",
+              "en": "Step 2: Options −6x, 6y, and −6xy all contain variables."
+            },
+            {
+              "bm": "Langkah 3: Hanya 11 merupakan nombor pemalar tanpa huruf.",
+              "en": "Step 3: Only 11 is a constant number without letters."
+            },
+            {
+              "bm": "Langkah 4: Maka 11 ialah sebutan serupa dengan −6.",
+              "en": "Step 4: Thus 11 is a like term with −6."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Operasi Tambah Terus",
+            "en": "Method 2: Test Direct Addition"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Cuba tambahkan −6 dengan setiap pilihan.",
+              "en": "Step 1: Try adding −6 to each option."
+            },
+            {
+              "bm": "Langkah 2: −6 + (−6x) tidak boleh diringkaskan menjadi satu nombor.",
+              "en": "Step 2: −6 + (−6x) cannot be simplified into a single term."
+            },
+            {
+              "bm": "Langkah 3: −6 + 11 boleh dikira terus menjadi +5.",
+              "en": "Step 3: −6 + 11 can be calculated directly to get +5."
+            },
+            {
+              "bm": "Langkah 4: Oleh itu, 11 ialah sebutan serupa dengan −6.",
+              "en": "Step 4: Therefore, 11 is a like term with −6."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-24",
+      "subtopic_id": "sebutan-serupa",
+      "subtopic_label": {
+        "bm": "Tangga 3: Sebutan Serupa vs Tidak Serupa",
+        "en": "Step 3: Like vs Unlike Terms"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "Ungkapan: 4p − 3q + 7p + 5 − q | Cari pasangan serupa",
+        "en": "Expression: 4p − 3q + 7p + 5 − q | Find like pairs"
+      },
+      "prompt": {
+        "bm": "Dalam ungkapan 4p − 3q + 7p + 5 − q, berapakah pasangan sebutan serupa yang wujud?",
+        "en": "In the expression 4p − 3q + 7p + 5 − q, how many pairs of like terms exist?"
+      },
+      "options": [
+        { "bm": "1 pasangan", "en": "1 pair" },
+        { "bm": "3 pasangan", "en": "3 pairs" },
+        { "bm": "4 pasangan", "en": "4 pairs" },
+        { "bm": "2 pasangan", "en": "2 pairs" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "Terdapat 2 pasangan sebutan serupa: (4p dan 7p) serta (−3q dan −q). Pemalar 5 tiada pasangan.",
+        "en": "There are 2 pairs of like terms: (4p and 7p) and (−3q and −q). The constant 5 has no pair."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kumpul Mengikut Jenis Sebutan",
+            "en": "Method 1: Group by Term Type"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Senaraikan 5 sebutan: 4p, −3q, 7p, +5, dan −q.",
+              "en": "Step 1: List the 5 terms: 4p, −3q, 7p, +5, and −q."
+            },
+            {
+              "bm": "Langkah 2: Pasangan sebutan p ialah 4p dan 7p (pasangan ke-1).",
+              "en": "Step 2: The p pair is 4p and 7p (1st pair)."
+            },
+            {
+              "bm": "Langkah 3: Pasangan sebutan q ialah −3q dan −q (pasangan ke-2); +5 bersendirian.",
+              "en": "Step 3: The q pair is −3q and −q (2nd pair); +5 is alone."
+            },
+            {
+              "bm": "Langkah 4: Jumlahnya ialah 2 pasangan sebutan serupa.",
+              "en": "Step 4: The total is 2 pairs of like terms."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Semak Bentuk Termudah",
+            "en": "Method 2: Check Simplified Form"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti jenis sebutan unik yang ada: p, q, dan nombor.",
+              "en": "Step 1: Identify the unique term types present: p, q, and constant."
+            },
+            {
+              "bm": "Langkah 2: Jenis p muncul 2 kali (membentuk 1 pasangan).",
+              "en": "Step 2: Type p appears twice (forming 1 pair)."
+            },
+            {
+              "bm": "Langkah 3: Jenis q muncul 2 kali (membentuk 1 pasangan), manakala nombor muncul 1 kali.",
+              "en": "Step 3: Type q appears twice (forming 1 pair), while constant appears once."
+            },
+            {
+              "bm": "Langkah 4: 1 + 1 = 2 pasangan sebutan serupa.",
+              "en": "Step 4: 1 + 1 = 2 pairs of like terms."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-25",
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "easy",
+      "scratchEquation": {
+        "bm": "9m − 4m + m → kira pekali bagi m",
+        "en": "9m − 4m + m → combine coefficients of m"
+      },
+      "prompt": {
+        "bm": "Ringkaskan ungkapan 9m − 4m + m.",
+        "en": "Simplify the expression 9m − 4m + m."
+      },
+      "options": [
+        { "bm": "6m", "en": "6m" },
+        { "bm": "5m", "en": "5m" },
+        { "bm": "4m", "en": "4m" },
+        { "bm": "14m", "en": "14m" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "9m − 4m + 1m = (9 − 4 + 1)m = 6m.",
+        "en": "9m − 4m + 1m = (9 − 4 + 1)m = 6m."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kira Dari Kiri ke Kanan",
+            "en": "Method 1: Calculate Left to Right"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Semua sebutan adalah serupa (dalam m); ingat +m bermaksud +1m.",
+              "en": "Step 1: All terms are like (in m); remember +m means +1m."
+            },
+            {
+              "bm": "Langkah 2: Tolakkan dua sebutan awal: 9m − 4m = 5m.",
+              "en": "Step 2: Subtract the first two terms: 9m − 4m = 5m."
+            },
+            {
+              "bm": "Langkah 3: Tambahkan 1m kepada hasil tersebut: 5m + 1m.",
+              "en": "Step 3: Add 1m to that result: 5m + 1m."
+            },
+            {
+              "bm": "Langkah 4: Jawapan akhir ialah 6m.",
+              "en": "Step 4: The final answer is 6m."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Faktorkan Pekali",
+            "en": "Method 2: Combine Coefficients"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Senaraikan pekali bagi setiap sebutan: 9, −4, dan +1.",
+              "en": "Step 1: List the coefficient of each term: 9, −4, and +1."
+            },
+            {
+              "bm": "Langkah 2: Tulis sebagai (9 − 4 + 1)m.",
+              "en": "Step 2: Write as (9 − 4 + 1)m."
+            },
+            {
+              "bm": "Langkah 3: Hitung di dalam kurungan: 9 − 4 + 1 = 6.",
+              "en": "Step 3: Compute inside brackets: 9 − 4 + 1 = 6."
+            },
+            {
+              "bm": "Langkah 4: Pasangkan m semula menjadi 6m.",
+              "en": "Step 4: Reattach m to get 6m."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-26",
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "−3a × 5b → tanda, nombor, huruf",
+        "en": "−3a × 5b → sign, numbers, letters"
+      },
+      "prompt": {
+        "bm": "Hitung hasil darab (−3a) × 5b.",
+        "en": "Calculate the product of (−3a) × 5b."
+      },
+      "options": [
+        { "bm": "15ab", "en": "15ab" },
+        { "bm": "−15ab", "en": "−15ab" },
+        { "bm": "−2ab", "en": "−2ab" },
+        { "bm": "−15a²b", "en": "−15a²b" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "(−3) × 5 = −15 dan a × b = ab. Maka (−3a) × 5b = −15ab.",
+        "en": "(−3) × 5 = −15 and a × b = ab. Thus (−3a) × 5b = −15ab."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Darab Tanda, Nombor & Huruf",
+            "en": "Method 1: Multiply Sign, Numbers & Letters"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tentukan tanda hasil darab: negatif × positif = negatif (−).",
+              "en": "Step 1: Determine product sign: negative × positive = negative (−)."
+            },
+            {
+              "bm": "Langkah 2: Darabkan nombor: 3 × 5 = 15, jadi −15.",
+              "en": "Step 2: Multiply numbers: 3 × 5 = 15, giving −15."
+            },
+            {
+              "bm": "Langkah 3: Darabkan pemboleh ubah berlainan: a × b = ab.",
+              "en": "Step 3: Multiply different variables: a × b = ab."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan semuanya menjadi −15ab.",
+              "en": "Step 4: Combine everything into −15ab."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Kumpul Faktor Kurungan",
+            "en": "Method 2: Group Bracket Factors"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tulis semula sebagai (−3) × a × 5 × b.",
+              "en": "Step 1: Rewrite as (−3) × a × 5 × b."
+            },
+            {
+              "bm": "Langkah 2: Susun faktor nombor bersama: [(−3) × 5] × (a × b).",
+              "en": "Step 2: Group number factors together: [(−3) × 5] × (a × b)."
+            },
+            {
+              "bm": "Langkah 3: Kira [(−3) × 5] = −15.",
+              "en": "Step 3: Compute [(−3) × 5] = −15."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan dengan ab menjadi −15ab.",
+              "en": "Step 4: Combine with ab to get −15ab."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-27",
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "18p²q ÷ 6pq → bahagi nombor, mansuh huruf",
+        "en": "18p²q ÷ 6pq → divide numbers, cancel letters"
+      },
+      "prompt": {
+        "bm": "Permudahkan 18p²q ÷ 6pq.",
+        "en": "Simplify 18p²q ÷ 6pq."
+      },
+      "options": [
+        { "bm": "3pq", "en": "3pq" },
+        { "bm": "12p", "en": "12p" },
+        { "bm": "3p", "en": "3p" },
+        { "bm": "3p²", "en": "3p²" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "18 ÷ 6 = 3, p² ÷ p = p, dan q ÷ q = 1. Jadi hasil bahaginya ialah 3p.",
+        "en": "18 ÷ 6 = 3, p² ÷ p = p, and q ÷ q = 1. So the quotient is 3p."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kembang & Mansuh Faktor",
+            "en": "Method 1: Expand & Cancel Common Factors"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tulis dalam bentuk pecahan: (18 × p × p × q) / (6 × p × q).",
+              "en": "Step 1: Write as a fraction: (18 × p × p × q) / (6 × p × q)."
+            },
+            {
+              "bm": "Langkah 2: Bahagikan nombor: 18 ÷ 6 = 3.",
+              "en": "Step 2: Divide the numbers: 18 ÷ 6 = 3."
+            },
+            {
+              "bm": "Langkah 3: Mansuhkan satu p dan satu q di pengangka dan penyebut.",
+              "en": "Step 3: Cancel one p and one q in numerator and denominator."
+            },
+            {
+              "bm": "Langkah 4: Faktor yang tinggal ialah 3 × p = 3p.",
+              "en": "Step 4: Remaining factors give 3 × p = 3p."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Bahagi Mengikut Komponen",
+            "en": "Method 2: Divide Component by Component"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Bahagikan pekali: 18 ÷ 6 = 3.",
+              "en": "Step 1: Divide coefficients: 18 ÷ 6 = 3."
+            },
+            {
+              "bm": "Langkah 2: Bahagikan kuasa p: p² ÷ p = p.",
+              "en": "Step 2: Divide powers of p: p² ÷ p = p."
+            },
+            {
+              "bm": "Langkah 3: Bahagikan q: q ÷ q = 1.",
+              "en": "Step 3: Divide q: q ÷ q = 1."
+            },
+            {
+              "bm": "Langkah 4: Darabkan hasil setiap bahagian: 3 × p × 1 = 3p.",
+              "en": "Step 4: Multiply the parts: 3 × p × 1 = 3p."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-28",
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "hard",
+      "scratchEquation": {
+        "bm": "2k × 3m × (−k) → kira tanda, nombor & kuasa k",
+        "en": "2k × 3m × (−k) → check sign, numbers & power of k"
+      },
+      "prompt": {
+        "bm": "Permudahkan ungkapan 2k × 3m × (−k).",
+        "en": "Simplify the expression 2k × 3m × (−k)."
+      },
+      "options": [
+        { "bm": "6k²m", "en": "6k²m" },
+        { "bm": "−6km", "en": "−6km" },
+        { "bm": "−5k²m", "en": "−5k²m" },
+        { "bm": "−6k²m", "en": "−6k²m" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "2 × 3 × (−1) = −6, k × k = k², dan m kekal sebagai m → −6k²m.",
+        "en": "2 × 3 × (−1) = −6, k × k = k², and m stays m → −6k²m."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Asingkan Nombor, k, dan m",
+            "en": "Method 1: Group Numbers, k, and m"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kenal pasti −k bermaksud (−1) × k.",
+              "en": "Step 1: Recognize −k means (−1) × k."
+            },
+            {
+              "bm": "Langkah 2: Darabkan semua nombor: 2 × 3 × (−1) = −6.",
+              "en": "Step 2: Multiply all numbers: 2 × 3 × (−1) = −6."
+            },
+            {
+              "bm": "Langkah 3: Darabkan pemboleh ubah sama: k × k = k², dan kekalkan m.",
+              "en": "Step 3: Multiply identical variables: k × k = k², and keep m."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan hasil menjadi −6k²m.",
+              "en": "Step 4: Combine into −6k²m."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Darab Berperingkat dari Kiri",
+            "en": "Method 2: Multiply Step by Step from Left"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Darabkan dua sebutan pertama dahulu: 2k × 3m = 6km.",
+              "en": "Step 1: Multiply the first two terms: 2k × 3m = 6km."
+            },
+            {
+              "bm": "Langkah 2: Sekarang darabkan 6km dengan (−k).",
+              "en": "Step 2: Now multiply 6km by (−k)."
+            },
+            {
+              "bm": "Langkah 3: Positif 6 darab negatif 1 memberi −6, dan k × k = k².",
+              "en": "Step 3: Positive 6 times negative 1 gives −6, and k × k = k²."
+            },
+            {
+              "bm": "Langkah 4: Hasil akhirnya ialah −6k²m.",
+              "en": "Step 4: The final result is −6k²m."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-29",
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "hard",
+      "scratchEquation": {
+        "bm": "8x² − 3x + 5 − 2x² + 7x − 9 → kumpul x², x, dan pemalar",
+        "en": "8x² − 3x + 5 − 2x² + 7x − 9 → group x², x, and constants"
+      },
+      "prompt": {
+        "bm": "Permudahkan ungkapan 8x² − 3x + 5 − 2x² + 7x − 9.",
+        "en": "Simplify the expression 8x² − 3x + 5 − 2x² + 7x − 9."
+      },
+      "options": [
+        { "bm": "6x² + 4x − 4", "en": "6x² + 4x − 4" },
+        { "bm": "10x² + 4x − 4", "en": "10x² + 4x − 4" },
+        { "bm": "6x² − 10x − 4", "en": "6x² − 10x − 4" },
+        { "bm": "6x² + 4x + 14", "en": "6x² + 4x + 14" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "8x² − 2x² = 6x², −3x + 7x = +4x, dan 5 − 9 = −4. Jadi jawapannya ialah 6x² + 4x − 4.",
+        "en": "8x² − 2x² = 6x², −3x + 7x = +4x, and 5 − 9 = −4. So the answer is 6x² + 4x − 4."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Asingkan 3 Kumpulan Sebutan",
+            "en": "Method 1: Separate into 3 Term Groups"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kumpulan x²: 8x² − 2x² = 6x².",
+              "en": "Step 1: x² group: 8x² − 2x² = 6x²."
+            },
+            {
+              "bm": "Langkah 2: Kumpulan x: −3x + 7x = +4x.",
+              "en": "Step 2: x group: −3x + 7x = +4x."
+            },
+            {
+              "bm": "Langkah 3: Kumpulan nombor pemalar: 5 − 9 = −4.",
+              "en": "Step 3: Constant group: 5 − 9 = −4."
+            },
+            {
+              "bm": "Langkah 4: Susun semula menjadi 6x² + 4x − 4 (jangan gabung x² dengan x).",
+              "en": "Step 4: Combine into 6x² + 4x − 4 (do not merge x² with x)."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Jadual Pekali Mengikut Kuasa",
+            "en": "Method 2: Coefficient Table by Power"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Pekali x²: 8 − 2 = 6 → 6x².",
+              "en": "Step 1: Coefficients of x²: 8 − 2 = 6 → 6x²."
+            },
+            {
+              "bm": "Langkah 2: Pekali x: −3 + 7 = +4 → +4x.",
+              "en": "Step 2: Coefficients of x: −3 + 7 = +4 → +4x."
+            },
+            {
+              "bm": "Langkah 3: Pemalar: +5 − 9 = −4.",
+              "en": "Step 3: Constants: +5 − 9 = −4."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan ketiga-tiganya: 6x² + 4x − 4.",
+              "en": "Step 4: Combine all three: 6x² + 4x − 4."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-30",
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "−4(p − 3) → awas tanda negatif × negatif",
+        "en": "−4(p − 3) → watch negative × negative"
+      },
+      "prompt": {
+        "bm": "Kembangkan ungkapan −4(p − 3).",
+        "en": "Expand the expression −4(p − 3)."
+      },
+      "options": [
+        { "bm": "−4p − 12", "en": "−4p − 12" },
+        { "bm": "−4p + 12", "en": "−4p + 12" },
+        { "bm": "−4p − 3", "en": "−4p − 3" },
+        { "bm": "4p + 12", "en": "4p + 12" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "(−4) × p = −4p dan (−4) × (−3) = +12. Maka hasil kembangan ialah −4p + 12.",
+        "en": "(−4) × p = −4p and (−4) × (−3) = +12. Thus the expanded form is −4p + 12."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Darab Berserta Tanda",
+            "en": "Method 1: Multiply Including Signs"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Darabkan −4 dengan sebutan pertama p: (−4)(p) = −4p.",
+              "en": "Step 1: Multiply −4 by first term p: (−4)(p) = −4p."
+            },
+            {
+              "bm": "Langkah 2: Darabkan −4 dengan sebutan kedua −3: (−4)(−3).",
+              "en": "Step 2: Multiply −4 by second term −3: (−4)(−3)."
+            },
+            {
+              "bm": "Langkah 3: Negatif darab negatif menjadi positif: +12.",
+              "en": "Step 3: Negative times negative gives positive: +12."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan menjadi −4p + 12.",
+              "en": "Step 4: Combine into −4p + 12."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Kembangkan 4(p − 3) Dahulu",
+            "en": "Method 2: Expand 4(p − 3) First"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kembangkan bahagian positif dahulu: 4(p − 3) = 4p − 12.",
+              "en": "Step 1: Expand the positive part first: 4(p − 3) = 4p − 12."
+            },
+            {
+              "bm": "Langkah 2: Sekarang letakkan tanda negatif di luar: −(4p − 12).",
+              "en": "Step 2: Now apply the outer minus sign: −(4p − 12)."
+            },
+            {
+              "bm": "Langkah 3: Songsangkan tanda setiap sebutan di dalam kurungan.",
+              "en": "Step 3: Flip the sign of every term inside brackets."
+            },
+            {
+              "bm": "Langkah 4: 4p menjadi −4p dan −12 menjadi +12 → −4p + 12.",
+              "en": "Step 4: 4p becomes −4p and −12 becomes +12 → −4p + 12."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-31",
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "hard",
+      "scratchEquation": {
+        "bm": "2(3x + 4) + 5x − 3 → kembang dahulu, kemudian ringkas",
+        "en": "2(3x + 4) + 5x − 3 → expand first, then simplify"
+      },
+      "prompt": {
+        "bm": "Kembangkan dan permudahkan ungkapan 2(3x + 4) + 5x − 3.",
+        "en": "Expand and simplify the expression 2(3x + 4) + 5x − 3."
+      },
+      "options": [
+        { "bm": "11x + 1", "en": "11x + 1" },
+        { "bm": "8x + 5", "en": "8x + 5" },
+        { "bm": "11x + 5", "en": "11x + 5" },
+        { "bm": "11x + 11", "en": "11x + 11" }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "bm": "2(3x + 4) = 6x + 8. Kemudian 6x + 8 + 5x − 3 = (6x + 5x) + (8 − 3) = 11x + 5.",
+        "en": "2(3x + 4) = 6x + 8. Then 6x + 8 + 5x − 3 = (6x + 5x) + (8 − 3) = 11x + 5."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kembang Lalu Kumpul Serupa",
+            "en": "Method 1: Expand Then Group Like Terms"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kembangkan kurungan: 2(3x) + 2(4) = 6x + 8.",
+              "en": "Step 1: Expand brackets: 2(3x) + 2(4) = 6x + 8."
+            },
+            {
+              "bm": "Langkah 2: Tulis semula seluruh ungkapan: 6x + 8 + 5x − 3.",
+              "en": "Step 2: Rewrite the entire expression: 6x + 8 + 5x − 3."
+            },
+            {
+              "bm": "Langkah 3: Gabungkan sebutan x: 6x + 5x = 11x.",
+              "en": "Step 3: Combine x terms: 6x + 5x = 11x."
+            },
+            {
+              "bm": "Langkah 4: Kira pemalar 8 − 3 = +5 untuk mendapat 11x + 5.",
+              "en": "Step 4: Compute constants 8 − 3 = +5 to get 11x + 5."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Dengan Nilai x = 1",
+            "en": "Method 2: Verify With x = 1"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kembangkan 2(3x + 4) menjadi 6x + 8.",
+              "en": "Step 1: Expand 2(3x + 4) into 6x + 8."
+            },
+            {
+              "bm": "Langkah 2: Ringkaskan 6x + 5x = 11x dan 8 − 3 = 5 menjadi 11x + 5.",
+              "en": "Step 2: Simplify 6x + 5x = 11x and 8 − 3 = 5 into 11x + 5."
+            },
+            {
+              "bm": "Langkah 3: Semak dengan x = 1 pada soalan asal: 2(3 + 4) + 5 − 3 = 14 + 2 = 16.",
+              "en": "Step 3: Check x = 1 in original: 2(3 + 4) + 5 − 3 = 14 + 2 = 16."
+            },
+            {
+              "bm": "Langkah 4: Pada 11x + 5 apabila x = 1: 11(1) + 5 = 16 (sepadan!).",
+              "en": "Step 4: In 11x + 5 when x = 1: 11(1) + 5 = 16 (matches!)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-32",
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "medium",
+      "scratchEquation": {
+        "bm": "3m − 2n apabila m = 5 dan n = −2",
+        "en": "3m − 2n when m = 5 and n = −2"
+      },
+      "prompt": {
+        "bm": "Cari nilai bagi ungkapan 3m − 2n apabila m = 5 dan n = −2.",
+        "en": "Find the value of the expression 3m − 2n when m = 5 and n = −2."
+      },
+      "options": [
+        { "bm": "11", "en": "11" },
+        { "bm": "13", "en": "13" },
+        { "bm": "17", "en": "17" },
+        { "bm": "19", "en": "19" }
+      ],
+      "answerIndex": 3,
+      "explain": {
+        "bm": "3(5) − 2(−2) = 15 − (−4) = 15 + 4 = 19.",
+        "en": "3(5) − 2(−2) = 15 − (−4) = 15 + 4 = 19."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Penggantian dengan Kurungan",
+            "en": "Method 1: Bracket Substitution"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Gantikan m = 5 dan n = −2 dalam kurungan: 3(5) − 2(−2).",
+              "en": "Step 1: Substitute m = 5 and n = −2 in brackets: 3(5) − 2(−2)."
+            },
+            {
+              "bm": "Langkah 2: Hitung sebutan pertama: 3 × 5 = 15.",
+              "en": "Step 2: Compute first term: 3 × 5 = 15."
+            },
+            {
+              "bm": "Langkah 3: Hitung sebutan kedua: −2 × (−2) = +4.",
+              "en": "Step 3: Compute second term: −2 × (−2) = +4."
+            },
+            {
+              "bm": "Langkah 4: Jumlahkan: 15 + 4 = 19.",
+              "en": "Step 4: Sum them: 15 + 4 = 19."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Tolak Nombor Negatif",
+            "en": "Method 2: Subtracting a Negative"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Cari nilai 3m apabila m = 5, iaitu 15.",
+              "en": "Step 1: Find 3m when m = 5, which is 15."
+            },
+            {
+              "bm": "Langkah 2: Cari nilai 2n apabila n = −2, iaitu 2(−2) = −4.",
+              "en": "Step 2: Find 2n when n = −2, which is 2(−2) = −4."
+            },
+            {
+              "bm": "Langkah 3: Tulis ungkapan tolak: 15 − (−4).",
+              "en": "Step 3: Write the subtraction: 15 − (−4)."
+            },
+            {
+              "bm": "Langkah 4: Tolak negatif menjadi tambah: 15 + 4 = 19.",
+              "en": "Step 4: Subtracting a negative becomes addition: 15 + 4 = 19."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-33",
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "hard",
+      "scratchEquation": {
+        "bm": "x² − 4x + 6 apabila x = −3",
+        "en": "x² − 4x + 6 when x = −3"
+      },
+      "prompt": {
+        "bm": "Hitung nilai bagi ungkapan x² − 4x + 6 apabila x = −3.",
+        "en": "Calculate the value of the expression x² − 4x + 6 when x = −3."
+      },
+      "options": [
+        { "bm": "27", "en": "27" },
+        { "bm": "9", "en": "9" },
+        { "bm": "−15", "en": "−15" },
+        { "bm": "3", "en": "3" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "(−3)² − 4(−3) + 6 = 9 + 12 + 6 = 27.",
+        "en": "(−3)² − 4(−3) + 6 = 9 + 12 + 6 = 27."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Ganti Dengan Kurungan Ketat",
+            "en": "Method 1: Substitute With Strict Brackets"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Gantikan x dengan (−3): (−3)² − 4(−3) + 6.",
+              "en": "Step 1: Replace x with (−3): (−3)² − 4(−3) + 6."
+            },
+            {
+              "bm": "Langkah 2: Hitung kuasa dua: (−3) × (−3) = 9.",
+              "en": "Step 2: Evaluate the square: (−3) × (−3) = 9."
+            },
+            {
+              "bm": "Langkah 3: Hitung sebutan tengah: −4 × (−3) = +12.",
+              "en": "Step 3: Evaluate the middle term: −4 × (−3) = +12."
+            },
+            {
+              "bm": "Langkah 4: Jumlahkan semua: 9 + 12 + 6 = 27.",
+              "en": "Step 4: Add all terms: 9 + 12 + 6 = 27."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Nilai Setiap Sebutan Berasingan",
+            "en": "Method 2: Evaluate Each Term Separately"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Sebutan pertama x² bernilai (−3)² = 9 (sentiasa positif).",
+              "en": "Step 1: First term x² equals (−3)² = 9 (always positive)."
+            },
+            {
+              "bm": "Langkah 2: Sebutan kedua −4x bernilai −4(−3) = +12.",
+              "en": "Step 2: Second term −4x equals −4(−3) = +12."
+            },
+            {
+              "bm": "Langkah 3: Sebutan ketiga ialah pemalar +6.",
+              "en": "Step 3: Third term is constant +6."
+            },
+            {
+              "bm": "Langkah 4: 9 + 12 + 6 = 27.",
+              "en": "Step 4: 9 + 12 + 6 = 27."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sm-f1-ua-34",
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "hard",
+      "scratchEquation": {
+        "bm": "5(a − 2b) − 3(a + b) → kembang dua kurungan",
+        "en": "5(a − 2b) − 3(a + b) → expand two brackets"
+      },
+      "prompt": {
+        "bm": "Kembangkan dan permudahkan ungkapan 5(a − 2b) − 3(a + b).",
+        "en": "Expand and simplify the expression 5(a − 2b) − 3(a + b)."
+      },
+      "options": [
+        { "bm": "2a − 7b", "en": "2a − 7b" },
+        { "bm": "2a − 13b", "en": "2a − 13b" },
+        { "bm": "8a − 13b", "en": "8a − 13b" },
+        { "bm": "2a + 7b", "en": "2a + 7b" }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "bm": "5(a − 2b) = 5a − 10b dan −3(a + b) = −3a − 3b. Gabungkan: (5a − 3a) + (−10b − 3b) = 2a − 13b.",
+        "en": "5(a − 2b) = 5a − 10b and −3(a + b) = −3a − 3b. Combine: (5a − 3a) + (−10b − 3b) = 2a − 13b."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kembang Kurungan Satu Per Satu",
+            "en": "Method 1: Expand Brackets One by One"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kembangkan kurungan pertama: 5(a − 2b) = 5a − 10b.",
+              "en": "Step 1: Expand first bracket: 5(a − 2b) = 5a − 10b."
+            },
+            {
+              "bm": "Langkah 2: Kembangkan kurungan kedua dengan tanda −3: −3(a + b) = −3a − 3b.",
+              "en": "Step 2: Expand second bracket with −3: −3(a + b) = −3a − 3b."
+            },
+            {
+              "bm": "Langkah 3: Gabungkan sebutan a: 5a − 3a = 2a.",
+              "en": "Step 3: Combine a terms: 5a − 3a = 2a."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan sebutan b (−10b − 3b = −13b) untuk mendapat 2a − 13b.",
+              "en": "Step 4: Combine b terms (−10b − 3b = −13b) to get 2a − 13b."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Semak Silang Dengan a = 2, b = 1",
+            "en": "Method 2: Cross-Check With a = 2, b = 1"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tulis hasil kembangan: 5a − 10b − 3a − 3b.",
+              "en": "Step 1: Write the expanded form: 5a − 10b − 3a − 3b."
+            },
+            {
+              "bm": "Langkah 2: Permudahkan kepada 2a − 13b.",
+              "en": "Step 2: Simplify to 2a − 13b."
+            },
+            {
+              "bm": "Langkah 3: Uji a = 2, b = 1 dalam soalan asal: 5(2 − 2) − 3(2 + 1) = 0 − 9 = −9.",
+              "en": "Step 3: Test a = 2, b = 1 in original: 5(2 − 2) − 3(2 + 1) = 0 − 9 = −9."
+            },
+            {
+              "bm": "Langkah 4: Uji dalam 2a − 13b: 2(2) − 13(1) = 4 − 13 = −9 (tepat!).",
+              "en": "Step 4: Test in 2a − 13b: 2(2) − 13(1) = 4 − 13 = −9 (exact!)."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "generators": [
+    {
+      "id": "gen-ua-bentuk-ungkapan",
+      "count": 3,
+      "subtopic_id": "pemboleh-ubah-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 1: Pemboleh Ubah & Ungkapan Algebra",
+        "en": "Step 1: Variables & Algebraic Expressions"
+      },
+      "difficulty": "easy",
+      "mode": "all",
+      "params": {
+        "p": {
+          "type": "pick",
+          "values": [3, 5, 7, 9]
+        },
+        "b": {
+          "type": "pick",
+          "values": [2, 4, 6, 8]
+        },
+        "sumPB": {
+          "expr": "p + b"
+        }
+      },
+      "scratchEquation": {
+        "bm": "{{p}} buku (RMx sebuah) + sebatang pen (RM{{b}})",
+        "en": "{{p}} books (RMx each) + one pen (RM{{b}})"
+      },
+      "prompt": {
+        "bm": "Siti membeli {{p}} buah buku nota berharga RMx sebuah dan sebatang pen berharga RM{{b}}. Ungkapkan jumlah wang yang dibayar oleh Siti.",
+        "en": "Siti buys {{p}} notebooks costing RMx each and a pen costing RM{{b}}. Express the total amount Siti pays."
+      },
+      "options": [
+        { "bm": "{{p}}x + {{b}}", "en": "{{p}}x + {{b}}" },
+        { "bm": "{{p}}x − {{b}}", "en": "{{p}}x − {{b}}" },
+        { "bm": "{{b}}x + {{p}}", "en": "{{b}}x + {{p}}" },
+        { "bm": "x + {{sumPB}}", "en": "x + {{sumPB}}" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Kos {{p}} buah buku ialah {{p}}x. Ditambah harga pen RM{{b}}, jumlah bayaran ialah {{p}}x + {{b}}.",
+        "en": "Cost of {{p}} books is {{p}}x. Adding the pen's cost RM{{b}}, total payment is {{p}}x + {{b}}."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kira Kos Buku Kemudian Tambah Pen",
+            "en": "Method 1: Find Book Cost Then Add Pen"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Harga sebuah buku ialah x, jadi {{p}} buah buku berharga {{p}} × x = {{p}}x.",
+              "en": "Step 1: One book costs x, so {{p}} books cost {{p}} × x = {{p}}x."
+            },
+            {
+              "bm": "Langkah 2: Harga sebatang pen ialah pemalar {{b}}.",
+              "en": "Step 2: The cost of one pen is the constant {{b}}."
+            },
+            {
+              "bm": "Langkah 3: Jumlah bayaran bermaksud tambahkan kedua-dua kos.",
+              "en": "Step 3: Total payment means adding both costs."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan menjadi {{p}}x + {{b}}.",
+              "en": "Step 4: Combine into {{p}}x + {{b}}."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Dengan x = RM2",
+            "en": "Method 2: Test With x = RM2"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Andaikan harga sebuah buku (x) ialah RM2.",
+              "en": "Step 1: Suppose one notebook (x) costs RM2."
+            },
+            {
+              "bm": "Langkah 2: Kos buku = {{p}} × 2, kemudian tambah RM{{b}}.",
+              "en": "Step 2: Book cost = {{p}} × 2, then add RM{{b}}."
+            },
+            {
+              "bm": "Langkah 3: Ungkapan {{p}}x − {{b}} dan x + {{sumPB}} tidak sepadan dengan jumlah sebenar.",
+              "en": "Step 3: Expressions {{p}}x − {{b}} and x + {{sumPB}} do not match the actual total."
+            },
+            {
+              "bm": "Langkah 4: Hanya {{p}}x + {{b}} memberi jumlah bayaran yang tepat.",
+              "en": "Step 4: Only {{p}}x + {{b}} gives the exact total payment."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gen-ua-pekali-sebutan",
+      "count": 3,
+      "subtopic_id": "sebutan-pekali",
+      "subtopic_label": {
+        "bm": "Tangga 2: Sebutan Algebra & Pekali",
+        "en": "Step 2: Algebraic Terms & Coefficients"
+      },
+      "difficulty": "easy",
+      "mode": "all",
+      "params": {
+        "a": {
+          "type": "pick",
+          "values": [2, 4, 6, 8]
+        },
+        "b": {
+          "type": "pick",
+          "values": [3, 5, 7, 9]
+        },
+        "c": {
+          "type": "int",
+          "min": 2,
+          "max": 9
+        }
+      },
+      "scratchEquation": {
+        "bm": "Ungkapan: {{a}}x − {{b}}y + {{c}} | Cari pekali y",
+        "en": "Expression: {{a}}x − {{b}}y + {{c}} | Find coefficient of y"
+      },
+      "prompt": {
+        "bm": "Nyatakan pekali bagi y dalam ungkapan algebra {{a}}x − {{b}}y + {{c}}.",
+        "en": "State the coefficient of y in the algebraic expression {{a}}x − {{b}}y + {{c}}."
+      },
+      "options": [
+        { "bm": "−{{b}}", "en": "−{{b}}" },
+        { "bm": "{{b}}", "en": "{{b}}" },
+        { "bm": "{{a}}", "en": "{{a}}" },
+        { "bm": "−{{a}}", "en": "−{{a}}" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Sebutan y ialah −{{b}}y. Pekali bagi y mesti mengambil kira tanda tolak di hadapannya, iaitu −{{b}}.",
+        "en": "The y term is −{{b}}y. The coefficient of y must include the minus sign in front of it, which is −{{b}}."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Asingkan Sebutan y Beserta Tanda",
+            "en": "Method 1: Isolate the y Term With Its Sign"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Senaraikan sebutan dalam {{a}}x − {{b}}y + {{c}}: iaitu {{a}}x, −{{b}}y, dan +{{c}}.",
+              "en": "Step 1: List the terms in {{a}}x − {{b}}y + {{c}}: namely {{a}}x, −{{b}}y, and +{{c}}."
+            },
+            {
+              "bm": "Langkah 2: Pilih sebutan yang ada huruf y, iaitu −{{b}}y.",
+              "en": "Step 2: Pick the term containing y, which is −{{b}}y."
+            },
+            {
+              "bm": "Langkah 3: Pastikan tanda negatif di hadapan {{b}} disertakan sekali.",
+              "en": "Step 3: Make sure the negative sign before {{b}} is included."
+            },
+            {
+              "bm": "Langkah 4: Pekali bagi y ialah −{{b}}.",
+              "en": "Step 4: The coefficient of y is −{{b}}."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Tulis dalam Bentuk Tambah Negatif",
+            "en": "Method 2: Rewrite as Adding a Negative"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tukarkan ungkapan kepada {{a}}x + (−{{b}}y) + {{c}}.",
+              "en": "Step 1: Rewrite the expression as {{a}}x + (−{{b}}y) + {{c}}."
+            },
+            {
+              "bm": "Langkah 2: Kenal pasti faktor di hadapan y ialah (−{{b}}).",
+              "en": "Step 2: Identify the factor in front of y is (−{{b}})."
+            },
+            {
+              "bm": "Langkah 3: Jangan keliru dengan {{a}} (pekali bagi x) atau {{c}} (pemalar).",
+              "en": "Step 3: Do not confuse with {{a}} (coefficient of x) or {{c}} (constant)."
+            },
+            {
+              "bm": "Langkah 4: Pekali bagi y ialah −{{b}}.",
+              "en": "Step 4: The coefficient of y is −{{b}}."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gen-ua-kumpul-serupa",
+      "count": 3,
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "medium",
+      "mode": "all",
+      "params": {
+        "a1": {
+          "type": "pick",
+          "values": [3, 5, 7]
+        },
+        "a2": {
+          "type": "pick",
+          "values": [2, 4, 6]
+        },
+        "b1": {
+          "type": "pick",
+          "values": [5, 7, 9]
+        },
+        "b2": {
+          "type": "pick",
+          "values": [1, 2, 3, 4]
+        },
+        "sumA": {
+          "expr": "a1 + a2"
+        },
+        "diffA": {
+          "expr": "a1 - a2"
+        },
+        "sumB": {
+          "expr": "b1 + b2"
+        },
+        "diffB": {
+          "expr": "b1 - b2"
+        }
+      },
+      "scratchEquation": {
+        "bm": "{{a1}}x + {{b1}}y + {{a2}}x − {{b2}}y = ?",
+        "en": "{{a1}}x + {{b1}}y + {{a2}}x − {{b2}}y = ?"
+      },
+      "prompt": {
+        "bm": "Permudahkan ungkapan {{a1}}x + {{b1}}y + {{a2}}x − {{b2}}y.",
+        "en": "Simplify the expression {{a1}}x + {{b1}}y + {{a2}}x − {{b2}}y."
+      },
+      "options": [
+        { "bm": "{{sumA}}x + {{diffB}}y", "en": "{{sumA}}x + {{diffB}}y" },
+        { "bm": "{{sumA}}x + {{sumB}}y", "en": "{{sumA}}x + {{sumB}}y" },
+        { "bm": "{{diffA}}x + {{diffB}}y", "en": "{{diffA}}x + {{diffB}}y" },
+        { "bm": "{{sumA}}x − {{diffB}}y", "en": "{{sumA}}x − {{diffB}}y" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Gabungkan sebutan x ({{a1}}x + {{a2}}x = {{sumA}}x) dan sebutan y ({{b1}}y − {{b2}}y = {{diffB}}y) → {{sumA}}x + {{diffB}}y.",
+        "en": "Combine x terms ({{a1}}x + {{a2}}x = {{sumA}}x) and y terms ({{b1}}y − {{b2}}y = {{diffB}}y) → {{sumA}}x + {{diffB}}y."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Kumpul Sebutan Serupa",
+            "en": "Method 1: Group Like Terms"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kumpulkan sebutan x: {{a1}}x + {{a2}}x.",
+              "en": "Step 1: Group the x terms: {{a1}}x + {{a2}}x."
+            },
+            {
+              "bm": "Langkah 2: Hasil sebutan x ialah {{sumA}}x.",
+              "en": "Step 2: The x terms give {{sumA}}x."
+            },
+            {
+              "bm": "Langkah 3: Kira sebutan y: {{b1}}y − {{b2}}y = +{{diffB}}y.",
+              "en": "Step 3: Calculate the y terms: {{b1}}y − {{b2}}y = +{{diffB}}y."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan menjadi {{sumA}}x + {{diffB}}y.",
+              "en": "Step 4: Combine into {{sumA}}x + {{diffB}}y."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Kira Pekali Setiap Huruf",
+            "en": "Method 2: Combine Coefficients Per Letter"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tambahkan pekali x: {{a1}} + {{a2}} = {{sumA}}.",
+              "en": "Step 1: Add the x coefficients: {{a1}} + {{a2}} = {{sumA}}."
+            },
+            {
+              "bm": "Langkah 2: Tolakkan pekali y: {{b1}} − {{b2}} = {{diffB}}.",
+              "en": "Step 2: Subtract the y coefficients: {{b1}} − {{b2}} = {{diffB}}."
+            },
+            {
+              "bm": "Langkah 3: Pasangkan semula pemboleh ubah x dan y.",
+              "en": "Step 3: Reattach variables x and y."
+            },
+            {
+              "bm": "Langkah 4: Jawapannya ialah {{sumA}}x + {{diffB}}y.",
+              "en": "Step 4: The answer is {{sumA}}x + {{diffB}}y."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gen-ua-darab-bahagi",
+      "count": 3,
+      "subtopic_id": "operasi-asas-algebra",
+      "subtopic_label": {
+        "bm": "Tangga 4: Tambah, Tolak, Darab & Bahagi Algebra",
+        "en": "Step 4: Add, Subtract, Multiply & Divide Algebra"
+      },
+      "difficulty": "medium",
+      "mode": "all",
+      "params": {
+        "a": {
+          "type": "pick",
+          "values": [2, 3, 4, 5]
+        },
+        "b": {
+          "type": "pick",
+          "values": [3, 4, 5, 6]
+        },
+        "prod": {
+          "expr": "a * b"
+        },
+        "sumAB": {
+          "expr": "a + b"
+        }
+      },
+      "scratchEquation": {
+        "bm": "{{a}}p × {{b}}p → darab nombor, darab p",
+        "en": "{{a}}p × {{b}}p → multiply numbers, multiply p"
+      },
+      "prompt": {
+        "bm": "Permudahkan hasil darab {{a}}p × {{b}}p.",
+        "en": "Simplify the product {{a}}p × {{b}}p."
+      },
+      "options": [
+        { "bm": "{{prod}}p²", "en": "{{prod}}p²" },
+        { "bm": "{{prod}}p", "en": "{{prod}}p" },
+        { "bm": "{{sumAB}}p²", "en": "{{sumAB}}p²" },
+        { "bm": "{{sumAB}}p", "en": "{{sumAB}}p" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "{{a}} × {{b}} = {{prod}} dan p × p = p². Jadi hasil darabnya ialah {{prod}}p².",
+        "en": "{{a}} × {{b}} = {{prod}} and p × p = p². So the product is {{prod}}p²."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Asingkan Nombor & Pemboleh Ubah",
+            "en": "Method 1: Separate Numbers & Variables"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Kembangkan sebagai {{a}} × p × {{b}} × p.",
+              "en": "Step 1: Expand as {{a}} × p × {{b}} × p."
+            },
+            {
+              "bm": "Langkah 2: Darabkan bahagian nombor: {{a}} × {{b}} = {{prod}}.",
+              "en": "Step 2: Multiply the number parts: {{a}} × {{b}} = {{prod}}."
+            },
+            {
+              "bm": "Langkah 3: Darabkan bahagian huruf: p × p = p².",
+              "en": "Step 3: Multiply the variable parts: p × p = p²."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan menjadi {{prod}}p².",
+              "en": "Step 4: Combine into {{prod}}p²."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Uji Dengan p = 2",
+            "en": "Method 2: Test With p = 2"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Gantikan p = 2 ke dalam {{a}}p × {{b}}p.",
+              "en": "Step 1: Substitute p = 2 into {{a}}p × {{b}}p."
+            },
+            {
+              "bm": "Langkah 2: Apabila p = 2, p² = 4, maka hasil darab ialah {{prod}} × 4.",
+              "en": "Step 2: When p = 2, p² = 4, so the product is {{prod}} × 4."
+            },
+            {
+              "bm": "Langkah 3: Pilihan {{prod}}p hanya memberi {{prod}} × 2 (kurang kuasa dua).",
+              "en": "Step 3: Option {{prod}}p only gives {{prod}} × 2 (missing the square)."
+            },
+            {
+              "bm": "Langkah 4: Jawapan yang tepat ialah {{prod}}p².",
+              "en": "Step 4: The exact answer is {{prod}}p²."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gen-ua-kembangan-asas",
+      "count": 3,
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "hard",
+      "mode": "all",
+      "params": {
+        "k": {
+          "type": "pick",
+          "values": [2, 3, 4, 5]
+        },
+        "mCoeff": {
+          "type": "pick",
+          "values": [2, 3, 4]
+        },
+        "cVal": {
+          "type": "pick",
+          "values": [1, 2, 3, 5]
+        },
+        "expM": {
+          "expr": "k * mCoeff"
+        },
+        "expC": {
+          "expr": "k * cVal"
+        }
+      },
+      "scratchEquation": {
+        "bm": "{{k}}({{mCoeff}}m + {{cVal}}) → kembangkan",
+        "en": "{{k}}({{mCoeff}}m + {{cVal}}) → expand"
+      },
+      "prompt": {
+        "bm": "Kembangkan ungkapan {{k}}({{mCoeff}}m + {{cVal}}).",
+        "en": "Expand the expression {{k}}({{mCoeff}}m + {{cVal}})."
+      },
+      "options": [
+        { "bm": "{{expM}}m + {{expC}}", "en": "{{expM}}m + {{expC}}" },
+        { "bm": "{{expM}}m + {{cVal}}", "en": "{{expM}}m + {{cVal}}" },
+        { "bm": "{{mCoeff}}m + {{expC}}", "en": "{{mCoeff}}m + {{expC}}" },
+        { "bm": "{{expM}}m − {{expC}}", "en": "{{expM}}m − {{expC}}" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Darabkan {{k}} dengan {{mCoeff}}m ({{expM}}m) dan dengan {{cVal}} ({{expC}}) → {{expM}}m + {{expC}}.",
+        "en": "Multiply {{k}} by {{mCoeff}}m ({{expM}}m) and by {{cVal}} ({{expC}}) → {{expM}}m + {{expC}}."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Darab Setiap Sebutan Dalam Kurungan",
+            "en": "Method 1: Multiply Each Term Inside Brackets"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Darabkan {{k}} di luar dengan {{mCoeff}}m.",
+              "en": "Step 1: Multiply {{k}} outside by {{mCoeff}}m."
+            },
+            {
+              "bm": "Langkah 2: {{k}} × {{mCoeff}}m = {{expM}}m.",
+              "en": "Step 2: {{k}} × {{mCoeff}}m = {{expM}}m."
+            },
+            {
+              "bm": "Langkah 3: Darabkan {{k}} dengan {{cVal}}: {{k}} × {{cVal}} = {{expC}}.",
+              "en": "Step 3: Multiply {{k}} by {{cVal}}: {{k}} × {{cVal}} = {{expC}}."
+            },
+            {
+              "bm": "Langkah 4: Hasil kembangannya ialah {{expM}}m + {{expC}}.",
+              "en": "Step 4: The expanded result is {{expM}}m + {{expC}}."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Pecah Mengikut Suku",
+            "en": "Method 2: Split Term by Term"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Tulis sebagai {{k}}({{mCoeff}}m) + {{k}}({{cVal}}).",
+              "en": "Step 1: Write as {{k}}({{mCoeff}}m) + {{k}}({{cVal}})."
+            },
+            {
+              "bm": "Langkah 2: Selesaikan suku pertama: {{expM}}m.",
+              "en": "Step 2: Evaluate the first term: {{expM}}m."
+            },
+            {
+              "bm": "Langkah 3: Selesaikan suku kedua: +{{expC}}.",
+              "en": "Step 3: Evaluate the second term: +{{expC}}."
+            },
+            {
+              "bm": "Langkah 4: Gabungkan menjadi {{expM}}m + {{expC}}.",
+              "en": "Step 4: Combine into {{expM}}m + {{expC}}."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gen-ua-nilai-ungkapan",
+      "count": 3,
+      "subtopic_id": "kembangan-nilai-ungkapan",
+      "subtopic_label": {
+        "bm": "Tangga 5: Kembangan Asas & Nilai Ungkapan",
+        "en": "Step 5: Basic Expansion & Evaluating Expressions"
+      },
+      "difficulty": "medium",
+      "mode": "all",
+      "params": {
+        "a": {
+          "type": "pick",
+          "values": [2, 3, 4, 5]
+        },
+        "b": {
+          "type": "pick",
+          "values": [2, 3, 4]
+        },
+        "xVal": {
+          "type": "pick",
+          "values": [3, 4, 5, 6]
+        },
+        "yVal": {
+          "type": "pick",
+          "values": [1, 2, 3]
+        },
+        "termX": {
+          "expr": "a * xVal"
+        },
+        "termY": {
+          "expr": "b * yVal"
+        },
+        "ans": {
+          "expr": "termX + termY"
+        },
+        "d1": {
+          "expr": "ans + 2"
+        },
+        "d2": {
+          "expr": "ans - 2"
+        },
+        "d3": {
+          "expr": "termX - termY"
+        }
+      },
+      "scratchEquation": {
+        "bm": "{{a}}x + {{b}}y apabila x = {{xVal}}, y = {{yVal}}",
+        "en": "{{a}}x + {{b}}y when x = {{xVal}}, y = {{yVal}}"
+      },
+      "prompt": {
+        "bm": "Cari nilai bagi ungkapan {{a}}x + {{b}}y apabila x = {{xVal}} dan y = {{yVal}}.",
+        "en": "Find the value of the expression {{a}}x + {{b}}y when x = {{xVal}} and y = {{yVal}}."
+      },
+      "options": [
+        { "bm": "{{ans}}", "en": "{{ans}}" },
+        { "bm": "{{d1}}", "en": "{{d1}}" },
+        { "bm": "{{d2}}", "en": "{{d2}}" },
+        { "bm": "{{d3}}", "en": "{{d3}}" }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "bm": "Gantikan x = {{xVal}} dan y = {{yVal}}: {{a}}({{xVal}}) + {{b}}({{yVal}}) = {{termX}} + {{termY}} = {{ans}}.",
+        "en": "Substitute x = {{xVal}} and y = {{yVal}}: {{a}}({{xVal}}) + {{b}}({{yVal}}) = {{termX}} + {{termY}} = {{ans}}."
+      },
+      "methods": {
+        "m1": {
+          "title": {
+            "bm": "Kaedah 1: Penggantian dalam Kurungan",
+            "en": "Method 1: Substitution in Brackets"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Gantikan x dan y dalam kurungan: {{a}}({{xVal}}) + {{b}}({{yVal}}).",
+              "en": "Step 1: Substitute x and y in brackets: {{a}}({{xVal}}) + {{b}}({{yVal}})."
+            },
+            {
+              "bm": "Langkah 2: Hitung sebutan pertama: {{a}} × {{xVal}} = {{termX}}.",
+              "en": "Step 2: Calculate first term: {{a}} × {{xVal}} = {{termX}}."
+            },
+            {
+              "bm": "Langkah 3: Hitung sebutan kedua: {{b}} × {{yVal}} = {{termY}}.",
+              "en": "Step 3: Calculate second term: {{b}} × {{yVal}} = {{termY}}."
+            },
+            {
+              "bm": "Langkah 4: Jumlahkan kedua-dua nilai: {{termX}} + {{termY}} = {{ans}}.",
+              "en": "Step 4: Add both values: {{termX}} + {{termY}} = {{ans}}."
+            }
+          ]
+        },
+        "m2": {
+          "title": {
+            "bm": "Kaedah 2: Kira Nilai Setiap Sebutan Berasingan",
+            "en": "Method 2: Evaluate Each Term Separately"
+          },
+          "steps": [
+            {
+              "bm": "Langkah 1: Nilai bagi {{a}}x ialah {{a}} darab {{xVal}}, iaitu {{termX}}.",
+              "en": "Step 1: Value of {{a}}x is {{a}} times {{xVal}}, which is {{termX}}."
+            },
+            {
+              "bm": "Langkah 2: Nilai bagi {{b}}y ialah {{b}} darab {{yVal}}, iaitu {{termY}}.",
+              "en": "Step 2: Value of {{b}}y is {{b}} times {{yVal}}, which is {{termY}}."
+            },
+            {
+              "bm": "Langkah 3: Kerana operasi tengah ialah tambah, campurkan {{termX}} dan {{termY}}.",
+              "en": "Step 3: Since the middle operation is plus, add {{termX}} and {{termY}}."
+            },
+            {
+              "bm": "Langkah 4: Jawapannya ialah {{ans}}.",
+              "en": "Step 4: The answer is {{ans}}."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

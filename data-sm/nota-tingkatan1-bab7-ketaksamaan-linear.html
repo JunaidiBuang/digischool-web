@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nota Bab 7: Ketaksamaan Linear — Tingkatan 1 (KSSM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --sm-primary: #1e1b4b;
+      --sm-primary-hover: #312e81;
+      --sm-accent: #4f46e5;
+      --sm-soft: #eef2ff;
+      --sm-border: #c7d2fe;
+      --sm-accent-text: #3730a3;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lit-cursive {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Dancing Script', 'Comic Sans MS', cursive;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 3px solid var(--sm-accent);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sm-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+    }
+
+    .sm-grade-badge {
+      background-color: var(--sm-primary);
+      color: #ffffff;
+    }
+
+    .sm-accent-pill {
+      background-color: var(--sm-soft);
+      border-color: var(--sm-border);
+      color: var(--sm-accent-text);
+    }
+
+    .nav-chip {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      transition: all 0.15s ease;
+    }
+
+    .nav-chip:hover {
+      border-color: var(--sm-accent);
+      background: var(--sm-soft);
+      color: var(--sm-primary);
+    }
+
+    .section-anchor {
+      scroll-margin-top: 112px;
+    }
+
+    @media print {
+      .sticky-header, .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .sm-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../dashboard.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition shrink-0">
+          <span>←</span>
+          <span id="txtBackDash">Lobi Sekolah</span>
+        </a>
+        <span class="text-slate-300 hidden sm:inline">|</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md border sm-accent-pill truncate">
+          DigiSchool.my
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- BILINGUAL SWITCH (BM | EN) -->
+        <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 shrink-0" role="group" aria-label="Pilihan Bahasa">
+          <button id="btnLangBM" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow-sm cursor-pointer">BM</button>
+          <button id="btnLangEN" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER IDENTITY BAR -->
+    <div class="border-t border-slate-100 bg-slate-50/85">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center gap-2 min-w-0">
+        <span id="hdrGradeBadge" class="px-2 py-0.5 rounded text-[11px] font-bold sm-grade-badge tracking-wide shrink-0">Tingkatan 1</span>
+        <span id="hdrChapterBadge" class="px-2 py-0.5 rounded text-[11px] font-bold border sm-accent-pill shrink-0">Bab 7</span>
+        <span class="text-slate-300 hidden sm:inline" aria-hidden="true">•</span>
+        <span id="hdrChapterTitle" class="text-xs sm:text-sm font-bold text-slate-800 truncate min-w-0 flex-1">Ketaksamaan Linear</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+    <!-- HERO / OVERVIEW CARD -->
+    <section class="sm-card p-6 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span id="heroGrade" class="px-2.5 py-1 rounded-md text-xs font-bold sm-grade-badge tracking-wide">Tingkatan 1</span>
+        <span id="heroSubject" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Matematik (KSSM)</span>
+        <span id="heroBadge" class="px-2.5 py-1 rounded-md text-xs font-bold border sm-accent-pill">Nota Konsep Berperingkat</span>
+      </div>
+
+      <h1 id="heroTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+        Nota Bab 7: Ketaksamaan Linear
+      </h1>
+      <p id="heroSubtitle" class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Fahami topik ini langkah demi langkah daripada asas istilah dan simbol sehingga menyelesaikan ketaksamaan pelbagai langkah, ketaksamaan serentak, dan aplikasi harian.
+      </p>
+
+      <!-- QUICK JUMP PILLS -->
+      <div id="quickNav" class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2 no-print"></div>
+    </section>
+
+    <!-- SECTIONS CONTAINER -->
+    <div id="notesContainer" class="space-y-6"></div>
+
+    <!-- FOOTER SUMMARY -->
+    <footer class="sm-card p-5 sm:p-6 bg-slate-50/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+      <div>
+        <h2 id="footerTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Sedia untuk menguji kefahaman?</h2>
+        <p id="footerDesc" class="text-xs sm:text-sm text-slate-600 mt-0.5">Kembali ke Lobi Sekolah untuk memilih latihan atau cabaran Bab 7.</p>
+      </div>
+      <a href="../dashboard.html" id="footerBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-950 hover:bg-indigo-900 transition shrink-0">
+        <span>←</span>
+        <span id="footerBtnText">Kembali ke Lobi Sekolah</span>
+      </a>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let currentLang = 'bm';
+
+      const UI_TEXT = {
+        bm: {
+          pageTitle: 'Nota Bab 7: Ketaksamaan Linear — Tingkatan 1 (KSSM)',
+          backDash: 'Lobi Sekolah',
+          grade: 'Tingkatan 1',
+          chapter: 'Bab 7',
+          chapterTitle: 'Ketaksamaan Linear',
+          subject: 'Matematik (KSSM)',
+          heroBadge: 'Nota Konsep Berperingkat',
+          heroTitle: 'Nota Bab 7: Ketaksamaan Linear',
+          heroSubtitle: 'Fahami topik ini langkah demi langkah daripada asas istilah dan simbol sehingga menyelesaikan ketaksamaan pelbagai langkah, ketaksamaan serentak, dan aplikasi harian.',
+          lblExample: 'Contoh Konkrit & Aplikasi',
+          lblTip: 'Petua & Sebab Logik',
+          lblHighlight: 'Awas: Kesilapan Kerap Berlaku',
+          footerTitle: 'Sedia untuk menguji kefahaman?',
+          footerDesc: 'Kembali ke Lobi Sekolah untuk memilih latihan atau cabaran Bab 7.',
+          footerBtnText: 'Kembali ke Lobi Sekolah'
+        },
+        en: {
+          pageTitle: 'Chapter 7 Notes: Linear Inequalities — Form 1 (KSSM)',
+          backDash: 'School Lobby',
+          grade: 'Form 1',
+          chapter: 'Chapter 7',
+          chapterTitle: 'Linear Inequalities',
+          subject: 'Mathematics (KSSM)',
+          heroBadge: 'Step-by-Step Concept Notes',
+          heroTitle: 'Chapter 7 Notes: Linear Inequalities',
+          heroSubtitle: 'Learn this topic step by step from basic terms and symbols to solving multi-step inequalities, simultaneous inequalities, and daily applications.',
+          lblExample: 'Concrete Examples & Applications',
+          lblTip: 'Tip & Logical Reason',
+          lblHighlight: 'Watch Out: Common Mistake',
+          footerTitle: 'Ready to test your understanding?',
+          footerDesc: 'Return to the School Lobby to pick a Chapter 7 practice or challenge.',
+          footerBtnText: 'Back to School Lobby'
+        }
+      };
+
+      const SECTIONS = [
+        {
+          step: '1',
+          navLabel: { bm: '1. Istilah, Simbol & Sempadan', en: '1. Terms, Symbols & Boundaries' },
+          heading: {
+            bm: '1. Maksud Istilah Asas, Simbol (<, >, ≤, ≥) & Sempadan Ketaksamaan',
+            en: '1. Basic Terms, Symbols (<, >, ≤, ≥) & Inequality Boundaries'
+          },
+          svg: {
+            bm: '<svg viewBox="0 0 440 164" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="152" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="18" y="18" width="194" height="88" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/><text x="115" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#065f46">✓ KETAKSAMAAN LINEAR</text><text x="115" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#064e3b">3x − 7 &lt; 11</text><text x="115" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#064e3b">2m + 5 ≥ 19</text><text x="115" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#047857">1 huruf, kuasa = 1</text><rect x="228" y="18" width="194" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/><text x="325" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#991b1b">✗ BUKAN LINEAR</text><text x="325" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b91c1c">x² + 4 &gt; 13 (kuasa 2)</text><text x="325" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b91c1c">2x + y ≤ 9 (2 huruf)</text><text x="325" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b91c1c">3x + 5 = 11 (tanda =)</text><rect x="18" y="116" width="404" height="32" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/><text x="118" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#312e81">&lt;, &gt; : Sempadan TIDAK termasuk</text><text x="322" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#065f46">≤, ≥ : Sempadan TERMASUK</text></svg>',
+            en: '<svg viewBox="0 0 440 164" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="152" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="18" y="18" width="194" height="88" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/><text x="115" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#065f46">✓ LINEAR INEQUALITY</text><text x="115" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#064e3b">3x − 7 &lt; 11</text><text x="115" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#064e3b">2m + 5 ≥ 19</text><text x="115" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#047857">1 letter, power = 1</text><rect x="228" y="18" width="194" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/><text x="325" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#991b1b">✗ NOT LINEAR</text><text x="325" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b91c1c">x² + 4 &gt; 13 (power 2)</text><text x="325" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b91c1c">2x + y ≤ 9 (2 letters)</text><text x="325" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b91c1c">3x + 5 = 11 (= sign)</text><rect x="18" y="116" width="404" height="32" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/><text x="118" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#312e81">&lt;, &gt; : Boundary EXCLUDED</text><text x="322" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#065f46">≤, ≥ : Boundary INCLUDED</text></svg>'
+          },
+          body: {
+            bm: [
+              'Dalam ungkapan seperti <strong>3x − 7 &lt; 11</strong>, ada tiga istilah asas yang perlu dikenali dahulu: <strong>pemboleh ubah</strong> (huruf seperti <span class="font-mono-math">x</span> atau <span class="font-mono-math">m</span> yang mewakili nilai belum diketahui), <strong>pekali</strong> (nombor di hadapan huruf, iaitu <span class="font-mono-math">3</span> dalam <span class="font-mono-math">3x</span>), dan <strong>pemalar</strong> (nombor tetap seperti <span class="font-mono-math">−7</span> dan <span class="font-mono-math">11</span>).',
+              '<strong>Ketaksamaan linear dalam satu pemboleh ubah</strong> membandingkan dua nilai menggunakan simbol <strong>&lt;</strong> (kurang daripada), <strong>&gt;</strong> (lebih daripada), <strong>≤</strong> (kurang daripada atau sama dengan / tidak melebihi), atau <strong>≥</strong> (lebih daripada atau sama dengan / sekurang-kurangnya), dengan syarat hanya ada <strong>SATU jenis huruf</strong> yang berkuasa <strong>1</strong>.'
+            ],
+            en: [
+              'In an expression such as <strong>3x − 7 &lt; 11</strong>, three basic terms come first: a <strong>variable</strong> (a letter like <span class="font-mono-math">x</span> or <span class="font-mono-math">m</span> representing an unknown value), a <strong>coefficient</strong> (the number in front of the letter, which is <span class="font-mono-math">3</span> in <span class="font-mono-math">3x</span>), and a <strong>constant</strong> (a fixed number such as <span class="font-mono-math">−7</span> and <span class="font-mono-math">11</span>).',
+              'A <strong>linear inequality in one variable</strong> compares two quantities using <strong>&lt;</strong> (less than), <strong>&gt;</strong> (greater than), <strong>≤</strong> (less than or equal to / not exceeding), or <strong>≥</strong> (greater than or equal to / at least), provided there is only <strong>ONE type of letter</strong> raised to power <strong>1</strong>.'
+            ]
+          },
+          examples: {
+            bm: [
+              '<strong>Perbandingan ✓ vs ✗:</strong> <span class="font-mono-math">3x − 7 &lt; 11</span> ialah ketaksamaan linear (1 huruf <span class="font-mono-math">x</span>, kuasa 1, simbol <span class="font-mono-math">&lt;</span>). Sebaliknya, <span class="font-mono-math">x² + 4 &gt; 13</span> (kuasa 2), <span class="font-mono-math">2x + y ≤ 9</span> (2 huruf berbeza), dan <span class="font-mono-math">3x + 5 = 11</span> (tanda <span class="font-mono-math">=</span>) <strong>BUKAN</strong> ketaksamaan linear.',
+              '<strong>Sempadan harian:</strong> Jika had jisim bagasi kabin ialah <em>tidak melebihi 7 kg</em> (<span class="font-mono-math">m ≤ 7</span>), beg berjisim tepat <span class="font-mono-math">7 kg</span> masih dibenarkan. Jika papan tanda menyatakan <em>had umur bawah 12 tahun</em> (<span class="font-mono-math">u &lt; 12</span>), murid berumur tepat <span class="font-mono-math">12 tahun</span> tidak termasuk.'
+            ],
+            en: [
+              '<strong>Comparison ✓ vs ✗:</strong> <span class="font-mono-math">3x − 7 &lt; 11</span> is a linear inequality (1 letter <span class="font-mono-math">x</span>, power 1, symbol <span class="font-mono-math">&lt;</span>). In contrast, <span class="font-mono-math">x² + 4 &gt; 13</span> (power 2), <span class="font-mono-math">2x + y ≤ 9</span> (2 different letters), and <span class="font-mono-math">3x + 5 = 11</span> (<span class="font-mono-math">=</span> sign) are <strong>NOT</strong> linear inequalities.',
+              '<strong>Daily boundary check:</strong> If cabin baggage mass <em>must not exceed 7 kg</em> (<span class="font-mono-math">m ≤ 7</span>), a <span class="font-mono-math">7 kg</span> bag is still allowed. If a sign says <em>under 12 years old</em> (<span class="font-mono-math">u &lt; 12</span>), a student who is exactly <span class="font-mono-math">12</span> is excluded.'
+            ]
+          },
+          tip: {
+            bm: 'Semak 3 syarat pantas: (1) Ada simbol &lt;, &gt;, ≤ atau ≥ (bukan &ldquo;=&rdquo;), (2) Hanya 1 jenis huruf, (3) Kuasa huruf = 1. <strong>Mengapa &ldquo;1/x &gt; 2&rdquo; bukan linear?</strong> Kerana huruf berada di penyebut (kuasanya sebenarnya −1, bukan 1).',
+            en: 'Use a quick 3-point check: (1) Uses &lt;, &gt;, ≤ or ≥ (not &ldquo;=&rdquo;), (2) Only 1 type of letter, (3) Power of the letter = 1. <strong>Why is &ldquo;1/x &gt; 2&rdquo; not linear?</strong> Because the variable is in the denominator (its power is actually −1, not 1).'
+          },
+          highlight: {
+            bm: 'Frasa &ldquo;lebih daripada&rdquo; (&gt;) dan &ldquo;kurang daripada&rdquo; (&lt;) TIDAK memasukkan nilai sempadan; manakala &ldquo;sekurang-kurangnya&rdquo; (≥) dan &ldquo;tidak melebihi&rdquo; (≤) MEMASUKKAN nilai sempadan.',
+            en: 'The phrases &ldquo;greater than&rdquo; (&gt;) and &ldquo;less than&rdquo; (&lt;) EXCLUDE the boundary value; whereas &ldquo;at least&rdquo; (≥) and &ldquo;not exceeding&rdquo; (≤) INCLUDE the boundary value.'
+          }
+        },
+        {
+          step: '2',
+          navLabel: { bm: '2. Model Garis Nombor', en: '2. Number Line Model' },
+          heading: {
+            bm: '2. Model Garis Nombor & Analogi Kedudukan',
+            en: '2. Number Line Model & Position Analogy'
+          },
+          svg: {
+            bm: '<svg viewBox="0 0 440 176" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="164" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="220" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f172a">x ≥ −2 (Bulatan penuh ● → kanan)</text><line x1="40" y1="52" x2="400" y2="52" stroke="#94a3b8" stroke-width="2"/><line x1="170" y1="52" x2="390" y2="52" stroke="#1d4ed8" stroke-width="4.5"/><polygon points="398,52 386,45 386,59" fill="#1d4ed8"/><circle cx="170" cy="52" r="6.5" fill="#1d4ed8"/><text x="170" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a">−2</text><text x="235" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">−1</text><text x="300" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">0</text><text x="365" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">1</text><text x="220" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f172a">x &lt; 4 (Bulatan kosong ○ → kiri)</text><line x1="40" y1="130" x2="400" y2="130" stroke="#94a3b8" stroke-width="2"/><line x1="50" y1="130" x2="310" y2="130" stroke="#4f46e5" stroke-width="4.5"/><polygon points="42,130 54,123 54,137" fill="#4f46e5"/><circle cx="310" cy="130" r="6.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/><text x="180" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">2</text><text x="245" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">3</text><text x="310" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a">4</text></svg>',
+            en: '<svg viewBox="0 0 440 176" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="164" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="220" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f172a">x ≥ −2 (Solid circle ● → right)</text><line x1="40" y1="52" x2="400" y2="52" stroke="#94a3b8" stroke-width="2"/><line x1="170" y1="52" x2="390" y2="52" stroke="#1d4ed8" stroke-width="4.5"/><polygon points="398,52 386,45 386,59" fill="#1d4ed8"/><circle cx="170" cy="52" r="6.5" fill="#1d4ed8"/><text x="170" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a">−2</text><text x="235" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">−1</text><text x="300" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">0</text><text x="365" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">1</text><text x="220" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f172a">x &lt; 4 (Open circle ○ → left)</text><line x1="40" y1="130" x2="400" y2="130" stroke="#94a3b8" stroke-width="2"/><line x1="50" y1="130" x2="310" y2="130" stroke="#4f46e5" stroke-width="4.5"/><polygon points="42,130 54,123 54,137" fill="#4f46e5"/><circle cx="310" cy="130" r="6.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/><text x="180" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">2</text><text x="245" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">3</text><text x="310" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a">4</text></svg>'
+          },
+          body: {
+            bm: [
+              '<strong>Garis nombor</strong> memetakan semua nilai penyelesaian ketaksamaan secara visual. <strong>Bulatan kosong (○)</strong> menandakan nilai sempadan <em>tidak termasuk</em> (untuk simbol <span class="font-mono-math">&lt;</span> dan <span class="font-mono-math">&gt;</span>), manakala <strong>bulatan penuh (●)</strong> menandakan nilai sempadan <em>termasuk</em> (untuk simbol <span class="font-mono-math">≤</span> dan <span class="font-mono-math">≥</span>).',
+              'Arah anak panah ke <strong>kanan</strong> mewakili nilai yang semakin besar (<span class="font-mono-math">&gt;, ≥</span>), manakala arah ke <strong>kiri</strong> mewakili nilai yang semakin kecil (<span class="font-mono-math">&lt;, ≤</span>). Bayangkan garis nombor seperti tangga suhu mendatar: semakin ke kanan, semakin panas atau semakin besar nilainya.'
+            ],
+            en: [
+              'A <strong>number line</strong> maps all solution values visually. An <strong>open circle (○)</strong> marks an <em>excluded</em> boundary (for <span class="font-mono-math">&lt;</span> and <span class="font-mono-math">&gt;</span>), whereas a <strong>solid circle (●)</strong> marks an <em>included</em> boundary (for <span class="font-mono-math">≤</span> and <span class="font-mono-math">≥</span>).',
+              'An arrow pointing <strong>right</strong> shows larger values (<span class="font-mono-math">&gt;, ≥</span>), while an arrow pointing <strong>left</strong> shows smaller values (<span class="font-mono-math">&lt;, ≤</span>). Think of the number line as a horizontal temperature scale: moving right always increases the value.'
+            ]
+          },
+          examples: {
+            bm: [
+              '<strong>Membaca rajah:</strong> Bulatan penuh pada <span class="font-mono-math">−2</span> dengan anak panah ke kanan mewakili <span class="font-mono-math">x ≥ −2</span> (contoh nilai integer: <span class="font-mono-math">−2, −1, 0, 1...</span>). Bulatan kosong pada <span class="font-mono-math">4</span> menghala ke kiri mewakili <span class="font-mono-math">x &lt; 4</span> (nilai <span class="font-mono-math">4</span> tidak termasuk, integer terbesar ialah <span class="font-mono-math">3</span>).',
+              '<strong>Semakan nilai negatif:</strong> Antara <span class="font-mono-math">−5</span> dan <span class="font-mono-math">−2</span>, <span class="font-mono-math">−2</span> berada di sebelah kanan <span class="font-mono-math">−5</span>. Maka <span class="font-mono-math">−2 &gt; −5</span> dan <span class="font-mono-math">−5 &lt; −2</span>.'
+            ],
+            en: [
+              '<strong>Reading the diagram:</strong> A solid circle at <span class="font-mono-math">−2</span> with an arrow pointing right represents <span class="font-mono-math">x ≥ −2</span> (sample integers: <span class="font-mono-math">−2, −1, 0, 1...</span>). An open circle at <span class="font-mono-math">4</span> pointing left represents <span class="font-mono-math">x &lt; 4</span> (<span class="font-mono-math">4</span> is excluded, so the largest integer is <span class="font-mono-math">3</span>).',
+              '<strong>Checking negative values:</strong> Between <span class="font-mono-math">−5</span> and <span class="font-mono-math">−2</span>, <span class="font-mono-math">−2</span> lies to the right of <span class="font-mono-math">−5</span>. Thus <span class="font-mono-math">−2 &gt; −5</span> and <span class="font-mono-math">−5 &lt; −2</span>.'
+            ]
+          },
+          tip: {
+            bm: 'Sentiasa baca daripada <strong>pemboleh ubah dahulu</strong> sebelum melukis anak panah. Contohnya, jika tertulis <span class="font-mono-math">5 &gt; x</span>, baca sebagai <span class="font-mono-math">x &lt; 5</span> supaya arah anak panah betul-betul menghala ke kiri (kecualilah huruf memang sudah di kiri).',
+            en: 'Always read from the <strong>variable first</strong> before drawing the arrow. For example, if you see <span class="font-mono-math">5 &gt; x</span>, rewrite it as <span class="font-mono-math">x &lt; 5</span> so you correctly point the arrow to the left.'
+          },
+          highlight: {
+            bm: 'Pada nombor negatif, −1 berada di sebelah kanan −2, jadi −1 &gt; −2. Jangan tersilap menganggap angka yang lebih besar (seperti 5 pada −5) sebagai nilai yang lebih besar!',
+            en: 'With negative numbers, −1 lies to the right of −2, so −1 &gt; −2. Do not confuse a larger digit (like 5 in −5) with a larger value!'
+          }
+        },
+        {
+          step: '3',
+          navLabel: { bm: '3. Hukum Tanda Negatif', en: '3. Negative Sign-Flip Rule' },
+          heading: {
+            bm: '3. Prinsip Operasi & Hukum Pembalikan Tanda Negatif',
+            en: '3. Operation Principles & Negative Sign-Flip Rule'
+          },
+          svg: {
+            bm: '<svg viewBox="0 0 440 132" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="18" y="18" width="194" height="96" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/><text x="115" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b">DARAB / BAHAGI NEGATIF</text><text x="115" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#991b1b">−3x &lt; 12</text><text x="115" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#dc2626">÷ (−3) &amp; terbalik</text><text x="115" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#047857">x &gt; −4</text><rect x="228" y="18" width="194" height="96" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="325" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#312e81">TAMBAH / TOLAK BIASA</text><text x="325" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#312e81">x − 5 &lt; 2</text><text x="325" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#4338ca">+ 5 (tanda kekal)</text><text x="325" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#1e1b4b">x &lt; 7</text></svg>',
+            en: '<svg viewBox="0 0 440 132" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="18" y="18" width="194" height="96" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/><text x="115" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b">MULTIPLY / DIVIDE NEGATIVE</text><text x="115" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#991b1b">−3x &lt; 12</text><text x="115" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#dc2626">÷ (−3) &amp; flip</text><text x="115" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#047857">x &gt; −4</text><rect x="228" y="18" width="194" height="96" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="325" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#312e81">ORDINARY ADD / SUBTRACT</text><text x="325" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#312e81">x − 5 &lt; 2</text><text x="325" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#4338ca">+ 5 (sign stays)</text><text x="325" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#1e1b4b">x &lt; 7</text></svg>'
+          },
+          body: {
+            bm: [
+              'Operasi menambah atau menolak sebarang nombor pada kedua-dua belah ketaksamaan, serta mendarab atau membahagi dengan <strong>nombor positif</strong>, <strong>mengekalkan arah tanda</strong> ketaksamaan.',
+              'Namun, apabila anda <strong>mendarab atau membahagi kedua-dua belah dengan nombor negatif</strong>, arah tanda ketaksamaan <strong>mesti diterbalikkan</strong> (<span class="font-mono-math">&lt;</span> menjadi <span class="font-mono-math">&gt;</span>, <span class="font-mono-math">≤</span> menjadi <span class="font-mono-math">≥</span>) supaya pernyataan kekal benar.'
+            ],
+            en: [
+              'Adding or subtracting any number on both sides, as well as multiplying or dividing by a <strong>positive number</strong>, <strong>keeps the inequality direction unchanged</strong>.',
+              'However, when you <strong>multiply or divide both sides by a negative number</strong>, the inequality sign <strong>must flip</strong> (<span class="font-mono-math">&lt;</span> becomes <span class="font-mono-math">&gt;</span>, <span class="font-mono-math">≤</span> becomes <span class="font-mono-math">≥</span>) so the statement remains true.'
+            ]
+          },
+          examples: {
+            bm: [
+              '<strong>Kes negatif (tanda terbalik):</strong> <span class="font-mono-math">−3x &lt; 12</span> → bahagi kedua-dua belah dengan <span class="font-mono-math">−3</span> dan terbalikkan <span class="font-mono-math">&lt;</span> kepada <span class="font-mono-math">&gt;</span> → <span class="font-mono-math">x &gt; −4</span>. Semakan: cuba <span class="font-mono-math">x = 0</span>, maka <span class="font-mono-math">−3(0) = 0 &lt; 12</span> (benar!).',
+              '<strong>Kes tolak biasa (tanda kekal):</strong> <span class="font-mono-math">x − 5 &lt; 2</span> → tambah <span class="font-mono-math">5</span> pada kedua-dua belah → <span class="font-mono-math">x &lt; 7</span>. Begitu juga bagi <span class="font-mono-math">2x &lt; −10</span> → bahagi dengan <span class="font-mono-math">+2</span> (pembahagi positif) → <span class="font-mono-math">x &lt; −5</span> (tanda kekal).'
+            ],
+            en: [
+              '<strong>Negative case (sign flips):</strong> <span class="font-mono-math">−3x &lt; 12</span> → divide both sides by <span class="font-mono-math">−3</span> and flip <span class="font-mono-math">&lt;</span> to <span class="font-mono-math">&gt;</span> → <span class="font-mono-math">x &gt; −4</span>. Check: test <span class="font-mono-math">x = 0</span>, giving <span class="font-mono-math">−3(0) = 0 &lt; 12</span> (true!).',
+              '<strong>Ordinary subtraction (sign stays):</strong> <span class="font-mono-math">x − 5 &lt; 2</span> → add <span class="font-mono-math">5</span> to both sides → <span class="font-mono-math">x &lt; 7</span>. Similarly, for <span class="font-mono-math">2x &lt; −10</span> → divide by <span class="font-mono-math">+2</span> (positive divisor) → <span class="font-mono-math">x &lt; −5</span> (sign stays).'
+            ]
+          },
+          tip: {
+            bm: '<strong>Mengapa tanda mesti terbalik?</strong> Mendarab dengan nombor negatif memantulkan kedudukan kiri-kanan pada garis nombor (contohnya <span class="font-mono-math">2 &lt; 4</span>, tetapi apabila didarab <span class="font-mono-math">−2</span> menjadi <span class="font-mono-math">−4 &gt; −8</span>). Pengecualian penting: jika nombor di sebelah kanan sahaja negatif (seperti <span class="font-mono-math">2x &lt; −10</span>), tanda <em>tidak</em> terbalik kerana pembahaginya (<span class="font-mono-math">+2</span>) ialah positif.',
+            en: '<strong>Why does the sign flip?</strong> Multiplying by a negative reflects left-right positions on the number line (for instance <span class="font-mono-math">2 &lt; 4</span>, but multiplying by <span class="font-mono-math">−2</span> gives <span class="font-mono-math">−4 &gt; −8</span>). Key exception: if only the right side is negative (like <span class="font-mono-math">2x &lt; −10</span>), the sign does <em>not</em> flip because the divisor (<span class="font-mono-math">+2</span>) is positive.'
+          },
+          highlight: {
+            bm: 'Menolak nombor (seperti x − 5 &lt; 2) TIDAK menerbalikkan tanda ketaksamaan. Tanda hanya diterbalikkan apabila anda MENDARAB atau MEMBAHAGI kedua-dua belah dengan nombor negatif!',
+            en: 'Subtracting a number (like x − 5 &lt; 2) does NOT flip the inequality sign. The sign ONLY flips when you MULTIPLY or DIVIDE both sides by a negative number!'
+          }
+        },
+        {
+          step: '4',
+          navLabel: { bm: '4. Kurungan & Pelbagai Langkah', en: '4. Brackets & Multi-Step' },
+          heading: {
+            bm: '4. Kurungan, Pecahan & Penyelesaian Pelbagai Langkah',
+            en: '4. Brackets, Fractions & Multi-Step Solving'
+          },
+          svg: {
+            bm: '<svg viewBox="0 0 440 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="18" y="22" width="114" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/><text x="75" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f172a">3(x − 2) &gt; 9</text><text x="148" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#4f46e5">→</text><rect x="163" y="22" width="114" height="44" rx="8" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2"/><text x="220" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">3x − 6 &gt; 9</text><text x="293" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#4f46e5">→</text><rect x="308" y="22" width="114" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/><text x="365" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#047857">x &gt; 5</text><text x="220" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#334155">1) Kembangkan kurungan → 2) Tambah 6 → 3) Bahagi 3</text></svg>',
+            en: '<svg viewBox="0 0 440 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="18" y="22" width="114" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/><text x="75" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f172a">3(x − 2) &gt; 9</text><text x="148" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#4f46e5">→</text><rect x="163" y="22" width="114" height="44" rx="8" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2"/><text x="220" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">3x − 6 &gt; 9</text><text x="293" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#4f46e5">→</text><rect x="308" y="22" width="114" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/><text x="365" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#047857">x &gt; 5</text><text x="220" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#334155">1) Expand brackets → 2) Add 6 → 3) Divide by 3</text></svg>'
+          },
+          body: {
+            bm: [
+              'Selesaikan ketaksamaan pelbagai langkah secara tertib menggunakan <strong>operasi songsang</strong>. Jika ada kurungan <span class="font-mono-math">a(x + b)</span>, darabkan faktor <span class="font-mono-math">a</span> ke <em>setiap sebutan</em> di dalam kurungan terlebih dahulu.',
+              'Jika ada pecahan, darabkan kedua-dua belah dengan penyebut untuk menghapuskannya. Apabila pemboleh ubah berada di kedua-dua belah, kumpulkan semua sebutan berhuruf di satu belah dan nombor pemalar di belah lagi satu sebelum membahagi pekali.'
+            ],
+            en: [
+              'Solve multi-step inequalities systematically using <strong>inverse operations</strong>. If there are brackets <span class="font-mono-math">a(x + b)</span>, multiply factor <span class="font-mono-math">a</span> into <em>every term</em> inside the brackets first.',
+              'If there is a fraction, multiply both sides by the denominator to clear it. When variables appear on both sides, collect all variable terms on one side and constants on the other before dividing by the coefficient.'
+            ]
+          },
+          examples: {
+            bm: [
+              '<strong>Kurungan:</strong> <span class="font-mono-math">3(x − 2) &gt; 9</span> → kembangkan: <span class="font-mono-math">3x − 6 &gt; 9</span> → tambah 6: <span class="font-mono-math">3x &gt; 15</span> → bahagi 3: <span class="font-mono-math">x &gt; 5</span>.',
+              '<strong>Kurungan negatif:</strong> <span class="font-mono-math">−2(x − 4) &lt; 6</span> → bahagi <span class="font-mono-math">−2</span> dan terbalikkan tanda → <span class="font-mono-math">x − 4 &gt; −3</span> → tambah 4: <span class="font-mono-math">x &gt; 1</span>.',
+              '<strong>Pecahan &amp; huruf di dua belah:</strong> <span class="font-mono-math">(x + 1) / 2 ≤ 4</span> → darab 2: <span class="font-mono-math">x + 1 ≤ 8</span> → tolak 1: <span class="font-mono-math">x ≤ 7</span>. Bagi <span class="font-mono-math">5x − 3 ≥ 2x + 9</span> → tolak <span class="font-mono-math">2x</span>: <span class="font-mono-math">3x − 3 ≥ 9</span> → tambah 3: <span class="font-mono-math">3x ≥ 12</span> → <span class="font-mono-math">x ≥ 4</span>.'
+            ],
+            en: [
+              '<strong>Brackets:</strong> <span class="font-mono-math">3(x − 2) &gt; 9</span> → expand: <span class="font-mono-math">3x − 6 &gt; 9</span> → add 6: <span class="font-mono-math">3x &gt; 15</span> → divide by 3: <span class="font-mono-math">x &gt; 5</span>.',
+              '<strong>Negative bracket:</strong> <span class="font-mono-math">−2(x − 4) &lt; 6</span> → divide by <span class="font-mono-math">−2</span> and flip sign → <span class="font-mono-math">x − 4 &gt; −3</span> → add 4: <span class="font-mono-math">x &gt; 1</span>.',
+              '<strong>Fractions &amp; variables on both sides:</strong> <span class="font-mono-math">(x + 1) / 2 ≤ 4</span> → multiply by 2: <span class="font-mono-math">x + 1 ≤ 8</span> → subtract 1: <span class="font-mono-math">x ≤ 7</span>. For <span class="font-mono-math">5x − 3 ≥ 2x + 9</span> → subtract <span class="font-mono-math">2x</span>: <span class="font-mono-math">3x − 3 ≥ 9</span> → add 3: <span class="font-mono-math">3x ≥ 12</span> → <span class="font-mono-math">x ≥ 4</span>.'
+            ]
+          },
+          tip: {
+            bm: 'Asingkan sebutan tambah atau tolak dahulu sebelum membahagi pekali pemboleh ubah (kerana mengurangkan nombor lebih awal mengelakkan pecahan). <strong>Pengecualian:</strong> Jika kurungan atau garis pecahan merangkumi seluruh ungkapan, kembangkan kurungan atau darab penyebut dahulu.',
+            en: 'Isolate addition or subtraction terms first before dividing by the variable coefficient (clearing loose constants early avoids messy fractions). <strong>Exception:</strong> When brackets or a fraction bar cover the entire expression, expand or clear the denominator first.'
+          },
+          highlight: {
+            bm: 'Apabila mengembangkan kurungan, darabkan SETIAP sebutan di dalam kurungan — contohnya 3(x − 2) menjadi 3x − 6 (bukan 3x − 2), dan −2(x − 4) menjadi −2x + 8 (ingat: negatif darab negatif = positif)!',
+            en: 'When expanding brackets, multiply EVERY term inside — for example 3(x − 2) becomes 3x − 6 (not 3x − 2), and −2(x − 4) becomes −2x + 8 (remember: negative times negative = positive)!'
+          }
+        },
+        {
+          step: '5',
+          navLabel: { bm: '5. Serentak & Aplikasi', en: '5. Simultaneous & Applications' },
+          heading: {
+            bm: '5. Ketaksamaan Linear Serentak & Aplikasi Harian / Geometri',
+            en: '5. Simultaneous Linear Inequalities & Daily / Geometric Applications'
+          },
+          svg: {
+            bm: '<svg viewBox="0 0 440 128" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="220" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#0f172a">Julat Sepunya: −1 ≤ x &lt; 3</text><line x1="36" y1="62" x2="404" y2="62" stroke="#94a3b8" stroke-width="2"/><line x1="140" y1="62" x2="300" y2="62" stroke="#059669" stroke-width="5"/><circle cx="140" cy="62" r="6.5" fill="#059669"/><circle cx="300" cy="62" r="6.5" fill="#ffffff" stroke="#059669" stroke-width="2.5"/><text x="140" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f172a">−1</text><text x="180" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">0</text><text x="220" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">1</text><text x="260" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">2</text><text x="300" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f172a">3</text><text x="220" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#047857">Nilai integer sepunya: −1, 0, 1, 2</text></svg>',
+            en: '<svg viewBox="0 0 440 128" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;"><rect x="6" y="6" width="428" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="220" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#0f172a">Common Range: −1 ≤ x &lt; 3</text><line x1="36" y1="62" x2="404" y2="62" stroke="#94a3b8" stroke-width="2"/><line x1="140" y1="62" x2="300" y2="62" stroke="#059669" stroke-width="5"/><circle cx="140" cy="62" r="6.5" fill="#059669"/><circle cx="300" cy="62" r="6.5" fill="#ffffff" stroke="#059669" stroke-width="2.5"/><text x="140" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f172a">−1</text><text x="180" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">0</text><text x="220" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">1</text><text x="260" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">2</text><text x="300" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f172a">3</text><text x="220" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#047857">Common integers: −1, 0, 1, 2</text></svg>'
+          },
+          body: {
+            bm: [
+              '<strong>Ketaksamaan linear serentak</strong> melibatkan dua syarat yang mesti dipenuhi pada masa yang sama. Penyelesaiannya ialah <strong>julat sepunya</strong> (kawasan yang bertindih pada garis nombor).',
+              'Dalam <strong>aplikasi harian dan geometri</strong> (seperti bajet pembelian, muatan maksimum, isi padu cecair, atau perimeter bentuk), jawapan akhir mesti ditafsirkan mengikut logik situasi sebenar.'
+            ],
+            en: [
+              '<strong>Simultaneous linear inequalities</strong> require two conditions to be satisfied at the same time. Their solution is the <strong>common range</strong> (the overlapping region on the number line).',
+              'In <strong>daily and geometric applications</strong> (such as purchase budgets, maximum loads, liquid volumes, or shape perimeters), the final answer must be interpreted according to real-life constraints.'
+            ]
+          },
+          examples: {
+            bm: [
+              '<strong>Ketaksamaan serentak:</strong> Selesaikan <span class="font-mono-math">x + 2 ≥ 1</span> dan <span class="font-mono-math">2x &lt; 6</span> → dapat <span class="font-mono-math">x ≥ −1</span> dan <span class="font-mono-math">x &lt; 3</span> → gabungkan menjadi <span class="font-mono-math">−1 ≤ x &lt; 3</span> (integer: <span class="font-mono-math">−1, 0, 1, 2</span>).',
+              '<strong>Aplikasi bajet &amp; isi padu:</strong> Dengan bajet <span class="font-mono-math">RM50</span> untuk membeli botol air berharga <span class="font-mono-math">RM4</span> setiap satu (<span class="font-mono-math">1.5 <span class="lit-cursive">l</span></span> setiap botol): <span class="font-mono-math">4x ≤ 50</span> → <span class="font-mono-math">x ≤ 12.5</span> → maksimum <strong>12 botol</strong>.',
+              '<strong>Aplikasi geometri (perimeter):</strong> Sebuah segi empat tepat berpanjang <span class="font-mono-math">(x + 5) cm</span> dan berlebar <span class="font-mono-math">4 cm</span> mempunyai perimeter kurang daripada <span class="font-mono-math">26 cm</span> → <span class="font-mono-math">2(x + 5 + 4) &lt; 26</span> → <span class="font-mono-math">2(x + 9) &lt; 26</span> → <span class="font-mono-math">x + 9 &lt; 13</span> → <span class="font-mono-math">x &lt; 4</span>.'
+            ],
+            en: [
+              '<strong>Simultaneous inequalities:</strong> Solve <span class="font-mono-math">x + 2 ≥ 1</span> and <span class="font-mono-math">2x &lt; 6</span> → we get <span class="font-mono-math">x ≥ −1</span> and <span class="font-mono-math">x &lt; 3</span> → combine into <span class="font-mono-math">−1 ≤ x &lt; 3</span> (integers: <span class="font-mono-math">−1, 0, 1, 2</span>).',
+              '<strong>Daily budget &amp; volume:</strong> With a <span class="font-mono-math">RM50</span> budget to buy water bottles costing <span class="font-mono-math">RM4</span> each (<span class="font-mono-math">1.5 <span class="lit-cursive">l</span></span> per bottle): <span class="font-mono-math">4x ≤ 50</span> → <span class="font-mono-math">x ≤ 12.5</span> → maximum <strong>12 bottles</strong>.',
+              '<strong>Geometric perimeter:</strong> A rectangle with length <span class="font-mono-math">(x + 5) cm</span> and width <span class="font-mono-math">4 cm</span> has a perimeter less than <span class="font-mono-math">26 cm</span> → <span class="font-mono-math">2(x + 5 + 4) &lt; 26</span> → <span class="font-mono-math">2(x + 9) &lt; 26</span> → <span class="font-mono-math">x + 9 &lt; 13</span> → <span class="font-mono-math">x &lt; 4</span>.'
+            ]
+          },
+          tip: {
+            bm: 'Selesaikan setiap ketaksamaan secara berasingan dahulu, lakarkan kedua-duanya pada satu garis nombor untuk melihat kawasan bertindih, kemudian gabungkan sempadan bawah dan sempadan atas. <strong>Pengecualian:</strong> Jika dua anak panah tidak bertindih langsung (contoh <span class="font-mono-math">x &lt; 1</span> dan <span class="font-mono-math">x &gt; 4</span>), tiada penyelesaian sepunya.',
+            en: 'Solve each inequality separately first, sketch both on one number line to spot the overlap, then combine the lower and upper bounds. <strong>Exception:</strong> If the two arrows do not overlap at all (e.g. <span class="font-mono-math">x &lt; 1</span> and <span class="font-mono-math">x &gt; 4</span>), there is no common solution.'
+          },
+          highlight: {
+            bm: 'Bilangan objek atau orang mesti berupa NOMBOR BULAT — jika p ≤ 8.33 kotak, jawapan maksimum ialah 8 kotak (bukan 9 dan bukan 8.33). Bagi ukuran panjang atau jisim pula, nilai tidak boleh negatif atau sifar.',
+            en: 'Counts of items or people must be WHOLE NUMBERS — if p ≤ 8.33 boxes, the maximum is 8 boxes (not 9 and not 8.33). For lengths or masses, values must also stay positive.'
+          }
+        }
+      ];
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function renderPage() {
+        const isBM = currentLang === 'bm';
+        const t = UI_TEXT[currentLang];
+
+        document.documentElement.lang = isBM ? 'ms' : 'en';
+        document.title = t.pageTitle;
+
+        const btnBM = el('btnLangBM');
+        const btnEN = el('btnLangEN');
+        if (btnBM && btnEN) {
+          btnBM.className = isBM
+            ? 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow-sm cursor-pointer'
+            : 'px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+          btnEN.className = !isBM
+            ? 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow-sm cursor-pointer'
+            : 'px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        }
+
+        const textMap = {
+          txtBackDash: t.backDash,
+          hdrGradeBadge: t.grade,
+          hdrChapterBadge: t.chapter,
+          hdrChapterTitle: t.chapterTitle,
+          heroGrade: t.grade,
+          heroSubject: t.subject,
+          heroBadge: t.heroBadge,
+          heroTitle: t.heroTitle,
+          heroSubtitle: t.heroSubtitle,
+          footerTitle: t.footerTitle,
+          footerDesc: t.footerDesc,
+          footerBtnText: t.footerBtnText
+        };
+
+        Object.keys(textMap).forEach((id) => {
+          const node = el(id);
+          if (node) node.textContent = textMap[id];
+        });
+
+        const quickNav = el('quickNav');
+        if (quickNav) {
+          quickNav.innerHTML = '';
+          SECTIONS.forEach((sec) => {
+            const a = document.createElement('a');
+            a.href = '#sec-' + sec.step;
+            a.className = 'nav-chip px-3 py-1.5 rounded-lg text-xs font-bold';
+            a.textContent = sec.navLabel[currentLang];
+            quickNav.appendChild(a);
+          });
+        }
+
+        const container = el('notesContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        SECTIONS.forEach((sec) => {
+          const card = document.createElement('article');
+          card.id = 'sec-' + sec.step;
+          card.className = 'sm-card section-anchor p-5 sm:p-7 space-y-4';
+
+          // 1. Heading
+          const h2 = document.createElement('h2');
+          h2.className = 'text-base sm:text-lg font-extrabold text-slate-900 leading-snug';
+          h2.textContent = sec.heading[currentLang];
+          card.appendChild(h2);
+
+          // 2. Visual SVG
+          const svgWrap = document.createElement('div');
+          svgWrap.className = 'bg-slate-50/70 border border-slate-200 rounded-xl p-3 flex justify-center overflow-hidden min-w-0';
+          svgWrap.innerHTML = sec.svg[currentLang];
+          card.appendChild(svgWrap);
+
+          // 3. Body explanation
+          const bodyWrap = document.createElement('div');
+          bodyWrap.className = 'space-y-2.5 text-sm text-slate-700 leading-relaxed';
+          sec.body[currentLang].forEach((paragraph) => {
+            const p = document.createElement('p');
+            p.innerHTML = paragraph;
+            bodyWrap.appendChild(p);
+          });
+          card.appendChild(bodyWrap);
+
+          // 4. Concrete Example & Daily Application
+          const exBox = document.createElement('div');
+          exBox.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2';
+          const exTitle = document.createElement('div');
+          exTitle.className = 'text-xs font-extrabold uppercase tracking-wider text-slate-600';
+          exTitle.textContent = t.lblExample;
+          exBox.appendChild(exTitle);
+
+          sec.examples[currentLang].forEach((exItem) => {
+            const p = document.createElement('p');
+            p.className = 'text-xs sm:text-sm font-medium text-slate-800 leading-relaxed';
+            p.innerHTML = exItem;
+            exBox.appendChild(p);
+          });
+          card.appendChild(exBox);
+
+          // 5. Nuanced Tip & Warning Highlight
+          const tipBox = document.createElement('div');
+          tipBox.className = 'p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-1.5';
+          const tipTitle = document.createElement('div');
+          tipTitle.className = 'text-xs font-extrabold uppercase tracking-wider text-indigo-800';
+          tipTitle.textContent = t.lblTip;
+          const tipBody = document.createElement('p');
+          tipBody.className = 'text-xs sm:text-sm font-medium text-indigo-950 leading-relaxed';
+          tipBody.innerHTML = sec.tip[currentLang];
+          tipBox.appendChild(tipTitle);
+          tipBox.appendChild(tipBody);
+          card.appendChild(tipBox);
+
+          const hlBox = document.createElement('div');
+          hlBox.className = 'p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-1.5';
+          const hlTitle = document.createElement('div');
+          hlTitle.className = 'text-xs font-extrabold uppercase tracking-wider text-amber-900';
+          hlTitle.textContent = t.lblHighlight;
+          const hlBody = document.createElement('p');
+          hlBody.className = 'text-xs sm:text-sm font-bold text-amber-950 leading-relaxed';
+          hlBody.innerHTML = sec.highlight[currentLang];
+          hlBox.appendChild(hlTitle);
+          hlBox.appendChild(hlBody);
+          card.appendChild(hlBox);
+
+          container.appendChild(card);
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        const btnBM = el('btnLangBM');
+        const btnEN = el('btnLangEN');
+        if (btnBM) {
+          btnBM.addEventListener('click', function () {
+            if (currentLang !== 'bm') {
+              currentLang = 'bm';
+              renderPage();
+            }
+          });
+        }
+        if (btnEN) {
+          btnEN.addEventListener('click', function () {
+            if (currentLang !== 'en') {
+              currentLang = 'en';
+              renderPage();
+            }
+          });
+        }
+        renderPage();
+      });
+    })();
+  </script>
+</body>
+</html>

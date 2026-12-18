@@ -3,99 +3,221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Papan Pemuka — DigiSchool.my</title>
+  <title>Lobi Sekolah — DigiSchool.my</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
 
   <!-- TOP BAR -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex justify-between items-center">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">D</div>
-        <span class="font-extrabold text-lg text-slate-900">DigiSchool<span class="text-blue-600">.my</span></span>
+  <nav class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 bg-blue-600 rounded-xl flex items-center justify-center text-white font-extrabold shadow-sm">D</div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-lg text-slate-900 tracking-tight">DigiSchool<span class="text-blue-600">.my</span></span>
+        </div>
       </div>
-      <div class="flex items-center gap-3">
-        <span id="badge-status" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800">
-          Memuatkan...
-        </span>
-        <button onclick="handleLogout()" class="text-xs font-semibold text-slate-500 hover:text-red-600 px-2 py-1">Keluar</button>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap justify-end">
+        <!-- Suis Dwibahasa BM | EN -->
+        <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200" role="group" aria-label="Language switch">
+          <button id="lang-btn-bm" type="button" onclick="setLanguage('bm')" class="px-2.5 py-1 text-xs font-extrabold rounded-lg transition">BM</button>
+          <button id="lang-btn-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-extrabold rounded-lg transition">EN</button>
+        </div>
+
+        <!-- Status Akaun (Percubaan + Naik Taraf / Pro Aktif) -->
+        <div id="account-status-wrap" class="flex items-center gap-1.5">
+          <span id="badge-status" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800">
+            Memuatkan...
+          </span>
+          <button id="btn-upgrade-top" type="button" onclick="openUpgradeModal(false)" class="hidden text-xs font-bold px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+            Naik Taraf
+          </button>
+        </div>
+
+        <!-- Butang Keluar -->
+        <button id="btn-logout" type="button" onclick="handleLogout()" class="text-xs font-bold text-slate-500 hover:text-red-600 px-2.5 py-1.5 rounded-lg hover:bg-red-50 transition">
+          Keluar
+        </button>
       </div>
     </div>
   </nav>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
 
-    <!-- BAHAGIAN 1: PEMILIH PROFIL ANAK -->
-    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+    <!-- BAHAGIAN 1: PENUKAR PROFIL ANAK -->
+    <section class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/90 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Akaun Keluarga: <span id="parent-name-display" class="text-slate-800">...</span></p>
-          <h1 class="text-xl font-extrabold text-slate-900 mt-0.5">Siapa yang sedang belajar sekarang?</h1>
+          <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">
+            <span id="lbl-family-account">Akaun Keluarga</span>:
+            <span id="parent-name-display" class="text-slate-800 font-bold">...</span>
+          </p>
+          <h1 id="lbl-who-learning" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+            Siapa yang sedang belajar sekarang?
+          </h1>
         </div>
-        <button onclick="openAddProfileModal()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2.5 rounded-xl transition self-start sm:self-auto">
+        <button id="btn-add-profile" type="button" onclick="openAddProfileModal()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2.5 rounded-xl transition self-start sm:self-auto">
           + Tambah Profil Anak
         </button>
       </div>
 
-      <!-- Senarai Kad Profil -->
       <div id="profiles-container" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <!-- Diisi secara automatik oleh JavaScript -->
+        <!-- Diisi secara automatik -->
       </div>
     </section>
 
-    <!-- BAHAGIAN 2: BANNER STATUS LANGGANAN / UPGRADE -->
-    <section id="upgrade-banner" class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-6 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
-      <div>
-        <h2 class="font-extrabold text-lg">Naik Taraf ke Akaun Pro Keluarga</h2>
-        <p class="text-xs sm:text-sm text-blue-100 mt-1">
-          Akses tanpa had semua bab, laporan prestasi anak di WhatsApp setiap hujung bulan, dan kelayakan memenangi hadiah Top 10!
+    <!-- BAHAGIAN 2: KAD ACTIVE STREAK (25 HARI + 2 AIS PELINDUNG/BULAN) -->
+    <section id="streak-section" class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/90 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+
+        <!-- Kiri: Kaunter Api + Status Hari Ini + Ais Pelindung -->
+        <div class="space-y-3 flex-1">
+          <div class="flex flex-wrap items-center gap-3">
+            <div id="streak-flame-box" class="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-2xl shrink-0">
+              🔥
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="streak-count-title" class="text-lg sm:text-xl font-extrabold text-slate-900">0 Hari Berturut-turut</h2>
+                <span id="streak-best-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  Rekod: 0 Hari
+                </span>
+              </div>
+              <p id="streak-status-msg" class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5">
+                Jom mulakan streak baharu hari ini dengan 1 set latihan (20 soalan)!
+              </p>
+            </div>
+          </div>
+
+          <!-- Penunjuk Ais Pelindung Bulan Ini -->
+          <div class="flex flex-wrap items-center gap-2.5 bg-sky-50/80 border border-sky-100 rounded-2xl px-3.5 py-2.5">
+            <div id="freeze-icons" class="flex items-center gap-1 text-base leading-none" aria-label="Ais Pelindung">
+              <span>❄️</span><span>❄️</span>
+            </div>
+            <span id="freeze-count-label" class="text-xs font-extrabold text-sky-900">2/2 Ais</span>
+            <span id="freeze-helper-text" class="text-xs text-sky-700">
+              2 ais percuma setiap bulan melindungi streak jika terlepas sehari
+            </span>
+          </div>
+        </div>
+
+        <!-- Kanan: Jalur 7 Hari Minggu Ini -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 lg:w-80 shrink-0">
+          <div class="flex items-center justify-between mb-2.5">
+            <span id="lbl-this-week" class="text-xs font-extrabold text-slate-700 uppercase tracking-wide">Minggu Ini</span>
+            <span id="week-active-count" class="text-xs font-bold text-emerald-700">0 / 7 Hari</span>
+          </div>
+          <div id="week-strip" class="grid grid-cols-7 gap-1.5 text-center">
+            <!-- Dijana secara dinamik -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bawah: Bar Sasaran 25 Hari + Lencana Konsisten -->
+      <div class="mt-5 pt-4 border-t border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="lbl-target-25" class="text-xs font-extrabold text-slate-800">Sasaran Konsisten 25 Hari</span>
+            <span id="badge-25-achieved" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              ★ Sasaran 25 Hari Tercapai Bulan Ini!
+            </span>
+          </div>
+          <span id="streak-progress-label" class="text-xs font-extrabold text-blue-700">0 / 25 Hari</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="streak-progress-bar" class="h-full bg-gradient-to-r from-orange-400 via-amber-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="streak-goal-note" class="text-xs text-slate-500 mt-2">
+          Capai 25 hari berturut-turut untuk buka Lencana Konsisten &amp; peluang Cabutan Bertuah Istimewa akan datang!
         </p>
       </div>
-      <a href="index.html#harga" class="bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl whitespace-nowrap shadow-sm transition">
-        Lihat Pelan (Dari RM5/bln)
-      </a>
     </section>
 
-    <!-- BAHAGIAN 3: SENARAI TOPIK MENGIKUT TAHAP ANAK -->
-    <section>
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Topik Matematik: <span id="active-grade-title" class="text-blue-600">...</span></h2>
-          <p class="text-xs text-slate-500">Pilih mana-mana bab di bawah untuk memulakan set 20 soalan interaktif.</p>
+    <!-- BAHAGIAN 3: PEMILIH SUBJEK MODULAR & PENAPIS TAHAP PINTAR -->
+    <section class="space-y-4">
+      <!-- Baris Kad Subjek -->
+      <div>
+        <h2 id="lbl-choose-subject" class="text-sm font-extrabold text-slate-700 uppercase tracking-wider mb-3">
+          Pilih Subjek
+        </h2>
+        <div id="subjects-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Dijana secara dinamik -->
         </div>
-        <select id="grade-filter" onchange="renderTopics()" class="text-xs font-bold bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-blue-600">
-          <option value="Semua">Semua Tahap</option>
-          <option value="Tahun 2">Tahun 2</option>
-          <option value="Tahun 3">Tahun 3</option>
-          <option value="Tahun 4">Tahun 4</option>
-          <option value="Tingkatan 1">Tingkatan 1</option>
-        </select>
       </div>
 
-      <div id="topics-grid" class="grid sm:grid-cols-2 gap-4">
-        <!-- Senarai topik dijana di sini -->
+      <!-- Tab Tahap (KSSR vs KSSM) & Pil Darjah/Tingkatan -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+              <span id="lbl-topics-heading">Topik Matematik</span>:
+              <span id="active-grade-title" class="text-blue-600">...</span>
+            </h2>
+            <p id="lbl-topics-sub" class="text-xs text-slate-500 mt-0.5">
+              Pilih mana-mana bab di bawah untuk memulakan set 20 soalan interaktif.
+            </p>
+          </div>
+
+          <!-- Tab Utama Sekolah Rendah vs Sekolah Menengah -->
+          <div class="inline-flex bg-slate-100 p-1 rounded-2xl border border-slate-200 self-start sm:self-auto">
+            <button id="tab-level-sr" type="button" onclick="selectLevel('sr')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition">
+              Sekolah Rendah (KSSR)
+            </button>
+            <button id="tab-level-sm" type="button" onclick="selectLevel('sm')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition">
+              Sekolah Menengah (KSSM)
+            </button>
+          </div>
+        </div>
+
+        <!-- Pil Tahap (Tahun 1–6 / Tingkatan 1–5) -->
+        <div id="grade-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Dijana secara dinamik -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BAHAGIAN 4: GRID KAD BAB DARI catalog.json -->
+    <section>
+      <div id="catalog-status-box" class="hidden bg-white p-6 rounded-3xl border border-slate-200 text-center"></div>
+      <div id="topics-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Senarai kad bab dijana di sini -->
       </div>
     </section>
 
   </main>
 
   <!-- MODAL TAMBAH PROFIL ANAK -->
-  <div id="modal-add-profile" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+  <div id="modal-add-profile" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl relative">
-      <button onclick="closeAddProfileModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 font-bold">✕</button>
-      <h3 class="font-extrabold text-lg text-slate-900 mb-1">Tambah Profil Anak</h3>
+      <button type="button" onclick="closeAddProfileModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      <h3 id="modal-add-title" class="font-extrabold text-lg text-slate-900 mb-1">Tambah Profil Anak</h3>
       <p id="profile-limit-info" class="text-xs text-slate-500 mb-4">Had profil semasa anda: 1 profil.</p>
 
       <form onsubmit="handleAddProfile(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Anak</label>
-          <input type="text" id="new-student-name" required placeholder="Contoh: Sara" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <label id="lbl-child-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Anak</label>
+          <input type="text" id="new-student-name" required placeholder="Contoh: Sara" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Darjah / Tingkatan</label>
-          <select id="new-student-grade" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+          <label id="lbl-child-grade" class="block text-xs font-bold text-slate-700 mb-1">Darjah / Tingkatan</label>
+          <select id="new-student-grade" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
             <option value="Tahun 1">Tahun 1</option>
             <option value="Tahun 2">Tahun 2</option>
             <option value="Tahun 3">Tahun 3</option>
@@ -109,43 +231,408 @@
             <option value="Tingkatan 5">Tingkatan 5</option>
           </select>
         </div>
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm">Simpan Profil</button>
+        <button id="btn-save-profile" type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm transition">
+          Simpan Profil
+        </button>
       </form>
       <p id="add-profile-msg" class="text-xs text-center mt-3 font-semibold text-red-600"></p>
     </div>
   </div>
 
+  <!-- MODAL NAIK TARAF PRO -->
+  <div id="modal-upgrade" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-200">
+      <button type="button" onclick="closeUpgradeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      <div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-blue-50 text-blue-700 mb-3">
+        ★ DigiSchool Pro
+      </div>
+      <h3 id="upgrade-modal-title" class="font-extrabold text-xl text-slate-900">
+        Naik Taraf ke Akaun Pro Keluarga
+      </h3>
+      <p id="upgrade-modal-desc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Buka akses tanpa had ke semua bab Matematik KSSR &amp; KSSM, laporan prestasi bulanan di WhatsApp ibu bapa, dan kelebihan penuh akaun keluarga.
+      </p>
+
+      <div id="upgrade-depleted-alert" class="hidden mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+        Baki 3 set percuma anda telah habis digunakan. Naik taraf ke Pro untuk terus membuka bab baharu tanpa had!
+      </div>
+
+      <ul id="upgrade-benefits-list" class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
+        <li class="flex items-start gap-2"><span class="text-emerald-600 font-extrabold">✓</span><span>Akses tanpa had semua bab sedia ada &amp; bab baharu</span></li>
+        <li class="flex items-start gap-2"><span class="text-emerald-600 font-extrabold">✓</span><span>Laporan prestasi bulanan automatik ke WhatsApp ibu bapa</span></li>
+        <li class="flex items-start gap-2"><span class="text-emerald-600 font-extrabold">✓</span><span>Pelan fleksibel bermula RM5/bulan, RM28/6 bulan atau RM50/tahun</span></li>
+      </ul>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <a id="upgrade-cta-link" href="index.html#harga" class="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition">
+          Lihat Pelan Pro (Dari RM5/bln)
+        </a>
+        <button id="upgrade-close-btn" type="button" onclick="closeUpgradeModal()" class="sm:w-auto px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+          Nanti Dahulu
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ==========================================
-    // KONFIGURASI SUPABASE (GANTIKAN ANON KEY)
+    // KONFIGURASI SUPABASE (KEKAL 100%)
     // ==========================================
     const SUPABASE_URL = 'https://uhzjmiqlsaaoavthxjsa.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_PpnjPUoUclkw0WqLuP1xkA_1JWW4ZRl';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // KATALOG TOPIK KUIZ STANDARD
-    const TOPICS_CATALOG = [
-      { slug: 'bundar-puluh', grade: 'Tahun 2', title: 'Bundarkan kepada Puluh yang Hampir', desc: 'Latihan garis nombor visual 2-digit hingga 4-digit termasuk kes digit 5 & rantaian 9.', url: 'Kuiz/kuiz_bundar_tahun2.html' },
-      { slug: 'pecahan-tahun4', grade: 'Tahun 4', title: 'Pecahan & Nombor Bercampur', desc: 'Pecahan tak wajar, kaedah pinjam 1, operasi 3 pecahan, dan pecahan daripada kuantiti.' },
-      { slug: 'operasi-pecahan-sm', grade: 'Tingkatan 1', title: 'Operasi Pecahan & Tertib BODMAS', desc: 'Pecahan negatif, kuasa dua pecahan, pecahan bertingkat, dan operasi bergabung.' },
-      { slug: 'rajah-venn-set', grade: 'Tingkatan 1', title: 'Gambar Rajah Venn & Pengenalan Set', desc: 'Ilustrasi rajah Venn 2 & 3 bulatan, subset, persilangan, dan kesatuan set.' }
+    const SR_GRADES = ['Tahun 1', 'Tahun 2', 'Tahun 3', 'Tahun 4', 'Tahun 5', 'Tahun 6'];
+    const SM_GRADES = ['Tingkatan 1', 'Tingkatan 2', 'Tingkatan 3', 'Tingkatan 4', 'Tingkatan 5'];
+
+    const GRADE_LABELS_EN = {
+      'Tahun 1': 'Year 1',
+      'Tahun 2': 'Year 2',
+      'Tahun 3': 'Year 3',
+      'Tahun 4': 'Year 4',
+      'Tahun 5': 'Year 5',
+      'Tahun 6': 'Year 6',
+      'Tingkatan 1': 'Form 1',
+      'Tingkatan 2': 'Form 2',
+      'Tingkatan 3': 'Form 3',
+      'Tingkatan 4': 'Form 4',
+      'Tingkatan 5': 'Form 5'
+    };
+
+    const GRADE_ACCENTS = {
+      'Tahun 1': { badge: 'bg-sky-50 text-sky-700 border-sky-200', pill: 'bg-sky-600 text-white' },
+      'Tahun 2': { badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', pill: 'bg-emerald-600 text-white' },
+      'Tahun 3': { badge: 'bg-violet-50 text-violet-700 border-violet-200', pill: 'bg-violet-600 text-white' },
+      'Tahun 4': { badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', pill: 'bg-indigo-600 text-white' },
+      'Tahun 5': { badge: 'bg-teal-50 text-teal-700 border-teal-200', pill: 'bg-teal-600 text-white' },
+      'Tahun 6': { badge: 'bg-rose-50 text-rose-700 border-rose-200', pill: 'bg-rose-600 text-white' },
+      'Tingkatan 1': { badge: 'bg-blue-50 text-blue-800 border-blue-200', pill: 'bg-blue-700 text-white' },
+      'Tingkatan 2': { badge: 'bg-slate-100 text-slate-800 border-slate-300', pill: 'bg-slate-800 text-white' },
+      'Tingkatan 3': { badge: 'bg-slate-100 text-slate-800 border-slate-300', pill: 'bg-slate-800 text-white' },
+      'Tingkatan 4': { badge: 'bg-slate-100 text-slate-800 border-slate-300', pill: 'bg-slate-800 text-white' },
+      'Tingkatan 5': { badge: 'bg-slate-100 text-slate-800 border-slate-300', pill: 'bg-slate-800 text-white' }
+    };
+
+    const SUBJECTS = [
+      { id: 'matematik', active: true, icon: '📐', bm: 'Matematik', en: 'Mathematics' },
+      { id: 'sains', active: false, icon: '🔬', bm: 'Sains', en: 'Science' },
+      { id: 'bi', active: false, icon: '📘', bm: 'Bahasa Inggeris', en: 'English' },
+      { id: 'sejarah', active: false, icon: '🏛️', bm: 'Sejarah', en: 'History' }
     ];
 
+    const UI_TEXT = {
+      bm: {
+        pageTitle: 'Lobi Sekolah — DigiSchool.my',
+        familyAccount: 'Akaun Keluarga',
+        whoLearning: 'Siapa yang sedang belajar sekarang?',
+        addProfile: '+ Tambah Profil Anak',
+        logout: 'Keluar',
+        upgradeBtn: 'Naik Taraf',
+        proActive: '★ Akaun Pro Aktif',
+        freeRemaining: (n) => `Baki Percubaan: ${n} / 3 Set`,
+        streakDays: (n) => `${n} Hari Berturut-turut`,
+        bestRecord: (n) => `Rekod: ${n} Hari`,
+        streakDoneToday: '✓ Sasaran hari ini selesai!',
+        streakContinueToday: 'Siapkan 1 set (20 soalan) hari ini untuk sambung streak!',
+        streakFreezeReady: '❄️ Ais Pelindung sedia selamatkan streak kamu! Siapkan 1 set hari ini.',
+        streakRestart: 'Jom mulakan streak baharu hari ini dengan 1 set latihan (20 soalan)!',
+        freezeCount: (n) => `${n}/2 Ais`,
+        freezeHelper: '2 ais percuma setiap bulan melindungi streak jika terlepas sehari',
+        thisWeek: 'Minggu Ini',
+        weekActive: (n) => `${n} / 7 Hari`,
+        weekLetters: ['I', 'S', 'R', 'K', 'J', 'S', 'A'],
+        target25: 'Sasaran Konsisten 25 Hari',
+        progress25: (n) => `${n} / 25 Hari`,
+        achieved25: '★ Sasaran 25 Hari Tercapai Bulan Ini!',
+        goalNotePending: 'Capai 25 hari berturut-turut untuk buka Lencana Konsisten & peluang Cabutan Bertuah Istimewa akan datang!',
+        goalNoteDone: 'Tahniah! Anak anda telah mencapai sasaran konsisten 25 hari bulan ini. Teruskan momentum hebat!',
+        chooseSubject: 'Pilih Subjek',
+        chaptersAvail: (n) => `${n} Bab Tersedia`,
+        comingSoon: 'Akan Datang',
+        topicsHeading: 'Topik Matematik',
+        topicsSub: 'Pilih mana-mana bab di bawah untuk memulakan set 20 soalan interaktif.',
+        tabSR: 'Sekolah Rendah (KSSR)',
+        tabSM: 'Sekolah Menengah (KSSM)',
+        unlocked: '✓ Sedia Dibuka',
+        oneCredit: '1 Kredit Percuma',
+        bestScore: (s, t) => `Skor Terbaik: ${s}/${t}`,
+        notAttempted: 'Belum dicuba',
+        startPractice: 'Mula Latihan (20 Soalan) →',
+        emptyGradeTitle: 'Modul tahap ini sedang disiapkan',
+        emptyGradeDesc: 'Sila pilih tahap lain di atas untuk mula berlatih sementara modul baharu ditambah.',
+        catalogErrorTitle: 'Senarai bab tidak dapat dimuatkan buat masa ini',
+        catalogErrorDesc: 'Sila muat semula halaman ini sebentar lagi untuk mencuba semula.',
+        reloadBtn: 'Muat Semula',
+        modalAddTitle: 'Tambah Profil Anak',
+        profileLimit: (used, max) => `Profil digunakan: ${used} daripada ${max} slot pelan anda.`,
+        profileFull: (max) => `Slot profil penuh (${max}/${max}). Sila tambah slot profil pada pelan langganan anda.`,
+        childName: 'Nama Anak',
+        childNamePlaceholder: 'Contoh: Sara',
+        childGrade: 'Darjah / Tingkatan',
+        saveProfile: 'Simpan Profil',
+        saveProfileErr: 'Tidak dapat menyimpan profil buat masa ini. Sila cuba lagi.',
+        upgradeTitle: 'Naik Taraf ke Akaun Pro Keluarga',
+        upgradeDesc: 'Buka akses tanpa had ke semua bab Matematik KSSR & KSSM, laporan prestasi bulanan di WhatsApp ibu bapa, dan kelebihan penuh akaun keluarga.',
+        upgradeDepleted: 'Baki 3 set percuma anda telah habis digunakan. Naik taraf ke Pro untuk terus membuka bab baharu tanpa had!',
+        upgradeBenefits: [
+          'Akses tanpa had semua bab sedia ada & bab baharu',
+          'Laporan prestasi bulanan automatik ke WhatsApp ibu bapa',
+          'Pelan fleksibel bermula RM5/bulan, RM28/6 bulan atau RM50/tahun'
+        ],
+        upgradeCta: 'Lihat Pelan Pro (Dari RM5/bln)',
+        upgradeClose: 'Nanti Dahulu',
+        otherDeviceAlert: 'Akaun anda sedang aktif di peranti lain. Sesi di peranti ini telah dilog keluar.',
+        activeTag: 'Aktif',
+        noProfiles: 'Belum ada profil anak. Klik "+ Tambah Profil Anak" untuk bermula.'
+      },
+      en: {
+        pageTitle: 'School Lobby — DigiSchool.my',
+        familyAccount: 'Family Account',
+        whoLearning: 'Who is learning right now?',
+        addProfile: '+ Add Child Profile',
+        logout: 'Log Out',
+        upgradeBtn: 'Upgrade',
+        proActive: '★ Pro Account Active',
+        freeRemaining: (n) => `Free Trial: ${n} / 3 Sets`,
+        streakDays: (n) => `${n}-Day Streak`,
+        bestRecord: (n) => `Best: ${n} Days`,
+        streakDoneToday: "✓ Today's goal completed!",
+        streakContinueToday: 'Complete 1 set (20 questions) today to keep your streak going!',
+        streakFreezeReady: '❄️ Streak Freeze is ready to protect your streak! Complete 1 set today.',
+        streakRestart: "Let's start a fresh streak today with 1 practice set (20 questions)!",
+        freezeCount: (n) => `${n}/2 Freezes`,
+        freezeHelper: '2 free freezes each month protect your streak if you miss a day',
+        thisWeek: 'This Week',
+        weekActive: (n) => `${n} / 7 Days`,
+        weekLetters: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+        target25: '25-Day Consistency Goal',
+        progress25: (n) => `${n} / 25 Days`,
+        achieved25: '★ 25-Day Goal Achieved This Month!',
+        goalNotePending: 'Reach 25 consecutive days to unlock the Consistency Badge & upcoming Special Lucky Draw entries!',
+        goalNoteDone: 'Well done! Your child reached the 25-day consistency goal this month. Keep up the great momentum!',
+        chooseSubject: 'Choose Subject',
+        chaptersAvail: (n) => `${n} Chapters Available`,
+        comingSoon: 'Coming Soon',
+        topicsHeading: 'Mathematics Topics',
+        topicsSub: 'Select any chapter below to start an interactive 20-question set.',
+        tabSR: 'Primary School (KSSR)',
+        tabSM: 'Secondary School (KSSM)',
+        unlocked: '✓ Unlocked',
+        oneCredit: '1 Free Credit',
+        bestScore: (s, t) => `Best Score: ${s}/${t}`,
+        notAttempted: 'Not attempted yet',
+        startPractice: 'Start Practice (20 Questions) →',
+        emptyGradeTitle: 'Modules for this level are coming soon',
+        emptyGradeDesc: 'Please pick another level above to start practising while new chapters are added.',
+        catalogErrorTitle: 'Unable to load the chapter list right now',
+        catalogErrorDesc: 'Please refresh this page in a moment to try again.',
+        reloadBtn: 'Reload',
+        modalAddTitle: 'Add Child Profile',
+        profileLimit: (used, max) => `Profiles used: ${used} of ${max} slots in your plan.`,
+        profileFull: (max) => `Profile slots are full (${max}/${max}). Please add more profile slots in your subscription plan.`,
+        childName: "Child's Name",
+        childNamePlaceholder: 'Example: Sara',
+        childGrade: 'Year / Form',
+        saveProfile: 'Save Profile',
+        saveProfileErr: 'Could not save the profile right now. Please try again.',
+        upgradeTitle: 'Upgrade to Family Pro Account',
+        upgradeDesc: 'Unlock unlimited access to all KSSR & KSSM Mathematics chapters, monthly WhatsApp parent progress reports, and full family benefits.',
+        upgradeDepleted: 'Your 3 free trial sets have been used up. Upgrade to Pro to unlock unlimited new chapters!',
+        upgradeBenefits: [
+          'Unlimited access to all current & upcoming chapters',
+          'Automated monthly performance reports sent to parent WhatsApp',
+          'Flexible plans from RM5/month, RM28/6 months or RM50/year'
+        ],
+        upgradeCta: 'View Pro Plans (From RM5/mo)',
+        upgradeClose: 'Maybe Later',
+        otherDeviceAlert: 'Your account is active on another device. This session has been signed out.',
+        activeTag: 'Active',
+        noProfiles: 'No child profiles yet. Click "+ Add Child Profile" to get started.'
+      }
+    };
+
+    // STATE UTAMA
+    let currentLang = localStorage.getItem('digischool_lang') === 'en' ? 'en' : 'bm';
     let currentAccount = null;
     let studentProfiles = [];
     let activeProfile = null;
     let unlockedSlugs = new Set();
+    let catalogItems = [];
+    let catalogLoadError = false;
+    let selectedLevel = 'sr';
+    let selectedGrade = 'Tahun 1';
+    let profileAttempts = []; // Gabungan quiz_attempts Supabase + ds_attempts localStorage
 
+    // ==========================================
+    // UTILITI TARIKH MALAYSIA (Asia/Kuala_Lumpur)
+    // ==========================================
+    const MY_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kuala_Lumpur',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+
+    function getMalaysiaDateStr(dateInput = new Date()) {
+      const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+      if (Number.isNaN(d.getTime())) return null;
+      return MY_DATE_FORMATTER.format(d); // YYYY-MM-DD
+    }
+
+    function diffDaysCalendar(laterStr, earlierStr) {
+      if (!laterStr || !earlierStr) return null;
+      const a = Date.parse(laterStr + 'T00:00:00Z');
+      const b = Date.parse(earlierStr + 'T00:00:00Z');
+      if (Number.isNaN(a) || Number.isNaN(b)) return null;
+      return Math.round((a - b) / 86400000);
+    }
+
+    function getCurrentWeekDatesMY() {
+      const todayStr = getMalaysiaDateStr(new Date());
+      const todayUtc = new Date(todayStr + 'T00:00:00Z');
+      const dayOfWeek = todayUtc.getUTCDay(); // 0=Sun..6=Sat
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const mondayUtc = new Date(todayUtc.getTime() + diffToMonday * 86400000);
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(mondayUtc.getTime() + i * 86400000);
+        dates.push(d.toISOString().slice(0, 10));
+      }
+      return { todayStr, dates };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatGradeLabel(grade) {
+      if (currentLang === 'en') return GRADE_LABELS_EN[grade] || grade;
+      return grade;
+    }
+
+    // ==========================================
+    // DWIBAHASA SERTA-MERTA (BM | EN)
+    // ==========================================
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bm';
+      localStorage.setItem('digischool_lang', currentLang);
+      document.documentElement.lang = currentLang === 'en' ? 'en' : 'ms';
+      updateStaticUIText();
+      renderAccountBadge();
+      renderProfiles();
+      renderStreakCard();
+      renderSubjects();
+      renderGradeControls();
+      renderTopics();
+    }
+
+    function updateStaticUIText() {
+      const t = UI_TEXT[currentLang];
+      document.title = t.pageTitle;
+
+      const bmBtn = document.getElementById('lang-btn-bm');
+      const enBtn = document.getElementById('lang-btn-en');
+      if (bmBtn && enBtn) {
+        bmBtn.className = currentLang === 'bm'
+          ? 'px-2.5 py-1 text-xs font-extrabold rounded-lg bg-white text-blue-700 shadow-xs'
+          : 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800';
+        enBtn.className = currentLang === 'en'
+          ? 'px-2.5 py-1 text-xs font-extrabold rounded-lg bg-white text-blue-700 shadow-xs'
+          : 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800';
+      }
+
+      const mapText = {
+        'btn-logout': t.logout,
+        'btn-upgrade-top': t.upgradeBtn,
+        'lbl-family-account': t.familyAccount,
+        'lbl-who-learning': t.whoLearning,
+        'btn-add-profile': t.addProfile,
+        'freeze-helper-text': t.freezeHelper,
+        'lbl-this-week': t.thisWeek,
+        'lbl-target-25': t.target25,
+        'badge-25-achieved': t.achieved25,
+        'lbl-choose-subject': t.chooseSubject,
+        'lbl-topics-heading': t.topicsHeading,
+        'lbl-topics-sub': t.topicsSub,
+        'tab-level-sr': t.tabSR,
+        'tab-level-sm': t.tabSM,
+        'modal-add-title': t.modalAddTitle,
+        'lbl-child-name': t.childName,
+        'lbl-child-grade': t.childGrade,
+        'btn-save-profile': t.saveProfile,
+        'upgrade-modal-title': t.upgradeTitle,
+        'upgrade-modal-desc': t.upgradeDesc,
+        'upgrade-depleted-alert': t.upgradeDepleted,
+        'upgrade-cta-link': t.upgradeCta,
+        'upgrade-close-btn': t.upgradeClose
+      };
+
+      for (const [id, text] of Object.entries(mapText)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      }
+
+      const nameInput = document.getElementById('new-student-name');
+      if (nameInput) nameInput.placeholder = t.childNamePlaceholder;
+
+      const gradeSelect = document.getElementById('new-student-grade');
+      if (gradeSelect) {
+        Array.from(gradeSelect.options).forEach((opt) => {
+          opt.textContent = formatGradeLabel(opt.value);
+        });
+      }
+
+      const benefitsList = document.getElementById('upgrade-benefits-list');
+      if (benefitsList) {
+        benefitsList.innerHTML = t.upgradeBenefits.map((item) => `
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-600 font-extrabold">✓</span>
+            <span>${escapeHtml(item)}</span>
+          </li>
+        `).join('');
+      }
+    }
+
+    // ==========================================
+    // MUAT KATALOG DARI catalog.json
+    // ==========================================
+    async function loadCatalog() {
+      try {
+        const res = await fetch('catalog.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Catalog fetch failed');
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error('Invalid catalog format');
+        catalogItems = data;
+        catalogLoadError = false;
+      } catch (err) {
+        catalogItems = [];
+        catalogLoadError = true;
+      }
+    }
+
+    // ==========================================
     // MULAKAN SESI & SEMAK 1-DEVICE LOCK
+    // ==========================================
     async function initDashboard() {
+      updateStaticUIText();
+
       const { data: { user } } = await supabaseClient.auth.getUser();
       if (!user) {
         window.location.href = 'index.html';
         return;
       }
 
-      // Ambil data akaun induk
-      const { data: account, error } = await supabaseClient.from('accounts').select('*').eq('id', user.id).single();
+      const { data: account, error } = await supabaseClient
+        .from('accounts')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
       if (error || !account) {
         window.location.href = 'index.html';
         return;
@@ -154,166 +641,637 @@
       // Semak kunci 1 peranti aktif
       const localToken = localStorage.getItem('digischool_session_token');
       if (account.active_session_token && localToken !== account.active_session_token) {
-        alert('Akaun anda sedang aktif di peranti lain. Sesi di peranti ini telah dilog keluar.');
+        alert(UI_TEXT[currentLang].otherDeviceAlert);
         await supabaseClient.auth.signOut();
         window.location.href = 'index.html';
         return;
       }
 
       currentAccount = account;
-      document.getElementById('parent-name-display').textContent = account.parent_name;
+      const parentEl = document.getElementById('parent-name-display');
+      if (parentEl) parentEl.textContent = account.parent_name || '';
 
-      // Kemas kini lencana status (Free vs Pro)
-      const badge = document.getElementById('badge-status');
-      if (account.subscription_status === 'pro') {
-        badge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800';
-        badge.textContent = '★ Akaun Pro Aktif';
-        document.getElementById('upgrade-banner').style.display = 'none';
-      } else {
-        badge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800';
-        badge.textContent = `Baki Percubaan: ${account.free_sets_remaining} / 3 Set`;
-      }
+      renderAccountBadge();
 
-      // Ambil senarai topik yang sudah pernah dibuka
-      const { data: unlocked } = await supabaseClient.from('unlocked_topics').select('topic_slug').eq('account_id', user.id);
-      if (unlocked) unlocked.forEach(item => unlockedSlugs.add(item.topic_slug));
+      // Muat katalog, topik dibuka & profil anak serentak
+      const [, unlockedRes, profilesRes] = await Promise.all([
+        loadCatalog(),
+        supabaseClient.from('unlocked_topics').select('topic_slug').eq('account_id', user.id),
+        supabaseClient.from('student_profiles').select('*').eq('account_id', user.id).order('created_at', { ascending: true })
+      ]);
 
-      // Ambil senarai profil anak
-      const { data: profiles } = await supabaseClient.from('student_profiles').select('*').eq('account_id', user.id).order('created_at', { ascending: true });
-      studentProfiles = profiles || [];
-
-      if (studentProfiles.length > 0) {
-        const savedProfileId = localStorage.getItem('digischool_active_profile_id');
-        activeProfile = studentProfiles.find(p => p.id === savedProfileId) || studentProfiles[0];
-        selectActiveProfile(activeProfile.id);
-      }
-      renderProfiles();
-    }
-
-    function renderProfiles() {
-      const container = document.getElementById('profiles-container');
-      container.innerHTML = studentProfiles.map(p => {
-        const isSelected = activeProfile && p.id === activeProfile.id;
-        return `
-          <div onclick="selectActiveProfile('${p.id}')" class="cursor-pointer p-4 rounded-2xl border-2 transition flex items-center gap-3 ${isSelected ? 'border-blue-600 bg-blue-50/70' : 'border-slate-200 hover:border-blue-300'}">
-            <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">
-              ${p.student_name.charAt(0).toUpperCase()}
-            </div>
-            <div>
-              <div class="font-bold text-sm text-slate-900">${p.student_name}</div>
-              <div class="text-xs text-slate-500">${p.grade_level}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function selectActiveProfile(profileId) {
-      activeProfile = studentProfiles.find(p => p.id === profileId);
-      localStorage.setItem('digischool_active_profile_id', profileId);
-      document.getElementById('active-grade-title').textContent = `${activeProfile.student_name} (${activeProfile.grade_level})`;
-      
-      // Tetapkan penapis darjah ikut profil anak (jika ada dalam katalog)
-      const filterEl = document.getElementById('grade-filter');
-      const hasExactGrade = Array.from(filterEl.options).some(opt => opt.value === activeProfile.grade_level);
-      filterEl.value = hasExactGrade ? activeProfile.grade_level : 'Semua';
-
-      renderProfiles();
-      renderTopics();
-    }
-
-    function renderTopics() {
-      const selectedGrade = document.getElementById('grade-filter').value;
-      const grid = document.getElementById('topics-grid');
-      const filtered = selectedGrade === 'Semua' ? TOPICS_CATALOG : TOPICS_CATALOG.filter(t => t.grade === selectedGrade);
-
-      grid.innerHTML = filtered.map(topic => {
-        const isUnlocked = currentAccount.subscription_status === 'pro' || unlockedSlugs.has(topic.slug);
-        return `
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">${topic.grade}</span>
-                ${isUnlocked ? '<span class="text-xs font-semibold text-emerald-600">✓ Sedia Dibuka</span>' : '<span class="text-xs font-semibold text-amber-600">1 Kredit Percuma</span>'}
-              </div>
-              <h3 class="font-bold text-base text-slate-900 mb-1">${topic.title}</h3>
-              <p class="text-xs text-slate-600 leading-relaxed mb-4">${topic.desc}</p>
-            </div>
-            <button onclick="startQuiz('${topic.slug}')" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs py-3 rounded-xl transition">
-              Mula Latihan (20 Soalan) →
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // MULA KUIZ & TOLAK KREDIT PERCUMA JIKA BAB BAHARU
-    async function startQuiz(topicSlug) {
-      if (!activeProfile) return;
-
-      if (currentAccount.subscription_status === 'free' && !unlockedSlugs.has(topicSlug)) {
-        if (currentAccount.free_sets_remaining <= 0) {
-          alert('Baki 3 set percuma anda telah habis digunakan! Sila naik taraf ke pelan Pro untuk akses tanpa had.');
-          window.location.href = 'index.html#harga';
-          return;
-        }
-
-        // Tolak 1 kredit & rekodkan topik dibuka
-        const newRemaining = currentAccount.free_sets_remaining - 1;
-        await supabaseClient.from('accounts').update({ free_sets_remaining: newRemaining }).eq('id', currentAccount.id);
-        await supabaseClient.from('unlocked_topics').insert({
-          account_id: currentAccount.id,
-          student_profile_id: activeProfile.id,
-          topic_slug: topicSlug
+      unlockedSlugs = new Set();
+      if (unlockedRes && Array.isArray(unlockedRes.data)) {
+        unlockedRes.data.forEach((item) => {
+          if (item.topic_slug) unlockedSlugs.add(item.topic_slug);
         });
       }
 
-      // Bawa murid ke modul v4.0 jika tersedia, atau sandaran enjin legasi di _archive/
-      const matchedTopic = TOPICS_CATALOG.find(t => t.slug === topicSlug);
-      if (matchedTopic && matchedTopic.url) {
-        window.location.href = `${matchedTopic.url}?profile=${activeProfile.id}`;
+      studentProfiles = (profilesRes && Array.isArray(profilesRes.data)) ? profilesRes.data : [];
+
+      renderSubjects();
+
+      if (studentProfiles.length > 0) {
+        const savedProfileId = localStorage.getItem('digischool_active_profile_id');
+        activeProfile = studentProfiles.find((p) => p.id === savedProfileId) || studentProfiles[0];
+        await selectActiveProfile(activeProfile.id);
       } else {
-        window.location.href = `_archive/enjin-kuiz.html?topic=${topicSlug}&profile=${activeProfile.id}`;
+        renderProfiles();
+        renderStreakCard();
+        renderGradeControls();
+        renderTopics();
       }
     }
 
-    // MODAL TAMBAH PROFIL ANAK
-    function openAddProfileModal() {
-      document.getElementById('add-profile-msg').textContent = '';
-      document.getElementById('profile-limit-info').textContent = `Profil digunakan: ${studentProfiles.length} daripada ${currentAccount.max_profiles} slot pelan anda.`;
-      document.getElementById('modal-add-profile').classList.remove('hidden');
-      document.getElementById('modal-add-profile').classList.add('flex');
+    function renderAccountBadge() {
+      if (!currentAccount) return;
+      const t = UI_TEXT[currentLang];
+      const badge = document.getElementById('badge-status');
+      const upgradeBtn = document.getElementById('btn-upgrade-top');
+      if (!badge || !upgradeBtn) return;
+
+      if (currentAccount.subscription_status === 'pro') {
+        badge.className = 'text-xs font-extrabold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+        badge.textContent = t.proActive;
+        upgradeBtn.classList.add('hidden');
+      } else {
+        const remaining = Number(currentAccount.free_sets_remaining ?? 0);
+        badge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+        badge.textContent = t.freeRemaining(remaining);
+        upgradeBtn.classList.remove('hidden');
+      }
     }
+
+    // ==========================================
+    // BAHAGIAN 1: PROFIL ANAK
+    // ==========================================
+    function renderProfiles() {
+      const container = document.getElementById('profiles-container');
+      if (!container) return;
+      const t = UI_TEXT[currentLang];
+
+      if (studentProfiles.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 col-span-full py-2">${escapeHtml(t.noProfiles)}</p>`;
+        return;
+      }
+
+      container.innerHTML = studentProfiles.map((p) => {
+        const isSelected = activeProfile && p.id === activeProfile.id;
+        const initial = (p.student_name || '?').trim().charAt(0).toUpperCase();
+        return `
+          <button type="button" onclick="selectActiveProfile('${escapeHtml(p.id)}')" class="text-left p-4 rounded-2xl border-2 transition flex items-center justify-between gap-3 ${isSelected ? 'border-blue-600 bg-blue-50/70 shadow-xs' : 'border-slate-200 hover:border-blue-300 bg-white'}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full ${isSelected ? 'bg-blue-600' : 'bg-slate-700'} text-white font-extrabold flex items-center justify-center text-sm shrink-0">
+                ${escapeHtml(initial)}
+              </div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(p.student_name)}</div>
+                <div class="text-xs text-slate-500 font-semibold">${escapeHtml(formatGradeLabel(p.grade_level))}</div>
+              </div>
+            </div>
+            ${isSelected ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-600 text-white shrink-0">${escapeHtml(t.activeTag)}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function selectActiveProfile(profileId) {
+      const found = studentProfiles.find((p) => p.id === profileId);
+      if (!found) return;
+      activeProfile = found;
+      localStorage.setItem('digischool_active_profile_id', profileId);
+
+      // Tetapkan tab & pil tahap automatik mengikut profil anak
+      if (SM_GRADES.includes(activeProfile.grade_level)) {
+        selectedLevel = 'sm';
+        selectedGrade = activeProfile.grade_level;
+      } else if (SR_GRADES.includes(activeProfile.grade_level)) {
+        selectedLevel = 'sr';
+        selectedGrade = activeProfile.grade_level;
+      } else {
+        selectedLevel = 'sr';
+        selectedGrade = 'Tahun 1';
+      }
+
+      renderProfiles();
+      renderGradeControls();
+      await loadProfileAttempts(activeProfile.id);
+      renderStreakCard();
+      renderTopics();
+    }
+
+    // ==========================================
+    // REKOD CUBAAN (Supabase quiz_attempts + localStorage ds_attempts)
+    // ==========================================
+    async function loadProfileAttempts(profileId) {
+      const combined = [];
+
+      // 1. Supabase quiz_attempts
+      try {
+        const { data } = await supabaseClient
+          .from('quiz_attempts')
+          .select('*')
+          .eq('student_profile_id', profileId);
+
+        if (Array.isArray(data)) {
+          data.forEach((row) => {
+            combined.push({
+              topic_slug: row.topic_slug || '',
+              score: Number(row.score ?? 0),
+              total: Number(row.total ?? row.total_questions ?? 20),
+              completed_at: row.completed_at || row.created_at || null
+            });
+          });
+        }
+      } catch (e) {
+        // Sandaran selamat kepada rekod tempatan jika gagal capai
+      }
+
+      // 2. Sandaran tempatan ds_attempts
+      try {
+        const raw = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        if (Array.isArray(raw)) {
+          raw.forEach((row) => {
+            if (row && (!row.student_profile_id || row.student_profile_id === profileId)) {
+              combined.push({
+                topic_slug: row.topic_slug || '',
+                score: Number(row.score ?? 0),
+                total: Number(row.total ?? row.total_questions ?? 20),
+                completed_at: row.completed_at || row.created_at || null
+              });
+            }
+          });
+        }
+      } catch (e) {}
+
+      profileAttempts = combined;
+    }
+
+    function getBestScoreBySlug(slug) {
+      let best = null;
+      for (const att of profileAttempts) {
+        if (att.topic_slug !== slug) continue;
+        const score = Number(att.score ?? 0);
+        const total = Number(att.total ?? 20) || 20;
+        if (!best || score > best.score) {
+          best = { score, total };
+        }
+      }
+      return best;
+    }
+
+    // ==========================================
+    // BAHAGIAN 2: KAD ACTIVE STREAK (25 HARI + 2 AIS)
+    // ==========================================
+    function renderStreakCard() {
+      const t = UI_TEXT[currentLang];
+      const { todayStr, dates: weekDates } = getCurrentWeekDatesMY();
+      const currentMonth = todayStr.slice(0, 7); // YYYY-MM
+
+      const rawCurrent = Number(activeProfile?.current_streak ?? 0);
+      const rawLongest = Number(activeProfile?.longest_streak ?? 0);
+      const rawBestMonthly = Number(activeProfile?.best_monthly_streak ?? 0);
+      const freezeResetMonth = activeProfile?.freeze_reset_month ? String(activeProfile.freeze_reset_month).slice(0, 7) : null;
+      const rawFreezes = activeProfile?.freezes_remaining;
+
+      // Reset paparan baki ais kepada 2 jika bulan semasa berbeza dengan freeze_reset_month
+      const effectiveFreezes = (freezeResetMonth !== currentMonth || rawFreezes === null || rawFreezes === undefined)
+        ? 2
+        : Math.max(0, Math.min(2, Number(rawFreezes)));
+
+      const lastActiveDate = activeProfile?.last_active_date
+        ? String(activeProfile.last_active_date).slice(0, 10)
+        : null;
+
+      const gap = lastActiveDate ? diffDaysCalendar(todayStr, lastActiveDate) : null;
+
+      let displayStreak = 0;
+      let statusMsg = t.streakRestart;
+      let statusClass = 'text-xs sm:text-sm font-semibold text-slate-600 mt-0.5';
+      let flameEmoji = '🔥';
+      let flameBoxClass = 'w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-2xl shrink-0 grayscale opacity-75';
+
+      if (gap === 0 && rawCurrent > 0) {
+        displayStreak = rawCurrent;
+        statusMsg = t.streakDoneToday;
+        statusClass = 'inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-1';
+        flameEmoji = '🔥';
+        flameBoxClass = 'w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 border border-orange-300 shadow-sm flex items-center justify-center text-2xl shrink-0';
+      } else if (gap === 0 && rawCurrent === 0) {
+        displayStreak = 1;
+        statusMsg = t.streakDoneToday;
+        statusClass = 'inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-1';
+        flameEmoji = '🔥';
+        flameBoxClass = 'w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 border border-orange-300 shadow-sm flex items-center justify-center text-2xl shrink-0';
+      } else if (gap === 1 && rawCurrent > 0) {
+        displayStreak = rawCurrent;
+        statusMsg = t.streakContinueToday;
+        statusClass = 'text-xs sm:text-sm font-semibold text-orange-700 mt-0.5';
+        flameEmoji = '🔥';
+        flameBoxClass = 'w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-2xl shrink-0';
+      } else if (gap !== null && gap >= 2 && (gap - 1) <= effectiveFreezes && rawCurrent > 0) {
+        displayStreak = rawCurrent;
+        statusMsg = t.streakFreezeReady;
+        statusClass = 'text-xs sm:text-sm font-semibold text-sky-700 mt-0.5';
+        flameEmoji = '❄️';
+        flameBoxClass = 'w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl shrink-0';
+      } else {
+        displayStreak = 0;
+        statusMsg = t.streakRestart;
+      }
+
+      const bestRecord = Math.max(rawLongest, displayStreak);
+      const achieved25 = rawBestMonthly >= 25 || displayStreak >= 25;
+      const progressDays = Math.min(25, Math.max(displayStreak, achieved25 ? 25 : 0));
+      const progressPct = Math.round((progressDays / 25) * 100);
+
+      const flameBox = document.getElementById('streak-flame-box');
+      if (flameBox) {
+        flameBox.className = flameBoxClass;
+        flameBox.textContent = flameEmoji;
+      }
+
+      const titleEl = document.getElementById('streak-count-title');
+      if (titleEl) titleEl.textContent = t.streakDays(displayStreak);
+
+      const bestEl = document.getElementById('streak-best-pill');
+      if (bestEl) bestEl.textContent = t.bestRecord(bestRecord);
+
+      const statusEl = document.getElementById('streak-status-msg');
+      if (statusEl) {
+        statusEl.className = statusClass;
+        statusEl.textContent = statusMsg;
+      }
+
+      // Ikon Ais Pelindung (2/2)
+      const freezeIconsEl = document.getElementById('freeze-icons');
+      if (freezeIconsEl) {
+        freezeIconsEl.innerHTML = [0, 1].map((idx) => {
+          const active = idx < effectiveFreezes;
+          return `<span class="${active ? '' : 'opacity-25 grayscale'}">❄️</span>`;
+        }).join('');
+      }
+      const freezeLabelEl = document.getElementById('freeze-count-label');
+      if (freezeLabelEl) freezeLabelEl.textContent = t.freezeCount(effectiveFreezes);
+
+      // Jalur 7 Hari Minggu Ini
+      const activeDateSet = new Set();
+      if (lastActiveDate) activeDateSet.add(lastActiveDate);
+      profileAttempts.forEach((att) => {
+        if (att.completed_at) {
+          const dStr = getMalaysiaDateStr(att.completed_at);
+          if (dStr) activeDateSet.add(dStr);
+        }
+      });
+
+      let activeWeekCount = 0;
+      const weekStrip = document.getElementById('week-strip');
+      if (weekStrip) {
+        weekStrip.innerHTML = weekDates.map((dStr, idx) => {
+          const isActive = activeDateSet.has(dStr);
+          const isToday = dStr === todayStr;
+          if (isActive) activeWeekCount += 1;
+          return `
+            <div class="flex flex-col items-center gap-1">
+              <span class="text-[11px] font-bold ${isToday ? 'text-blue-700' : 'text-slate-500'}">${t.weekLetters[idx]}</span>
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition ${
+                isActive
+                  ? 'bg-emerald-500 text-white shadow-xs'
+                  : isToday
+                    ? 'bg-white border-2 border-dashed border-blue-400 text-blue-600'
+                    : 'bg-white border border-slate-200 text-slate-300'
+              }">
+                ${isActive ? '✓' : '·'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const weekCountEl = document.getElementById('week-active-count');
+      if (weekCountEl) weekCountEl.textContent = t.weekActive(activeWeekCount);
+
+      // Bar Sasaran 25 Hari
+      const progLabel = document.getElementById('streak-progress-label');
+      if (progLabel) progLabel.textContent = t.progress25(progressDays);
+
+      const progBar = document.getElementById('streak-progress-bar');
+      if (progBar) progBar.style.width = `${progressPct}%`;
+
+      const badge25 = document.getElementById('badge-25-achieved');
+      const goalNote = document.getElementById('streak-goal-note');
+      if (badge25 && goalNote) {
+        if (achieved25) {
+          badge25.classList.remove('hidden');
+          goalNote.textContent = t.goalNoteDone;
+        } else {
+          badge25.classList.add('hidden');
+          goalNote.textContent = t.goalNotePending;
+        }
+      }
+    }
+
+    // ==========================================
+    // BAHAGIAN 3: PEMILIH SUBJEK & PENAPIS TAHAP
+    // ==========================================
+    function renderSubjects() {
+      const row = document.getElementById('subjects-row');
+      if (!row) return;
+      const t = UI_TEXT[currentLang];
+      const mathCount = catalogItems.filter((item) => item.subject === 'matematik').length;
+
+      row.innerHTML = SUBJECTS.map((subj) => {
+        const name = currentLang === 'en' ? subj.en : subj.bm;
+        if (subj.active) {
+          return `
+            <div class="p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/70 shadow-xs flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shrink-0">${subj.icon}</div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(name)}</div>
+                <div class="text-[11px] font-bold text-blue-700">${escapeHtml(t.chaptersAvail(mathCount))}</div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-white/70 opacity-65 flex items-center gap-3 select-none">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center text-lg shrink-0">${subj.icon}</div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-slate-700 truncate">${escapeHtml(name)}</div>
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 mt-0.5">
+                ${escapeHtml(t.comingSoon)}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectLevel(level) {
+      selectedLevel = level === 'sm' ? 'sm' : 'sr';
+      const grades = selectedLevel === 'sm' ? SM_GRADES : SR_GRADES;
+      if (!grades.includes(selectedGrade)) {
+        // Pilih tahap pertama yang mempunyai bab, atau tahap pertama dalam kumpulan
+        const firstWithData = grades.find((g) => catalogItems.some((item) => item.grade === g));
+        selectedGrade = firstWithData || grades[0];
+      }
+      renderGradeControls();
+      renderTopics();
+    }
+
+    function selectGrade(grade) {
+      selectedGrade = grade;
+      renderGradeControls();
+      renderTopics();
+    }
+
+    function renderGradeControls() {
+      const tabSR = document.getElementById('tab-level-sr');
+      const tabSM = document.getElementById('tab-level-sm');
+      if (tabSR && tabSM) {
+        tabSR.className = selectedLevel === 'sr'
+          ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-blue-700 shadow-xs transition'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        tabSM.className = selectedLevel === 'sm'
+          ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-blue-700 shadow-xs transition'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      }
+
+      const titleEl = document.getElementById('active-grade-title');
+      if (titleEl) {
+        const gradeDisplay = formatGradeLabel(selectedGrade);
+        titleEl.textContent = activeProfile
+          ? `${gradeDisplay} • ${activeProfile.student_name}`
+          : gradeDisplay;
+      }
+
+      const pillsContainer = document.getElementById('grade-pills');
+      if (!pillsContainer) return;
+
+      const grades = selectedLevel === 'sm' ? SM_GRADES : SR_GRADES;
+      pillsContainer.innerHTML = grades.map((grade) => {
+        const isSelected = grade === selectedGrade;
+        const count = catalogItems.filter((item) => item.grade === grade).length;
+        const accent = GRADE_ACCENTS[grade]?.pill || 'bg-blue-600 text-white';
+        return `
+          <button type="button" onclick="selectGrade('${escapeHtml(grade)}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1.5 border ${
+            isSelected
+              ? `${accent} border-transparent shadow-xs`
+              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+          }">
+            <span>${escapeHtml(formatGradeLabel(grade))}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-md ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // BAHAGIAN 4: GRID KAD BAB
+    // ==========================================
+    function renderTopics() {
+      const grid = document.getElementById('topics-grid');
+      const statusBox = document.getElementById('catalog-status-box');
+      if (!grid || !statusBox) return;
+      const t = UI_TEXT[currentLang];
+
+      if (catalogLoadError) {
+        grid.innerHTML = '';
+        statusBox.classList.remove('hidden');
+        statusBox.innerHTML = `
+          <div class="text-2xl mb-2">📚</div>
+          <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(t.catalogErrorTitle)}</h3>
+          <p class="text-xs text-slate-500 mt-1">${escapeHtml(t.catalogErrorDesc)}</p>
+          <button type="button" onclick="location.reload()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+            ${escapeHtml(t.reloadBtn)}
+          </button>
+        `;
+        return;
+      }
+
+      const filtered = catalogItems
+        .filter((item) => item.subject === 'matematik' && item.level === selectedLevel && item.grade === selectedGrade)
+        .sort((a, b) => (a.chapterOrder || 0) - (b.chapterOrder || 0));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        statusBox.classList.remove('hidden');
+        statusBox.innerHTML = `
+          <div class="text-2xl mb-2">🚧</div>
+          <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(t.emptyGradeTitle)}</h3>
+          <p class="text-xs text-slate-500 mt-1">${escapeHtml(t.emptyGradeDesc)}</p>
+        `;
+        return;
+      }
+
+      statusBox.classList.add('hidden');
+      const accent = GRADE_ACCENTS[selectedGrade]?.badge || 'bg-blue-50 text-blue-700 border-blue-200';
+
+      grid.innerHTML = filtered.map((topic) => {
+        const isUnlocked = (currentAccount && currentAccount.subscription_status === 'pro') || unlockedSlugs.has(topic.slug);
+        const chapterLbl = topic.chapterLabel?.[currentLang] || topic.chapterLabel?.bm || '';
+        const title = topic.title?.[currentLang] || topic.title?.bm || '';
+        const desc = topic.desc?.[currentLang] || topic.desc?.bm || '';
+        const best = getBestScoreBySlug(topic.slug);
+        const isStar = best && best.score >= 16;
+
+        const scoreHtml = best
+          ? `<span class="inline-flex items-center gap-1 text-xs font-bold ${isStar ? 'text-amber-700 bg-amber-50 border border-amber-200' : 'text-slate-700 bg-slate-100'} px-2.5 py-1 rounded-lg">
+              ${isStar ? '⭐' : '📊'} ${escapeHtml(t.bestScore(best.score, best.total))}
+            </span>`
+          : `<span class="text-xs font-semibold text-slate-400">${escapeHtml(t.notAttempted)}</span>`;
+
+        return `
+          <article class="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-blue-200 transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border ${accent}">
+                  ${escapeHtml(chapterLbl)}
+                </span>
+                ${
+                  isUnlocked
+                    ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">${escapeHtml(t.unlocked)}</span>`
+                    : `<span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">${escapeHtml(t.oneCredit)}</span>`
+                }
+              </div>
+              <h3 class="font-extrabold text-base text-slate-900 leading-snug mb-1.5">${escapeHtml(title)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(desc)}</p>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between">
+                ${scoreHtml}
+              </div>
+              <button type="button" onclick="startQuiz('${escapeHtml(topic.slug)}')" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs py-3 rounded-xl transition">
+                ${escapeHtml(t.startPractice)}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // MULA KUIZ & TOLAK KREDIT PERCUMA JIKA BAB BAHARU
+    // ==========================================
+    async function startQuiz(topicSlug) {
+      if (!activeProfile || !currentAccount) return;
+
+      if (currentAccount.subscription_status !== 'pro' && !unlockedSlugs.has(topicSlug)) {
+        if (Number(currentAccount.free_sets_remaining ?? 0) <= 0) {
+          openUpgradeModal(true);
+          return;
+        }
+
+        const newRemaining = Number(currentAccount.free_sets_remaining) - 1;
+        await supabaseClient
+          .from('accounts')
+          .update({ free_sets_remaining: newRemaining })
+          .eq('id', currentAccount.id);
+
+        await supabaseClient
+          .from('unlocked_topics')
+          .insert({
+            account_id: currentAccount.id,
+            student_profile_id: activeProfile.id,
+            topic_slug: topicSlug
+          });
+
+        currentAccount.free_sets_remaining = newRemaining;
+        unlockedSlugs.add(topicSlug);
+        renderAccountBadge();
+      }
+
+      const matchedTopic = catalogItems.find((item) => item.slug === topicSlug);
+      if (!matchedTopic || !matchedTopic.url) return;
+
+      const separator = matchedTopic.url.includes('?') ? '&' : '?';
+      window.location.href = `${matchedTopic.url}${separator}profile=${encodeURIComponent(activeProfile.id)}`;
+    }
+
+    // ==========================================
+    // MODAL TAMBAH PROFIL ANAK
+    // ==========================================
+    function openAddProfileModal() {
+      if (!currentAccount) return;
+      const t = UI_TEXT[currentLang];
+      const msgEl = document.getElementById('add-profile-msg');
+      const limitEl = document.getElementById('profile-limit-info');
+      const modal = document.getElementById('modal-add-profile');
+      if (msgEl) msgEl.textContent = '';
+      if (limitEl) limitEl.textContent = t.profileLimit(studentProfiles.length, currentAccount.max_profiles);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
     function closeAddProfileModal() {
-      document.getElementById('modal-add-profile').classList.add('hidden');
-      document.getElementById('modal-add-profile').classList.remove('flex');
+      const modal = document.getElementById('modal-add-profile');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
 
     async function handleAddProfile(e) {
       e.preventDefault();
+      if (!currentAccount) return;
+      const t = UI_TEXT[currentLang];
       const msg = document.getElementById('add-profile-msg');
+
       if (studentProfiles.length >= currentAccount.max_profiles) {
-        msg.textContent = `Slot profil penuh (${currentAccount.max_profiles}/${currentAccount.max_profiles}). Sila tambah slot profil pada pelan langganan anda.`;
+        if (msg) msg.textContent = t.profileFull(currentAccount.max_profiles);
         return;
       }
 
       const name = document.getElementById('new-student-name').value.trim();
       const grade = document.getElementById('new-student-grade').value;
+      if (!name) return;
 
-      const { data, error } = await supabaseClient.from('student_profiles').insert({
-        account_id: currentAccount.id,
-        student_name: name,
-        grade_level: grade
-      }).select().single();
+      const { data, error } = await supabaseClient
+        .from('student_profiles')
+        .insert({
+          account_id: currentAccount.id,
+          student_name: name,
+          grade_level: grade
+        })
+        .select()
+        .single();
 
-      if (error) {
-        msg.textContent = 'Ralat: ' + error.message;
+      if (error || !data) {
+        if (msg) msg.textContent = t.saveProfileErr;
         return;
       }
 
+      document.getElementById('new-student-name').value = '';
       studentProfiles.push(data);
       closeAddProfileModal();
-      selectActiveProfile(data.id);
+      await selectActiveProfile(data.id);
+    }
+
+    // ==========================================
+    // MODAL NAIK TARAF PRO
+    // ==========================================
+    function openUpgradeModal(isDepleted = false) {
+      const modal = document.getElementById('modal-upgrade');
+      const alertBox = document.getElementById('upgrade-depleted-alert');
+      if (alertBox) {
+        if (isDepleted) alertBox.classList.remove('hidden');
+        else alertBox.classList.add('hidden');
+      }
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeUpgradeModal() {
+      const modal = document.getElementById('modal-upgrade');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
 
     async function handleLogout() {
@@ -322,7 +1280,9 @@
       window.location.href = 'index.html';
     }
 
-    initDashboard();
+    window.addEventListener('DOMContentLoaded', () => {
+      initDashboard();
+    });
   </script>
 </body>
 </html>

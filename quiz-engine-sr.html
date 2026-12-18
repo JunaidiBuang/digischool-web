@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --accent: #059669;
@@ -776,9 +777,14 @@
           <div class="flex items-start gap-4">
             <div id="resTrophyBox" class="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 border-2" style="background-color: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);"></div>
             <div>
-              <span id="resModeTag" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border sr-accent-pill mb-2">
-                Mod Latihan
-              </span>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span id="resModeTag" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border sr-accent-pill">
+                  Mod Latihan
+                </span>
+                <span id="resSyncBadge" class="hidden inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                  🔥 Skor &amp; Streak Harian Disimpan
+                </span>
+              </div>
               <h2 id="resHeading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
                 Tahniah! Sesi Selesai
               </h2>
@@ -1203,8 +1209,21 @@
     const MANUAL_TOPIC_STORAGE_KEY = 'ds_sr_manual_topic_payload';
     const WINDOW_NAME_PREFIX = 'DS_SR_MANUAL_TOPIC:';
 
+    const SUPABASE_URL = 'https://uhzjmiqlsaaoavthxjsa.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_PpnjPUoUclkw0WqLuP1xkA_1JWW4ZRl';
+    let supabaseClient = null;
+    try {
+      if (typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {
+      supabaseClient = null;
+    }
+
     let topicData = null;
     let requestedTopicPath = 'data-sr/sample-sr.json';
+    let attemptSyncedForSession = false;
+    let attemptSyncSaved = false;
     let currentLang = 'bm';
     let currentStage = 'tahap2';
     let currentMode = 'practice'; // 'practice' | 'challenge'
@@ -2208,6 +2227,9 @@
       cancelSpeech();
       hideAudioNotice();
       currentMode = mode;
+      attemptSyncedForSession = false;
+      attemptSyncSaved = false;
+      updateSyncBadgeUI();
       updateModeSwitcherUI();
       if (currentView === 'intro') {
         selectIntroMode(mode);
@@ -2256,6 +2278,9 @@
       lastSelectedIdx = -1;
       lastTimedOut = false;
       sessionStartTime = Date.now();
+      attemptSyncedForSession = false;
+      attemptSyncSaved = false;
+      updateSyncBadgeUI();
       clearScratchpad();
 
       showView('quiz');
@@ -2610,18 +2635,44 @@
       closeNotesModal();
       totalDurationSeconds = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
 
-      const subtopicStats = computeSubtopicBreakdown().map((s) => ({
+      const rawBreakdown = computeSubtopicBreakdown();
+      const subtopicStats = rawBreakdown.map((s) => ({
         subtopic_id: s.id,
         correct: s.correct,
         total: s.total,
         percentage: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0
       }));
 
+      const supabaseSubtopicBreakdown = rawBreakdown.map((s) => ({
+        id: s.id,
+        label_bm: getBiText(s.label, 'bm'),
+        label_en: getBiText(s.label, 'en'),
+        correct: s.correct,
+        total: s.total,
+        pct: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0
+      }));
+
+      const fallbackSlugFromUrl = (() => {
+        try {
+          const tParam = new URLSearchParams(window.location.search).get('topic') || requestedTopicPath || '';
+          const fileName = tParam.split('/').pop() || '';
+          return fileName.replace(/\.json$/i, '') || 'sr-quiz';
+        } catch (e) {
+          return 'sr-quiz';
+        }
+      })();
+
+      const meta = topicData && topicData.meta ? topicData.meta : {};
+      const resolvedTopicSlug = meta.id || fallbackSlugFromUrl;
+      const resolvedGradeBm = getBiText(meta.grade, 'bm') || 'Sekolah Rendah';
+      const resolvedTitleBm = getBiText(meta.title || meta.chapterTitle, 'bm') || resolvedTopicSlug;
+      const resolvedSubject = meta.subjectSlug || 'matematik';
+
       try {
         const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
         existing.push({
-          topic_slug: topicData && topicData.meta ? topicData.meta.id : 'sr-quiz',
-          grade_level: topicData && topicData.meta ? getBiText(topicData.meta.grade, 'bm') : 'Sekolah Rendah',
+          topic_slug: resolvedTopicSlug,
+          grade_level: resolvedGradeBm,
           mode: currentMode,
           score,
           total: sessionDeck.length,
@@ -2634,6 +2685,71 @@
 
       showView('result');
       renderResultScreen();
+
+      syncAttemptToSupabase({
+        subject: resolvedSubject,
+        grade_level: resolvedGradeBm,
+        topic_slug: resolvedTopicSlug,
+        topic_title: resolvedTitleBm,
+        mode: currentMode === 'challenge' ? 'challenge' : 'practice',
+        total_questions: sessionDeck.length,
+        score: Number(score) || 0,
+        duration_seconds: Math.max(0, Math.round(totalDurationSeconds || 0)),
+        subtopic_breakdown: supabaseSubtopicBreakdown
+      });
+    }
+
+    function updateSyncBadgeUI() {
+      const badge = el('resSyncBadge');
+      if (!badge) return;
+      if (attemptSyncSaved) {
+        badge.textContent = currentLang === 'bm'
+          ? '🔥 Skor & Streak Harian Disimpan'
+          : '🔥 Score & Daily Streak Saved';
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    async function syncAttemptToSupabase(payload) {
+      if (attemptSyncedForSession) return;
+      attemptSyncedForSession = true;
+
+      if (!supabaseClient) return;
+
+      try {
+        const { data, error } = await supabaseClient.auth.getUser();
+        const user = data && data.user ? data.user : null;
+        if (error || !user) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const profileId = (params.get('profile') || localStorage.getItem('digischool_active_profile_id') || '').trim();
+        if (!profileId) return;
+
+        const { error: insertError } = await supabaseClient
+          .from('quiz_attempts')
+          .insert({
+            account_id: user.id,
+            student_profile_id: profileId,
+            subject: payload.subject || 'matematik',
+            grade_level: payload.grade_level,
+            topic_slug: payload.topic_slug,
+            topic_title: payload.topic_title,
+            mode: payload.mode,
+            total_questions: payload.total_questions,
+            score: payload.score,
+            duration_seconds: payload.duration_seconds,
+            subtopic_breakdown: payload.subtopic_breakdown
+          });
+
+        if (!insertError) {
+          attemptSyncSaved = true;
+          updateSyncBadgeUI();
+        }
+      } catch (e) {
+        // Senyap dalam mod luar talian atau tetamu
+      }
     }
 
     function formatDuration(sec) {
@@ -2663,6 +2779,7 @@
       setText('resModeTag', currentMode === 'challenge'
         ? (isBM ? `Mod Cabaran (${timerSecondsSetting}s)` : `Challenge Mode (${timerSecondsSetting}s)`)
         : (isBM ? 'Mod Latihan' : 'Practice Mode'));
+      updateSyncBadgeUI();
       setText('resHeading', isHighAchievement
         ? (isBM ? 'Cemerlang! Tahniah!' : 'Excellent! Well Done!')
         : (isBM ? 'Sesi Latihan Selesai' : 'Quiz Session Complete'));

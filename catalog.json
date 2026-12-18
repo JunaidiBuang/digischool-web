@@ -1,0 +1,786 @@
+[
+  {
+    "slug": "nombor-bulat-t1",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 1",
+    "chapterOrder": 1,
+    "chapterLabel": { "bm": "Bab 1A", "en": "Chapter 1A" },
+    "title": { "bm": "Nombor Bulat hingga 100", "en": "Whole Numbers up to 100" },
+    "desc": {
+      "bm": "Membilang, nilai tempat & nilai digit, perbandingan, susunan serta pola nombor hingga 100.",
+      "en": "Counting, place value & digit value, comparing, ordering and number patterns up to 100."
+    },
+    "url": "Kuiz/kuiz_nombor_tahun1.html"
+  },
+  {
+    "slug": "bundar-puluh-t1",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 1",
+    "chapterOrder": 2,
+    "chapterLabel": { "bm": "Bab 1B", "en": "Chapter 1B" },
+    "title": { "bm": "Bundarkan kepada Puluh Terdekat", "en": "Rounding to the Nearest Ten" },
+    "desc": {
+      "bm": "Latihan garis nombor visual untuk membundarkan nombor hingga 100 kepada puluh terdekat.",
+      "en": "Visual number line practice for rounding numbers up to 100 to the nearest ten."
+    },
+    "url": "Kuiz/kuiz_bundar_tahun1.html"
+  },
+  {
+    "slug": "operasi-asas-t1",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 1",
+    "chapterOrder": 3,
+    "chapterLabel": { "bm": "Bab 2", "en": "Chapter 2" },
+    "title": { "bm": "Tambah & Tolak hingga 100", "en": "Addition & Subtraction up to 100" },
+    "desc": {
+      "bm": "Operasi tambah dan tolak dengan dan tanpa mengumpul semula serta masalah harian mudah.",
+      "en": "Addition and subtraction with and without regrouping plus simple daily word problems."
+    },
+    "url": "Kuiz/kuiz_operasi_tahun1.html"
+  },
+  {
+    "slug": "pecahan-t1",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 1",
+    "chapterOrder": 4,
+    "chapterLabel": { "bm": "Bab 3", "en": "Chapter 3" },
+    "title": { "bm": "Pecahan (1/2, 1/4, 2/4, 3/4)", "en": "Fractions (1/2, 1/4, 2/4, 3/4)" },
+    "desc": {
+      "bm": "Mengenal separuh, suku, dua perempat dan tiga perempat melalui rajah visual yang jelas.",
+      "en": "Recognising half, quarter, two quarters and three quarters through clear visual diagrams."
+    },
+    "url": "Kuiz/kuiz_pecahan_tahun1.html"
+  },
+  {
+    "slug": "wang-t1",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 1",
+    "chapterOrder": 5,
+    "chapterLabel": { "bm": "Bab 4", "en": "Chapter 4" },
+    "title": { "bm": "Wang hingga RM10", "en": "Money up to RM10" },
+    "desc": {
+      "bm": "Mengenal duit syiling dan wang kertas Malaysia, nilai gabungan serta baki jual beli mudah.",
+      "en": "Identifying Malaysian coins and notes, combined values and simple shopping change."
+    },
+    "url": "Kuiz/kuiz_wang_tahun1.html"
+  },
+  {
+    "slug": "masa-waktu-t1",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 1",
+    "chapterOrder": 6,
+    "chapterLabel": { "bm": "Bab 5", "en": "Chapter 5" },
+    "title": { "bm": "Masa & Waktu", "en": "Time" },
+    "desc": {
+      "bm": "Membaca muka jam analog (tepat, setengah dan suku), hari dalam seminggu serta bulan dalam setahun.",
+      "en": "Reading analogue clocks (o'clock, half past and quarter), days of the week and months of the year."
+    },
+    "url": "Kuiz/kuiz_masa_tahun1.html"
+  },
+  {
+    "slug": "ukuran-t1",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 1",
+    "chapterOrder": 7,
+    "chapterLabel": { "bm": "Bab 6", "en": "Chapter 6" },
+    "title": { "bm": "Ukuran & Sukatan (Unit Bukan Piawai)", "en": "Measurement (Non-Standard Units)" },
+    "desc": {
+      "bm": "Membanding dan mengukur panjang, jisim serta isi padu cecair menggunakan unit bukan piawai.",
+      "en": "Comparing and measuring length, mass and volume of liquid using non-standard units."
+    },
+    "url": "Kuiz/kuiz_ukuran_tahun1.html"
+  },
+  {
+    "slug": "bentuk-t1",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 1",
+    "chapterOrder": 8,
+    "chapterLabel": { "bm": "Bab 7", "en": "Chapter 7" },
+    "title": { "bm": "Ruang: Bentuk 3D, 2D & Pola", "en": "Space: 3D, 2D Shapes & Patterns" },
+    "desc": {
+      "bm": "Mengenal ciri bentuk 3D dan 2D serta melengkapkan pola susunan bentuk berulang.",
+      "en": "Identifying properties of 3D and 2D shapes and completing repeating shape patterns."
+    },
+    "url": "Kuiz/kuiz_bentuk_tahun1.html"
+  },
+  {
+    "slug": "nombor-t2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 1,
+    "chapterLabel": { "bm": "Bab 1A", "en": "Chapter 1A" },
+    "title": { "bm": "Nombor Bulat hingga 1 000", "en": "Whole Numbers up to 1 000" },
+    "desc": {
+      "bm": "Nilai tempat, nilai digit, cerakinan, perbandingan, anggaran dan pola nombor hingga 1 000.",
+      "en": "Place value, digit value, partitioning, comparing, estimation and number patterns up to 1 000."
+    },
+    "url": "Kuiz/kuiz_nombor_tahun2.html"
+  },
+  {
+    "slug": "bundar-t2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 2,
+    "chapterLabel": { "bm": "Bab 1B", "en": "Chapter 1B" },
+    "title": { "bm": "Bundarkan Nombor hingga 1 000", "en": "Rounding Numbers up to 1 000" },
+    "desc": {
+      "bm": "Membundarkan nombor kepada puluh dan ratus terdekat menggunakan garis nombor visual.",
+      "en": "Rounding numbers to the nearest ten and hundred using visual number lines."
+    },
+    "url": "Kuiz/kuiz_bundar_tahun2.html"
+  },
+  {
+    "slug": "tambah-tolak-t2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 3,
+    "chapterLabel": { "bm": "Bab 2A", "en": "Chapter 2A" },
+    "title": { "bm": "Tambah & Tolak hingga 1 000", "en": "Addition & Subtraction up to 1 000" },
+    "desc": {
+      "bm": "Bentuk lazim tambah dan tolak nombor 3 digit, cari nilai anu dan masalah berayat harian.",
+      "en": "Vertical addition and subtraction of 3-digit numbers, finding unknowns and daily word problems."
+    },
+    "url": "Kuiz/kuiz_tambah_tolak_tahun2.html"
+  },
+  {
+    "slug": "darab-bahagi-t2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 4,
+    "chapterLabel": { "bm": "Bab 2B", "en": "Chapter 2B" },
+    "title": { "bm": "Darab & Bahagi Asas", "en": "Basic Multiplication & Division" },
+    "desc": {
+      "bm": "Penguasaan sifir asas, konsep kumpulan sama banyak, bahagi berbaki dan perkaitan songsang.",
+      "en": "Mastering basic times tables, equal groups, division with remainders and inverse relationships."
+    },
+    "url": "Kuiz/kuiz_darab_bahagi_tahun2.html"
+  },
+  {
+    "slug": "pecahan-perpuluhan-t2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 5,
+    "chapterLabel": { "bm": "Bab 3", "en": "Chapter 3" },
+    "title": { "bm": "Pecahan & Perpuluhan", "en": "Fractions & Decimals" },
+    "desc": {
+      "bm": "Pecahan wajar hingga penyebut 10, perbandingan pecahan serta tukaran asas kepada perpuluhan.",
+      "en": "Proper fractions up to denominator 10, comparing fractions and basic conversion to decimals."
+    },
+    "url": "Kuiz/kuiz_pecahan_perpuluhan_tahun2.html"
+  },
+  {
+    "slug": "wang-tahun-2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 6,
+    "chapterLabel": { "bm": "Bab 4", "en": "Chapter 4" },
+    "title": { "bm": "Wang hingga RM100", "en": "Money up to RM100" },
+    "desc": {
+      "bm": "Nilai wang hingga RM100, operasi tambah, tolak, darab, bahagi wang dan celik kewangan asas.",
+      "en": "Money values up to RM100, four operations with money and basic financial literacy."
+    },
+    "url": "Kuiz/kuiz_wang_tahun2.html"
+  },
+  {
+    "slug": "masa-tahun-2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 7,
+    "chapterLabel": { "bm": "Bab 5", "en": "Chapter 5" },
+    "title": { "bm": "Masa & Waktu", "en": "Time" },
+    "desc": {
+      "bm": "Membaca jam dalam senggatan 5 minit, menulis waktu dalam angka dan perkataan serta perkaitan unit.",
+      "en": "Reading clocks in 5-minute intervals, writing time in numerals and words, and unit relationships."
+    },
+    "url": "Kuiz/kuiz_masa_tahun2.html"
+  },
+  {
+    "slug": "ukuran-tahun-2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 8,
+    "chapterLabel": { "bm": "Bab 6", "en": "Chapter 6" },
+    "title": { "bm": "Panjang, Jisim & Isi Padu Cecair", "en": "Length, Mass & Volume of Liquid" },
+    "desc": {
+      "bm": "Mengukur, menyukat dan menganggar dalam unit piawai cm, m, g, kg, ml dan l.",
+      "en": "Measuring and estimating in standard units cm, m, g, kg, ml and l."
+    },
+    "url": "Kuiz/kuiz_ukuran_tahun2.html"
+  },
+  {
+    "slug": "bentuk-tahun-2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 9,
+    "chapterLabel": { "bm": "Bab 7", "en": "Chapter 7" },
+    "title": { "bm": "Ruang: Bentuk 3D & 2D", "en": "Space: 3D & 2D Shapes" },
+    "desc": {
+      "bm": "Bentangan bentuk 3D, ciri muka rata, bucu, sisi lurus dan melukis bentuk 2D asas.",
+      "en": "Nets of 3D shapes, flat faces, vertices, straight edges and basic 2D shapes."
+    },
+    "url": "Kuiz/kuiz_bentuk_tahun2.html"
+  },
+  {
+    "slug": "data-tahun-2",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 2",
+    "chapterOrder": 10,
+    "chapterLabel": { "bm": "Bab 8", "en": "Chapter 8" },
+    "title": { "bm": "Pengurusan Data (Piktograf & Carta Palang)", "en": "Data Management (Pictographs & Bar Charts)" },
+    "desc": {
+      "bm": "Membaca dan mentafsir maklumat daripada jadual gundal, piktograf serta carta palang mudah.",
+      "en": "Reading and interpreting information from tally charts, pictographs and simple bar charts."
+    },
+    "url": "Kuiz/kuiz_data_tahun2.html"
+  },
+  {
+    "slug": "nombor-bulat-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 1,
+    "chapterLabel": { "bm": "Bab 1", "en": "Chapter 1" },
+    "title": { "bm": "Nombor Bulat hingga 10 000", "en": "Whole Numbers up to 10 000" },
+    "desc": {
+      "bm": "Nilai tempat, cerakinan, susunan tertib, pola nombor, anggaran dan pembundaran hingga ribu terdekat.",
+      "en": "Place value, partitioning, ordering, number patterns, estimation and rounding up to nearest thousand."
+    },
+    "url": "Kuiz/kuiz_nombor_tahun3.html"
+  },
+  {
+    "slug": "tambah-tolak-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 2,
+    "chapterLabel": { "bm": "Bab 2A", "en": "Chapter 2A" },
+    "title": { "bm": "Tambah & Tolak hingga 10 000", "en": "Addition & Subtraction up to 10 000" },
+    "desc": {
+      "bm": "Operasi tambah dan tolak 4 digit, operasi bergabung tambah-tolak, anu serta masalah harian.",
+      "en": "4-digit addition and subtraction, mixed add-subtract operations, unknowns and daily word problems."
+    },
+    "url": "Kuiz/kuiz_tambah_tolak_tahun3.html"
+  },
+  {
+    "slug": "darab-bahagi-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 3,
+    "chapterLabel": { "bm": "Bab 2B", "en": "Chapter 2B" },
+    "title": { "bm": "Darab & Bahagi hingga 10 000", "en": "Multiplication & Division up to 10 000" },
+    "desc": {
+      "bm": "Darab bentuk lazim, bahagi panjang berbaki dan tanpa baki, darab/bahagi 10, 100, 1 000.",
+      "en": "Vertical multiplication, long division with and without remainders, multiply/divide by 10, 100, 1 000."
+    },
+    "url": "Kuiz/kuiz_darab_bahagi_tahun3.html"
+  },
+  {
+    "slug": "pecahan-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 4,
+    "chapterLabel": { "bm": "Bab 3A", "en": "Chapter 3A" },
+    "title": { "bm": "Pecahan (Wajar, Setara, Termudah & Operasi)", "en": "Fractions (Proper, Equivalent, Simplest & Operations)" },
+    "desc": {
+      "bm": "Pecahan wajar, tak wajar, nombor bercampur, pecahan setara, bentuk termudah dan tambah/tolak penyebut sama.",
+      "en": "Proper, improper fractions, mixed numbers, equivalent fractions, simplest form and same-denominator add/subtract."
+    },
+    "url": "Kuiz/kuiz_pecahan_tahun3.html"
+  },
+  {
+    "slug": "peratus-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 5,
+    "chapterLabel": { "bm": "Bab 3B", "en": "Chapter 3B" },
+    "title": { "bm": "Asas Peratus (%)", "en": "Introduction to Percentages (%)" },
+    "desc": {
+      "bm": "Mengenal konsep peratus daripada petak seratus, menulis simbol % dan perkaitan dengan perseratus.",
+      "en": "Understanding percentages on hundred-grids, writing the % symbol and links to hundredths."
+    },
+    "url": "Kuiz/kuiz_peratus_tahun3.html"
+  },
+  {
+    "slug": "perpuluhan-peratus-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 6,
+    "chapterLabel": { "bm": "Bab 3C", "en": "Chapter 3C" },
+    "title": { "bm": "Perpuluhan & Peratus", "en": "Decimals & Percentages" },
+    "desc": {
+      "bm": "Perpuluhan hingga dua tempat perpuluhan, tambah/tolak perpuluhan dan tukaran kepada peratus.",
+      "en": "Decimals up to two decimal places, adding/subtracting decimals and converting to percentages."
+    },
+    "url": "Kuiz/kuiz_perpuluhan_peratus_tahun3.html"
+  },
+  {
+    "slug": "pecahan-perpuluhan-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 7,
+    "chapterLabel": { "bm": "Bab 3D", "en": "Chapter 3D" },
+    "title": { "bm": "Pecahan & Perpuluhan", "en": "Fractions & Decimals" },
+    "desc": {
+      "bm": "Perkaitan pecahan perseratus dan persepuluh dengan perpuluhan serta perbandingan nilai.",
+      "en": "Relating tenths and hundredths fractions to decimals and comparing their values."
+    },
+    "url": "Kuiz/kuiz_pecahan_perpuluhan_tahun3.html"
+  },
+  {
+    "slug": "wang-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 8,
+    "chapterLabel": { "bm": "Bab 4", "en": "Chapter 4" },
+    "title": { "bm": "Wang hingga RM10 000", "en": "Money up to RM10 000" },
+    "desc": {
+      "bm": "Empat operasi wang melibatkan ringgit dan sen, mata wang negara ASEAN serta masalah harian.",
+      "en": "Four operations with ringgit and sen, ASEAN currencies and everyday money word problems."
+    },
+    "url": "Kuiz/kuiz_wang_tahun3.html"
+  },
+  {
+    "slug": "masa-waktu-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 9,
+    "chapterLabel": { "bm": "Bab 5A", "en": "Chapter 5A" },
+    "title": { "bm": "Masa & Waktu", "en": "Time" },
+    "desc": {
+      "bm": "Bacaan masa hingga minit tepat, kalendar serta perkaitan saat, minit, jam, hari, minggu dan tahun.",
+      "en": "Reading time to the exact minute, calendars and relationships between seconds, minutes, hours, days and years."
+    },
+    "url": "Kuiz/kuiz_masa_tahun3.html"
+  },
+  {
+    "slug": "operasi-masa-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 10,
+    "chapterLabel": { "bm": "Bab 5B", "en": "Chapter 5B" },
+    "title": { "bm": "Operasi Masa & Masalah Tempoh", "en": "Time Operations & Duration Problems" },
+    "desc": {
+      "bm": "Tambah, tolak, darab dan bahagi melibatkan unit masa serta pengiraan tempoh jadual harian.",
+      "en": "Addition, subtraction, multiplication and division of time units plus daily schedule duration."
+    },
+    "url": "Kuiz/kuiz_operasi_masa_tahun3.html"
+  },
+  {
+    "slug": "panjang-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 11,
+    "chapterLabel": { "bm": "Bab 6A", "en": "Chapter 6A" },
+    "title": { "bm": "Panjang (m & cm)", "en": "Length (m & cm)" },
+    "desc": {
+      "bm": "Penukaran unit meter dan sentimeter serta empat operasi melibatkan panjang dalam situasi harian.",
+      "en": "Converting between metres and centimetres and four operations involving length in daily contexts."
+    },
+    "url": "Kuiz/kuiz_panjang_tahun3.html"
+  },
+  {
+    "slug": "jisim-isipadu-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 12,
+    "chapterLabel": { "bm": "Bab 6B", "en": "Chapter 6B" },
+    "title": { "bm": "Jisim (kg & g) & Isi Padu Cecair (l & ml)", "en": "Mass (kg & g) & Volume of Liquid (l & ml)" },
+    "desc": {
+      "bm": "Empat operasi melibatkan jisim (kg, g) dan isi padu cecair (liter, ml) dengan langkah bertingkat.",
+      "en": "Four operations involving mass (kg, g) and volume of liquid (litres, ml) step by step."
+    },
+    "url": "Kuiz/kuiz_jisim_isipadu_tahun3.html"
+  },
+  {
+    "slug": "tukar-unit-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 13,
+    "chapterLabel": { "bm": "Bab 6C", "en": "Chapter 6C" },
+    "title": { "bm": "Penukaran Unit (Panjang, Jisim & Isi Padu)", "en": "Unit Conversion (Length, Mass & Volume)" },
+    "desc": {
+      "bm": "Latihan berfokus menukar unit m↔cm, kg↔g dan l↔ml dengan pantas dan tepat.",
+      "en": "Focused practice converting between m↔cm, kg↔g and l↔ml quickly and accurately."
+    },
+    "url": "Kuiz/kuiz_tukar_unit_tahun3.html"
+  },
+  {
+    "slug": "prisma-poligon-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 14,
+    "chapterLabel": { "bm": "Bab 7", "en": "Chapter 7" },
+    "title": { "bm": "Ruang: Prisma & Poligon", "en": "Space: Prisms & Polygons" },
+    "desc": {
+      "bm": "Mengenal prisma segi empat, segi tiga, bukan prisma, poligon sekata dan paksi simetri.",
+      "en": "Identifying square and triangular prisms, non-prisms, regular polygons and axes of symmetry."
+    },
+    "url": "Kuiz/kuiz_prisma_poligon_tahun3.html"
+  },
+  {
+    "slug": "koordinat-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 15,
+    "chapterLabel": { "bm": "Bab 8", "en": "Chapter 8" },
+    "title": { "bm": "Koordinat (Sukuan Pertama)", "en": "Coordinates (First Quadrant)" },
+    "desc": {
+      "bm": "Menentukan kedudukan objek pada grid paksi mengufuk dan mencancang dengan tepat.",
+      "en": "Determining object locations accurately on horizontal and vertical coordinate grids."
+    },
+    "url": "Kuiz/kuiz_koordinat_tahun3.html"
+  },
+  {
+    "slug": "piktograf-palang-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 16,
+    "chapterLabel": { "bm": "Bab 9A", "en": "Chapter 9A" },
+    "title": { "bm": "Pengurusan Data: Piktograf & Carta Palang", "en": "Data Management: Pictographs & Bar Charts" },
+    "desc": {
+      "bm": "Membaca kunci simbol, membandingkan kategori serta mentafsir data piktograf dan carta palang.",
+      "en": "Reading symbol keys, comparing categories and interpreting pictographs and bar charts."
+    },
+    "url": "Kuiz/kuiz_piktograf_palang_tahun3.html"
+  },
+  {
+    "slug": "carta-pai-t3",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 3",
+    "chapterOrder": 17,
+    "chapterLabel": { "bm": "Bab 9B", "en": "Chapter 9B" },
+    "title": { "bm": "Pengurusan Data: Carta Pai Mudah", "en": "Data Management: Simple Pie Charts" },
+    "desc": {
+      "bm": "Mentafsir sektor, mod, jumlah dan perkaitan data daripada carta pai mudah Tahun 3.",
+      "en": "Interpreting sectors, mode, totals and data relationships from Year 3 simple pie charts."
+    },
+    "url": "Kuiz/kuiz_carta_pai_tahun3.html"
+  },
+  {
+    "slug": "sr-t4-bab1a-nombor-bundar",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 4",
+    "chapterOrder": 1,
+    "chapterLabel": { "bm": "Bab 1A", "en": "Chapter 1A" },
+    "title": { "bm": "Nombor Bulat, Pola & Bundar (hingga 100 000)", "en": "Whole Numbers, Patterns & Rounding (up to 100 000)" },
+    "desc": {
+      "bm": "Nilai tempat, cerakinan, nombor genap & ganjil, pola nombor, anggaran set rujukan dan pembundaran hingga puluh ribu terdekat.",
+      "en": "Place value, partitioning, even & odd numbers, number patterns, reference-set estimation and rounding up to the nearest ten thousand."
+    },
+    "url": "quiz-engine-sr.html?topic=data-sr/t4-bab1a-nombor-bundar.json"
+  },
+  {
+    "slug": "sr-t4-bab1b-operasi-asas",
+    "subject": "matematik",
+    "level": "sr",
+    "grade": "Tahun 4",
+    "chapterOrder": 2,
+    "chapterLabel": { "bm": "Bab 1B", "en": "Chapter 1B" },
+    "title": { "bm": "Operasi Asas: Tambah, Tolak, Darab & Bahagi (hingga 100 000)", "en": "Basic Operations: Add, Subtract, Multiply & Divide (up to 100 000)" },
+    "desc": {
+      "bm": "Tambah, tolak, darab dan bahagi nombor bulat hingga 100 000, pola 10/100/1 000, semakan songsang serta penyelesaian masalah harian.",
+      "en": "Addition, subtraction, multiplication and division of whole numbers up to 100 000, 10/100/1 000 patterns, inverse checks and daily word problems."
+    },
+    "url": "quiz-engine-sr.html?topic=data-sr/t4-bab1b-operasi-asas.json"
+  },
+  {
+    "slug": "math-f1-bab1a-integer",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 1,
+    "chapterLabel": { "bm": "Bab 1A", "en": "Chapter 1A" },
+    "title": { "bm": "Integer & Operasi Asas Integer", "en": "Integers & Basic Arithmetic Operations of Integers" },
+    "desc": {
+      "bm": "Kuasai pengenalan integer positif & negatif, garis nombor, operasi tambah, tolak, darab, bahagi serta gabungan operasi dalam situasi harian.",
+      "en": "Master positive & negative integers, number lines, addition, subtraction, multiplication, division, and combined operations in daily situations."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab1a-integer-operasi.json"
+  },
+  {
+    "slug": "math-f1-bab1b-nombor-nisbah",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 2,
+    "chapterLabel": { "bm": "Bab 1B", "en": "Chapter 1B" },
+    "title": { "bm": "Nombor Nisbah (Pecahan & Perpuluhan Positif/Negatif)", "en": "Rational Numbers (Positive & Negative Fractions & Decimals)" },
+    "desc": {
+      "bm": "Kuasai pengenalan nombor nisbah, garis nombor, operasi tambah, tolak, darab, bahagi pecahan dan perpuluhan bertanda serta gabungan operasi.",
+      "en": "Master rational numbers, number lines, addition, subtraction, multiplication, division of signed fractions and decimals, and combined operations."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab1b-nombor-nisbah.json"
+  },
+  {
+    "slug": "math-f1-bab2a-faktor-fstb",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 3,
+    "chapterLabel": { "bm": "Bab 2A", "en": "Chapter 2A" },
+    "title": { "bm": "Faktor, Faktor Perdana & FSTB", "en": "Factors, Prime Factors & HCF" },
+    "desc": {
+      "bm": "Kuasai pengenalan faktor, nombor perdana dan faktor perdana, pemfaktoran perdana, penentuan FSTB serta aplikasi masalah harian.",
+      "en": "Master factors, prime numbers and prime factors, prime factorisation, Highest Common Factor (HCF), and daily word problems."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab2a-faktor-fstb.json"
+  },
+  {
+    "slug": "math-f1-bab2b-gandaan-gstk",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 4,
+    "chapterLabel": { "bm": "Bab 2B", "en": "Chapter 2B" },
+    "title": { "bm": "Gandaan, Gandaan Sepunya & GSTK", "en": "Multiples, Common Multiples & LCM" },
+    "desc": {
+      "bm": "Kuasai pengenalan gandaan, gandaan sepunya, penentuan GSTK melalui penyenaraian, pembahagian berulang dan pemfaktoran perdana.",
+      "en": "Master multiples, common multiples, Lowest Common Multiple (LCM) via listing, repeated division and prime factorisation."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab2b-gandaan-gstk.json"
+  },
+  {
+    "slug": "math-f1-bab3a-kuasa-dua-punca",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 5,
+    "chapterLabel": { "bm": "Bab 3A", "en": "Chapter 3A" },
+    "title": { "bm": "Kuasa Dua & Punca Kuasa Dua", "en": "Squares & Square Roots" },
+    "desc": {
+      "bm": "Kuasai konsep kuasa dua, kuasa dua sempurna, punca kuasa dua, pecahan dan perpuluhan, anggaran serta aplikasi luas segi empat sama.",
+      "en": "Master squares, perfect squares, square roots, fractions and decimals, estimation, and square area/perimeter applications."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab3a-kuasa-dua-punca.json"
+  },
+  {
+    "slug": "math-f1-bab3b-kuasa-tiga-punca",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 6,
+    "chapterLabel": { "bm": "Bab 3B", "en": "Chapter 3B" },
+    "title": { "bm": "Kuasa Tiga & Punca Kuasa Tiga", "en": "Cubes & Cube Roots" },
+    "desc": {
+      "bm": "Kuasai konsep kuasa tiga, kuasa tiga sempurna, punca kuasa tiga, pemfaktoran perdana, pecahan dan perpuluhan serta aplikasi isi padu kubus.",
+      "en": "Master cubes, perfect cubes, cube roots, prime factorisation, fractions and decimals, estimation, and cube volume applications."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab3b-kuasa-tiga-punca.json"
+  },
+  {
+    "slug": "math-f1-bab4-nisbah-kadar-kadaran",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 7,
+    "chapterLabel": { "bm": "Bab 4", "en": "Chapter 4" },
+    "title": { "bm": "Nisbah, Kadar dan Kadaran", "en": "Ratios, Rates and Proportions" },
+    "desc": {
+      "bm": "Kuasai nisbah setara dan termudah, kadar berunit berbeza, kadaran unitari, serta perkaitan pecahan dan peratus secara bertingkat.",
+      "en": "Master equivalent and simplest ratios, rates with different units, unitary proportions, and links to fractions and percentages step by step."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab4-nisbah-kadar-kadaran.json"
+  },
+  {
+    "slug": "math-f1-bab5-ungkapan-algebra",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 8,
+    "chapterLabel": { "bm": "Bab 5", "en": "Chapter 5" },
+    "title": { "bm": "Ungkapan Algebra", "en": "Algebraic Expressions" },
+    "desc": {
+      "bm": "Kuasai pemboleh ubah, sebutan algebra, pekali, sebutan serupa dan tidak serupa, operasi algebra serta kembangan asas.",
+      "en": "Master variables, algebraic terms, coefficients, like and unlike terms, algebraic operations, and basic expansion."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab5-ungkapan-algebra.json"
+  },
+  {
+    "slug": "math-f1-bab6-persamaan-linear",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 9,
+    "chapterLabel": { "bm": "Bab 6", "en": "Chapter 6" },
+    "title": { "bm": "Persamaan Linear", "en": "Linear Equations" },
+    "desc": {
+      "bm": "Kuasai persamaan linear satu & dua pemboleh ubah, operasi songsangan, kurungan, pecahan, garis lurus serta aplikasi masalah harian.",
+      "en": "Master linear equations in one & two variables, inverse operations, brackets, fractions, straight-line graphs, and real-world applications."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab6-persamaan-linear.json"
+  },
+  {
+    "slug": "tingkatan1-bab7-ketaksamaan-linear",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 10,
+    "chapterLabel": { "bm": "Bab 7", "en": "Chapter 7" },
+    "title": { "bm": "Ketaksamaan Linear", "en": "Linear Inequalities" },
+    "desc": {
+      "bm": "Konsep asas ketaksamaan, sifat tanda negatif, perwakilan garis nombor, penyelesaian langkah demi langkah & aplikasi harian.",
+      "en": "Core inequality concepts, negative sign rules, number line representation, step-by-step solving & daily applications."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab7-ketaksamaan-linear.json"
+  },
+  {
+    "slug": "math-f1-bab8a-sudut-garis-bersilang",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 11,
+    "chapterLabel": { "bm": "Bab 8A", "en": "Chapter 8A" },
+    "title": { "bm": "Sudut Berkaitan Garis Bersilang", "en": "Angles Related to Intersecting Lines" },
+    "desc": {
+      "bm": "Kuasai jenis sudut, kongruen, sudut pelengkap (90°), penggenap (180°), konjugat (360°), sudut bertentang bucu & aplikasi algebra.",
+      "en": "Master angle types, congruence, complementary (90°), supplementary (180°), conjugate (360°), vertically opposite angles & algebra."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab8a-sudut-garis-bersilang.json"
+  },
+  {
+    "slug": "math-f1-bab8b-garis-selari-rentas-lintang",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 12,
+    "chapterLabel": { "bm": "Bab 8B", "en": "Chapter 8B" },
+    "title": { "bm": "Garis Selari & Garis Rentas Lintang", "en": "Parallel Lines & Transversals" },
+    "desc": {
+      "bm": "Kuasai syarat garis selari, sudut sepadan (F), sudut selang-seli (Z), sudut pedalaman (C), pembuktian selari & garis bantuan zig-zag.",
+      "en": "Master parallel line rules, corresponding (F), alternate (Z), interior (C) angles, parallel proofs & zig-zag auxiliary lines."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab8b-garis-selari-rentas-lintang.json"
+  },
+  {
+    "slug": "math-f1-bab9a-sifat-segitiga-sisiempat",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 13,
+    "chapterLabel": { "bm": "Bab 9A", "en": "Chapter 9A" },
+    "title": { "bm": "Sifat Geometri Segi Tiga & Sisi Empat", "en": "Geometric Properties of Triangles & Quadrilaterals" },
+    "desc": {
+      "bm": "Kuasai asas poligon, rumus pepenjuru, sifat sisi/sudut segi tiga & 6 sisi empat utama, paksi simetri, sudut peluaran & algebra.",
+      "en": "Master polygon basics, diagonals, triangle & 6 quadrilateral properties, symmetry axes, triangle exterior angle & algebra."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab9a-sifat-segitiga-sisiempat.json"
+  },
+  {
+    "slug": "math-f1-bab9b-sudut-poligon",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 14,
+    "chapterLabel": { "bm": "Bab 9B", "en": "Chapter 9B" },
+    "title": { "bm": "Sudut Pedalaman & Sudut Peluaran Poligon", "en": "Interior & Exterior Angles of Polygons" },
+    "desc": {
+      "bm": "Kuasai pasangan 180°, hasil tambah pedalaman (n−2)×180°, jumlah peluaran 360°, poligon sekata, cari sisi n & gabungan poligon KBAT.",
+      "en": "Master 180° linear pairs, interior sum (n−2)×180°, constant 360° exterior sum, regular polygons, finding n & joined polygon HOTS."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab9b-sudut-poligon.json"
+  },
+  {
+    "slug": "math-f1-bab10a-perimeter",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 15,
+    "chapterLabel": { "bm": "Bab 10A", "en": "Chapter 10A" },
+    "title": { "bm": "Perimeter", "en": "Perimeter" },
+    "desc": {
+      "bm": "Kuasai asas sempadan luar & unit, perimeter bentuk asas & poligon sekata, bentuk gabungan, sisi hilang algebra, anggaran grid & aplikasi pagar.",
+      "en": "Master outer boundaries & units, basic shapes & regular polygons, composite shapes, missing sides & algebra, grid estimation & fencing problems."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab10a-perimeter.json"
+  },
+  {
+    "slug": "math-f1-bab10b-luas",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 16,
+    "chapterLabel": { "bm": "Bab 10B", "en": "Chapter 10B" },
+    "title": { "bm": "Luas Pelbagai Bentuk & Bentuk Gabungan", "en": "Area of Shapes & Composite Figures" },
+    "desc": {
+      "bm": "Kuasai unit kuasa dua, tinggi serenjang, luas segi tiga, segi empat selari, lelayang, trapezium, bentuk gabungan & kawasan berlorek.",
+      "en": "Master square units, perpendicular height, area of triangles, parallelograms, kites, trapeziums, composite & shaded figures."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab10b-luas.json"
+  },
+  {
+    "slug": "math-f1-bab11-pengenalan-set",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 17,
+    "chapterLabel": { "bm": "Bab 11", "en": "Chapter 11" },
+    "title": { "bm": "Pengenalan Set", "en": "Introduction to Sets" },
+    "desc": {
+      "bm": "Kuasai asas set, 3 perwakilan, simbol ∈/∉, bilangan unsur n(A), set kosong, set sama, set semesta ξ, pelengkap A', subset ⊂ & rajah Venn.",
+      "en": "Master set basics, 3 representations, ∈/∉ symbols, element count n(A), empty & equal sets, universal set ξ, complement A', subsets ⊂ & Venn diagrams."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab11-pengenalan-set.json"
+  },
+  {
+    "slug": "math-f1-bab12-pengendalian-data",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 18,
+    "chapterLabel": { "bm": "Bab 12", "en": "Chapter 12" },
+    "title": { "bm": "Pengendalian Data", "en": "Data Handling" },
+    "desc": {
+      "bm": "Kuasai pengumpulan & jenis data, jadual kekerapan, carta palang, graf garis, carta pai (360°), plot titik, plot batang-dan-daun & bias.",
+      "en": "Master data collection & types, frequency tables, bar charts, line graphs, pie charts (360°), dot plots, stem-and-leaf plots & graph bias."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab12-pengendalian-data.json"
+  },
+  {
+    "slug": "math-f1-bab13-teorem-pythagoras",
+    "subject": "matematik",
+    "level": "sm",
+    "grade": "Tingkatan 1",
+    "chapterOrder": 19,
+    "chapterLabel": { "bm": "Bab 13", "en": "Chapter 13" },
+    "title": { "bm": "Teorem Pythagoras", "en": "The Pythagoras' Theorem" },
+    "desc": {
+      "bm": "Kuasai hipotenus, c² = a² + b², mencari hipotenus & sisi pendek, tigaan Pythagoras, akas Teorem Pythagoras (tirus/tegak/cakah) & KBAT.",
+      "en": "Master the hypotenuse, c² = a² + b², finding hypotenuse & shorter legs, Pythagorean triples, Converse (acute/right/obtuse) & HOTS problems."
+    },
+    "url": "quiz-engine-sm.html?topic=data-sm/tingkatan1-bab13-teorem-pythagoras.json"
+  }
+]

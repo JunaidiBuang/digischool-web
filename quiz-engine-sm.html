@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --sm-primary: #1e1b4b;
@@ -611,9 +612,14 @@
       <div class="sm-card p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
           <div>
-            <span id="resModeTag" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border sm-accent-pill mb-2">
-              Mod Cabaran
-            </span>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="resModeTag" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border sm-accent-pill">
+                Mod Cabaran
+              </span>
+              <span id="resSyncBadge" class="hidden inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+                🔥 Skor &amp; Streak Harian Disimpan
+              </span>
+            </div>
             <h2 id="resHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Sesi Kuiz Selesai
             </h2>
@@ -8844,8 +8850,21 @@
     let currentMode = 'challenge'; // 'practice' | 'challenge'
     let timerSecondsSetting = 35;
 
+    const SUPABASE_URL = 'https://uhzjmiqlsaaoavthxjsa.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_PpnjPUoUclkw0WqLuP1xkA_1JWW4ZRl';
+    let supabaseClient = null;
+    try {
+      if (typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {
+      supabaseClient = null;
+    }
+
     let topicData = null;
     let requestedTopicPath = 'data-sm/sample-sm.json';
+    let attemptSyncedForSession = false;
+    let attemptSyncSaved = false;
 
     let sessionDeck = [];
     let currentIdx = 0;
@@ -9811,6 +9830,9 @@
       lastSelectedIdx = -1;
       lastTimedOut = false;
       sessionStartTime = Date.now();
+      attemptSyncedForSession = false;
+      attemptSyncSaved = false;
+      updateSyncBadgeUI();
       clearScratchpad();
 
       showView('quiz');
@@ -10171,18 +10193,44 @@
       closeNotesModal();
       totalDurationSeconds = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
 
-      const subtopicStats = computeSubtopicBreakdown().map((s) => ({
+      const rawBreakdown = computeSubtopicBreakdown();
+      const subtopicStats = rawBreakdown.map((s) => ({
         subtopic_id: s.id,
         correct: s.correct,
         total: s.total,
         percentage: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0
       }));
 
+      const supabaseSubtopicBreakdown = rawBreakdown.map((s) => ({
+        id: s.id,
+        label_bm: getBiText(s.label, 'bm'),
+        label_en: getBiText(s.label, 'en'),
+        correct: s.correct,
+        total: s.total,
+        pct: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0
+      }));
+
+      const fallbackSlugFromUrl = (() => {
+        try {
+          const tParam = new URLSearchParams(window.location.search).get('topic') || requestedTopicPath || '';
+          const fileName = tParam.split('/').pop() || '';
+          return fileName.replace(/\.json$/i, '') || 'sm-quiz';
+        } catch (e) {
+          return 'sm-quiz';
+        }
+      })();
+
+      const meta = topicData && topicData.meta ? topicData.meta : {};
+      const resolvedTopicSlug = meta.id || fallbackSlugFromUrl;
+      const resolvedGradeBm = getBiText(meta.grade, 'bm') || 'Sekolah Menengah';
+      const resolvedTitleBm = getBiText(meta.title || meta.chapterTitle, 'bm') || resolvedTopicSlug;
+      const resolvedSubject = meta.subjectSlug || 'matematik';
+
       try {
         const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
         existing.push({
-          topic_slug: topicData && topicData.meta ? topicData.meta.id : 'sm-quiz',
-          grade_level: topicData && topicData.meta ? getBiText(topicData.meta.grade, 'bm') : 'Sekolah Menengah',
+          topic_slug: resolvedTopicSlug,
+          grade_level: resolvedGradeBm,
           mode: currentMode,
           timer_seconds: currentMode === 'challenge' ? timerSecondsSetting : null,
           score,
@@ -10198,6 +10246,71 @@
 
       showView('result');
       renderResultScreen();
+
+      syncAttemptToSupabase({
+        subject: resolvedSubject,
+        grade_level: resolvedGradeBm,
+        topic_slug: resolvedTopicSlug,
+        topic_title: resolvedTitleBm,
+        mode: currentMode === 'challenge' ? 'challenge' : 'practice',
+        total_questions: sessionDeck.length,
+        score: Number(score) || 0,
+        duration_seconds: Math.max(0, Math.round(totalDurationSeconds || 0)),
+        subtopic_breakdown: supabaseSubtopicBreakdown
+      });
+    }
+
+    function updateSyncBadgeUI() {
+      const badge = el('resSyncBadge');
+      if (!badge) return;
+      if (attemptSyncSaved) {
+        badge.textContent = currentLang === 'bm'
+          ? '🔥 Skor & Streak Harian Disimpan'
+          : '🔥 Score & Daily Streak Saved';
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    async function syncAttemptToSupabase(payload) {
+      if (attemptSyncedForSession) return;
+      attemptSyncedForSession = true;
+
+      if (!supabaseClient) return;
+
+      try {
+        const { data, error } = await supabaseClient.auth.getUser();
+        const user = data && data.user ? data.user : null;
+        if (error || !user) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const profileId = (params.get('profile') || localStorage.getItem('digischool_active_profile_id') || '').trim();
+        if (!profileId) return;
+
+        const { error: insertError } = await supabaseClient
+          .from('quiz_attempts')
+          .insert({
+            account_id: user.id,
+            student_profile_id: profileId,
+            subject: payload.subject || 'matematik',
+            grade_level: payload.grade_level,
+            topic_slug: payload.topic_slug,
+            topic_title: payload.topic_title,
+            mode: payload.mode,
+            total_questions: payload.total_questions,
+            score: payload.score,
+            duration_seconds: payload.duration_seconds,
+            subtopic_breakdown: payload.subtopic_breakdown
+          });
+
+        if (!insertError) {
+          attemptSyncSaved = true;
+          updateSyncBadgeUI();
+        }
+      } catch (e) {
+        // Senyap dalam mod luar talian atau tetamu
+      }
     }
 
     function renderResultScreen() {
@@ -10213,6 +10326,7 @@
           ? (isBM ? `Mod Cabaran (${timerSecondsSetting}s)` : `Challenge Mode (${timerSecondsSetting}s)`)
           : (isBM ? 'Mod Latihan' : 'Practice Mode')
       );
+      updateSyncBadgeUI();
       setText(
         'resHeading',
         pct >= 80
@@ -10997,12 +11111,18 @@
       if (cardPractice) {
         cardPractice.addEventListener('click', () => {
           currentMode = 'practice';
+          attemptSyncedForSession = false;
+          attemptSyncSaved = false;
+          updateSyncBadgeUI();
           updateModeAndTimerUI();
         });
       }
       if (cardChallenge) {
         cardChallenge.addEventListener('click', () => {
           currentMode = 'challenge';
+          attemptSyncedForSession = false;
+          attemptSyncSaved = false;
+          updateSyncBadgeUI();
           updateModeAndTimerUI();
         });
       }

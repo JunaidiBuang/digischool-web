@@ -54,11 +54,16 @@
     .sr-primary-btn {
       background-color: var(--sr-primary);
       color: #ffffff;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
     }
 
     .sr-primary-btn:hover:not(:disabled) {
       background-color: var(--sr-primary-hover);
+    }
+
+    .sr-primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .sr-grade-badge {
@@ -97,19 +102,6 @@
       color: #ffffff;
     }
 
-    .grade-filter-pill {
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      color: #475569;
-      transition: all 0.15s ease;
-    }
-
-    .grade-filter-pill.active {
-      background: var(--sr-primary);
-      border-color: var(--sr-primary);
-      color: #ffffff;
-    }
-
     .opt-svg-preview svg {
       max-width: 100%;
       max-height: 72px;
@@ -135,7 +127,6 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <!-- BILINGUAL SWITCH (BM | EN) -->
         <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 shrink-0" role="group" aria-label="Language Switch">
           <button id="btnLangBM" type="button" class="px-2.5 py-1 rounded-md text-xs font-extrabold transition bg-white text-slate-950 shadow-sm cursor-pointer">BM</button>
           <button id="btnLangEN" type="button" class="px-2.5 py-1 rounded-md text-xs font-extrabold transition text-slate-600 hover:text-slate-900 cursor-pointer">EN</button>
@@ -146,94 +137,26 @@
 
   <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
 
-    <!-- PAGE INTRO -->
-    <section class="sr-card p-6 sm:p-7">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold sr-grade-badge tracking-wide">KSSR Semakan • Tahun 1 – 6</span>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-bold border sr-accent-pill">Enjin + JSON Sekolah Rendah</span>
-        </div>
-        <span class="font-mono-math text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg">
-          folder: data-sr/
-        </span>
-      </div>
-
-      <h1 id="pageTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-        Portal Semakan Modul JSON Sekolah Rendah
-      </h1>
-      <p id="pageDesc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-        Buka terus modul kuiz melalui enjin <code class="font-mono-math text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">quiz-engine-sr.html?topic=...</code> atau pilih fail <code class="font-mono-math text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">.json</code> secara manual di bawah untuk menyemak kandungan terus di pelayar.
-      </p>
-    </section>
-
-    <!-- 1. CURATED & DISCOVERED MODULE LIST -->
+    <!-- TARIK / PILIH FAIL JSON & RUN -->
     <section class="sr-card p-6 sm:p-7 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="listHeading" class="text-base sm:text-lg font-extrabold text-slate-900">
-            1. Senarai Modul JSON dalam <code class="font-mono-math text-sm bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">data-sr/</code>
-          </h2>
-          <p id="listSub" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Klik "Buka di Enjin Kuiz" untuk menguji terus pada <code class="font-mono-math">quiz-engine-sr.html</code>.
-          </p>
-        </div>
-        <span id="moduleCountBadge" class="font-mono-math text-xs font-extrabold px-3 py-1 rounded-lg border sr-accent-pill">
-          1 Modul
-        </span>
-      </div>
-
-      <!-- Grade Level Filter Pills (Tahun 1 - 6) -->
-      <div id="gradeFilterBar" class="flex flex-wrap items-center gap-1.5">
-        <button type="button" data-grade="all" class="grade-filter-pill active px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer">Semua Tahun</button>
-        <button type="button" data-grade="1" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 1</button>
-        <button type="button" data-grade="2" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 2</button>
-        <button type="button" data-grade="3" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 3</button>
-        <button type="button" data-grade="4" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 4</button>
-        <button type="button" data-grade="5" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 5</button>
-        <button type="button" data-grade="6" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 6</button>
-      </div>
-
-      <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-      <!-- Custom topic path launcher -->
-      <div class="pt-4 border-t border-slate-100">
-        <label id="lblCustomPath" for="customTopicInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-          Buka Laluan JSON Tambahan dalam <code class="font-mono-math lowercase">data-sr/</code>
-        </label>
-        <form id="customTopicForm" class="flex flex-col sm:flex-row gap-2.5">
-          <input
-            id="customTopicInput"
-            type="text"
-            placeholder="data-sr/tahun4-bab1-nombor-operasi.json"
-            value="data-sr/"
-            class="font-mono-math flex-1 px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
-          />
-          <button
-            type="submit"
-            class="sr-primary-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer shrink-0"
-          >
-            <span id="txtOpenCustom">Buka di Enjin →</span>
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- 2. MANUAL LOCAL JSON PICKER -->
-    <section class="sr-card p-6 sm:p-7 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 id="pickerHeading" class="text-base sm:text-lg font-extrabold text-slate-900">
-            2. Muat &amp; Semak Fail <code class="font-mono-math text-sm bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">.json</code> Tempatan
-          </h2>
-          <p id="pickerSub" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Pilih mana-mana fail JSON daripada komputer anda untuk menyemak kandungan dan mengujinya terus di <code class="font-mono-math">quiz-engine-sr.html</code> tanpa pelayan tempatan.
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold sr-grade-badge tracking-wide">KSSR Semakan • Tahun 1 – 6</span>
+            <span class="font-mono-math text-[11px] font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">data-sr/*.json</span>
+          </div>
+          <h1 id="pageTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight pt-1">
+            Semak Modul JSON Sekolah Rendah
+          </h1>
+          <p id="pageDesc" class="text-xs sm:text-sm text-slate-500">
+            Tarik &amp; lepas fail <code class="font-mono-math text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">.json</code> atau pilih fail untuk semak dan terus jalankan di <code class="font-mono-math text-xs">quiz-engine-sr.html</code>.
           </p>
         </div>
       </div>
 
-      <div id="dropZone" class="drop-zone p-6 text-center space-y-3">
-        <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white border border-slate-200 text-orange-600 shadow-sm">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div id="dropZone" class="drop-zone p-6 sm:p-8 text-center space-y-4">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-slate-200 text-orange-600 shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
             <line x1="12" y1="18" x2="12" y2="12"/>
@@ -242,30 +165,46 @@
         </div>
 
         <div>
-          <p id="dropTitle" class="text-sm font-extrabold text-slate-800">
-            Pilih fail <code class="font-mono-math">.json</code> daripada folder <code class="font-mono-math">data-sr/</code> atau seret &amp; lepas di sini
+          <p id="dropTitle" class="text-sm sm:text-base font-extrabold text-slate-800">
+            Tarik &amp; lepas fail <code class="font-mono-math">.json</code> di sini
           </p>
-          <p id="dropHint" class="text-xs text-slate-500 mt-1">
-            Data dibaca terus dalam memori pelayar anda — tiada muat naik ke pelayan.
+          <p id="selectedFileLabel" class="font-mono-math text-xs text-slate-500 mt-1.5">
+            Tiada fail dipilih
           </p>
         </div>
 
         <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
           <label
             for="localJsonInput"
-            class="sr-primary-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 cursor-pointer shadow-sm transition"
           >
-            <span id="txtChooseFile">Muat &amp; Semak Fail .json Tempatan</span>
+            <svg class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span id="txtChooseFile">Pilih Fail .json</span>
           </label>
           <input id="localJsonInput" type="file" accept=".json,application/json" class="sr-only" />
-          <span id="selectedFileLabel" class="font-mono-math text-xs text-slate-500">Tiada fail dipilih</span>
+
+          <button
+            id="btnRunEngine"
+            type="button"
+            disabled
+            class="sr-primary-btn inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <span id="txtRunEngine">Run di Enjin Kuiz</span>
+          </button>
         </div>
       </div>
 
       <div id="pickerErrorBox" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-medium"></div>
     </section>
 
-    <!-- 3. IN-PAGE JSON MODULE INSPECTOR -->
+    <!-- IN-PAGE JSON MODULE INSPECTOR -->
     <section id="inspectorSection" class="hidden space-y-5">
       <div class="sr-card p-6 sm:p-7 space-y-5">
         <div class="flex flex-wrap items-start justify-between gap-4">
@@ -281,14 +220,14 @@
             <p id="insSubtitle" class="text-sm text-slate-600 leading-relaxed"></p>
           </div>
 
-          <a
-            id="insOpenEngineLink"
-            href="quiz-engine-sr.html"
-            class="sr-primary-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0"
+          <button
+            id="insRunEngineBtn"
+            type="button"
+            class="sr-primary-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer shrink-0"
           >
-            <span id="txtInsOpenEngine">Buka di Enjin Kuiz</span>
+            <span id="txtInsOpenEngine">Run di Enjin Kuiz</span>
             <span>→</span>
-          </a>
+          </button>
         </div>
 
         <!-- Summary Metrics & Validation -->
@@ -299,13 +238,13 @@
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
           <div class="flex flex-wrap items-center gap-2" role="tablist">
             <button id="tabQuestions" type="button" class="tab-btn active px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer">
-              Soalan (<span id="cntQuestionsTab">0</span>)
+              <span id="lblTabQuestions">Soalan</span> (<span id="cntQuestionsTab">0</span>)
             </button>
             <button id="tabNotes" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer">
-              Nota Konsep (<span id="cntNotesTab">0</span>)
+              <span id="lblTabNotes">Nota Konsep</span> (<span id="cntNotesTab">0</span>)
             </button>
             <button id="tabGenerators" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer">
-              Penjana (<span id="cntGeneratorsTab">0</span>)
+              <span id="lblTabGenerators">Penjana</span> (<span id="cntGeneratorsTab">0</span>)
             </button>
           </div>
 
@@ -339,30 +278,6 @@
   </main>
 
   <script>
-    // =========================================================================
-    // 1. MODULE REGISTRY (TAHUN 1 - 6 IN data-sr/)
-    // =========================================================================
-    const KNOWN_MODULES = [
-      {
-        path: 'data-sr/sample-sr.json',
-        gradeLevel: 4,
-        stage: 'tahap2',
-        accentColor: '#ea580c',
-        grade: { bm: 'Tahun 4', en: 'Year 4' },
-        chapter: { bm: 'Bab 1', en: 'Chapter 1' },
-        title: {
-          bm: 'Nombor dan Operasi',
-          en: 'Numbers and Operations'
-        },
-        subject: { bm: 'Matematik (KSSR Semakan)', en: 'Mathematics (KSSR Semakan)' },
-        subtitle: {
-          bm: 'Nilai tempat, nilai digit, bundarkan nombor, anggaran serta operasi tambah, tolak, darab dan bahagi hingga 100 000.',
-          en: 'Place value, digit value, rounding, estimation, and addition, subtraction, multiplication and division up to 100 000.'
-        },
-        fallbackStats: { questions: 26, generators: 4, notes: 5 }
-      }
-    ];
-
     const GRADE_COLORS = {
       1: { primary: '#0284c7', hover: '#0369a1', soft: '#f0f9ff', border: '#bae6fd', text: '#075985' },
       2: { primary: '#059669', hover: '#047857', soft: '#ecfdf5', border: '#a7f3d0', text: '#065f46' },
@@ -377,13 +292,9 @@
     const LETTERS = ['A', 'B', 'C', 'D'];
 
     let currentLang = 'bm';
-    let selectedGradeFilter = 'all';
-    let moduleEntries = [];
     let inspectedData = null;
-    let inspectedSourceLabel = '';
     let inspectedTopicPath = '';
     let inspectedFileName = '';
-    let inspectedIsManual = false;
     let activeTab = 'questions';
 
     function el(id) { return document.getElementById(id); }
@@ -442,12 +353,12 @@
       return sanitizeSvg(getBiText(svgField, lang));
     }
 
-    function resolveGradeLevel(metaOrEntry) {
-      if (metaOrEntry && metaOrEntry.gradeLevel != null) {
-        const n = parseInt(metaOrEntry.gradeLevel, 10);
+    function resolveGradeLevel(meta) {
+      if (meta && meta.gradeLevel != null) {
+        const n = parseInt(meta.gradeLevel, 10);
         if (n >= 1 && n <= 6) return n;
       }
-      const gradeStr = (getBiText(metaOrEntry && metaOrEntry.grade, 'bm') + ' ' + getBiText(metaOrEntry && metaOrEntry.grade, 'en')).trim();
+      const gradeStr = (getBiText(meta && meta.grade, 'bm') + ' ' + getBiText(meta && meta.grade, 'en')).trim();
       const match = gradeStr.match(/[1-6]/);
       return match ? parseInt(match[0], 10) : 4;
     }
@@ -467,9 +378,16 @@
       root.setProperty('--sr-accent-text', t.text);
     }
 
-    function buildEngineUrl(topicPath, isManual) {
-      const base = `quiz-engine-sr.html?topic=${encodeURIComponent(topicPath)}`;
-      return isManual ? `${base}&manual=1` : base;
+    function sanitizeTopicPath(raw) {
+      const cleaned = String(raw || '').trim().replace(/\\/g, '/').replace(/^\.\/+/, '');
+      if (!cleaned || cleaned.includes('..') || !/^[a-zA-Z0-9_.\-\/]+\.json$/.test(cleaned)) {
+        return '';
+      }
+      return cleaned;
+    }
+
+    function buildEngineUrl(topicPath) {
+      return `quiz-engine-sr.html?topic=${encodeURIComponent(topicPath)}&manual=1`;
     }
 
     function persistManualPayload(topicPath, fileName, data, writeWindowName) {
@@ -489,203 +407,19 @@
       }
     }
 
-    function sanitizeTopicPath(raw) {
-      const cleaned = String(raw || '').trim().replace(/\\/g, '/').replace(/^\.\/+/, '');
-      if (!cleaned || cleaned.includes('..') || !/^[a-zA-Z0-9_.\-\/]+\.json$/.test(cleaned)) {
-        return '';
-      }
-      return cleaned;
+    function runInQuizEngine() {
+      if (!inspectedData) return;
+      persistManualPayload(inspectedTopicPath, inspectedFileName, inspectedData, true);
+      window.location.href = buildEngineUrl(inspectedTopicPath);
     }
 
     // =========================================================================
-    // 2. DISCOVERY & FETCH
-    // =========================================================================
-    async function discoverExtraJsonFiles() {
-      if (window.location.protocol === 'file:') return [];
-      try {
-        const res = await fetch('data-sr/', { cache: 'no-store' });
-        if (!res.ok) return [];
-        const text = await res.text();
-        const found = new Set();
-        const regex = /href=["']([^"']+\.json)["']/gi;
-        let match;
-        while ((match = regex.exec(text)) !== null) {
-          const href = match[1].split('?')[0].split('#')[0];
-          const fileName = href.split('/').pop();
-          if (fileName && /^[a-zA-Z0-9_.\-]+\.json$/.test(fileName)) {
-            found.add(`data-sr/${fileName}`);
-          }
-        }
-        return Array.from(found);
-      } catch (e) {
-        return [];
-      }
-    }
-
-    async function hydrateModules() {
-      const baseMap = new Map();
-      KNOWN_MODULES.forEach((m) => {
-        baseMap.set(m.path, {
-          ...m,
-          liveData: null,
-          fetchStatus: window.location.protocol === 'file:' ? 'local' : 'pending'
-        });
-      });
-
-      const extraPaths = await discoverExtraJsonFiles();
-      extraPaths.forEach((p) => {
-        if (!baseMap.has(p)) {
-          const fileName = p.split('/').pop();
-          baseMap.set(p, {
-            path: p,
-            gradeLevel: 4,
-            stage: 'tahap2',
-            grade: { bm: 'Sekolah Rendah', en: 'Primary School' },
-            chapter: { bm: 'Modul JSON', en: 'JSON Module' },
-            title: { bm: fileName, en: fileName },
-            subject: { bm: 'Matematik (KSSR Semakan)', en: 'Mathematics (KSSR Semakan)' },
-            subtitle: { bm: '', en: '' },
-            fallbackStats: { questions: 0, generators: 0, notes: 0 },
-            liveData: null,
-            fetchStatus: 'pending'
-          });
-        }
-      });
-
-      moduleEntries = Array.from(baseMap.values());
-      renderModulesGrid();
-
-      if (window.location.protocol === 'file:') return;
-
-      await Promise.all(moduleEntries.map(async (entry) => {
-        try {
-          const res = await fetch(entry.path, { cache: 'no-store' });
-          if (!res.ok) {
-            entry.fetchStatus = 'unavailable';
-            return;
-          }
-          const json = await res.json();
-          if (json && typeof json === 'object') {
-            entry.liveData = json;
-            entry.fetchStatus = 'loaded';
-            const meta = json.meta || {};
-            entry.gradeLevel = resolveGradeLevel(meta);
-            if (meta.stage) entry.stage = meta.stage;
-            if (meta.accentColor) entry.accentColor = meta.accentColor;
-            if (meta.grade) entry.grade = meta.grade;
-            if (meta.chapter) entry.chapter = meta.chapter;
-            else if (meta.chapterNo != null) {
-              entry.chapter = { bm: `Bab ${meta.chapterNo}`, en: `Chapter ${meta.chapterNo}` };
-            }
-            if (meta.chapterTitle || meta.title) entry.title = meta.chapterTitle || meta.title;
-            if (meta.subject) entry.subject = meta.subject;
-            if (meta.subtitle) entry.subtitle = meta.subtitle;
-          }
-        } catch (e) {
-          entry.fetchStatus = 'local';
-        }
-      }));
-
-      renderModulesGrid();
-    }
-
-    function renderModulesGrid() {
-      const grid = el('modulesGrid');
-      if (!grid) return;
-
-      const isBM = currentLang === 'bm';
-      const filteredEntries = moduleEntries.filter((entry) => {
-        if (selectedGradeFilter === 'all') return true;
-        return String(resolveGradeLevel(entry)) === String(selectedGradeFilter);
-      });
-
-      setText('moduleCountBadge', isBM ? `${filteredEntries.length} Modul` : `${filteredEntries.length} Modules`);
-
-      if (filteredEntries.length === 0) {
-        grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-500">${isBM ? 'Tiada modul berdaftar untuk tahun ini lagi. Anda boleh memuatkan fail JSON tempatan di bawah.' : 'No registered modules for this year yet. You can load a local JSON file below.'}</div>`;
-        return;
-      }
-
-      grid.innerHTML = filteredEntries.map((entry) => {
-        const realIdx = moduleEntries.indexOf(entry);
-        const gradeLvl = resolveGradeLevel(entry);
-        const pal = GRADE_COLORS[gradeLvl] || GRADE_COLORS[4];
-        const accent = entry.accentColor || pal.primary;
-
-        const gradeTxt = escapeHtml(getBiText(entry.grade, currentLang));
-        const chapTxt = escapeHtml(getBiText(entry.chapter, currentLang));
-        const titleTxt = escapeHtml(getBiText(entry.title, currentLang));
-        const subTxt = escapeHtml(getBiText(entry.subtitle, currentLang));
-        const subjTxt = escapeHtml(getBiText(entry.subject, currentLang));
-        const stageLabel = entry.stage === 'tahap1' ? 'Tahap 1' : 'Tahap 2';
-
-        const qCount = entry.liveData && Array.isArray(entry.liveData.questions)
-          ? entry.liveData.questions.length
-          : entry.fallbackStats.questions;
-        const gCount = entry.liveData && Array.isArray(entry.liveData.generators)
-          ? entry.liveData.generators.length
-          : entry.fallbackStats.generators;
-
-        const inspectBtn = entry.liveData
-          ? `<button type="button" data-inspect-idx="${realIdx}" class="btn-inspect-entry inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-extrabold transition cursor-pointer">${isBM ? 'Semak JSON' : 'Inspect JSON'}</button>`
-          : '';
-
-        return `
-          <article class="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4 hover:shadow-md transition" style="border-top: 3.5px solid ${escapeHtml(accent)};">
-            <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background-color: ${escapeHtml(accent)};">${gradeTxt}</span>
-                  ${chapTxt ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border" style="background-color: ${pal.soft}; border-color: ${pal.border}; color: ${pal.text};">${chapTxt}</span>` : ''}
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${stageLabel}</span>
-                </div>
-                <span class="text-[11px] font-semibold text-slate-500">${subjTxt}</span>
-              </div>
-
-              <div>
-                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${titleTxt}</h3>
-                ${subTxt ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed">${subTxt}</p>` : ''}
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-500">
-                <code class="font-mono-math bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-700 break-all">${escapeHtml(entry.path)}</code>
-                ${qCount ? `<span class="font-mono-math font-semibold">${qCount} ${isBM ? 'soalan' : 'questions'}</span>` : ''}
-                ${gCount ? `<span class="font-mono-math font-semibold">• ${gCount} ${isBM ? 'penjana' : 'generators'}</span>` : ''}
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
-              <a
-                href="${escapeHtml(buildEngineUrl(entry.path))}"
-                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white text-center transition hover:opacity-90"
-                style="background-color: ${escapeHtml(accent)};"
-              >
-                <span>${isBM ? 'Buka di Enjin Kuiz' : 'Open in Quiz Engine'}</span>
-                <span>→</span>
-              </a>
-              ${inspectBtn}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('.btn-inspect-entry').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = parseInt(btn.getAttribute('data-inspect-idx'), 10);
-          const entry = moduleEntries[i];
-          if (entry && entry.liveData) {
-            openInspector(entry.liveData, entry.path, entry.path);
-          }
-        });
-      });
-    }
-
-    // =========================================================================
-    // 3. MANUAL LOCAL FILE LOADER
+    // 1. LOCAL JSON FILE LOADER
     // =========================================================================
     async function handleLocalJsonFile(file) {
       const errBox = el('pickerErrorBox');
       const lbl = el('selectedFileLabel');
+      const runBtn = el('btnRunEngine');
       const isBM = currentLang === 'bm';
 
       if (errBox) {
@@ -694,27 +428,47 @@
       }
 
       if (!file) return;
-      if (lbl) lbl.textContent = file.name;
 
       try {
         const text = await file.text();
         const parsed = JSON.parse(text);
-        if (!parsed || typeof parsed !== 'object') {
-          throw new Error(isBM ? 'Kandungan JSON tidak sah.' : 'Invalid JSON object.');
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error(isBM ? 'Kandungan JSON mesti berupa objek modul yang sah.' : 'JSON content must be a valid module object.');
         }
-        const guessedPath = sanitizeTopicPath(`data-sr/${file.name}`) || `data-sr/${file.name}`;
+
+        const guessedPath = sanitizeTopicPath(`data-sr/${file.name}`) || 'data-sr/manual-module.json';
+        inspectedData = parsed;
+        inspectedTopicPath = guessedPath;
+        inspectedFileName = file.name;
+
         persistManualPayload(guessedPath, file.name, parsed, false);
-        openInspector(parsed, `${file.name} (${isBM ? 'Fail Tempatan' : 'Local File'})`, guessedPath, true, file.name);
+
+        if (lbl) {
+          lbl.textContent = `✓ ${file.name}`;
+          lbl.className = 'font-mono-math text-xs font-bold text-emerald-700 mt-1.5';
+        }
+        if (runBtn) runBtn.disabled = false;
+
+        openInspector(parsed);
       } catch (err) {
+        inspectedData = null;
+        if (runBtn) runBtn.disabled = true;
+        if (lbl) {
+          lbl.textContent = file.name;
+          lbl.className = 'font-mono-math text-xs text-red-600 mt-1.5';
+        }
         if (errBox) {
           errBox.textContent = (isBM ? 'Ralat membaca fail JSON: ' : 'Failed to parse JSON file: ') + (err && err.message ? err.message : String(err));
           errBox.classList.remove('hidden');
         }
+      } finally {
+        const input = el('localJsonInput');
+        if (input) input.value = '';
       }
     }
 
     // =========================================================================
-    // 4. IN-PAGE JSON INSPECTOR
+    // 2. IN-PAGE JSON INSPECTOR
     // =========================================================================
     function validateModuleJson(data) {
       const issues = [];
@@ -742,24 +496,14 @@
       return issues;
     }
 
-    function openInspector(data, sourceLabel, topicPath, isManual = false, fileName = '') {
-      inspectedData = data;
-      inspectedSourceLabel = sourceLabel;
-      inspectedTopicPath = sanitizeTopicPath(topicPath) || 'data-sr/sample-sr.json';
-      inspectedIsManual = Boolean(isManual);
-      inspectedFileName = fileName || inspectedTopicPath.split('/').pop() || '';
-
+    function openInspector(data) {
       const sec = el('inspectorSection');
       if (sec) sec.classList.remove('hidden');
 
-      const meta = data.meta || {};
-      applyGradeTheme(meta);
-
+      applyGradeTheme(data.meta || {});
       populateSubtopicFilter();
       renderInspectorHeader();
       renderActiveInspectorTab();
-
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function populateSubtopicFilter() {
@@ -808,13 +552,9 @@
       }
       setText('insStageBadge', `${stageVal}${meta.challengeTimerSec ? ` • ${meta.challengeTimerSec}s` : ''}`);
       setText('insSubjectBadge', subjText);
-      setText('insSourceBadge', inspectedSourceLabel);
+      setText('insSourceBadge', inspectedFileName || (isBM ? 'Fail Tempatan' : 'Local File'));
       setText('insTitle', titleText);
       setText('insSubtitle', subText);
-
-      const engineLink = el('insOpenEngineLink');
-      if (engineLink) engineLink.href = buildEngineUrl(inspectedTopicPath, inspectedIsManual);
-      setText('txtInsOpenEngine', isBM ? 'Buka di Enjin Kuiz' : 'Open in Quiz Engine');
 
       setText('cntQuestionsTab', String(questions.length));
       setText('cntNotesTab', String(noteSections.length));
@@ -1100,14 +840,26 @@
     }
 
     // =========================================================================
-    // 5. LANGUAGE SWITCH & INIT
+    // 3. LANGUAGE SWITCH & EVENTS
     // =========================================================================
     function updateStaticTexts() {
       const isBM = currentLang === 'bm';
       setText('txtBackDash', isBM ? 'Lobi Sekolah' : 'School Lobby');
-      setText('pageTitle', isBM ? 'Portal Semakan Modul JSON Sekolah Rendah' : 'Primary School JSON Module Review Portal');
-      setText('txtOpenCustom', isBM ? 'Buka di Enjin →' : 'Open in Engine →');
-      setText('txtChooseFile', isBM ? 'Muat & Semak Fail .json Tempatan' : 'Load & Inspect Local .json File');
+      setText('pageTitle', isBM ? 'Semak Modul JSON Sekolah Rendah' : 'Primary School JSON Module Checker');
+      setText('dropTitle', isBM ? 'Tarik & lepas fail .json di sini' : 'Drag & drop a .json file here');
+      setText('txtChooseFile', isBM ? 'Pilih Fail .json' : 'Choose .json File');
+      setText('txtRunEngine', isBM ? 'Run di Enjin Kuiz' : 'Run in Quiz Engine');
+      setText('txtInsOpenEngine', isBM ? 'Run di Enjin Kuiz' : 'Run in Quiz Engine');
+      setText('lblTabQuestions', isBM ? 'Soalan' : 'Questions');
+      setText('lblTabNotes', isBM ? 'Nota Konsep' : 'Concept Notes');
+      setText('lblTabGenerators', isBM ? 'Penjana' : 'Generators');
+
+      if (!inspectedData) {
+        setText('selectedFileLabel', isBM ? 'Tiada fail dipilih' : 'No file selected');
+      }
+
+      const searchEl = el('filterSearch');
+      if (searchEl) searchEl.placeholder = isBM ? 'Cari soalan...' : 'Search questions...';
 
       const bmBtn = el('btnLangBM');
       const enBtn = el('btnLangEN');
@@ -1121,13 +873,6 @@
         }
       }
 
-      document.querySelectorAll('.grade-filter-pill').forEach((btn) => {
-        const g = btn.getAttribute('data-grade');
-        if (g === 'all') btn.textContent = isBM ? 'Semua Tahun' : 'All Years';
-        else btn.textContent = isBM ? `Tahun ${g}` : `Year ${g}`;
-      });
-
-      renderModulesGrid();
       if (inspectedData) {
         populateSubtopicFilter();
         renderInspectorHeader();
@@ -1141,28 +886,6 @@
       if (bmBtn) bmBtn.addEventListener('click', () => { currentLang = 'bm'; updateStaticTexts(); });
       if (enBtn) enBtn.addEventListener('click', () => { currentLang = 'en'; updateStaticTexts(); });
 
-      document.querySelectorAll('.grade-filter-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedGradeFilter = btn.getAttribute('data-grade') || 'all';
-          document.querySelectorAll('.grade-filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
-          renderModulesGrid();
-        });
-      });
-
-      const customForm = el('customTopicForm');
-      const customInput = el('customTopicInput');
-      if (customForm && customInput) {
-        customForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const cleaned = sanitizeTopicPath(customInput.value);
-          if (!cleaned) {
-            customInput.focus();
-            return;
-          }
-          window.location.href = buildEngineUrl(cleaned);
-        });
-      }
-
       const fileInput = el('localJsonInput');
       if (fileInput) {
         fileInput.addEventListener('change', (e) => {
@@ -1170,6 +893,10 @@
           if (file) handleLocalJsonFile(file);
         });
       }
+
+      // Prevent browser from opening dropped JSON file outside dropZone
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => e.preventDefault());
 
       const dropZone = el('dropZone');
       if (dropZone) {
@@ -1191,14 +918,10 @@
         });
       }
 
-      const insEngineLink = el('insOpenEngineLink');
-      if (insEngineLink) {
-        insEngineLink.addEventListener('click', () => {
-          if (inspectedIsManual && inspectedData) {
-            persistManualPayload(inspectedTopicPath, inspectedFileName, inspectedData, true);
-          }
-        });
-      }
+      const runBtn = el('btnRunEngine');
+      const insRunBtn = el('insRunEngineBtn');
+      if (runBtn) runBtn.addEventListener('click', runInQuizEngine);
+      if (insRunBtn) insRunBtn.addEventListener('click', runInQuizEngine);
 
       const tQ = el('tabQuestions');
       const tN = el('tabNotes');
@@ -1215,13 +938,10 @@
       if (fSearch) fSearch.addEventListener('input', renderQuestionsPanel);
     }
 
-    async function initReviewPage() {
+    window.addEventListener('DOMContentLoaded', () => {
       bindEvents();
       updateStaticTexts();
-      await hydrateModules();
-    }
-
-    window.addEventListener('DOMContentLoaded', initReviewPage);
+    });
   </script>
 </body>
 </html>

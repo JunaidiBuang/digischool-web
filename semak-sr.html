@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semakan Modul Sekolah Rendah (JSON) — DigiSchool.my</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --sr-primary: #ea580c;
+      --sr-primary-hover: #c2410c;
+      --sr-accent: #ea580c;
+      --sr-soft: #fff7ed;
+      --sr-border: #fed7aa;
+      --sr-accent-text: #9a3412;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 3px solid var(--sr-accent);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sr-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+    }
+
+    .sr-primary-btn {
+      background-color: var(--sr-primary);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .sr-primary-btn:hover:not(:disabled) {
+      background-color: var(--sr-primary-hover);
+    }
+
+    .sr-grade-badge {
+      background-color: var(--sr-primary);
+      color: #ffffff;
+    }
+
+    .sr-accent-pill {
+      background-color: var(--sr-soft);
+      border-color: var(--sr-border);
+      color: var(--sr-accent-text);
+    }
+
+    .drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      background: #f8fafc;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .drop-zone.drag-over {
+      border-color: var(--sr-accent);
+      background: var(--sr-soft);
+    }
+
+    .tab-btn {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--sr-primary);
+      border-color: var(--sr-primary);
+      color: #ffffff;
+    }
+
+    .grade-filter-pill {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      transition: all 0.15s ease;
+    }
+
+    .grade-filter-pill.active {
+      background: var(--sr-primary);
+      border-color: var(--sr-primary);
+      color: #ffffff;
+    }
+
+    .opt-svg-preview svg {
+      max-width: 100%;
+      max-height: 72px;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="dashboard.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition shrink-0">
+          <span>←</span>
+          <span id="txtBackDash">Lobi Sekolah</span>
+        </a>
+        <span class="text-slate-300 hidden sm:inline">|</span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-lg border sr-accent-pill truncate">
+          DigiSchool.my • Semakan SR
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- BILINGUAL SWITCH (BM | EN) -->
+        <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 shrink-0" role="group" aria-label="Language Switch">
+          <button id="btnLangBM" type="button" class="px-2.5 py-1 rounded-md text-xs font-extrabold transition bg-white text-slate-950 shadow-sm cursor-pointer">BM</button>
+          <button id="btnLangEN" type="button" class="px-2.5 py-1 rounded-md text-xs font-extrabold transition text-slate-600 hover:text-slate-900 cursor-pointer">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+    <!-- PAGE INTRO -->
+    <section class="sr-card p-6 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold sr-grade-badge tracking-wide">KSSR Semakan • Tahun 1 – 6</span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold border sr-accent-pill">Enjin + JSON Sekolah Rendah</span>
+        </div>
+        <span class="font-mono-math text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg">
+          folder: data-sr/
+        </span>
+      </div>
+
+      <h1 id="pageTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+        Portal Semakan Modul JSON Sekolah Rendah
+      </h1>
+      <p id="pageDesc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Buka terus modul kuiz melalui enjin <code class="font-mono-math text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">quiz-engine-sr.html?topic=...</code> atau pilih fail <code class="font-mono-math text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">.json</code> secara manual di bawah untuk menyemak kandungan terus di pelayar.
+      </p>
+    </section>
+
+    <!-- 1. CURATED & DISCOVERED MODULE LIST -->
+    <section class="sr-card p-6 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="listHeading" class="text-base sm:text-lg font-extrabold text-slate-900">
+            1. Senarai Modul JSON dalam <code class="font-mono-math text-sm bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">data-sr/</code>
+          </h2>
+          <p id="listSub" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Klik "Buka di Enjin Kuiz" untuk menguji terus pada <code class="font-mono-math">quiz-engine-sr.html</code>.
+          </p>
+        </div>
+        <span id="moduleCountBadge" class="font-mono-math text-xs font-extrabold px-3 py-1 rounded-lg border sr-accent-pill">
+          1 Modul
+        </span>
+      </div>
+
+      <!-- Grade Level Filter Pills (Tahun 1 - 6) -->
+      <div id="gradeFilterBar" class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-grade="all" class="grade-filter-pill active px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer">Semua Tahun</button>
+        <button type="button" data-grade="1" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 1</button>
+        <button type="button" data-grade="2" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 2</button>
+        <button type="button" data-grade="3" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 3</button>
+        <button type="button" data-grade="4" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 4</button>
+        <button type="button" data-grade="5" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 5</button>
+        <button type="button" data-grade="6" class="grade-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tahun 6</button>
+      </div>
+
+      <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Custom topic path launcher -->
+      <div class="pt-4 border-t border-slate-100">
+        <label id="lblCustomPath" for="customTopicInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          Buka Laluan JSON Tambahan dalam <code class="font-mono-math lowercase">data-sr/</code>
+        </label>
+        <form id="customTopicForm" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="customTopicInput"
+            type="text"
+            placeholder="data-sr/tahun4-bab1-nombor-operasi.json"
+            value="data-sr/"
+            class="font-mono-math flex-1 px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+          />
+          <button
+            type="submit"
+            class="sr-primary-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer shrink-0"
+          >
+            <span id="txtOpenCustom">Buka di Enjin →</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. MANUAL LOCAL JSON PICKER -->
+    <section class="sr-card p-6 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="pickerHeading" class="text-base sm:text-lg font-extrabold text-slate-900">
+            2. Muat &amp; Semak Fail <code class="font-mono-math text-sm bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">.json</code> Tempatan
+          </h2>
+          <p id="pickerSub" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Pilih mana-mana fail JSON daripada komputer anda untuk menyemak kandungan dan mengujinya terus di <code class="font-mono-math">quiz-engine-sr.html</code> tanpa pelayan tempatan.
+          </p>
+        </div>
+      </div>
+
+      <div id="dropZone" class="drop-zone p-6 text-center space-y-3">
+        <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white border border-slate-200 text-orange-600 shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+        </div>
+
+        <div>
+          <p id="dropTitle" class="text-sm font-extrabold text-slate-800">
+            Pilih fail <code class="font-mono-math">.json</code> daripada folder <code class="font-mono-math">data-sr/</code> atau seret &amp; lepas di sini
+          </p>
+          <p id="dropHint" class="text-xs text-slate-500 mt-1">
+            Data dibaca terus dalam memori pelayar anda — tiada muat naik ke pelayan.
+          </p>
+        </div>
+
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+          <label
+            for="localJsonInput"
+            class="sr-primary-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm"
+          >
+            <span id="txtChooseFile">Muat &amp; Semak Fail .json Tempatan</span>
+          </label>
+          <input id="localJsonInput" type="file" accept=".json,application/json" class="sr-only" />
+          <span id="selectedFileLabel" class="font-mono-math text-xs text-slate-500">Tiada fail dipilih</span>
+        </div>
+      </div>
+
+      <div id="pickerErrorBox" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-medium"></div>
+    </section>
+
+    <!-- 3. IN-PAGE JSON MODULE INSPECTOR -->
+    <section id="inspectorSection" class="hidden space-y-5">
+      <div class="sr-card p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-2 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="insGradeBadge" class="px-2.5 py-1 rounded-md text-xs font-extrabold sr-grade-badge">Tahun 4</span>
+              <span id="insChapterBadge" class="px-2.5 py-1 rounded-md text-xs font-extrabold border sr-accent-pill">Bab 1</span>
+              <span id="insStageBadge" class="font-mono-math px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">tahap2</span>
+              <span id="insSubjectBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Matematik</span>
+              <span id="insSourceBadge" class="font-mono-math px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Fail Tempatan</span>
+            </div>
+            <h2 id="insTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Tajuk Modul</h2>
+            <p id="insSubtitle" class="text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <a
+            id="insOpenEngineLink"
+            href="quiz-engine-sr.html"
+            class="sr-primary-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0"
+          >
+            <span id="txtInsOpenEngine">Buka di Enjin Kuiz</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- Summary Metrics & Validation -->
+        <div id="insMetricsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="insValidationBox" class="hidden p-3.5 rounded-xl text-xs sm:text-sm"></div>
+
+        <!-- Inspector Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2" role="tablist">
+            <button id="tabQuestions" type="button" class="tab-btn active px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer">
+              Soalan (<span id="cntQuestionsTab">0</span>)
+            </button>
+            <button id="tabNotes" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer">
+              Nota Konsep (<span id="cntNotesTab">0</span>)
+            </button>
+            <button id="tabGenerators" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer">
+              Penjana (<span id="cntGeneratorsTab">0</span>)
+            </button>
+          </div>
+
+          <!-- Search & Filter for Questions -->
+          <div id="questionFilters" class="flex flex-wrap items-center gap-2">
+            <select id="filterSubtopic" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="all">Semua Subtopik</option>
+            </select>
+            <select id="filterDifficulty" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="all">Semua Aras</option>
+              <option value="easy">Asas (easy)</option>
+              <option value="medium">Sederhana (medium)</option>
+              <option value="hard">KBAT (hard)</option>
+            </select>
+            <input
+              id="filterSearch"
+              type="search"
+              placeholder="Cari soalan..."
+              class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 w-44 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content Containers -->
+      <div id="panelQuestions" class="space-y-4"></div>
+      <div id="panelNotes" class="hidden space-y-4"></div>
+      <div id="panelGenerators" class="hidden space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. MODULE REGISTRY (TAHUN 1 - 6 IN data-sr/)
+    // =========================================================================
+    const KNOWN_MODULES = [
+      {
+        path: 'data-sr/sample-sr.json',
+        gradeLevel: 4,
+        stage: 'tahap2',
+        accentColor: '#ea580c',
+        grade: { bm: 'Tahun 4', en: 'Year 4' },
+        chapter: { bm: 'Bab 1', en: 'Chapter 1' },
+        title: {
+          bm: 'Nombor dan Operasi',
+          en: 'Numbers and Operations'
+        },
+        subject: { bm: 'Matematik (KSSR Semakan)', en: 'Mathematics (KSSR Semakan)' },
+        subtitle: {
+          bm: 'Nilai tempat, nilai digit, bundarkan nombor, anggaran serta operasi tambah, tolak, darab dan bahagi hingga 100 000.',
+          en: 'Place value, digit value, rounding, estimation, and addition, subtraction, multiplication and division up to 100 000.'
+        },
+        fallbackStats: { questions: 26, generators: 4, notes: 5 }
+      }
+    ];
+
+    const GRADE_COLORS = {
+      1: { primary: '#0284c7', hover: '#0369a1', soft: '#f0f9ff', border: '#bae6fd', text: '#075985' },
+      2: { primary: '#059669', hover: '#047857', soft: '#ecfdf5', border: '#a7f3d0', text: '#065f46' },
+      3: { primary: '#7c3aed', hover: '#6d28d9', soft: '#f5f3ff', border: '#ddd6fe', text: '#5b21b6' },
+      4: { primary: '#ea580c', hover: '#c2410c', soft: '#fff7ed', border: '#fed7aa', text: '#9a3412' },
+      5: { primary: '#0d9488', hover: '#0f766e', soft: '#f0fdfa', border: '#99f6e4', text: '#115e59' },
+      6: { primary: '#2563eb', hover: '#1d4ed8', soft: '#eff6ff', border: '#bfdbfe', text: '#1e40af' }
+    };
+
+    const MANUAL_TOPIC_STORAGE_KEY = 'ds_sr_manual_topic_payload';
+    const WINDOW_NAME_PREFIX = 'DS_SR_MANUAL_TOPIC:';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    let currentLang = 'bm';
+    let selectedGradeFilter = 'all';
+    let moduleEntries = [];
+    let inspectedData = null;
+    let inspectedSourceLabel = '';
+    let inspectedTopicPath = '';
+    let inspectedFileName = '';
+    let inspectedIsManual = false;
+    let activeTab = 'questions';
+
+    function el(id) { return document.getElementById(id); }
+
+    function setText(id, text) {
+      const node = el(id);
+      if (node) node.textContent = text;
+    }
+
+    function getBiText(field, lang) {
+      if (field == null) return '';
+      if (typeof field === 'string' || typeof field === 'number') return String(field);
+      const primary = lang === 'bm' ? field.bm : field.en;
+      const backup = lang === 'bm' ? field.en : field.bm;
+      return String(primary != null ? primary : (backup != null ? backup : ''));
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isSvgString(str) {
+      return typeof str === 'string' && str.trim().toLowerCase().startsWith('<svg');
+    }
+
+    function sanitizeSvg(rawSvg) {
+      if (typeof rawSvg !== 'string' || !rawSvg.trim()) return '';
+      const trimmed = rawSvg.trim();
+      if (!trimmed.toLowerCase().startsWith('<svg')) return '';
+      try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(trimmed, 'image/svg+xml');
+        if (doc.querySelector('parsererror') || !doc.documentElement) return '';
+        doc.querySelectorAll('script, foreignObject').forEach((n) => n.remove());
+        doc.querySelectorAll('*').forEach((node) => {
+          Array.from(node.attributes).forEach((attr) => {
+            if (/^on/i.test(attr.name) || /javascript:/i.test(attr.value)) {
+              node.removeAttribute(attr.name);
+            }
+          });
+        });
+        return new XMLSerializer().serializeToString(doc.documentElement);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function getLocalizedSvg(svgField, lang) {
+      if (!svgField) return '';
+      if (typeof svgField === 'string') return sanitizeSvg(svgField);
+      return sanitizeSvg(getBiText(svgField, lang));
+    }
+
+    function resolveGradeLevel(metaOrEntry) {
+      if (metaOrEntry && metaOrEntry.gradeLevel != null) {
+        const n = parseInt(metaOrEntry.gradeLevel, 10);
+        if (n >= 1 && n <= 6) return n;
+      }
+      const gradeStr = (getBiText(metaOrEntry && metaOrEntry.grade, 'bm') + ' ' + getBiText(metaOrEntry && metaOrEntry.grade, 'en')).trim();
+      const match = gradeStr.match(/[1-6]/);
+      return match ? parseInt(match[0], 10) : 4;
+    }
+
+    function applyGradeTheme(meta) {
+      const level = resolveGradeLevel(meta);
+      const t = GRADE_COLORS[level] || GRADE_COLORS[4];
+      const root = document.documentElement.style;
+      const customAccent = meta && typeof meta.accentColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(meta.accentColor.trim())
+        ? meta.accentColor.trim()
+        : t.primary;
+      root.setProperty('--sr-primary', customAccent);
+      root.setProperty('--sr-primary-hover', t.hover);
+      root.setProperty('--sr-accent', customAccent);
+      root.setProperty('--sr-soft', t.soft);
+      root.setProperty('--sr-border', t.border);
+      root.setProperty('--sr-accent-text', t.text);
+    }
+
+    function buildEngineUrl(topicPath, isManual) {
+      const base = `quiz-engine-sr.html?topic=${encodeURIComponent(topicPath)}`;
+      return isManual ? `${base}&manual=1` : base;
+    }
+
+    function persistManualPayload(topicPath, fileName, data, writeWindowName) {
+      const payload = {
+        path: topicPath,
+        fileName: fileName || '',
+        data,
+        savedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(MANUAL_TOPIC_STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+      if (writeWindowName) {
+        try {
+          window.name = WINDOW_NAME_PREFIX + JSON.stringify(payload);
+        } catch (e) {}
+      }
+    }
+
+    function sanitizeTopicPath(raw) {
+      const cleaned = String(raw || '').trim().replace(/\\/g, '/').replace(/^\.\/+/, '');
+      if (!cleaned || cleaned.includes('..') || !/^[a-zA-Z0-9_.\-\/]+\.json$/.test(cleaned)) {
+        return '';
+      }
+      return cleaned;
+    }
+
+    // =========================================================================
+    // 2. DISCOVERY & FETCH
+    // =========================================================================
+    async function discoverExtraJsonFiles() {
+      if (window.location.protocol === 'file:') return [];
+      try {
+        const res = await fetch('data-sr/', { cache: 'no-store' });
+        if (!res.ok) return [];
+        const text = await res.text();
+        const found = new Set();
+        const regex = /href=["']([^"']+\.json)["']/gi;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          const href = match[1].split('?')[0].split('#')[0];
+          const fileName = href.split('/').pop();
+          if (fileName && /^[a-zA-Z0-9_.\-]+\.json$/.test(fileName)) {
+            found.add(`data-sr/${fileName}`);
+          }
+        }
+        return Array.from(found);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function hydrateModules() {
+      const baseMap = new Map();
+      KNOWN_MODULES.forEach((m) => {
+        baseMap.set(m.path, {
+          ...m,
+          liveData: null,
+          fetchStatus: window.location.protocol === 'file:' ? 'local' : 'pending'
+        });
+      });
+
+      const extraPaths = await discoverExtraJsonFiles();
+      extraPaths.forEach((p) => {
+        if (!baseMap.has(p)) {
+          const fileName = p.split('/').pop();
+          baseMap.set(p, {
+            path: p,
+            gradeLevel: 4,
+            stage: 'tahap2',
+            grade: { bm: 'Sekolah Rendah', en: 'Primary School' },
+            chapter: { bm: 'Modul JSON', en: 'JSON Module' },
+            title: { bm: fileName, en: fileName },
+            subject: { bm: 'Matematik (KSSR Semakan)', en: 'Mathematics (KSSR Semakan)' },
+            subtitle: { bm: '', en: '' },
+            fallbackStats: { questions: 0, generators: 0, notes: 0 },
+            liveData: null,
+            fetchStatus: 'pending'
+          });
+        }
+      });
+
+      moduleEntries = Array.from(baseMap.values());
+      renderModulesGrid();
+
+      if (window.location.protocol === 'file:') return;
+
+      await Promise.all(moduleEntries.map(async (entry) => {
+        try {
+          const res = await fetch(entry.path, { cache: 'no-store' });
+          if (!res.ok) {
+            entry.fetchStatus = 'unavailable';
+            return;
+          }
+          const json = await res.json();
+          if (json && typeof json === 'object') {
+            entry.liveData = json;
+            entry.fetchStatus = 'loaded';
+            const meta = json.meta || {};
+            entry.gradeLevel = resolveGradeLevel(meta);
+            if (meta.stage) entry.stage = meta.stage;
+            if (meta.accentColor) entry.accentColor = meta.accentColor;
+            if (meta.grade) entry.grade = meta.grade;
+            if (meta.chapter) entry.chapter = meta.chapter;
+            else if (meta.chapterNo != null) {
+              entry.chapter = { bm: `Bab ${meta.chapterNo}`, en: `Chapter ${meta.chapterNo}` };
+            }
+            if (meta.chapterTitle || meta.title) entry.title = meta.chapterTitle || meta.title;
+            if (meta.subject) entry.subject = meta.subject;
+            if (meta.subtitle) entry.subtitle = meta.subtitle;
+          }
+        } catch (e) {
+          entry.fetchStatus = 'local';
+        }
+      }));
+
+      renderModulesGrid();
+    }
+
+    function renderModulesGrid() {
+      const grid = el('modulesGrid');
+      if (!grid) return;
+
+      const isBM = currentLang === 'bm';
+      const filteredEntries = moduleEntries.filter((entry) => {
+        if (selectedGradeFilter === 'all') return true;
+        return String(resolveGradeLevel(entry)) === String(selectedGradeFilter);
+      });
+
+      setText('moduleCountBadge', isBM ? `${filteredEntries.length} Modul` : `${filteredEntries.length} Modules`);
+
+      if (filteredEntries.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-500">${isBM ? 'Tiada modul berdaftar untuk tahun ini lagi. Anda boleh memuatkan fail JSON tempatan di bawah.' : 'No registered modules for this year yet. You can load a local JSON file below.'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filteredEntries.map((entry) => {
+        const realIdx = moduleEntries.indexOf(entry);
+        const gradeLvl = resolveGradeLevel(entry);
+        const pal = GRADE_COLORS[gradeLvl] || GRADE_COLORS[4];
+        const accent = entry.accentColor || pal.primary;
+
+        const gradeTxt = escapeHtml(getBiText(entry.grade, currentLang));
+        const chapTxt = escapeHtml(getBiText(entry.chapter, currentLang));
+        const titleTxt = escapeHtml(getBiText(entry.title, currentLang));
+        const subTxt = escapeHtml(getBiText(entry.subtitle, currentLang));
+        const subjTxt = escapeHtml(getBiText(entry.subject, currentLang));
+        const stageLabel = entry.stage === 'tahap1' ? 'Tahap 1' : 'Tahap 2';
+
+        const qCount = entry.liveData && Array.isArray(entry.liveData.questions)
+          ? entry.liveData.questions.length
+          : entry.fallbackStats.questions;
+        const gCount = entry.liveData && Array.isArray(entry.liveData.generators)
+          ? entry.liveData.generators.length
+          : entry.fallbackStats.generators;
+
+        const inspectBtn = entry.liveData
+          ? `<button type="button" data-inspect-idx="${realIdx}" class="btn-inspect-entry inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-extrabold transition cursor-pointer">${isBM ? 'Semak JSON' : 'Inspect JSON'}</button>`
+          : '';
+
+        return `
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4 hover:shadow-md transition" style="border-top: 3.5px solid ${escapeHtml(accent)};">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background-color: ${escapeHtml(accent)};">${gradeTxt}</span>
+                  ${chapTxt ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border" style="background-color: ${pal.soft}; border-color: ${pal.border}; color: ${pal.text};">${chapTxt}</span>` : ''}
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${stageLabel}</span>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-500">${subjTxt}</span>
+              </div>
+
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${titleTxt}</h3>
+                ${subTxt ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed">${subTxt}</p>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-500">
+                <code class="font-mono-math bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-700 break-all">${escapeHtml(entry.path)}</code>
+                ${qCount ? `<span class="font-mono-math font-semibold">${qCount} ${isBM ? 'soalan' : 'questions'}</span>` : ''}
+                ${gCount ? `<span class="font-mono-math font-semibold">• ${gCount} ${isBM ? 'penjana' : 'generators'}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+              <a
+                href="${escapeHtml(buildEngineUrl(entry.path))}"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white text-center transition hover:opacity-90"
+                style="background-color: ${escapeHtml(accent)};"
+              >
+                <span>${isBM ? 'Buka di Enjin Kuiz' : 'Open in Quiz Engine'}</span>
+                <span>→</span>
+              </a>
+              ${inspectBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.btn-inspect-entry').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-inspect-idx'), 10);
+          const entry = moduleEntries[i];
+          if (entry && entry.liveData) {
+            openInspector(entry.liveData, entry.path, entry.path);
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 3. MANUAL LOCAL FILE LOADER
+    // =========================================================================
+    async function handleLocalJsonFile(file) {
+      const errBox = el('pickerErrorBox');
+      const lbl = el('selectedFileLabel');
+      const isBM = currentLang === 'bm';
+
+      if (errBox) {
+        errBox.classList.add('hidden');
+        errBox.textContent = '';
+      }
+
+      if (!file) return;
+      if (lbl) lbl.textContent = file.name;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== 'object') {
+          throw new Error(isBM ? 'Kandungan JSON tidak sah.' : 'Invalid JSON object.');
+        }
+        const guessedPath = sanitizeTopicPath(`data-sr/${file.name}`) || `data-sr/${file.name}`;
+        persistManualPayload(guessedPath, file.name, parsed, false);
+        openInspector(parsed, `${file.name} (${isBM ? 'Fail Tempatan' : 'Local File'})`, guessedPath, true, file.name);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = (isBM ? 'Ralat membaca fail JSON: ' : 'Failed to parse JSON file: ') + (err && err.message ? err.message : String(err));
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. IN-PAGE JSON INSPECTOR
+    // =========================================================================
+    function validateModuleJson(data) {
+      const issues = [];
+      const isBM = currentLang === 'bm';
+      const meta = data.meta && typeof data.meta === 'object' ? data.meta : null;
+      const questions = Array.isArray(data.questions) ? data.questions : [];
+      const generators = Array.isArray(data.generators) ? data.generators : [];
+
+      if (!meta) issues.push(isBM ? 'Objek "meta" tiada.' : 'Missing "meta" object.');
+      if (questions.length === 0 && generators.length === 0) {
+        issues.push(isBM ? 'Tiada "questions" atau "generators" ditemui.' : 'No "questions" or "generators" found.');
+      }
+
+      questions.forEach((q, idx) => {
+        const qLabel = q && q.id ? q.id : `#${idx + 1}`;
+        if (!q || !q.prompt) issues.push(`${qLabel}: ${isBM ? 'tiada prompt' : 'missing prompt'}`);
+        if (!q || !Array.isArray(q.options) || q.options.length !== 4) {
+          issues.push(`${qLabel}: ${isBM ? 'pilihan bukan 4 item' : 'options length is not 4'}`);
+        }
+        if (q && (typeof q.answerIndex !== 'number' || q.answerIndex < 0 || q.answerIndex > 3)) {
+          issues.push(`${qLabel}: ${isBM ? 'answerIndex tidak sah (0-3)' : 'invalid answerIndex (0-3)'}`);
+        }
+      });
+
+      return issues;
+    }
+
+    function openInspector(data, sourceLabel, topicPath, isManual = false, fileName = '') {
+      inspectedData = data;
+      inspectedSourceLabel = sourceLabel;
+      inspectedTopicPath = sanitizeTopicPath(topicPath) || 'data-sr/sample-sr.json';
+      inspectedIsManual = Boolean(isManual);
+      inspectedFileName = fileName || inspectedTopicPath.split('/').pop() || '';
+
+      const sec = el('inspectorSection');
+      if (sec) sec.classList.remove('hidden');
+
+      const meta = data.meta || {};
+      applyGradeTheme(meta);
+
+      populateSubtopicFilter();
+      renderInspectorHeader();
+      renderActiveInspectorTab();
+
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function populateSubtopicFilter() {
+      const sel = el('filterSubtopic');
+      if (!sel || !inspectedData) return;
+      const isBM = currentLang === 'bm';
+      const map = new Map();
+      const questions = Array.isArray(inspectedData.questions) ? inspectedData.questions : [];
+
+      questions.forEach((q) => {
+        const sid = q.subtopic_id || 'umum';
+        if (!map.has(sid)) {
+          map.set(sid, getBiText(q.subtopic_label, currentLang) || sid);
+        }
+      });
+
+      sel.innerHTML = `<option value="all">${isBM ? 'Semua Subtopik' : 'All Subtopics'}</option>` +
+        Array.from(map.entries()).map(([id, label]) =>
+          `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`
+        ).join('');
+    }
+
+    function renderInspectorHeader() {
+      if (!inspectedData) return;
+      const isBM = currentLang === 'bm';
+      const meta = inspectedData.meta || {};
+      const questions = Array.isArray(inspectedData.questions) ? inspectedData.questions : [];
+      const generators = Array.isArray(inspectedData.generators) ? inspectedData.generators : [];
+      const notesObj = meta.notes || meta.notaKonsep || inspectedData.notaKonsep || null;
+      const noteSections = notesObj && Array.isArray(notesObj.sections) ? notesObj.sections : [];
+
+      const gradeText = getBiText(meta.grade, currentLang) || (isBM ? 'Sekolah Rendah' : 'Primary');
+      const chapterText = meta.chapter
+        ? getBiText(meta.chapter, currentLang)
+        : (meta.chapterNo != null ? (isBM ? `Bab ${meta.chapterNo}` : `Chapter ${meta.chapterNo}`) : '');
+      const titleText = getBiText(meta.chapterTitle || meta.title, currentLang) || (isBM ? 'Modul JSON' : 'JSON Module');
+      const subText = getBiText(meta.subtitle, currentLang);
+      const subjText = getBiText(meta.subject, currentLang) || 'Matematik (KSSR Semakan)';
+      const stageVal = meta.stage === 'tahap1' ? 'tahap1' : 'tahap2';
+
+      setText('insGradeBadge', gradeText);
+      const chapEl = el('insChapterBadge');
+      if (chapEl) {
+        chapEl.textContent = chapterText;
+        chapEl.classList.toggle('hidden', !chapterText);
+      }
+      setText('insStageBadge', `${stageVal}${meta.challengeTimerSec ? ` • ${meta.challengeTimerSec}s` : ''}`);
+      setText('insSubjectBadge', subjText);
+      setText('insSourceBadge', inspectedSourceLabel);
+      setText('insTitle', titleText);
+      setText('insSubtitle', subText);
+
+      const engineLink = el('insOpenEngineLink');
+      if (engineLink) engineLink.href = buildEngineUrl(inspectedTopicPath, inspectedIsManual);
+      setText('txtInsOpenEngine', isBM ? 'Buka di Enjin Kuiz' : 'Open in Quiz Engine');
+
+      setText('cntQuestionsTab', String(questions.length));
+      setText('cntNotesTab', String(noteSections.length));
+      setText('cntGeneratorsTab', String(generators.length));
+
+      const diffCounts = { easy: 0, medium: 0, hard: 0 };
+      questions.forEach((q) => {
+        if (q && q.difficulty === 'easy') diffCounts.easy++;
+        else if (q && q.difficulty === 'hard') diffCounts.hard++;
+        else diffCounts.medium++;
+      });
+
+      const metricsRow = el('insMetricsRow');
+      if (metricsRow) {
+        metricsRow.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${isBM ? 'Soalan Statik' : 'Static Questions'}</div>
+            <div class="font-mono-math text-lg font-extrabold text-slate-900 mt-0.5">${questions.length}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${isBM ? 'Penjana Dinamik' : 'Dynamic Generators'}</div>
+            <div class="font-mono-math text-lg font-extrabold text-slate-900 mt-0.5">${generators.length}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${isBM ? 'Nota Konsep' : 'Concept Notes'}</div>
+            <div class="font-mono-math text-lg font-extrabold text-slate-900 mt-0.5">${noteSections.length} ${isBM ? 'bahagian' : 'sections'}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${isBM ? 'Taburan Aras' : 'Difficulty Split'}</div>
+            <div class="font-mono-math text-xs font-bold text-slate-800 mt-1.5">
+              ${diffCounts.easy}E / ${diffCounts.medium}M / ${diffCounts.hard}H
+            </div>
+          </div>
+        `;
+      }
+
+      const issues = validateModuleJson(inspectedData);
+      const valBox = el('insValidationBox');
+      if (valBox) {
+        valBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900');
+        valBox.classList.add('border');
+        if (issues.length === 0) {
+          valBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+          valBox.innerHTML = `<strong>${isBM ? '✓ Struktur JSON Sah:' : '✓ Valid JSON Structure:'}</strong> ${isBM ? 'Semua kad soalan mempunyai prompt, 4 pilihan jawapan dan answerIndex yang sah.' : 'All question cards have valid prompts, 4 options, and answerIndex.'}`;
+        } else {
+          valBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+          valBox.innerHTML = `<strong>${isBM ? '⚠ Amaran Struktur:' : '⚠ Structure Warnings:'}</strong> ${escapeHtml(issues.slice(0, 6).join(' • '))}${issues.length > 6 ? ` (+${issues.length - 6})` : ''}`;
+        }
+      }
+    }
+
+    function switchInspectorTab(tabName) {
+      activeTab = tabName;
+      const tabs = [
+        ['questions', 'tabQuestions', 'panelQuestions'],
+        ['notes', 'tabNotes', 'panelNotes'],
+        ['generators', 'tabGenerators', 'panelGenerators']
+      ];
+      tabs.forEach(([key, btnId, panelId]) => {
+        const btn = el(btnId);
+        const panel = el(panelId);
+        if (btn) btn.classList.toggle('active', key === tabName);
+        if (panel) panel.classList.toggle('hidden', key !== tabName);
+      });
+      const filters = el('questionFilters');
+      if (filters) filters.classList.toggle('hidden', tabName !== 'questions');
+      renderActiveInspectorTab();
+    }
+
+    function renderActiveInspectorTab() {
+      if (!inspectedData) return;
+      if (activeTab === 'questions') renderQuestionsPanel();
+      else if (activeTab === 'notes') renderNotesPanel();
+      else renderGeneratorsPanel();
+    }
+
+    function renderMethodBlock(methodObj, labelFallback) {
+      if (!methodObj || !Array.isArray(methodObj.steps) || methodObj.steps.length === 0) return '';
+      const title = escapeHtml(getBiText(methodObj.title, currentLang) || labelFallback);
+      const stepsHtml = methodObj.steps.map((st, sIdx) => {
+        const stepTxt = escapeHtml(getBiText(st, currentLang));
+        const svgHtml = st && st.svg ? getLocalizedSvg(st.svg, currentLang) : '';
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-semibold text-slate-800 leading-relaxed">
+              <span class="font-mono-math font-bold text-orange-700 mr-1">[${sIdx + 1}]</span>
+              ${stepTxt}
+            </div>
+            ${svgHtml ? `<div class="rounded-lg overflow-hidden bg-slate-900 p-2 flex justify-center">${svgHtml}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide">${title}</h4>
+          <div class="space-y-2">${stepsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderQuestionsPanel() {
+      const panel = el('panelQuestions');
+      if (!panel || !inspectedData) return;
+
+      const isBM = currentLang === 'bm';
+      const questions = Array.isArray(inspectedData.questions) ? inspectedData.questions : [];
+      const subFilter = el('filterSubtopic') ? el('filterSubtopic').value : 'all';
+      const diffFilter = el('filterDifficulty') ? el('filterDifficulty').value : 'all';
+      const searchQ = (el('filterSearch') ? el('filterSearch').value : '').trim().toLowerCase();
+
+      const filtered = questions.filter((q, idx) => {
+        const sid = q.subtopic_id || 'umum';
+        const diff = q.difficulty || 'medium';
+        if (subFilter !== 'all' && sid !== subFilter) return false;
+        if (diffFilter !== 'all' && diff !== diffFilter) return false;
+        if (searchQ) {
+          const hay = [
+            q.id || `#${idx + 1}`,
+            getBiText(q.prompt, 'bm'),
+            getBiText(q.prompt, 'en'),
+            getBiText(q.subtopic_label, currentLang)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(searchQ)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        panel.innerHTML = `<div class="sr-card p-6 text-center text-sm text-slate-500">${isBM ? 'Tiada soalan sepadan dengan penapis.' : 'No questions match the current filters.'}</div>`;
+        return;
+      }
+
+      panel.innerHTML = filtered.map((q, idx) => {
+        const qId = escapeHtml(q.id || `Q${idx + 1}`);
+        const subLabel = escapeHtml(getBiText(q.subtopic_label, currentLang) || q.subtopic_id || 'Umum');
+        const diff = q.difficulty || 'medium';
+        const diffBadgeCls = diff === 'easy'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : (diff === 'hard' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-100 text-slate-700 border-slate-200');
+        const promptText = escapeHtml(getBiText(q.prompt, currentLang));
+        const svgHtml = getLocalizedSvg(q.svg, currentLang);
+        const options = Array.isArray(q.options) ? q.options : [];
+        const ansIdx = typeof q.answerIndex === 'number' ? q.answerIndex : 0;
+        const explainText = escapeHtml(getBiText(q.explain, currentLang));
+        const clueText = q.clue ? escapeHtml(getBiText(q.clue, currentLang)) : '';
+        const scratchMeta = [q.scratchTemplate, q.scratchEquation].filter(Boolean).join(' • ');
+
+        const optionsHtml = options.map((opt, oIdx) => {
+          const isCorrect = oIdx === ansIdx;
+          const letter = LETTERS[oIdx] || String(oIdx + 1);
+          const rawOpt = getBiText(opt, currentLang);
+          const contentHtml = isSvgString(rawOpt)
+            ? `<span class="opt-svg-preview flex-1 flex justify-center">${sanitizeSvg(rawOpt)}</span>`
+            : `<span class="flex-1 break-words">${escapeHtml(rawOpt)}</span>`;
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold' : 'bg-white border-slate-200 text-slate-700'}">
+              <span class="font-mono-math w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${letter}</span>
+              ${contentHtml}
+              ${isCorrect ? '<span class="text-xs font-bold text-emerald-700 shrink-0">✓</span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        const m1Html = q.methods && q.methods.m1 ? renderMethodBlock(q.methods.m1, isBM ? 'Kaedah 1' : 'Method 1') : '';
+        const m2Html = q.methods && q.methods.m2 ? renderMethodBlock(q.methods.m2, isBM ? 'Kaedah 2' : 'Method 2') : '';
+        const hasMethods = Boolean(m1Html || m2Html);
+
+        return `
+          <article class="sr-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono-math text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900 text-white">${qId}</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md border sr-accent-pill">${subLabel}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md border ${diffBadgeCls}">${escapeHtml(diff)}</span>
+                ${q.challengeOnly || q.mode === 'challenge' ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200">Cabaran Sahaja</span>' : ''}
+              </div>
+              ${scratchMeta ? `<span class="font-mono-math text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">${escapeHtml(scratchMeta)}</span>` : ''}
+            </div>
+
+            <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed">${promptText}</p>
+
+            ${clueText ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-950">💡 ${isBM ? 'Petunjuk:' : 'Clue:'} ${clueText}</div>` : ''}
+
+            ${svgHtml ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center overflow-x-auto">${svgHtml}</div>` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${explainText ? `
+              <div class="p-3 rounded-xl border text-xs sm:text-sm leading-relaxed sr-accent-pill">
+                <strong class="font-bold">${isBM ? 'Penerangan:' : 'Explanation:'}</strong> ${explainText}
+              </div>
+            ` : ''}
+
+            ${hasMethods ? `
+              <details class="rounded-xl border border-slate-200 bg-white">
+                <summary class="px-4 py-2.5 text-xs font-bold text-slate-700 cursor-pointer select-none hover:bg-slate-50 rounded-xl">
+                  ${isBM ? 'Lihat Langkah Pembetulan (2 Kaedah)' : 'View 2-Method Correction Steps'}
+                </summary>
+                <div class="p-4 pt-2 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  ${m1Html}
+                  ${m2Html}
+                </div>
+              </details>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNotesPanel() {
+      const panel = el('panelNotes');
+      if (!panel || !inspectedData) return;
+
+      const isBM = currentLang === 'bm';
+      const meta = inspectedData.meta || {};
+      const notesObj = meta.notes || meta.notaKonsep || inspectedData.notaKonsep || null;
+      const sections = notesObj && Array.isArray(notesObj.sections) ? notesObj.sections : [];
+
+      if (sections.length === 0) {
+        panel.innerHTML = `<div class="sr-card p-6 text-center text-sm text-slate-500">${isBM ? 'Tiada bahagian Nota Konsep ditemui dalam JSON ini.' : 'No Concept Notes sections found in this JSON.'}</div>`;
+        return;
+      }
+
+      panel.innerHTML = sections.map((sec) => {
+        const heading = escapeHtml(getBiText(sec.heading, currentLang));
+        const body = escapeHtml(getBiText(sec.body, currentLang));
+        const example = escapeHtml(getBiText(sec.example, currentLang));
+        const tip = escapeHtml(getBiText(sec.tip, currentLang));
+        const highlight = escapeHtml(getBiText(sec.highlight, currentLang));
+        const svgHtml = getLocalizedSvg(sec.svg, currentLang);
+
+        return `
+          <article class="sr-card p-5 sm:p-6 space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">${heading}</h3>
+            ${body ? `<p class="text-sm text-slate-700 leading-relaxed">${body}</p>` : ''}
+            ${svgHtml ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center overflow-x-auto">${svgHtml}</div>` : ''}
+            ${example ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>${isBM ? 'Contoh:' : 'Example:'}</strong> ${example}</div>` : ''}
+            ${tip ? `<div class="p-3.5 rounded-xl border text-xs sm:text-sm font-medium leading-relaxed sr-accent-pill">${tip}</div>` : ''}
+            ${highlight ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 font-semibold leading-relaxed">${highlight}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderGeneratorsPanel() {
+      const panel = el('panelGenerators');
+      if (!panel || !inspectedData) return;
+
+      const isBM = currentLang === 'bm';
+      const generators = Array.isArray(inspectedData.generators) ? inspectedData.generators : [];
+
+      if (generators.length === 0) {
+        panel.innerHTML = `<div class="sr-card p-6 text-center text-sm text-slate-500">${isBM ? 'Tiada penjana dinamik (generators) dalam JSON ini.' : 'No dynamic generators in this JSON.'}</div>`;
+        return;
+      }
+
+      panel.innerHTML = generators.map((g, idx) => {
+        const id = escapeHtml(g.id || `gen-${idx + 1}`);
+        const subLabel = escapeHtml(getBiText(g.subtopic_label, currentLang) || g.subtopic_id || 'Umum');
+        const count = parseInt(g.count || 1, 10) || 1;
+        const promptTpl = escapeHtml(getBiText(g.prompt, currentLang));
+        const paramsJson = escapeHtml(JSON.stringify(g.params || {}, null, 2));
+
+        return `
+          <article class="sr-card p-5 sm:p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono-math text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900 text-white">${id}</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md border sr-accent-pill">${subLabel}</span>
+              </div>
+              <span class="font-mono-math text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
+                count: ${count}
+              </span>
+            </div>
+            <p class="text-sm font-bold text-slate-800">${promptTpl}</p>
+            <pre class="font-mono-math text-[11px] bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto leading-relaxed">${paramsJson}</pre>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. LANGUAGE SWITCH & INIT
+    // =========================================================================
+    function updateStaticTexts() {
+      const isBM = currentLang === 'bm';
+      setText('txtBackDash', isBM ? 'Lobi Sekolah' : 'School Lobby');
+      setText('pageTitle', isBM ? 'Portal Semakan Modul JSON Sekolah Rendah' : 'Primary School JSON Module Review Portal');
+      setText('txtOpenCustom', isBM ? 'Buka di Enjin →' : 'Open in Engine →');
+      setText('txtChooseFile', isBM ? 'Muat & Semak Fail .json Tempatan' : 'Load & Inspect Local .json File');
+
+      const bmBtn = el('btnLangBM');
+      const enBtn = el('btnLangEN');
+      if (bmBtn && enBtn) {
+        if (isBM) {
+          bmBtn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold transition bg-white text-slate-950 shadow-sm cursor-pointer';
+          enBtn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        } else {
+          enBtn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold transition bg-white text-slate-950 shadow-sm cursor-pointer';
+          bmBtn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        }
+      }
+
+      document.querySelectorAll('.grade-filter-pill').forEach((btn) => {
+        const g = btn.getAttribute('data-grade');
+        if (g === 'all') btn.textContent = isBM ? 'Semua Tahun' : 'All Years';
+        else btn.textContent = isBM ? `Tahun ${g}` : `Year ${g}`;
+      });
+
+      renderModulesGrid();
+      if (inspectedData) {
+        populateSubtopicFilter();
+        renderInspectorHeader();
+        renderActiveInspectorTab();
+      }
+    }
+
+    function bindEvents() {
+      const bmBtn = el('btnLangBM');
+      const enBtn = el('btnLangEN');
+      if (bmBtn) bmBtn.addEventListener('click', () => { currentLang = 'bm'; updateStaticTexts(); });
+      if (enBtn) enBtn.addEventListener('click', () => { currentLang = 'en'; updateStaticTexts(); });
+
+      document.querySelectorAll('.grade-filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedGradeFilter = btn.getAttribute('data-grade') || 'all';
+          document.querySelectorAll('.grade-filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          renderModulesGrid();
+        });
+      });
+
+      const customForm = el('customTopicForm');
+      const customInput = el('customTopicInput');
+      if (customForm && customInput) {
+        customForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cleaned = sanitizeTopicPath(customInput.value);
+          if (!cleaned) {
+            customInput.focus();
+            return;
+          }
+          window.location.href = buildEngineUrl(cleaned);
+        });
+      }
+
+      const fileInput = el('localJsonInput');
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleLocalJsonFile(file);
+        });
+      }
+
+      const dropZone = el('dropZone');
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach((evtName) => {
+          dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evtName) => {
+          dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+          });
+        });
+        dropZone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleLocalJsonFile(file);
+        });
+      }
+
+      const insEngineLink = el('insOpenEngineLink');
+      if (insEngineLink) {
+        insEngineLink.addEventListener('click', () => {
+          if (inspectedIsManual && inspectedData) {
+            persistManualPayload(inspectedTopicPath, inspectedFileName, inspectedData, true);
+          }
+        });
+      }
+
+      const tQ = el('tabQuestions');
+      const tN = el('tabNotes');
+      const tG = el('tabGenerators');
+      if (tQ) tQ.addEventListener('click', () => switchInspectorTab('questions'));
+      if (tN) tN.addEventListener('click', () => switchInspectorTab('notes'));
+      if (tG) tG.addEventListener('click', () => switchInspectorTab('generators'));
+
+      ['filterSubtopic', 'filterDifficulty'].forEach((id) => {
+        const node = el(id);
+        if (node) node.addEventListener('change', renderQuestionsPanel);
+      });
+      const fSearch = el('filterSearch');
+      if (fSearch) fSearch.addEventListener('input', renderQuestionsPanel);
+    }
+
+    async function initReviewPage() {
+      bindEvents();
+      updateStaticTexts();
+      await hydrateModules();
+    }
+
+    window.addEventListener('DOMContentLoaded', initReviewPage);
+  </script>
+</body>
+</html>

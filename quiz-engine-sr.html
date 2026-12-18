@@ -1,0 +1,3648 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSchool.my — Kuiz Sekolah Rendah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --accent-text: #065f46;
+      --accent-glow: rgba(5, 150, 105, 0.10);
+      --card-radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #0f172a;
+      min-height: 100vh;
+      background-color: #f4faf7;
+      background-image:
+        radial-gradient(ellipse 95% 360px at 50% -70px, var(--accent-glow), transparent 72%),
+        radial-gradient(circle at 12% 24%, rgba(16, 185, 129, 0.05), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.05), transparent 26%);
+      background-repeat: no-repeat;
+      -webkit-font-smoothing: antialiased;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* =========================================================================
+       STAGE SCALING (TAHAP 1 vs TAHAP 2 — PLAYFUL MODERN EDTECH)
+       ========================================================================= */
+    body.stage-tahap1 {
+      --card-radius: 24px;
+      font-family: 'Quicksand', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body.stage-tahap1 #questionPrompt {
+      font-size: 1.2rem;
+      line-height: 1.52;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      body.stage-tahap1 #questionPrompt { font-size: 1.4rem; }
+    }
+
+    body.stage-tahap1 .option-btn {
+      border-radius: 20px;
+      padding: 1rem 1.15rem;
+      min-height: 68px;
+    }
+
+    body.stage-tahap1 .option-btn .opt-label {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    body.stage-tahap2 {
+      --card-radius: 20px;
+      font-family: 'Plus Jakarta Sans', 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body.stage-tahap2 #questionPrompt {
+      font-size: 1.08rem;
+      line-height: 1.56;
+      font-weight: 700;
+    }
+
+    @media (min-width: 640px) {
+      body.stage-tahap2 #questionPrompt { font-size: 1.22rem; }
+    }
+
+    body.stage-tahap2 .option-btn {
+      border-radius: 16px;
+      padding: 0.9rem 1.05rem;
+      min-height: 60px;
+    }
+
+    body.stage-tahap2 .option-btn .opt-label {
+      font-size: 0.97rem;
+      font-weight: 700;
+    }
+
+    @media (min-width: 640px) {
+      body.stage-tahap2 .option-btn .opt-label { font-size: 1.04rem; }
+    }
+
+    /* =========================================================================
+       FRIENDLY DISPLAY TYPOGRAPHY, CURSIVE LITRE & SURFACES
+       ========================================================================= */
+    .font-display {
+      font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lit-cursive {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Apple Chancery', 'Comic Sans MS', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.14em;
+      letter-spacing: 0.01em;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #d1fae5;
+    }
+
+    .sr-card {
+      background: #ffffff;
+      border-radius: var(--card-radius);
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 12px 28px -18px rgba(5, 150, 105, 0.16);
+    }
+
+    .sr-primary-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-bottom: 3.5px solid var(--accent-dark);
+      transition: background-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    .sr-primary-btn:hover:not(:disabled) {
+      background-color: var(--accent-dark);
+      box-shadow: 0 8px 18px -8px rgba(5, 150, 105, 0.45);
+    }
+
+    .sr-primary-btn:active:not(:disabled) {
+      transform: translateY(1.5px);
+      border-bottom-width: 2px;
+    }
+
+    .sr-primary-btn:disabled {
+      background-color: #e2e8f0;
+      border-bottom-color: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .sr-grade-badge {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .sr-accent-pill {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .score-chip {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      box-shadow: 0 1px 3px rgba(245, 158, 11, 0.14);
+    }
+
+    /* Mode Selector Cards on Front Screen */
+    .mode-select-card {
+      border: 2px solid #e2e8f0;
+      border-bottom: 4px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 18px;
+      transition: all 0.16s ease;
+    }
+
+    .mode-select-card:hover {
+      border-color: var(--accent-border);
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .mode-select-card.selected {
+      border-color: var(--accent);
+      border-bottom-color: var(--accent-dark);
+      background: var(--accent-soft);
+      box-shadow: 0 8px 20px -12px rgba(5, 150, 105, 0.35);
+    }
+
+    .timer-preset-btn {
+      border: 1.5px solid #cbd5e1;
+      border-bottom: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      transition: all 0.13s ease;
+    }
+
+    .timer-preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .timer-preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      border-bottom-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    /* Tactile Option Buttons */
+    .option-btn {
+      border: 1.5px solid #dbe4ee;
+      border-bottom: 4px solid #cbd5e1;
+      background: #ffffff;
+      transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+      min-width: 0;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      border-bottom-color: var(--accent-dark);
+      background: var(--accent-soft);
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 18px -12px rgba(5, 150, 105, 0.32);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .option-btn.correct {
+      border-color: #059669 !important;
+      border-bottom-color: #047857 !important;
+      background: #ecfdf5 !important;
+      color: #064e3b !important;
+    }
+
+    .option-btn.wrong {
+      border-color: #e11d48 !important;
+      border-bottom-color: #be123c !important;
+      background: #fff1f2 !important;
+      color: #881337 !important;
+    }
+
+    .option-btn.dimmed { opacity: 0.56; }
+
+    .opt-svg-wrap svg {
+      max-width: 100%;
+      max-height: 92px;
+      height: auto;
+      display: block;
+    }
+
+    /* Gentle Cartoon Float Animation on Cover */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .cartoon-bob { animation: gentleBob 3.2s ease-in-out infinite; }
+
+    @keyframes swordSpark {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+      50% { transform: scale(1.16) rotate(12deg); opacity: 1; }
+    }
+    .cartoon-spark {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: swordSpark 1.6s ease-in-out infinite;
+    }
+
+    /* Last 10 seconds red pulse */
+    @keyframes cardPulseRed1s {
+      0% {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35), 0 12px 26px -12px rgba(220, 38, 38, 0.24);
+        background-color: #fef2f2;
+      }
+      55% {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 8px rgba(220, 38, 38, 0), 0 12px 26px -12px rgba(220, 38, 38, 0.12);
+        background-color: #fff5f5;
+      }
+      100% {
+        border-color: #fca5a5;
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+        background-color: #ffffff;
+      }
+    }
+
+    @keyframes timerBoxPulse1s {
+      0% {
+        transform: scale(1.04);
+        background-color: #dc2626;
+        color: #ffffff;
+        border-color: #991b1b;
+      }
+      100% {
+        transform: scale(1);
+        background-color: #fef2f2;
+        color: #b91c1c;
+        border-color: #fca5a5;
+      }
+    }
+
+    .danger-active-card { border-color: #ef4444 !important; }
+    .danger-pulse-tick { animation: cardPulseRed1s 0.95s ease-out 1; }
+
+    .timer-danger-box {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+    .timer-danger-tick { animation: timerBoxPulse1s 0.92s ease-out 1; }
+
+    @keyframes springPop {
+      0% { transform: scale(0.35); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      80% { transform: scale(0.96); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spring-pop { animation: springPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .progress-strip { display: grid; gap: 5px; }
+
+    /* Two-layer Scrollable Scratchpad */
+    .scratch-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(6px);
+    }
+
+    .scratch-viewport {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .scratch-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 680px;
+      background: #ffffff;
+    }
+
+    .scratch-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scratch-scroll-rail {
+      width: 26px;
+      height: 680px;
+      flex: 0 0 26px;
+      background: #f8fafc;
+      border-left: 1px dashed #cbd5e1;
+      touch-action: pan-y;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 2px;
+      user-select: none;
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    #templateCanvas { z-index: 1; pointer-events: none; }
+    #drawCanvas { z-index: 2; touch-action: none; cursor: crosshair; background: transparent; }
+
+    /* Modal Typewriter & Pills */
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #fbbf24;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .step-pill, .method-tab, .note-nav-pill {
+      transition: all 0.15s ease;
+      min-width: 0;
+    }
+
+    .step-pill.active, .method-tab.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+    }
+
+    .audio-speaking {
+      background-color: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: var(--accent-dark) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .danger-pulse-tick, .timer-danger-tick, .spring-pop, .cartoon-bob, .cartoon-spark { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="stage-tahap2 pb-16">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="h-1.5 w-full" style="background-color: var(--accent);"></div>
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2.5">
+      <!-- Left: Back + Identity -->
+      <div class="flex items-center gap-2 min-w-0">
+        <a id="linkBackDashboard" href="dashboard.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 transition shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span id="txtBackDash">Lobi</span>
+        </a>
+        <div class="hidden md:flex items-center gap-2 min-w-0">
+          <span id="hdrGradeBadge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold sr-grade-badge shrink-0">Tahun 4</span>
+          <span id="hdrChapterBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-bold border sr-accent-pill shrink-0">Bab 1</span>
+          <span id="hdrChapterTitle" class="font-display text-sm font-extrabold text-slate-900 truncate min-w-0">Nombor dan Operasi</span>
+        </div>
+      </div>
+
+      <!-- Right: Score Chip (shown during quiz) + BM|EN Switch -->
+      <div class="flex items-center gap-2 ml-auto shrink-0">
+        <div id="headerScorePill" class="hidden score-chip items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap">
+          <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          <span id="txtHeaderScore" class="font-mono-math font-extrabold">0 / 20</span>
+          <span class="opacity-40">•</span>
+          <span id="txtHeaderProgress" class="font-mono-math text-xs font-extrabold">S1</span>
+        </div>
+
+        <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-xl p-0.5 shrink-0" role="group" aria-label="Language Switch">
+          <button id="btnLangBM" type="button" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-white text-slate-950 shadow-sm cursor-pointer">BM</button>
+          <button id="btnLangEN" type="button" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition text-slate-500 hover:text-slate-900 cursor-pointer">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Sub-bar (shown during Quiz & Result views) -->
+    <div id="quizControlsBar" class="hidden border-t border-slate-100 bg-slate-50/85">
+      <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex md:hidden items-center gap-1.5 w-full min-w-0 pb-1.5 border-b border-slate-200/70">
+          <span id="hdrGradeBadgeMob" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold sr-grade-badge shrink-0">Tahun 4</span>
+          <span id="hdrChapterBadgeMob" class="px-2 py-0.5 rounded-md text-[10px] font-bold border sr-accent-pill shrink-0">Bab 1</span>
+          <span id="hdrChapterTitleMob" class="font-display text-xs font-extrabold text-slate-900 truncate min-w-0">Nombor dan Operasi</span>
+        </div>
+
+        <!-- Mode Segmented Control -->
+        <div class="inline-flex items-center rounded-xl bg-slate-200/70 p-0.5 border border-slate-200/80" role="group" aria-label="Mode Switch">
+          <button id="btnModePractice" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-slate-900 shadow-sm cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span id="txtModePractice">Mod Latihan</span>
+          </button>
+          <button id="btnModeChallenge" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+            <span id="txtModeChallenge">Cabaran (45s)</span>
+          </button>
+        </div>
+
+        <!-- Action Buttons: Setup/Front, Notes, Regenerate -->
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="btnBackToIntro" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span id="txtBackToIntro" class="hidden sm:inline">Tetapan</span>
+          </button>
+          <button id="btnHeaderNotes" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition shadow-sm cursor-pointer">
+            <span id="iconHeaderNotes" class="inline-flex items-center"></span>
+            <span id="txtHeaderNotes">Nota Konsep</span>
+          </button>
+          <button id="btnHeaderRegen" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold text-white transition shadow-sm cursor-pointer" style="background-color: var(--accent);">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span id="txtHeaderRegen">Jana Semula</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 sm:pt-6 space-y-4">
+
+    <!-- ===================================================================== -->
+    <!-- 0. FRONT SCREEN / MUKA DEPAN (CARTOON HERO + MODE + TIMER SETUP)      -->
+    <!-- ===================================================================== -->
+    <section id="introSection" class="space-y-4">
+      <div class="sr-card overflow-hidden">
+        <!-- Playful Cartoon Illustration Stage -->
+        <div class="p-4 sm:p-6 pb-3 bg-gradient-to-b from-emerald-50/90 via-white to-white border-b border-emerald-100/80">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="introGradeBadge" class="px-3 py-1 rounded-full text-xs font-extrabold sr-grade-badge">Tahun 4</span>
+              <span id="introChapterBadge" class="px-3 py-1 rounded-full text-xs font-extrabold border sr-accent-pill">Bab 1</span>
+            </div>
+            <span id="introWelcomePill" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">
+              Jom Teroka Matematik!
+            </span>
+          </div>
+
+          <!-- Dynamic Cartoon Vector Scene (meta.heroSvg or Built-in Numbers Cartoon) -->
+          <div id="introHeroVisual" class="w-full flex items-center justify-center rounded-2xl overflow-hidden"></div>
+
+          <div class="mt-4 text-center max-w-2xl mx-auto space-y-1.5">
+            <h1 id="introTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Nombor dan Operasi
+            </h1>
+            <p id="introSubtitle" class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
+              Nilai tempat, nilai digit, bundarkan nombor serta operasi asas hingga 100 000.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode & Timer Setup Body -->
+        <div class="p-5 sm:p-7 space-y-5">
+          <!-- Step 1: Choose Mode -->
+          <div class="space-y-2.5">
+            <div id="lblIntroChooseMode" class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500">
+              1. Pilih Mod Pembelajaran
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="introModePracticeCard" type="button" class="mode-select-card selected p-4 text-left flex items-start gap-3.5 cursor-pointer">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border sr-accent-pill">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </div>
+                <div class="min-w-0 space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span id="txtIntroCardPracticeTitle" class="font-display text-base font-extrabold text-slate-900">Mod Latihan</span>
+                    <span id="badgeIntroPractice" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Berpandu</span>
+                  </div>
+                  <p id="txtIntroCardPracticeDesc" class="text-xs font-medium text-slate-600 leading-relaxed">
+                    Tiada had masa. Ada petunjuk soalan, Kertas Conteng berpandu &amp; jalan kira 2 kaedah serta-merta.
+                  </p>
+                </div>
+              </button>
+
+              <button id="introModeChallengeCard" type="button" class="mode-select-card p-4 text-left flex items-start gap-3.5 cursor-pointer">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border border-amber-200 bg-amber-50 text-amber-700">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+                </div>
+                <div class="min-w-0 space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span id="txtIntroCardChallengeTitle" class="font-display text-base font-extrabold text-slate-900">Mod Cabaran</span>
+                    <span id="badgeIntroChallenge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Uji Masa</span>
+                  </div>
+                  <p id="txtIntroCardChallengeDesc" class="text-xs font-medium text-slate-600 leading-relaxed">
+                    Tetapkan masa pilihan sendiri bagi setiap soalan. Nota dikunci &amp; semak semua kesilapan di hujung sesi.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Custom Timer Panel (Shown cleanly when Challenge Mode is chosen) -->
+          <div id="introTimerSetup" class="hidden rounded-2xl border-2 p-4 sm:p-5 space-y-3.5" style="background-color: var(--accent-soft); border-color: var(--accent-border);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 shrink-0" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/></svg>
+                <span id="lblIntroTimerTitle" class="font-display text-sm font-extrabold text-slate-900">2. Tetapkan Masa Setiap Soalan</span>
+              </div>
+              <span id="lblIntroTimerActive" class="font-mono-math text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-800">45 saat / soalan</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <!-- Quick Preset Pills -->
+              <div id="timerPresetRow" class="flex flex-wrap items-center gap-2">
+                <button type="button" data-sec="25" class="timer-preset-btn font-mono-math text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer">25s</button>
+                <button type="button" data-sec="35" class="timer-preset-btn font-mono-math text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer">35s</button>
+                <button type="button" data-sec="45" class="timer-preset-btn active font-mono-math text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer">45s</button>
+                <button type="button" data-sec="60" class="timer-preset-btn font-mono-math text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer">60s</button>
+              </div>
+
+              <!-- Custom Stepper Control -->
+              <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
+                <button id="btnTimerMinus" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center cursor-pointer transition">−</button>
+                <input id="inputCustomTimer" type="number" min="10" max="180" step="5" value="45" aria-label="Saat setiap soalan" class="font-mono-math w-14 text-center text-sm font-extrabold text-slate-900 bg-transparent focus:outline-none" />
+                <span id="lblTimerUnitShort" class="text-xs font-bold text-slate-500 pr-1">saat</span>
+                <button id="btnTimerPlus" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center cursor-pointer transition">+</button>
+              </div>
+            </div>
+
+            <p id="lblIntroTimerHint" class="text-xs font-medium text-slate-600">
+              Pemasa akan berkelip merah pada 10 saat terakhir sebagai amaran pantas.
+            </p>
+          </div>
+
+          <!-- Primary CTA Row -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+            <button id="btnIntroNotes" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-display text-sm font-extrabold transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span id="txtIntroNotesBtn">Baca Nota Konsep Dahulu</span>
+            </button>
+
+            <button id="btnStartQuizMain" type="button" class="sr-primary-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl font-display text-base font-extrabold cursor-pointer sm:ml-auto">
+              <span id="txtStartQuizMain">Jom Mulakan!</span>
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ACTIVE QUIZ SECTION                                                -->
+    <!-- ===================================================================== -->
+    <section id="quizSection" class="hidden space-y-4">
+
+      <!-- Top Quiz HUD -->
+      <div class="sr-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="quizModeBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border sr-accent-pill">Mod Latihan</span>
+              <span id="quizSubtopicBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200/80">Subtopik</span>
+              <span id="quizDifficultyBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200/80">Asas</span>
+            </div>
+            <h2 id="quizQuestionCounter" class="font-display text-base sm:text-lg font-extrabold text-slate-900">
+              Soalan 1 daripada 20
+            </h2>
+          </div>
+
+          <!-- BIG TIMER (CHALLENGE MODE ONLY) -->
+          <div id="bigTimerContainer" class="hidden items-center gap-2">
+            <div id="bigTimerBox" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl border sr-accent-pill transition-colors">
+              <div class="text-right">
+                <div id="lblTimerCaption" class="text-[10px] font-extrabold uppercase tracking-wider opacity-75">Baki Masa</div>
+                <div id="lblTimerSubState" class="text-[11px] font-bold opacity-85 hidden sm:block">Aktif</div>
+              </div>
+              <div id="challengeTimerValue" class="font-mono-math text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">
+                45s
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Mode Pill -->
+          <div id="practiceHudBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-xs font-bold">
+            <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="lblPracticeHud">Tanpa Had Masa</span>
+          </div>
+        </div>
+
+        <!-- Timer Progress Bar (Challenge Mode) -->
+        <div id="timerBarTrack" class="hidden mt-3 h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div id="timerBarFill" class="h-full transition-all duration-300 ease-linear" style="width: 100%; background-color: var(--accent);"></div>
+        </div>
+
+        <!-- Segmented Progress Strip -->
+        <div id="progressStrip" class="progress-strip mt-3.5"></div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div id="quizCard" class="sr-card p-5 sm:p-7 space-y-4 transition-colors">
+
+        <!-- Question Header + Audio + Scratchpad -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="questionLabelBadge" class="font-display text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg sr-accent-pill border">Soalan 1</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnReadAudio" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span id="txtReadAudio">Baca Soalan</span>
+            </button>
+            <button id="btnToggleScratch" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold sr-accent-pill hover:opacity-90 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span id="txtToggleScratch">Kertas Conteng</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtle TTS Notice -->
+        <div id="audioNoticeBox" class="hidden rounded-xl bg-slate-100 border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 flex items-center justify-between gap-2">
+          <span id="audioNoticeText"></span>
+          <button id="btnDismissAudioNotice" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-1 cursor-pointer">✕</button>
+        </div>
+
+        <!-- Question Prompt -->
+        <p id="questionPrompt" class="text-slate-900"></p>
+
+        <!-- Practice Mode Clue Box -->
+        <div id="practiceClueBox" class="hidden rounded-2xl bg-sky-50/90 border border-sky-200/90 px-4 py-3 text-xs sm:text-sm font-semibold text-sky-950 leading-relaxed flex items-start gap-2.5"></div>
+
+        <!-- Canonical DOM Order: #visualContainer -> #optionsGrid -> #feedbackBanner -> #scratchpadDrawer -->
+        <div id="visualContainer" class="hidden w-full max-w-full bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3 sm:p-4 flex items-center justify-center overflow-x-auto"></div>
+
+        <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Feedback Banner (with cute mini mascot reaction + Next Question inside) -->
+        <div id="feedbackBanner" class="hidden rounded-2xl border-2 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="feedbackMascot" class="inline-flex shrink-0"></span>
+              <div id="feedbackStatus" class="font-display text-sm sm:text-base font-extrabold"></div>
+            </div>
+            <div id="feedbackCorrectAnswer" class="font-mono-math text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg"></div>
+          </div>
+          <p id="feedbackExplain" class="text-xs sm:text-sm leading-relaxed text-slate-700 font-medium"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+            <button id="btnOpenSteps" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer shadow-sm">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span id="txtOpenSteps">Lihat Jalan Kira 2 Kaedah</span>
+            </button>
+            <button id="btnNextQuestion" type="button" class="sr-primary-btn inline-flex items-center gap-2 font-display font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl cursor-pointer ml-auto">
+              <span id="txtBtnNext">Soalan Seterusnya</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Two-Layer Scrollable Scratchpad Drawer -->
+        <div id="scratchpadDrawer" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-3">
+          <div class="scratch-toolbar pb-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-display font-extrabold text-slate-900">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span id="scratchTitle">Kertas Conteng Matematik</span>
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnPenAccent" class="w-7 h-7 rounded-full border-2 border-white ring-2 shadow-sm cursor-pointer" style="background-color: var(--accent);" title="Warna Utama"></button>
+              <button type="button" id="btnPenRed" class="w-7 h-7 rounded-full bg-rose-600 border-2 border-white shadow-sm cursor-pointer" title="Merah"></button>
+              <button type="button" id="btnPenBlack" class="w-7 h-7 rounded-full bg-slate-900 border-2 border-white shadow-sm cursor-pointer" title="Hitam"></button>
+              <button type="button" id="btnEraser" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Pemadam</button>
+              <button type="button" id="btnClearScratch" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-100 transition cursor-pointer">Padam Contengan</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p id="scratchHint" class="text-xs font-medium text-slate-600 leading-relaxed min-w-0 flex-1"></p>
+            <div class="flex items-center gap-1.5 ml-auto shrink-0">
+              <button type="button" id="btnScratchTop" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">↑ Atas</button>
+              <button type="button" id="btnScratchBottom" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">↓ Bawah</button>
+            </div>
+          </div>
+
+          <div id="scratchViewport" class="scratch-viewport shadow-inner">
+            <div id="scratchStage" class="scratch-stage">
+              <canvas id="templateCanvas"></canvas>
+              <canvas id="drawCanvas"></canvas>
+            </div>
+            <div id="scratchScrollRail" class="scratch-scroll-rail" aria-hidden="true">
+              <span>▲</span>
+              <span>↕</span>
+              <span>↕</span>
+              <span>▼</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HYBRID RESULT SCREEN, TROPHY, SUBTOPIC MASTERY & MISTAKE REVIEW    -->
+    <!-- ===================================================================== -->
+    <section id="resultSection" class="hidden space-y-5">
+      <div class="sr-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div class="flex items-start gap-4">
+            <div id="resTrophyBox" class="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 border-2" style="background-color: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);"></div>
+            <div>
+              <span id="resModeTag" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border sr-accent-pill mb-2">
+                Mod Latihan
+              </span>
+              <h2 id="resHeading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Tahniah! Sesi Selesai
+              </h2>
+              <p id="resSubMsg" class="text-sm font-semibold text-slate-500 mt-1"></p>
+            </div>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <div id="resScoreBig" class="font-mono-math text-4xl sm:text-5xl font-extrabold" style="color: var(--accent);">0 / 20</div>
+            <div id="resAccuracyTag" class="text-xs font-extrabold mt-1 text-slate-600">0% Ketepatan</div>
+          </div>
+        </div>
+
+        <!-- Telemetry Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div id="lblStatCorrect" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Betul</div>
+            <div id="valStatCorrect" class="font-mono-math text-xl font-extrabold text-emerald-700 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div id="lblStatWrong" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Salah / Tamat</div>
+            <div id="valStatWrong" class="font-mono-math text-xl font-extrabold text-rose-700 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div id="lblStatTime" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jumlah Masa</div>
+            <div id="valStatTime" class="font-mono-math text-xl font-extrabold text-slate-900 mt-0.5">0s</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div id="lblStatAvg" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Purata / Soalan</div>
+            <div id="valStatAvg" class="font-mono-math text-xl font-extrabold mt-0.5" style="color: var(--accent-text);">0s</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons (WhatsApp wa.me active in BOTH Practice & Challenge modes) -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btnPlayAgain" type="button" class="sr-primary-btn inline-flex items-center justify-center gap-2 font-display font-extrabold text-sm px-5 py-3 rounded-xl cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span id="txtBtnPlayAgain">Jana Semula</span>
+          </button>
+          <button id="btnSwitchModeResult" type="button" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-sm px-4 py-3 rounded-xl transition cursor-pointer">
+            <span id="txtBtnSwitchModeResult">Ubah Mod / Masa</span>
+          </button>
+          <button id="btnJumpMistakes" type="button" class="hidden inline-flex items-center justify-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-sm px-4 py-3 rounded-xl transition cursor-pointer">
+            <span id="txtBtnJumpMistakes">Semak Kesilapan</span>
+          </button>
+          <button id="btnShareWhatsApp" type="button" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm px-4 py-3 rounded-xl transition cursor-pointer shadow-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span id="txtBtnShareWA">Kongsi ke WhatsApp</span>
+          </button>
+          <a id="btnResultDash" href="dashboard.html" class="inline-flex items-center justify-center gap-1.5 text-sm font-bold text-slate-600 hover:text-slate-900 px-3 py-3 ml-auto">
+            <span id="txtBtnResultDash">← Lobi Sekolah</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mastery Breakdown by Subtopic -->
+      <div id="subtopicMasteryBox" class="sr-card p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="subtopicMasteryTitle" class="font-display text-base sm:text-lg font-extrabold text-slate-900">
+            Tahap Penguasaan Mengikut Subtopik
+          </h3>
+          <span id="subtopicMasterySubtitle" class="text-xs font-semibold text-slate-500">
+            Berdasarkan soalan dalam sesi ini
+          </span>
+        </div>
+        <div id="subtopicMasteryList" class="space-y-3"></div>
+      </div>
+
+      <!-- Review Mistakes Section -->
+      <div id="reviewMistakesBox" class="hidden sr-card p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="reviewMistakesTitle" class="font-display text-base sm:text-lg font-extrabold text-slate-900">
+            Semak Kesilapan &amp; Langkah Penyelesaian
+          </h3>
+          <span id="reviewMistakesCount" class="font-mono-math text-xs font-extrabold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200"></span>
+        </div>
+        <div id="reviewMistakesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: NOTA KONSEP BAB (QUICK NAV + 6-FIELD STANDARD)               -->
+  <!-- ===================================================================== -->
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <h3 id="notesModalTitle" class="font-display text-base sm:text-lg font-extrabold text-slate-900 truncate">Nota Konsep</h3>
+            <p id="notesModalSubtitle" class="text-xs font-medium text-slate-500 truncate"></p>
+          </div>
+        </div>
+        <button id="btnCloseNotes" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center cursor-pointer shrink-0 transition">✕</button>
+      </div>
+
+      <div id="notesQuickNav" class="hidden px-5 sm:px-6 py-2.5 border-b border-slate-100 bg-slate-50/90 flex flex-wrap items-center gap-1.5"></div>
+      <div id="notesModalBody" class="p-5 sm:p-6 overflow-y-auto space-y-5 min-w-0 bg-slate-50/40"></div>
+
+      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-white flex items-center justify-end">
+        <button id="btnCloseNotesBottom" type="button" class="sr-primary-btn font-display px-5 py-2.5 rounded-xl text-sm font-extrabold cursor-pointer">
+          Faham, Mula Latihan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: TUTORIAL 2 KAEDAH STEP-BY-STEP BERGAMBAR                     -->
+  <!-- ===================================================================== -->
+  <div id="correctionModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-white">
+        <span id="modalErrBadge" class="font-display text-xs sm:text-sm font-extrabold text-rose-700">Semak Jalan Kira 2 Kaedah</span>
+        <button id="btnCloseModalTop" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center cursor-pointer shrink-0 transition">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 min-w-0">
+        <div id="modalQuestionContext" class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="tabMethod1" type="button" class="method-tab active px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-extrabold text-left cursor-pointer">Kaedah 1</button>
+          <button id="tabMethod2" type="button" class="method-tab px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 text-xs sm:text-sm font-extrabold text-left cursor-pointer">Kaedah 2</button>
+        </div>
+
+        <div id="stepPillsRow" class="flex flex-wrap items-center gap-2"></div>
+        <div id="modalSvgStage" class="rounded-2xl overflow-hidden bg-slate-900 p-2 flex items-center justify-center min-w-0"></div>
+
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="activeStepTitle" class="font-mono-math text-xs font-bold text-amber-300 uppercase tracking-wider">Langkah 1</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnPauseResume" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition cursor-pointer">Jeda</button>
+              <button id="btnReplayStep" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition cursor-pointer">Ulang Langkah</button>
+              <button id="btnReplayAll" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition cursor-pointer">Ulang Animasi</button>
+              <button id="btnSkipText" type="button" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition cursor-pointer">Langkau</button>
+            </div>
+          </div>
+          <p id="modalTypewriterText" class="text-sm sm:text-base leading-relaxed font-medium text-slate-100 min-h-[54px]"></p>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button id="btnCloseModalBottom" type="button" class="sr-primary-btn font-display px-5 py-2.5 rounded-xl text-sm font-extrabold cursor-pointer">
+          Faham, Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CALM GRADE COLORS (EMERALD GREEN DEFAULT FOR TAHUN 4) & ICONS
+    // =========================================================================
+    const GRADE_DEFAULT_ACCENTS = {
+      1: '#0284c7', // Biru Langit
+      2: '#059669', // Hijau Zamrud
+      3: '#7c3aed', // Ungu Violet
+      4: '#059669', // Hijau Zamrud (selesa & segar)
+      5: '#0d9488', // Teal Laut
+      6: '#2563eb'  // Biru Diraja
+    };
+
+    const SVG_ICONS = {
+      book: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      lock: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      trophy: '<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+      star: '<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      award: '<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+      bulb: '<svg class="w-4 h-4 shrink-0 mt-0.5 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
+      alert: '<svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+      mascotHappy: '<svg class="w-8 h-8" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#10b981" stroke="#047857" stroke-width="2"/><circle cx="14" cy="17" r="2.4" fill="#ffffff"/><circle cx="26" cy="17" r="2.4" fill="#ffffff"/><circle cx="14.6" cy="17" r="1.2" fill="#0f172a"/><circle cx="26.6" cy="17" r="1.2" fill="#0f172a"/><path d="M13 24 Q20 30 27 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><circle cx="10.5" cy="21" r="2" fill="#6ee7b7" opacity="0.8"/><circle cx="29.5" cy="21" r="2" fill="#6ee7b7" opacity="0.8"/></svg>',
+      mascotThink: '<svg class="w-8 h-8" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#fb7185" stroke="#be123c" stroke-width="2"/><circle cx="14" cy="17" r="2.4" fill="#ffffff"/><circle cx="26" cy="17" r="2.4" fill="#ffffff"/><circle cx="14" cy="16.4" r="1.2" fill="#0f172a"/><circle cx="26" cy="16.4" r="1.2" fill="#0f172a"/><path d="M15 26 Q20 23.5 25 26" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>'
+    };
+
+    // Playful "Show, Don't Tell" Living Number Figures (No box, no labels)
+    function buildDefaultHeroSvg() {
+      return `<svg viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:540px;height:auto;overflow:visible;">
+        <!-- Subtle Decorative Sparkles -->
+        <g fill="#fbbf24" opacity="0.75">
+          <circle cx="32" cy="48" r="3"/>
+          <circle cx="272" cy="36" r="3.5"/>
+          <circle cx="516" cy="40" r="3"/>
+        </g>
+        <g fill="#34d399" opacity="0.55">
+          <circle cx="262" cy="126" r="2.8"/>
+          <circle cx="288" cy="96" r="2.5"/>
+        </g>
+
+        <!-- ================= LEFT ACTION: FIGURE "3" & "5" CARRYING BASKET (+) ================= -->
+
+        <!-- Cute Living Numeral "3" (Teal Helper) -->
+        <g class="cartoon-bob" style="animation-delay:0.45s;">
+          <ellipse cx="68" cy="150" rx="22" ry="4.5" fill="#0f766e" opacity="0.14"/>
+          <!-- Legs & Shoes -->
+          <path d="M 60 133 L 58 145" stroke="#0f766e" stroke-width="5.5" stroke-linecap="round"/>
+          <ellipse cx="54" cy="147" rx="7.5" ry="4" fill="#0f766e"/>
+          <path d="M 74 133 L 77 145" stroke="#0f766e" stroke-width="5.5" stroke-linecap="round"/>
+          <ellipse cx="81" cy="147" rx="7.5" ry="4" fill="#0f766e"/>
+          <!-- Arm lifting a mini cube -->
+          <path d="M 85 107 Q 99 99 104 84" stroke="#0f766e" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <rect x="95" y="65" width="18" height="18" rx="5" fill="#fbbf24" stroke="#b45309" stroke-width="2" transform="rotate(-10 104 74)"/>
+          <!-- Chunky Digit "3" Body -->
+          <path d="M 54 74 C 74 68, 86 76, 84 89 C 82 99, 71 103, 62 103 C 75 103, 87 111, 85 124 C 83 135, 67 139, 52 133"
+                stroke="#0f766e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 54 74 C 74 68, 86 76, 84 89 C 82 99, 71 103, 62 103 C 75 103, 87 111, 85 124 C 83 135, 67 139, 52 133"
+                stroke="#14b8a6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 56 70 C 66 67, 74 68, 79 72" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/>
+          <!-- Cute Face -->
+          <circle cx="67" cy="83" r="4.6" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+          <circle cx="79" cy="83" r="4.6" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+          <circle cx="68.5" cy="83" r="2.2" fill="#0f172a"/>
+          <circle cx="80.5" cy="83" r="2.2" fill="#0f172a"/>
+          <circle cx="69.2" cy="82" r="0.8" fill="#ffffff"/>
+          <circle cx="81.2" cy="82" r="0.8" fill="#ffffff"/>
+          <circle cx="63" cy="89" r="2" fill="#fda4af" opacity="0.75"/>
+          <circle cx="83" cy="89" r="2" fill="#fda4af" opacity="0.75"/>
+          <path d="M 70 90 Q 73.5 94 77 90" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Cute Living Numeral "5" (Emerald Carrier + Woven Basket) -->
+        <g class="cartoon-bob">
+          <ellipse cx="152" cy="152" rx="30" ry="5.5" fill="#047857" opacity="0.16"/>
+          <!-- Legs & Shoes -->
+          <path d="M 138 134 L 136 147" stroke="#047857" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="132" cy="149" rx="8.5" ry="4.5" fill="#047857"/>
+          <path d="M 158 133 L 161 147" stroke="#047857" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="166" cy="149" rx="8.5" ry="4.5" fill="#047857"/>
+          <!-- Back Arm -->
+          <path d="M 171 96 Q 186 98 194 94" stroke="#047857" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <!-- Chunky Digit "5" Body -->
+          <path d="M 168 48 L 135 48 L 132 82 C 145 75, 173 79, 173 105 C 173 128, 150 138, 128 130"
+                stroke="#047857" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 168 48 L 135 48 L 132 82 C 145 75, 173 79, 173 105 C 173 128, 150 138, 128 130"
+                stroke="#10b981" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 139 43 L 164 43" stroke="#a7f3d0" stroke-width="3.6" stroke-linecap="round" opacity="0.75"/>
+          <!-- Cute Face -->
+          <circle cx="145" cy="86" r="5.4" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+          <circle cx="161" cy="86" r="5.4" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+          <circle cx="146.8" cy="86" r="2.6" fill="#0f172a"/>
+          <circle cx="162.8" cy="86" r="2.6" fill="#0f172a"/>
+          <circle cx="147.6" cy="84.8" r="1" fill="#ffffff"/>
+          <circle cx="163.6" cy="84.8" r="1" fill="#ffffff"/>
+          <circle cx="139" cy="94" r="2.5" fill="#fda4af" opacity="0.8"/>
+          <circle cx="167" cy="94" r="2.5" fill="#fda4af" opacity="0.8"/>
+          <path d="M 148 95 Q 153 101 158 95" stroke="#0f172a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+          <!-- Front Arm gripping Basket -->
+          <path d="M 167 112 Q 182 115 193 108" stroke="#047857" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <!-- Overflowing Mini Blocks in Basket -->
+          <rect x="195" y="64" width="18" height="18" rx="5" fill="#fde047" stroke="#ca8a04" stroke-width="2" transform="rotate(-8 204 73)"/>
+          <rect x="216" y="61" width="18" height="18" rx="5" fill="#38bdf8" stroke="#0284c7" stroke-width="2" transform="rotate(7 225 70)"/>
+          <rect x="206" y="47" width="17" height="17" rx="5" fill="#fb923c" stroke="#c2410c" stroke-width="2" transform="rotate(-4 214 55)"/>
+          <!-- Woven Basket -->
+          <path d="M 188 79 L 246 79 L 238 119 Q 236 124 230 124 L 204 124 Q 198 124 196 119 Z"
+                fill="#f59e0b" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/>
+          <line x1="191" y1="93" x2="243" y2="93" stroke="#b45309" stroke-width="1.6"/>
+          <line x1="194" y1="107" x2="240" y2="107" stroke="#b45309" stroke-width="1.6"/>
+          <line x1="208" y1="79" x2="211" y2="124" stroke="#b45309" stroke-width="1.5"/>
+          <line x1="226" y1="79" x2="223" y2="124" stroke="#b45309" stroke-width="1.5"/>
+          <!-- Floating Plus Orb (pure symbol, no words) -->
+          <circle cx="242" cy="47" r="13" fill="#059669" stroke="#ffffff" stroke-width="2.5"/>
+          <path d="M 242 41 L 242 53 M 236 47 L 248 47" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- ================= RIGHT ACTION: FIGURE "9" & "4" PLAYFUL SWORD DUEL (−) ================= -->
+
+        <!-- Cute Living Numeral "9" (Sky Blue Fencer) -->
+        <g class="cartoon-bob" style="animation-delay:0.2s;">
+          <ellipse cx="336" cy="152" rx="28" ry="5.5" fill="#0284c7" opacity="0.16"/>
+          <!-- Legs & Shoes -->
+          <path d="M 326 134 L 323 147" stroke="#0369a1" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="319" cy="149" rx="8.5" ry="4.5" fill="#0369a1"/>
+          <path d="M 346 133 L 350 147" stroke="#0369a1" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="355" cy="149" rx="8.5" ry="4.5" fill="#0369a1"/>
+          <!-- Fluttering Headband Tails -->
+          <path d="M 314 60 L 295 51 L 301 63 Z" fill="#0284c7"/>
+          <path d="M 314 65 L 297 71 L 303 77 Z" fill="#0369a1"/>
+          <!-- Chunky Digit "9" Body (Open Loop + Curved Stem) -->
+          <path d="M 357 74 A 21 20 0 1 1 315 74 A 21 20 0 1 1 357 74 M 357 74 L 354 112 C 352 130, 336 136, 322 131"
+                stroke="#0284c7" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 357 74 A 21 20 0 1 1 315 74 A 21 20 0 1 1 357 74 M 357 74 L 354 112 C 352 130, 336 136, 322 131"
+                stroke="#38bdf8" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Cute Determined Face -->
+          <circle cx="330" cy="56" r="5.2" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+          <circle cx="345" cy="56" r="5.2" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+          <circle cx="331.8" cy="56" r="2.4" fill="#0f172a"/>
+          <circle cx="346.8" cy="56" r="2.4" fill="#0f172a"/>
+          <circle cx="332.6" cy="54.8" r="0.9" fill="#ffffff"/>
+          <circle cx="347.6" cy="54.8" r="0.9" fill="#ffffff"/>
+          <path d="M 326 48 L 334 50 M 349 48 L 341 50" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 342 64 Q 347 67 351 63" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <!-- Arm + Toy Sword -->
+          <path d="M 358 102 Q 374 96 385 88" stroke="#0369a1" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <line x1="386" y1="87" x2="432" y2="44" stroke="#64748b" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="386" y1="87" x2="432" y2="44" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="380" y1="77" x2="396" y2="93" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="381" cy="91" r="4" fill="#d97706"/>
+        </g>
+
+        <!-- Cute Living Numeral "4" (Warm Orange Fencer) -->
+        <g class="cartoon-bob" style="animation-delay:0.75s;">
+          <ellipse cx="484" cy="152" rx="28" ry="5.5" fill="#c2410c" opacity="0.16"/>
+          <!-- Legs & Shoes -->
+          <path d="M 476 134 L 472 147" stroke="#c2410c" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="467" cy="149" rx="8.5" ry="4.5" fill="#c2410c"/>
+          <path d="M 494 134 L 498 147" stroke="#c2410c" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="503" cy="149" rx="8.5" ry="4.5" fill="#c2410c"/>
+          <!-- Chunky Digit "4" Body -->
+          <path d="M 492 54 L 460 105 L 508 105 M 492 54 L 492 134"
+                stroke="#c2410c" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 492 54 L 460 105 L 508 105 M 492 54 L 492 134"
+                stroke="#fb923c" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Cute Playful Face -->
+          <circle cx="478" cy="72" r="5.2" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+          <circle cx="493" cy="72" r="5.2" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+          <circle cx="476.2" cy="72" r="2.4" fill="#0f172a"/>
+          <circle cx="491.2" cy="72" r="2.4" fill="#0f172a"/>
+          <circle cx="475.4" cy="70.8" r="0.9" fill="#ffffff"/>
+          <circle cx="490.4" cy="70.8" r="0.9" fill="#ffffff"/>
+          <circle cx="472" cy="80" r="2.2" fill="#fecdd3" opacity="0.85"/>
+          <circle cx="498" cy="80" r="2.2" fill="#fecdd3" opacity="0.85"/>
+          <path d="M 480 82 Q 486 87 492 82" stroke="#0f172a" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+          <!-- Arm + Toy Sword -->
+          <path d="M 464 102 Q 450 96 441 88" stroke="#c2410c" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <line x1="440" y1="87" x2="394" y2="44" stroke="#64748b" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="440" y1="87" x2="394" y2="44" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="446" y1="77" x2="430" y2="93" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="445" cy="91" r="4" fill="#d97706"/>
+        </g>
+
+        <!-- Sword Clash Star Spark with Minus Symbol (pure symbol, no words) -->
+        <g class="cartoon-spark">
+          <polygon points="413,40 419,53 433,51 423,62 430,75 416,70 408,82 406,68 392,65 404,56 401,43"
+                   fill="#fde047" stroke="#eab308" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="413" cy="61" r="11.5" fill="#e11d48" stroke="#ffffff" stroke-width="2.2"/>
+          <line x1="407" y1="61" x2="419" y2="61" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        </g>
+      </svg>`;
+    }
+
+    const BUILTIN_FALLBACK_DATA = {
+      meta: {
+        id: 'sr-sample-fallback',
+        stage: 'tahap2',
+        gradeLevel: 4,
+        accentColor: '#059669',
+        challengeTimerSec: 45,
+        grade: { bm: 'Tahun 4', en: 'Year 4' },
+        chapter: { bm: 'Bab 1', en: 'Chapter 1' },
+        subject: { bm: 'Matematik (KSSR Semakan)', en: 'Mathematics (KSSR Semakan)' },
+        title: { bm: 'Nombor dan Operasi', en: 'Numbers and Operations' },
+        subtitle: {
+          bm: 'Nilai tempat, nilai digit, bundarkan nombor dan operasi asas hingga 100 000.',
+          en: 'Place value, digit value, rounding numbers and basic operations up to 100 000.'
+        },
+        notes: {
+          title: { bm: 'Nota Konsep: Nombor dan Operasi', en: 'Concept Notes: Numbers and Operations' },
+          sections: [
+            {
+              heading: { bm: '1. Nilai Tempat & Nilai Digit', en: '1. Place Value & Digit Value' },
+              body: {
+                bm: 'Setiap digit dalam nombor 5 digit mempunyai nilai tempat dari kanan ke kiri: **Sa, Puluh, Ratus, Ribu, dan Puluh Ribu**. Nilai tempat ditulis dalam perkataan, manakala nilai digit ditulis dalam angka.',
+                en: 'Each digit in a 5-digit number has a place value from right to left: **Ones, Tens, Hundreds, Thousands, and Ten Thousands**. Place value is written in words, while digit value is written in numerals.'
+              },
+              example: { bm: 'Dalam 47 825, digit 7 berada di tempat Ribu, maka nilai digitnya ialah 7 000 (bukan 7).', en: 'In 47 825, digit 7 is in the Thousands place, so its digit value is 7 000 (not 7).' },
+              tip: { bm: 'Letakkan ruang selepas 3 digit dari kanan (47 825) supaya lajur Ribu terus kelihatan tanpa tersalah kira.', en: 'Leave a space after 3 digits from the right (47 825) so the Thousands column stands out immediately.' },
+              highlight: { bm: 'AWAS: Jangan tertukar — "Ribu" ialah nilai tempat (perkataan), manakala "7 000" ialah nilai digit (angka).', en: 'WATCH OUT: Do not mix them up — "Thousands" is place value (words), while "7 000" is digit value (numeral).' }
+            }
+          ]
+        }
+      },
+      questions: [
+        {
+          id: 'sr-fb-01',
+          subtopic_id: 'nilai-tempat',
+          subtopic_label: { bm: 'Nilai Tempat & Nilai Digit', en: 'Place Value & Digit Value' },
+          difficulty: 'easy',
+          scratchTemplate: 'bentuk-lazim',
+          scratchEquation: '47 825',
+          clue: { bm: 'Kira kedudukan digit 7 dari kanan: Sa, Puluh, Ratus, Ribu.', en: 'Count the position of digit 7 from the right: Ones, Tens, Hundreds, Thousands.' },
+          prompt: { bm: 'Apakah nilai digit bagi angka 7 dalam nombor 47 825?', en: 'What is the digit value of 7 in the number 47 825?' },
+          options: [
+            { bm: '7 000', en: '7 000' },
+            { bm: '700', en: '700' },
+            { bm: '70 000', en: '70 000' },
+            { bm: '70', en: '70' }
+          ],
+          answerIndex: 0,
+          explain: { bm: 'Digit 7 berada di tempat Ribu, jadi nilai digitnya ialah 7 000.', en: 'Digit 7 is in the Thousands place, so its digit value is 7 000.' },
+          methods: {
+            m1: {
+              title: { bm: 'Kaedah 1: Carta Nilai Tempat', en: 'Method 1: Place Value Chart' },
+              steps: [
+                { bm: 'Langkah 1: Tulis nombor 47 825 mengikut lajur nilai tempat dari kanan ke kiri.', en: 'Step 1: Write 47 825 into place value columns from right to left.' },
+                { bm: 'Langkah 2: Digit 5 = Sa, 2 = Puluh, 8 = Ratus, 7 = Ribu, 4 = Puluh Ribu.', en: 'Step 2: Digit 5 = Ones, 2 = Tens, 8 = Hundreds, 7 = Thousands, 4 = Ten Thousands.' },
+                { bm: 'Langkah 3: Darabkan 7 dengan 1 000 untuk mendapat nilai digit.', en: 'Step 3: Multiply 7 by 1 000 to get the digit value.' },
+                { bm: 'Langkah 4: 7 × 1 000 = 7 000.', en: 'Step 4: 7 × 1 000 = 7 000.' }
+              ]
+            },
+            m2: {
+              title: { bm: 'Kaedah 2: Cerakinan Nombor', en: 'Method 2: Expanded Form' },
+              steps: [
+                { bm: 'Langkah 1: Cerakinkan 47 825 mengikut nilai digit setiap angka.', en: 'Step 1: Expand 47 825 by the digit value of each numeral.' },
+                { bm: 'Langkah 2: 47 825 = 40 000 + 7 000 + 800 + 20 + 5.', en: 'Step 2: 47 825 = 40 000 + 7 000 + 800 + 20 + 5.' },
+                { bm: 'Langkah 3: Kenal pasti sebutan yang mempunyai digit 7.', en: 'Step 3: Identify the term containing digit 7.' },
+                { bm: 'Langkah 4: Nilai digit bagi 7 ialah 7 000.', en: 'Step 4: The digit value of 7 is 7 000.' }
+              ]
+            }
+          }
+        }
+      ],
+      generators: []
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE KEYS
+    // =========================================================================
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const MANUAL_TOPIC_STORAGE_KEY = 'ds_sr_manual_topic_payload';
+    const WINDOW_NAME_PREFIX = 'DS_SR_MANUAL_TOPIC:';
+
+    let topicData = null;
+    let requestedTopicPath = 'data-sr/sample-sr.json';
+    let currentLang = 'bm';
+    let currentStage = 'tahap2';
+    let currentMode = 'practice'; // 'practice' | 'challenge'
+    let currentView = 'intro';    // 'intro' | 'quiz' | 'result'
+    let timerSecondsSetting = 45;
+
+    let sessionDeck = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answersHistory = [];
+    let hasAnsweredCurrent = false;
+    let lastSelectedIdx = -1;
+    let lastTimedOut = false;
+
+    let sessionStartTime = 0;
+    let totalDurationSeconds = 0;
+    let challengeTimeLeft = 45;
+    let challengeInterval = null;
+
+    let modalQuestionIdx = 0;
+    let modalMethod = 1;
+    let modalStepIdx = 0;
+    let typewriterTimer = null;
+    let autoAdvanceStepTimer = null;
+    let isTypewriterPaused = false;
+    let currentFullStepText = '';
+    let currentTypedCharIdx = 0;
+
+    let scratchOpen = false;
+    let isDrawing = false;
+    let penColor = '#059669';
+    let isEraser = false;
+    let lastScratchQuestionKey = '';
+
+    let isSpeaking = false;
+    let availableVoices = [];
+    let audioNoticeTimer = null;
+
+    // =========================================================================
+    // 3. COLOR & STAGE THEME HELPERS
+    // =========================================================================
+    function hexToRgb(hex) {
+      const clean = String(hex || '').replace('#', '').trim();
+      const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+      if (!/^[0-9a-fA-F]{6}$/.test(full)) return { r: 5, g: 150, b: 105 };
+      return {
+        r: parseInt(full.slice(0, 2), 16),
+        g: parseInt(full.slice(2, 4), 16),
+        b: parseInt(full.slice(4, 6), 16)
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+      return '#' + [clamp(r), clamp(g), clamp(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+    }
+
+    function mixHex(hexA, hexB, weightB) {
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      const wA = 1 - weightB;
+      return rgbToHex(a.r * wA + b.r * weightB, a.g * wA + b.g * weightB, a.b * wA + b.b * weightB);
+    }
+
+    function resolveGradeLevel(meta) {
+      if (meta && meta.gradeLevel != null) {
+        const n = parseInt(meta.gradeLevel, 10);
+        if (n >= 1 && n <= 6) return n;
+      }
+      const gradeStr = (getBiText(meta && meta.grade, 'bm') + ' ' + getBiText(meta && meta.grade, 'en')).trim();
+      const m = gradeStr.match(/[1-6]/);
+      return m ? parseInt(m[0], 10) : 4;
+    }
+
+    function applyStageAndAccentTheme(meta) {
+      const stageRaw = meta && typeof meta.stage === 'string' ? meta.stage.trim().toLowerCase() : '';
+      currentStage = (stageRaw === 'tahap1' || stageRaw === 'tahap2') ? stageRaw : 'tahap2';
+
+      document.body.classList.remove('stage-tahap1', 'stage-tahap2');
+      document.body.classList.add(currentStage === 'tahap1' ? 'stage-tahap1' : 'stage-tahap2');
+
+      const gradeLvl = resolveGradeLevel(meta);
+      const rawAccent = meta && typeof meta.accentColor === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(meta.accentColor.trim())
+        ? meta.accentColor.trim()
+        : (GRADE_DEFAULT_ACCENTS[gradeLvl] || '#059669');
+
+      const accentDark = mixHex(rawAccent, '#000000', 0.22);
+      const accentSoft = mixHex(rawAccent, '#ffffff', 0.92);
+      const accentBorder = mixHex(rawAccent, '#ffffff', 0.70);
+      const accentText = mixHex(rawAccent, '#000000', 0.34);
+      const rgb = hexToRgb(rawAccent);
+
+      const root = document.documentElement.style;
+      root.setProperty('--accent', rawAccent);
+      root.setProperty('--accent-dark', accentDark);
+      root.setProperty('--accent-soft', accentSoft);
+      root.setProperty('--accent-border', accentBorder);
+      root.setProperty('--accent-text', accentText);
+      root.setProperty('--accent-glow', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.10)`);
+
+      penColor = rawAccent;
+      const penBtn = el('btnPenAccent');
+      if (penBtn) penBtn.style.backgroundColor = rawAccent;
+
+      const defaultSec = currentStage === 'tahap1' ? 35 : 45;
+      const customSec = meta && meta.challengeTimerSec != null ? parseInt(meta.challengeTimerSec, 10) : NaN;
+      setTimerSeconds((!Number.isNaN(customSec) && customSec >= 10 && customSec <= 180) ? customSec : defaultSec);
+    }
+
+    // =========================================================================
+    // 4. DOM, TEXT, BOLD/MATH, LITRE CURSIVE & SANITIZATION HELPERS
+    // =========================================================================
+    function el(id) { return document.getElementById(id); }
+    function setText(id, text) { const node = el(id); if (node) node.textContent = text; }
+    function setHTML(id, html) { const node = el(id); if (node) node.innerHTML = html; }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRichMathHTML(rawText) {
+      let html = escapeHtml(rawText);
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-extrabold text-slate-900">$1</strong>');
+      html = html.replace(/`([^`]+)`/g, '<span class="font-mono-math font-bold px-1 py-0.5 rounded bg-slate-100 text-slate-900">$1</span>');
+      html = html
+        .replace(/(\d[\d.,\s]*)(m)(l)\b/g, '$1$2<span class="lit-cursive">l</span>')
+        .replace(/(\d[\d.,\s]*)(l)\b/g, '$1<span class="lit-cursive">l</span>')
+        .replace(/\b(m)(l)\b/g, '$1<span class="lit-cursive">l</span>');
+      return html;
+    }
+
+    function getBiText(field, lang) {
+      if (field == null) return '';
+      if (typeof field === 'string' || typeof field === 'number') return String(field);
+      const primary = lang === 'bm' ? field.bm : field.en;
+      const backup = lang === 'bm' ? field.en : field.bm;
+      return String(primary != null ? primary : (backup != null ? backup : ''));
+    }
+
+    function isSvgString(str) {
+      return typeof str === 'string' && str.trim().toLowerCase().startsWith('<svg');
+    }
+
+    function sanitizeSvg(rawSvg) {
+      if (typeof rawSvg !== 'string' || !rawSvg.trim()) return '';
+      const trimmed = rawSvg.trim();
+      if (!trimmed.toLowerCase().startsWith('<svg')) return '';
+      try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(trimmed, 'image/svg+xml');
+        if (doc.querySelector('parsererror') || !doc.documentElement) return '';
+        doc.querySelectorAll('script, foreignObject').forEach((n) => n.remove());
+        doc.querySelectorAll('*').forEach((node) => {
+          Array.from(node.attributes).forEach((attr) => {
+            if (/^on/i.test(attr.name) || /javascript:/i.test(attr.value)) {
+              node.removeAttribute(attr.name);
+            }
+          });
+        });
+        return new XMLSerializer().serializeToString(doc.documentElement);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function getLocalizedSvg(svgField, lang) {
+      if (!svgField) return '';
+      if (typeof svgField === 'string') return sanitizeSvg(svgField);
+      return sanitizeSvg(getBiText(svgField, lang));
+    }
+
+    function safeIndex(idx, len) {
+      if (!len || len <= 0) return 0;
+      return ((idx % len) + len) % len;
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = Array.isArray(arr) ? arr.slice() : [];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function clearChallengeTimer() {
+      if (challengeInterval !== null) {
+        clearInterval(challengeInterval);
+        challengeInterval = null;
+      }
+      const quizCard = el('quizCard');
+      const timerBox = el('bigTimerBox');
+      if (quizCard) quizCard.classList.remove('danger-pulse-tick', 'danger-active-card');
+      if (timerBox) timerBox.classList.remove('timer-danger-box', 'timer-danger-tick');
+    }
+
+    function clearAllModalTimers() {
+      if (typewriterTimer !== null) { clearInterval(typewriterTimer); typewriterTimer = null; }
+      if (autoAdvanceStepTimer !== null) { clearTimeout(autoAdvanceStepTimer); autoAdvanceStepTimer = null; }
+    }
+
+    // =========================================================================
+    // 5. STRICT MALAY / ENGLISH WEB SPEECH TTS (BLOCKS INDONESIAN FALLBACK!)
+    // =========================================================================
+    function refreshVoices() {
+      try {
+        if ('speechSynthesis' in window && typeof window.speechSynthesis.getVoices === 'function') {
+          availableVoices = window.speechSynthesis.getVoices() || [];
+        }
+      } catch (e) {
+        availableVoices = [];
+      }
+    }
+
+    function pickStrictVoice(lang) {
+      refreshVoices();
+      if (!availableVoices.length) return null;
+
+      if (lang === 'bm') {
+        const isNotIndonesian = (v) => !/^id\b|^id[-_]/i.test(v.lang || '') && !/indonesi/i.test(v.name || '');
+        const exactMY = availableVoices.find((v) => /^ms[-_]MY$/i.test(v.lang || '') && isNotIndonesian(v));
+        if (exactMY) return exactMY;
+        const anyMs = availableVoices.find((v) => (/^ms\b|^ms[-_]/i.test(v.lang || '') || /\b(malay|melayu|yasmin|osman)\b/i.test(v.name || '')) && isNotIndonesian(v));
+        return anyMs || null;
+      }
+
+      return (
+        availableVoices.find((v) => /^en[-_]MY$/i.test(v.lang || '')) ||
+        availableVoices.find((v) => /^en[-_]GB$/i.test(v.lang || '')) ||
+        availableVoices.find((v) => /^en[-_]US$/i.test(v.lang || '')) ||
+        availableVoices.find((v) => /^en\b|^en[-_]/i.test(v.lang || '')) ||
+        null
+      );
+    }
+
+    function sanitizeMathForSpeech(rawText, lang) {
+      let s = String(rawText || '').replace(/\*\*/g, '').replace(/`/g, '');
+      s = s.replace(/\b(\d{1,3})\s(\d{3})\b/g, '$1$2');
+      if (lang === 'bm') {
+        s = s
+          .replace(/RM\s*(\d)/gi, 'ringgit Malaysia $1')
+          .replace(/×/g, ' darab ')
+          .replace(/÷/g, ' bahagi ')
+          .replace(/−/g, ' tolak ')
+          .replace(/\s-\s/g, ' tolak ')
+          .replace(/\+/g, ' tambah ')
+          .replace(/≥|>=/g, ' lebih besar atau sama dengan ')
+          .replace(/≤|<=/g, ' kurang atau sama dengan ')
+          .replace(/→|->/g, ' kepada ')
+          .replace(/=/g, ' sama dengan ')
+          .replace(/%/g, ' peratus ')
+          .replace(/\bml\b/gi, ' mililiter ')
+          .replace(/\bcm\b/gi, ' sentimeter ')
+          .replace(/\bkm\b/gi, ' kilometer ')
+          .replace(/\bkg\b/gi, ' kilogram ');
+      } else {
+        s = s
+          .replace(/RM\s*(\d)/gi, 'ringgit $1')
+          .replace(/×/g, ' times ')
+          .replace(/÷/g, ' divided by ')
+          .replace(/−/g, ' minus ')
+          .replace(/\s-\s/g, ' minus ')
+          .replace(/\+/g, ' plus ')
+          .replace(/≥|>=/g, ' greater than or equal to ')
+          .replace(/≤|<=/g, ' less than or equal to ')
+          .replace(/→|->/g, ' to ')
+          .replace(/=/g, ' equals ')
+          .replace(/%/g, ' percent ')
+          .replace(/\bml\b/gi, ' millilitres ')
+          .replace(/\bcm\b/gi, ' centimetres ')
+          .replace(/\bkm\b/gi, ' kilometres ')
+          .replace(/\bkg\b/gi, ' kilograms ');
+      }
+      return s.replace(/\s+/g, ' ').trim();
+    }
+
+    function showAudioNotice(message) {
+      const box = el('audioNoticeBox');
+      const txt = el('audioNoticeText');
+      if (!box || !txt) return;
+      txt.textContent = message;
+      box.classList.remove('hidden');
+      if (audioNoticeTimer) clearTimeout(audioNoticeTimer);
+      audioNoticeTimer = setTimeout(() => box.classList.add('hidden'), 6000);
+    }
+
+    function hideAudioNotice() {
+      const box = el('audioNoticeBox');
+      if (box) box.classList.add('hidden');
+      if (audioNoticeTimer) { clearTimeout(audioNoticeTimer); audioNoticeTimer = null; }
+    }
+
+    function cancelSpeech() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      isSpeaking = false;
+      updateAudioButtonUI();
+    }
+
+    function updateAudioButtonUI() {
+      const btn = el('btnReadAudio');
+      if (!btn) return;
+      const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+      btn.classList.toggle('hidden', !supported);
+      btn.classList.toggle('audio-speaking', isSpeaking);
+      const isBM = currentLang === 'bm';
+      setText('txtReadAudio', isSpeaking ? (isBM ? 'Henti' : 'Stop') : (isBM ? 'Baca Soalan' : 'Read Aloud'));
+    }
+
+    function toggleReadQuestionAudio() {
+      if (!('speechSynthesis' in window)) return;
+      if (isSpeaking) {
+        cancelSpeech();
+        return;
+      }
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+
+      cancelSpeech();
+      hideAudioNotice();
+
+      const chosenVoice = pickStrictVoice(currentLang);
+      if (currentLang === 'bm' && !chosenVoice) {
+        showAudioNotice(
+          'Suara BM Malaysia tidak tersedia pada pelayar ini. Buka di Microsoft Edge atau telefon pintar untuk suara BM, atau tukar ke EN.'
+        );
+        return;
+      }
+
+      const spokenText = sanitizeMathForSpeech(getBiText(card.prompt, currentLang), currentLang);
+      if (!spokenText) return;
+
+      try {
+        const utter = new SpeechSynthesisUtterance(spokenText);
+        utter.lang = currentLang === 'bm' ? 'ms-MY' : 'en-GB';
+        if (chosenVoice) utter.voice = chosenVoice;
+        utter.rate = currentStage === 'tahap1' ? 0.9 : 0.96;
+        utter.onstart = () => { isSpeaking = true; updateAudioButtonUI(); };
+        utter.onend = () => { isSpeaking = false; updateAudioButtonUI(); };
+        utter.onerror = () => { isSpeaking = false; updateAudioButtonUI(); };
+        isSpeaking = true;
+        updateAudioButtonUI();
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        isSpeaking = false;
+        updateAudioButtonUI();
+      }
+    }
+
+    // =========================================================================
+    // 6. CORE QUESTION ENGINE, GENERATORS, buildUniqueOptions & BALANCED DECK
+    // =========================================================================
+    function buildUniqueOptions(rawOptions, rawAnswerIndex) {
+      if (!Array.isArray(rawOptions) || rawOptions.length < 4) return null;
+      const seen = new Set();
+      const uniqueList = [];
+
+      rawOptions.forEach((opt, origIdx) => {
+        const key = (getBiText(opt, 'bm') + '||' + getBiText(opt, 'en')).trim();
+        if (!seen.has(key) && uniqueList.length < 4) {
+          seen.add(key);
+          uniqueList.push({ opt, isCorrect: origIdx === rawAnswerIndex });
+        }
+      });
+
+      if (uniqueList.length !== 4 || !uniqueList.some((x) => x.isCorrect)) return null;
+      return uniqueList;
+    }
+
+    function normalizeMethodSteps(rawSteps, fallbackExplain) {
+      if (!Array.isArray(rawSteps) || rawSteps.length === 0) {
+        return [{ bm: getBiText(fallbackExplain, 'bm'), en: getBiText(fallbackExplain, 'en'), svg: '' }];
+      }
+      return rawSteps.map((st) => ({
+        bm: getBiText(st.bm != null ? st.bm : st, 'bm'),
+        en: getBiText(st.en != null ? st.en : st, 'en'),
+        svg: st.svg || ''
+      }));
+    }
+
+    function parseChallengePriority(rawVal) {
+      if (rawVal === undefined || rawVal === null) return 1;
+      if (typeof rawVal === 'number' && !Number.isNaN(rawVal)) return Math.max(0.05, Math.min(2, rawVal));
+      const s = String(rawVal).trim().toLowerCase();
+      if (s === 'low' || s === 'rendah') return 0.3;
+      if (s === 'high' || s === 'tinggi') return 1.5;
+      return 1;
+    }
+
+    function normalizeQuestionCard(q, idx) {
+      if (!q) return null;
+      const ansIdx = typeof q.answerIndex === 'number' && q.answerIndex >= 0 && q.answerIndex < 4 ? q.answerIndex : 0;
+      const uniqueTagged = buildUniqueOptions(q.options, ansIdx);
+      if (!uniqueTagged) return null;
+
+      let m1Title = { bm: 'Kaedah 1: Langkah Bergambar', en: 'Method 1: Visual Steps' };
+      let m2Title = { bm: 'Kaedah 2: Kaedah Alternatif', en: 'Method 2: Alternative Method' };
+      let m1Steps, m2Steps;
+
+      if (q.methods && q.methods.m1 && q.methods.m2) {
+        m1Title = q.methods.m1.title || m1Title;
+        m2Title = q.methods.m2.title || m2Title;
+        m1Steps = normalizeMethodSteps(q.methods.m1.steps, q.explain);
+        m2Steps = normalizeMethodSteps(q.methods.m2.steps, q.explain);
+      } else {
+        m1Steps = normalizeMethodSteps(q.steps, q.explain);
+        m2Steps = [{ bm: getBiText(q.explain, 'bm'), en: getBiText(q.explain, 'en'), svg: '' }];
+      }
+
+      return {
+        id: q.id || `sr-q-${idx + 1}`,
+        subtopic_id: q.subtopic_id || 'umum',
+        subtopic_label: q.subtopic_label || { bm: 'Umum', en: 'General' },
+        difficulty: (q.difficulty || 'medium').toLowerCase(),
+        mode: q.mode ? String(q.mode).toLowerCase() : 'all',
+        challengeOnly: Boolean(q.challengeOnly === true || String(q.mode || '').toLowerCase() === 'challenge'),
+        challengePriority: parseChallengePriority(q.challengePriority),
+        clue: q.clue || null,
+        scratchTemplate: q.scratchTemplate ? String(q.scratchTemplate).trim().toLowerCase() : '',
+        scratchEquation: q.scratchEquation || '',
+        prompt: q.prompt || { bm: '', en: '' },
+        svg: q.svg || '',
+        taggedOptions: uniqueTagged,
+        explain: q.explain || { bm: '', en: '' },
+        methods: {
+          m1: { title: m1Title, steps: m1Steps },
+          m2: { title: m2Title, steps: m2Steps }
+        }
+      };
+    }
+
+    function evalSafeMathExpr(expr, env) {
+      const tokens = String(expr || '').match(/\d+(?:\.\d+)?|[a-zA-Z_][a-zA-Z0-9_]*|[+\-*/()]/g);
+      if (!tokens || tokens.length === 0) return 0;
+      let pos = 0;
+      function peek() { return tokens[pos]; }
+      function consume() { return tokens[pos++]; }
+      function parseExpr() {
+        let val = parseTerm();
+        while (peek() === '+' || peek() === '-') {
+          const op = consume();
+          const rhs = parseTerm();
+          val = op === '+' ? val + rhs : val - rhs;
+        }
+        return val;
+      }
+      function parseTerm() {
+        let val = parseFactor();
+        while (peek() === '*' || peek() === '/') {
+          const op = consume();
+          const rhs = parseFactor();
+          val = op === '*' ? val * rhs : (rhs !== 0 ? val / rhs : 0);
+        }
+        return val;
+      }
+      function parseFactor() {
+        const t = peek();
+        if (t === '-') { consume(); return -parseFactor(); }
+        if (t === '+') { consume(); return parseFactor(); }
+        if (t === '(') { consume(); const val = parseExpr(); if (peek() === ')') consume(); return val; }
+        consume();
+        if (/^\d/.test(t)) return Number(t);
+        if (env && Object.prototype.hasOwnProperty.call(env, t)) {
+          const num = Number(env[t]);
+          return Number.isNaN(num) ? 0 : num;
+        }
+        return 0;
+      }
+      return parseExpr();
+    }
+
+    function resolveParamValue(spec, env) {
+      if (!spec || typeof spec !== 'object') return spec;
+      if (spec.type === 'int') {
+        const lo = Math.ceil(Number(spec.min ?? 1));
+        const hi = Math.floor(Number(spec.max ?? 10));
+        return Math.floor(Math.random() * (hi - lo + 1)) + lo;
+      }
+      if (spec.type === 'pick' && Array.isArray(spec.values) && spec.values.length > 0) {
+        return spec.values[Math.floor(Math.random() * spec.values.length)];
+      }
+      if (typeof spec.expr === 'string') return evalSafeMathExpr(spec.expr, env);
+      return spec.value != null ? spec.value : 0;
+    }
+
+    function interpolateTemplate(node, env) {
+      if (node == null) return node;
+      if (typeof node === 'string') {
+        return node.replace(/\{\{\s*([^}]+)\s*\}\}/g, (_, rawKey) => {
+          const key = rawKey.trim();
+          if (key.includes('.')) {
+            const parts = key.split('.');
+            const base = env[parts[0]];
+            if (base && typeof base === 'object' && parts[1] in base) return String(base[parts[1]]);
+          }
+          if (Object.prototype.hasOwnProperty.call(env, key)) {
+            const v = env[key];
+            return typeof v === 'object' ? JSON.stringify(v) : String(v);
+          }
+          return String(evalSafeMathExpr(key, env));
+        });
+      }
+      if (Array.isArray(node)) return node.map((item) => interpolateTemplate(item, env));
+      if (typeof node === 'object') {
+        const out = {};
+        Object.keys(node).forEach((k) => { out[k] = interpolateTemplate(node[k], env); });
+        return out;
+      }
+      return node;
+    }
+
+    function resolveParamsInOrder(paramsObj) {
+      const env = {};
+      if (!paramsObj || typeof paramsObj !== 'object') return env;
+      Object.keys(paramsObj).forEach((pKey) => {
+        env[pKey] = resolveParamValue(paramsObj[pKey], env);
+      });
+      return env;
+    }
+
+    function instantiateGenerators(generatorsList) {
+      if (!Array.isArray(generatorsList) || generatorsList.length === 0) return [];
+      const produced = [];
+      const seenPrompts = new Set();
+
+      generatorsList.forEach((gen, gIdx) => {
+        if (!gen || typeof gen !== 'object') return;
+        const count = Math.max(1, Math.min(20, parseInt(gen.count || 1, 10) || 1));
+
+        for (let c = 0; c < count; c++) {
+          let createdCard = null;
+          for (let attempt = 0; attempt < 12 && !createdCard; attempt++) {
+            const env = resolveParamsInOrder(gen.params);
+            const rawCard = {
+              id: `${gen.id || 'gen-' + gIdx}-${c + 1}`,
+              subtopic_id: gen.subtopic_id,
+              subtopic_label: gen.subtopic_label,
+              difficulty: gen.difficulty,
+              mode: gen.mode || 'all',
+              challengeOnly: Boolean(gen.challengeOnly === true || String(gen.mode || '').toLowerCase() === 'challenge'),
+              challengePriority: gen.challengePriority,
+              clue: gen.clue ? interpolateTemplate(gen.clue, env) : null,
+              scratchTemplate: gen.scratchTemplate || '',
+              scratchEquation: gen.scratchEquation ? interpolateTemplate(gen.scratchEquation, env) : '',
+              prompt: interpolateTemplate(gen.prompt, env),
+              svg: interpolateTemplate(gen.svg, env),
+              options: interpolateTemplate(gen.options, env),
+              answerIndex: gen.answerIndex ?? 0,
+              explain: interpolateTemplate(gen.explain, env),
+              methods: interpolateTemplate(gen.methods, env),
+              steps: interpolateTemplate(gen.steps, env)
+            };
+            const normalized = normalizeQuestionCard(rawCard, produced.length);
+            if (normalized) {
+              const pKey = getBiText(normalized.prompt, 'bm').trim();
+              if (!seenPrompts.has(pKey) || attempt === 11) {
+                seenPrompts.add(pKey);
+                createdCard = normalized;
+              }
+            }
+          }
+          if (createdCard) produced.push(createdCard);
+        }
+      });
+
+      return produced;
+    }
+
+    function normalizeTopicData(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const hasStatic = Array.isArray(raw.questions) && raw.questions.length > 0;
+      const hasGen = Array.isArray(raw.generators) && raw.generators.length > 0;
+      if (!hasStatic && !hasGen) return null;
+
+      const meta = raw.meta && typeof raw.meta === 'object' ? raw.meta : {};
+      const validQuestions = [];
+      if (hasStatic) {
+        raw.questions.forEach((q, idx) => {
+          const card = normalizeQuestionCard(q, idx);
+          if (card) validQuestions.push(card);
+        });
+      }
+      const validGenerators = hasGen ? raw.generators.filter((g) => g && typeof g === 'object') : [];
+      if (validQuestions.length === 0 && validGenerators.length === 0) return null;
+
+      const candidateNotes = (meta.notes && typeof meta.notes === 'object')
+        ? meta.notes
+        : ((meta.notaKonsep && typeof meta.notaKonsep === 'object')
+          ? meta.notaKonsep
+          : ((raw.notaKonsep && typeof raw.notaKonsep === 'object') ? raw.notaKonsep : null));
+
+      return {
+        meta: {
+          id: meta.id || 'sr-topic',
+          stage: meta.stage || 'tahap2',
+          gradeLevel: meta.gradeLevel != null ? meta.gradeLevel : null,
+          accentColor: meta.accentColor || null,
+          challengeTimerSec: meta.challengeTimerSec != null ? meta.challengeTimerSec : null,
+          heroSvg: meta.heroSvg || null,
+          grade: meta.grade || { bm: 'Tahun 4', en: 'Year 4' },
+          subject: meta.subject || { bm: 'Matematik (KSSR Semakan)', en: 'Mathematics (KSSR Semakan)' },
+          chapterNo: meta.chapterNo != null ? meta.chapterNo : null,
+          chapter: meta.chapter || null,
+          chapterTitle: meta.chapterTitle || null,
+          title: meta.title || { bm: 'Kuiz Interaktif', en: 'Interactive Quiz' },
+          subtitle: meta.subtitle || { bm: '', en: '' },
+          notes: candidateNotes || BUILTIN_FALLBACK_DATA.meta.notes
+        },
+        questions: validQuestions,
+        generators: validGenerators
+      };
+    }
+
+    function normalizeTopicKey(rawPath) {
+      return String(rawPath || '').trim().replace(/\\/g, '/').replace(/^\.\/+/, '');
+    }
+
+    function readManualTopicPayload(topicPath, forceManual) {
+      const targetNorm = normalizeTopicKey(topicPath);
+      const targetBase = targetNorm.split('/').pop();
+      const candidates = [];
+
+      try {
+        if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+          const parsedWin = JSON.parse(window.name.slice(WINDOW_NAME_PREFIX.length));
+          if (parsedWin && parsedWin.data) candidates.push(parsedWin);
+        }
+      } catch (e) {}
+
+      try {
+        const rawStored = localStorage.getItem(MANUAL_TOPIC_STORAGE_KEY);
+        if (rawStored) {
+          const parsedLs = JSON.parse(rawStored);
+          if (parsedLs && parsedLs.data) candidates.push(parsedLs);
+        }
+      } catch (e) {}
+
+      for (let i = 0; i < candidates.length; i++) {
+        const item = candidates[i];
+        const candPath = normalizeTopicKey(item.path || '');
+        const candFile = normalizeTopicKey(item.fileName || '');
+        const isMatch = (candPath && candPath === targetNorm) || (candFile && targetBase && candFile === targetBase);
+        if (forceManual || isMatch) {
+          const parsed = normalizeTopicData(item.data);
+          if (parsed) return parsed;
+        }
+      }
+      return null;
+    }
+
+    function applyLoadedTopic(parsed) {
+      topicData = parsed;
+      applyStageAndAccentTheme(topicData.meta);
+    }
+
+    async function loadTopicData() {
+      const params = new URLSearchParams(window.location.search);
+      const rawParam = (params.get('topic') || '').trim();
+      const forceManual = params.get('manual') === '1';
+      const cleanedParam = normalizeTopicKey(rawParam);
+      requestedTopicPath = (cleanedParam && /^[a-zA-Z0-9_.\-\/]+\.json$/.test(cleanedParam) && !cleanedParam.includes('..'))
+        ? cleanedParam
+        : 'data-sr/sample-sr.json';
+
+      if (forceManual) {
+        const manualParsed = readManualTopicPayload(requestedTopicPath, true);
+        if (manualParsed) { applyLoadedTopic(manualParsed); return; }
+      }
+
+      try {
+        const res = await fetch(requestedTopicPath, { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = normalizeTopicData(await res.json());
+          if (parsed) { applyLoadedTopic(parsed); return; }
+        }
+      } catch (e) {}
+
+      const storedMatch = readManualTopicPayload(requestedTopicPath, false);
+      if (storedMatch) { applyLoadedTopic(storedMatch); return; }
+
+      const fallbackParsed = normalizeTopicData(BUILTIN_FALLBACK_DATA);
+      if (fallbackParsed) applyLoadedTopic(fallbackParsed);
+    }
+
+    function buildSessionDeck() {
+      if (!topicData) return [];
+      const staticPool = Array.isArray(topicData.questions) ? topicData.questions : [];
+      const generatedPool = instantiateGenerators(topicData.generators || []);
+
+      const combinedPool = [];
+      const seenPrompts = new Set();
+      staticPool.concat(generatedPool).forEach((card) => {
+        if (currentMode !== 'challenge' && (card.mode === 'challenge' || card.challengeOnly === true)) return;
+        const key = getBiText(card.prompt, 'bm').trim();
+        if (!seenPrompts.has(key)) {
+          seenPrompts.add(key);
+          combinedPool.push(card);
+        }
+      });
+
+      const sessionSize = Math.min(20, combinedPool.length);
+      let selectedPool = [];
+
+      if (currentMode === 'challenge' && combinedPool.length > sessionSize) {
+        const primary = fisherYatesShuffle(combinedPool.filter((c) => (c.challengePriority || 1) >= 0.8));
+        const lowPriority = fisherYatesShuffle(combinedPool.filter((c) => (c.challengePriority || 1) < 0.8));
+        selectedPool = fisherYatesShuffle(primary.concat(lowPriority).slice(0, sessionSize));
+      } else {
+        selectedPool = fisherYatesShuffle(combinedPool).slice(0, sessionSize);
+      }
+
+      const prevCorrectPositions = [];
+      return selectedPool.map((q) => {
+        let arranged = fisherYatesShuffle(q.taggedOptions);
+        let correctIdx = arranged.findIndex((item) => item.isCorrect);
+
+        const lenPrev = prevCorrectPositions.length;
+        if (lenPrev >= 2 && prevCorrectPositions[lenPrev - 1] === prevCorrectPositions[lenPrev - 2]) {
+          const forbiddenIdx = prevCorrectPositions[lenPrev - 1];
+          let guard = 0;
+          while (correctIdx === forbiddenIdx && guard < 12) {
+            arranged = fisherYatesShuffle(q.taggedOptions);
+            correctIdx = arranged.findIndex((item) => item.isCorrect);
+            guard++;
+          }
+        }
+        prevCorrectPositions.push(correctIdx);
+
+        return {
+          id: q.id,
+          subtopic_id: q.subtopic_id,
+          subtopic_label: q.subtopic_label,
+          difficulty: q.difficulty,
+          clue: q.clue,
+          scratchTemplate: q.scratchTemplate,
+          scratchEquation: q.scratchEquation,
+          prompt: q.prompt,
+          svg: q.svg,
+          options: arranged.map((item) => item.opt),
+          correctIdx,
+          explain: q.explain,
+          methods: q.methods
+        };
+      });
+    }
+
+    // =========================================================================
+    // 7. FRONT SCREEN (INTRO + CUSTOM TIMER) & BILINGUAL UI SYNC
+    // =========================================================================
+    function setTimerSeconds(val) {
+      const parsed = parseInt(val, 10);
+      const clamped = Number.isNaN(parsed) ? 45 : Math.max(10, Math.min(180, parsed));
+      timerSecondsSetting = clamped;
+
+      const input = el('inputCustomTimer');
+      if (input && Number(input.value) !== clamped) input.value = String(clamped);
+
+      document.querySelectorAll('.timer-preset-btn').forEach((btn) => {
+        const bSec = parseInt(btn.getAttribute('data-sec') || '0', 10);
+        btn.classList.toggle('active', bSec === clamped);
+      });
+
+      const isBM = currentLang === 'bm';
+      setText('lblIntroTimerActive', isBM ? `${clamped} saat / soalan` : `${clamped} sec / question`);
+      updateModeSwitcherUI();
+    }
+
+    function selectIntroMode(mode) {
+      if (mode !== 'practice' && mode !== 'challenge') return;
+      currentMode = mode;
+      const pCard = el('introModePracticeCard');
+      const cCard = el('introModeChallengeCard');
+      const timerPanel = el('introTimerSetup');
+      if (pCard) pCard.classList.toggle('selected', mode === 'practice');
+      if (cCard) cCard.classList.toggle('selected', mode === 'challenge');
+      if (timerPanel) timerPanel.classList.toggle('hidden', mode !== 'challenge');
+
+      const isBM = currentLang === 'bm';
+      setText(
+        'txtStartQuizMain',
+        mode === 'challenge'
+          ? (isBM ? `Jom Mulakan Cabaran (${timerSecondsSetting}s)!` : `Let's Begin Challenge (${timerSecondsSetting}s)!`)
+          : (isBM ? 'Jom Mulakan Latihan!' : "Let's Begin Practice!")
+      );
+      updateModeSwitcherUI();
+    }
+
+    function renderIntroScreen() {
+      if (!topicData) return;
+      const isBM = currentLang === 'bm';
+      const identity = resolveChapterIdentity(topicData.meta, currentLang);
+
+      setText('introGradeBadge', identity.gradeText);
+      const chBadge = el('introChapterBadge');
+      if (chBadge) {
+        chBadge.textContent = identity.chapterText;
+        chBadge.classList.toggle('hidden', !identity.chapterText);
+      }
+      setText('introWelcomePill', isBM ? 'Jom Teroka Matematik!' : "Let's Explore Maths!");
+      setText('introTitle', identity.chapterTitleText);
+      setText('introSubtitle', getBiText(topicData.meta.subtitle, currentLang));
+
+      // Cartoon Illustration: custom meta.heroSvg from JSON if present, else built-in Numbers Cartoon!
+      const heroWrap = el('introHeroVisual');
+      if (heroWrap) {
+        const customHero = getLocalizedSvg(topicData.meta.heroSvg, currentLang);
+        heroWrap.innerHTML = customHero || buildDefaultHeroSvg(currentLang);
+      }
+
+      setText('lblIntroChooseMode', isBM ? '1. Pilih Mod Pembelajaran' : '1. Choose Learning Mode');
+      setText('txtIntroCardPracticeTitle', isBM ? 'Mod Latihan' : 'Practice Mode');
+      setText('badgeIntroPractice', isBM ? 'Berpandu' : 'Guided');
+      setText(
+        'txtIntroCardPracticeDesc',
+        isBM
+          ? 'Tiada had masa. Ada petunjuk soalan, Kertas Conteng berpandu & jalan kira 2 kaedah serta-merta.'
+          : 'No time limit. Includes question hints, guided Scratchpad & instant 2-method solutions.'
+      );
+
+      setText('txtIntroCardChallengeTitle', isBM ? 'Mod Cabaran' : 'Challenge Mode');
+      setText('badgeIntroChallenge', isBM ? 'Uji Masa' : 'Timed');
+      setText(
+        'txtIntroCardChallengeDesc',
+        isBM
+          ? 'Tetapkan masa pilihan sendiri bagi setiap soalan. Nota dikunci & semak semua kesilapan di hujung sesi.'
+          : 'Set your own time per question. Notes are locked & review all mistakes at the end.'
+      );
+
+      setText('lblIntroTimerTitle', isBM ? '2. Tetapkan Masa Setiap Soalan' : '2. Set Time Per Question');
+      setText('lblIntroTimerActive', isBM ? `${timerSecondsSetting} saat / soalan` : `${timerSecondsSetting} sec / question`);
+      setText('lblTimerUnitShort', isBM ? 'saat' : 'sec');
+      setText(
+        'lblIntroTimerHint',
+        isBM
+          ? 'Pemasa akan berkelip merah pada 10 saat terakhir sebagai amaran pantas.'
+          : 'The timer flashes red during the final 10 seconds as a quick alert.'
+      );
+
+      setText('txtIntroNotesBtn', isBM ? 'Baca Nota Konsep Dahulu' : 'Read Concept Notes First');
+      selectIntroMode(currentMode);
+    }
+
+    function openIntroScreen() {
+      cancelSpeech();
+      hideAudioNotice();
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      showView('intro');
+      renderIntroScreen();
+    }
+
+    function getDifficultyLabel(diff) {
+      const isBM = currentLang === 'bm';
+      if (diff === 'easy') return isBM ? 'Asas' : 'Basic';
+      if (diff === 'hard') return isBM ? 'Cabaran KBAT' : 'HOTS';
+      return isBM ? 'Sederhana' : 'Intermediate';
+    }
+
+    function resolveChapterIdentity(meta, lang) {
+      const isBM = lang === 'bm';
+      const gradeText = getBiText(meta.grade, lang);
+
+      let chapterText = '';
+      if (meta.chapter) chapterText = getBiText(meta.chapter, lang);
+      else if (meta.chapterNo != null && String(meta.chapterNo).trim() !== '') {
+        chapterText = isBM ? `Bab ${meta.chapterNo}` : `Chapter ${meta.chapterNo}`;
+      }
+
+      let chapterTitleText = getBiText(meta.chapterTitle || meta.title, lang);
+      if (!chapterText) {
+        const m = chapterTitleText.match(/^(Bab\s+\d+[A-Za-z]*|Chapter\s+\d+[A-Za-z]*)\s*[:\-–]\s*(.+)$/i);
+        if (m) { chapterText = m[1]; chapterTitleText = m[2].trim(); }
+      } else {
+        chapterTitleText = chapterTitleText.replace(/^(Bab\s+\d+[A-Za-z]*|Chapter\s+\d+[A-Za-z]*)\s*[:\-–]\s*/i, '').trim();
+      }
+      return { gradeText, chapterText, chapterTitleText };
+    }
+
+    function renderIdentityBar() {
+      if (!topicData) return;
+      const identity = resolveChapterIdentity(topicData.meta, currentLang);
+
+      ['hdrGradeBadge', 'hdrGradeBadgeMob'].forEach((id) => setText(id, identity.gradeText));
+      ['hdrChapterBadge', 'hdrChapterBadgeMob'].forEach((id) => {
+        const node = el(id);
+        if (node) {
+          node.textContent = identity.chapterText;
+          node.classList.toggle('hidden', !identity.chapterText);
+        }
+      });
+      ['hdrChapterTitle', 'hdrChapterTitleMob'].forEach((id) => setText(id, identity.chapterTitleText));
+
+      const fullTitle = identity.chapterText
+        ? `${identity.gradeText} • ${identity.chapterText}: ${identity.chapterTitleText}`
+        : `${identity.gradeText} • ${identity.chapterTitleText}`;
+      document.title = `${fullTitle} — DigiSchool.my`;
+    }
+
+    function updateNotesButtonsState() {
+      const isBM = currentLang === 'bm';
+      const isLocked = currentView === 'quiz' && currentMode === 'challenge';
+      const btn = el('btnHeaderNotes');
+      if (btn) {
+        btn.disabled = isLocked;
+        btn.className = isLocked
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs font-bold cursor-not-allowed'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition shadow-sm cursor-pointer';
+      }
+      setHTML('iconHeaderNotes', isLocked ? SVG_ICONS.lock : SVG_ICONS.book);
+      setText('txtHeaderNotes', isBM ? 'Nota Konsep' : 'Concept Notes');
+    }
+
+    function updateModeSwitcherUI() {
+      const isBM = currentLang === 'bm';
+      const btnP = el('btnModePractice');
+      const btnC = el('btnModeChallenge');
+      if (btnP && btnC) {
+        btnP.className = currentMode === 'practice'
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-slate-900 shadow-sm cursor-pointer'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        btnC.className = currentMode === 'challenge'
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-slate-900 shadow-sm cursor-pointer'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
+      setText('txtModePractice', isBM ? 'Mod Latihan' : 'Practice');
+      setText('txtModeChallenge', isBM ? `Cabaran (${timerSecondsSetting}s)` : `Challenge (${timerSecondsSetting}s)`);
+    }
+
+    function updateStaticTexts() {
+      const isBM = currentLang === 'bm';
+      document.documentElement.lang = isBM ? 'ms' : 'en';
+
+      const btnBM = el('btnLangBM');
+      const btnEN = el('btnLangEN');
+      if (btnBM && btnEN) {
+        btnBM.className = isBM
+          ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-white text-slate-950 shadow-sm cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-900 cursor-pointer';
+        btnEN.className = !isBM
+          ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-white text-slate-950 shadow-sm cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-900 cursor-pointer';
+      }
+
+      setText('txtBackDash', isBM ? 'Lobi' : 'Lobby');
+      setText('txtBackToIntro', isBM ? 'Tetapan' : 'Setup');
+      setText('txtHeaderRegen', isBM ? 'Jana Semula' : 'Regenerate');
+      setText('lblTimerCaption', isBM ? 'Baki Masa' : 'Time Left');
+      setText('lblPracticeHud', isBM ? 'Tanpa Had Masa' : 'Untimed');
+      setText('txtOpenSteps', isBM ? 'Lihat Jalan Kira 2 Kaedah' : 'View 2-Method Solution');
+
+      setText('scratchTitle', isBM ? 'Kertas Conteng Matematik' : 'Math Scratchpad');
+      setText('btnEraser', isBM ? 'Pemadam' : 'Eraser');
+      setText('btnClearScratch', isBM ? 'Padam Contengan' : 'Clear Ink');
+      setText('btnScratchTop', isBM ? '↑ Atas' : '↑ Top');
+      setText('btnScratchBottom', isBM ? '↓ Bawah' : '↓ Bottom');
+      setText(
+        'txtToggleScratch',
+        scratchOpen ? (isBM ? 'Tutup Conteng' : 'Hide Scratchpad') : (isBM ? 'Kertas Conteng' : 'Scratchpad')
+      );
+
+      renderIdentityBar();
+      updateModeSwitcherUI();
+      updateNotesButtonsState();
+      updateAudioButtonUI();
+
+      if (currentView === 'intro') {
+        renderIntroScreen();
+      } else if (currentView === 'quiz' && sessionDeck.length > 0) {
+        renderCurrentQuestion(true);
+        if (scratchOpen) drawScratchTemplateLayer();
+      } else if (currentView === 'result') {
+        renderResultScreen();
+      }
+
+      const notesM = el('notesModal');
+      if (notesM && !notesM.classList.contains('hidden')) renderNotesModalBody();
+
+      const corrM = el('correctionModal');
+      if (corrM && !corrM.classList.contains('hidden')) renderModalStep(true);
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'bm' && lang !== 'en') return;
+      cancelSpeech();
+      hideAudioNotice();
+      currentLang = lang;
+      updateStaticTexts();
+    }
+
+    function switchMode(mode) {
+      if (mode !== 'practice' && mode !== 'challenge') return;
+      cancelSpeech();
+      hideAudioNotice();
+      currentMode = mode;
+      updateModeSwitcherUI();
+      if (currentView === 'intro') {
+        selectIntroMode(mode);
+      } else {
+        startQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 8. QUIZ FLOW & CHALLENGE TIMER (10s RED PULSE)
+    // =========================================================================
+    function showView(viewName) {
+      currentView = viewName;
+      const introSec = el('introSection');
+      const quizSec = el('quizSection');
+      const resSec = el('resultSection');
+      const ctrlBar = el('quizControlsBar');
+      const scorePill = el('headerScorePill');
+
+      if (introSec) introSec.classList.toggle('hidden', viewName !== 'intro');
+      if (quizSec) quizSec.classList.toggle('hidden', viewName !== 'quiz');
+      if (resSec) resSec.classList.toggle('hidden', viewName !== 'result');
+      if (ctrlBar) ctrlBar.classList.toggle('hidden', viewName === 'intro');
+      if (scorePill) {
+        scorePill.classList.toggle('hidden', viewName !== 'quiz');
+        scorePill.classList.toggle('inline-flex', viewName === 'quiz');
+      }
+      updateNotesButtonsState();
+    }
+
+    function startQuiz() {
+      cancelSpeech();
+      hideAudioNotice();
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+
+      sessionDeck = buildSessionDeck();
+      if (sessionDeck.length === 0) return;
+
+      currentIdx = 0;
+      score = 0;
+      answersHistory = [];
+      hasAnsweredCurrent = false;
+      lastSelectedIdx = -1;
+      lastTimedOut = false;
+      sessionStartTime = Date.now();
+      clearScratchpad();
+
+      showView('quiz');
+      renderCurrentQuestion(false);
+    }
+
+    function renderProgressStrip() {
+      const strip = el('progressStrip');
+      if (!strip || sessionDeck.length === 0) return;
+      strip.style.gridTemplateColumns = `repeat(${sessionDeck.length}, minmax(0, 1fr))`;
+      strip.innerHTML = '';
+
+      for (let i = 0; i < sessionDeck.length; i++) {
+        const seg = document.createElement('div');
+        const record = answersHistory.find((a) => a.qIndex === i);
+        let cls = 'h-2 rounded-full transition-colors ';
+        if (record) {
+          cls += record.isCorrect ? 'bg-emerald-500' : 'bg-rose-500';
+        } else if (i === currentIdx) {
+          seg.style.backgroundColor = 'var(--accent)';
+        } else {
+          cls += 'bg-slate-200';
+        }
+        seg.className = cls;
+        strip.appendChild(seg);
+      }
+    }
+
+    function updateHeaderScorePill() {
+      const isBM = currentLang === 'bm';
+      const total = sessionDeck.length || 20;
+      const qPrefix = isBM ? 'S' : 'Q';
+      setText('txtHeaderScore', `${score} / ${total}`);
+      setText('txtHeaderProgress', `${qPrefix}${Math.min(currentIdx + 1, total)}`);
+    }
+
+    function triggerLast10sRedPulse() {
+      const quizCard = el('quizCard');
+      const timerBox = el('bigTimerBox');
+      if (quizCard) {
+        quizCard.classList.add('danger-active-card');
+        quizCard.classList.remove('danger-pulse-tick');
+        void quizCard.offsetWidth;
+        quizCard.classList.add('danger-pulse-tick');
+      }
+      if (timerBox) {
+        timerBox.classList.add('timer-danger-box');
+        timerBox.classList.remove('timer-danger-tick');
+        void timerBox.offsetWidth;
+        timerBox.classList.add('timer-danger-tick');
+      }
+    }
+
+    function updateTimerDisplay() {
+      const isBM = currentLang === 'bm';
+      setText('challengeTimerValue', `${challengeTimeLeft}s`);
+
+      const pct = timerSecondsSetting > 0 ? Math.max(0, Math.min(100, (challengeTimeLeft / timerSecondsSetting) * 100)) : 0;
+      const bar = el('timerBarFill');
+      if (bar) {
+        bar.style.width = `${pct}%`;
+        bar.style.backgroundColor = challengeTimeLeft <= 10 ? '#dc2626' : 'var(--accent)';
+      }
+
+      if (challengeTimeLeft <= 10 && challengeTimeLeft > 0) {
+        setText('lblTimerSubState', isBM ? 'Segera!' : 'Hurry!');
+        triggerLast10sRedPulse();
+      } else if (challengeTimeLeft === 0) {
+        setText('lblTimerSubState', isBM ? 'Tamat' : "Time's Up");
+      } else {
+        setText('lblTimerSubState', isBM ? 'Aktif' : 'Active');
+      }
+    }
+
+    function startChallengeTimer() {
+      clearChallengeTimer();
+      if (currentMode !== 'challenge') return;
+      challengeTimeLeft = timerSecondsSetting;
+      updateTimerDisplay();
+
+      challengeInterval = setInterval(() => {
+        if (hasAnsweredCurrent) { clearChallengeTimer(); return; }
+        challengeTimeLeft = Math.max(0, challengeTimeLeft - 1);
+        updateTimerDisplay();
+        if (challengeTimeLeft <= 0) {
+          clearChallengeTimer();
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function formatOptionDisplayForSummary(opt, lang) {
+      const raw = getBiText(opt, lang).trim();
+      if (isSvgString(raw)) return lang === 'bm' ? 'Rajah pilihan' : 'Diagram option';
+      return raw;
+    }
+
+    function renderCurrentQuestion(preserveState) {
+      if (!preserveState) {
+        cancelSpeech();
+        hideAudioNotice();
+        clearChallengeTimer();
+        clearAllModalTimers();
+        closeCorrectionModal();
+        hasAnsweredCurrent = false;
+        lastSelectedIdx = -1;
+        lastTimedOut = false;
+        clearScratchpad();
+      }
+
+      const isBM = currentLang === 'bm';
+      const idx = safeIndex(currentIdx, sessionDeck.length);
+      const card = sessionDeck[idx];
+      if (!card) return;
+
+      updateHeaderScorePill();
+      renderProgressStrip();
+
+      const bigTimerCont = el('bigTimerContainer');
+      const timerTrack = el('timerBarTrack');
+      const practiceHud = el('practiceHudBadge');
+      if (bigTimerCont) {
+        bigTimerCont.classList.toggle('hidden', currentMode !== 'challenge');
+        bigTimerCont.classList.toggle('flex', currentMode === 'challenge');
+      }
+      if (timerTrack) timerTrack.classList.toggle('hidden', currentMode !== 'challenge');
+      if (practiceHud) {
+        practiceHud.classList.toggle('hidden', currentMode !== 'practice');
+        practiceHud.classList.toggle('inline-flex', currentMode === 'practice');
+      }
+
+      setText('quizModeBadge', currentMode === 'challenge' ? (isBM ? 'Mod Cabaran' : 'Challenge Mode') : (isBM ? 'Mod Latihan' : 'Practice Mode'));
+      setText('quizSubtopicBadge', getBiText(card.subtopic_label, currentLang));
+      setText('quizDifficultyBadge', getDifficultyLabel(card.difficulty));
+      setText('quizQuestionCounter', isBM ? `Soalan ${idx + 1} daripada ${sessionDeck.length}` : `Question ${idx + 1} of ${sessionDeck.length}`);
+      setText('questionLabelBadge', isBM ? `Soalan ${idx + 1}` : `Question ${idx + 1}`);
+      setHTML('questionPrompt', formatRichMathHTML(getBiText(card.prompt, currentLang)));
+
+      const clueBox = el('practiceClueBox');
+      if (clueBox) {
+        const clueText = card.clue ? getBiText(card.clue, currentLang).trim() : '';
+        if (currentMode === 'practice' && clueText) {
+          clueBox.innerHTML = `${SVG_ICONS.bulb}<span><strong class="font-extrabold text-sky-900">${isBM ? 'Petunjuk: ' : 'Hint: '}</strong>${formatRichMathHTML(clueText)}</span>`;
+          clueBox.classList.remove('hidden');
+        } else {
+          clueBox.innerHTML = '';
+          clueBox.classList.add('hidden');
+        }
+      }
+
+      const visBox = el('visualContainer');
+      const safeVisualSvg = getLocalizedSvg(card.svg, currentLang);
+      if (visBox) {
+        if (safeVisualSvg) {
+          visBox.innerHTML = safeVisualSvg;
+          visBox.classList.remove('hidden');
+        } else {
+          visBox.innerHTML = '';
+          visBox.classList.add('hidden');
+        }
+      }
+
+      const grid = el('optionsGrid');
+      if (grid) {
+        grid.innerHTML = '';
+        card.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn text-left flex items-center gap-3 cursor-pointer';
+          btn.setAttribute('data-opt-idx', String(optIdx));
+
+          const keycap = document.createElement('span');
+          keycap.className = 'font-mono-math w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 text-xs font-extrabold inline-flex items-center justify-center shrink-0';
+          keycap.textContent = LETTERS[optIdx];
+
+          const rawOptText = getBiText(opt, currentLang).trim();
+          const label = document.createElement('span');
+          if (isSvgString(rawOptText)) {
+            label.className = 'opt-svg-wrap flex-1 flex items-center justify-center min-w-0';
+            label.innerHTML = sanitizeSvg(rawOptText);
+          } else {
+            label.className = 'opt-label font-mono-math text-slate-900 break-words min-w-0 flex-1';
+            label.innerHTML = formatRichMathHTML(rawOptText);
+          }
+
+          btn.appendChild(keycap);
+          btn.appendChild(label);
+
+          if (hasAnsweredCurrent) {
+            btn.disabled = true;
+            if (optIdx === card.correctIdx) {
+              btn.classList.add('correct');
+              keycap.className = 'font-mono-math w-8 h-8 rounded-xl bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0';
+            } else if (optIdx === lastSelectedIdx) {
+              btn.classList.add('wrong');
+              keycap.className = 'font-mono-math w-8 h-8 rounded-xl bg-rose-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          } else {
+            btn.addEventListener('click', () => selectOption(optIdx));
+          }
+
+          grid.appendChild(btn);
+        });
+      }
+
+      if (hasAnsweredCurrent) {
+        renderFeedbackBanner(card, lastSelectedIdx === card.correctIdx, lastTimedOut);
+      } else {
+        const fb = el('feedbackBanner');
+        if (fb) fb.classList.add('hidden');
+      }
+
+      const isLast = idx === sessionDeck.length - 1;
+      setText('txtBtnNext', isLast ? (isBM ? 'Lihat Keputusan Akhir' : 'View Final Results') : (isBM ? 'Soalan Seterusnya' : 'Next Question'));
+
+      if (scratchOpen) {
+        requestAnimationFrame(() => setupTwoLayerScratchpad(!preserveState));
+      }
+
+      if (!preserveState && currentMode === 'challenge') {
+        startChallengeTimer();
+      } else if (preserveState && currentMode === 'challenge') {
+        setText('challengeTimerValue', `${challengeTimeLeft}s`);
+        setText(
+          'lblTimerSubState',
+          challengeTimeLeft <= 10 && challengeTimeLeft > 0
+            ? (isBM ? 'Segera!' : 'Hurry!')
+            : (challengeTimeLeft === 0 ? (isBM ? 'Tamat' : "Time's Up") : (isBM ? 'Aktif' : 'Active'))
+        );
+      }
+    }
+
+    function renderFeedbackBanner(card, isCorrect, timedOut) {
+      const fb = el('feedbackBanner');
+      const mascotEl = el('feedbackMascot');
+      const statusEl = el('feedbackStatus');
+      const ansEl = el('feedbackCorrectAnswer');
+      const expEl = el('feedbackExplain');
+      const openStepsBtn = el('btnOpenSteps');
+      const nextBtn = el('btnNextQuestion');
+      if (!fb || !statusEl || !ansEl || !expEl) return;
+
+      const isBM = currentLang === 'bm';
+      const correctSummary = formatOptionDisplayForSummary(card.options[card.correctIdx], currentLang);
+
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'rounded-2xl border-2 border-emerald-200 bg-emerald-50/90 p-4 sm:p-5 space-y-3';
+        if (mascotEl) mascotEl.innerHTML = SVG_ICONS.mascotHappy;
+        statusEl.className = 'font-display text-sm sm:text-base font-extrabold text-emerald-800';
+        statusEl.textContent = isBM ? 'Hebat! Jawapan Tepat!' : 'Awesome! Correct Answer!';
+        ansEl.className = 'font-mono-math text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900';
+        if (openStepsBtn) openStepsBtn.classList.add('hidden');
+      } else {
+        fb.className = 'rounded-2xl border-2 border-rose-200 bg-rose-50/90 p-4 sm:p-5 space-y-3';
+        if (mascotEl) mascotEl.innerHTML = SVG_ICONS.mascotThink;
+        statusEl.className = 'font-display text-sm sm:text-base font-extrabold text-rose-800';
+        statusEl.textContent = timedOut
+          ? (isBM ? 'Masa Tamat — Cuba Lagi!' : "Time's Up — Keep Going!")
+          : (isBM ? 'Belum tepat — jom semak jawapan!' : "Not quite — let's check the answer!");
+        ansEl.className = 'font-mono-math text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-slate-900';
+        if (openStepsBtn) openStepsBtn.classList.toggle('hidden', currentMode !== 'practice');
+      }
+
+      if (nextBtn) nextBtn.disabled = false;
+
+      ansEl.innerHTML = `${isBM ? 'Jawapan' : 'Answer'}: ${LETTERS[card.correctIdx]} (${formatRichMathHTML(correctSummary)})`;
+      expEl.innerHTML = formatRichMathHTML(getBiText(card.explain, currentLang));
+    }
+
+    function selectOption(optIdx) {
+      if (hasAnsweredCurrent) return;
+      clearChallengeTimer();
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+
+      hasAnsweredCurrent = true;
+      lastSelectedIdx = optIdx;
+      lastTimedOut = false;
+
+      const isCorrect = optIdx === card.correctIdx;
+      if (isCorrect) score++;
+
+      answersHistory.push({ qIndex: currentIdx, selectedIdx: optIdx, isCorrect, timedOut: false });
+      renderCurrentQuestion(true);
+
+      if (currentMode === 'practice' && !isCorrect) {
+        openCorrectionModal(currentIdx);
+      }
+    }
+
+    function handleTimeOut() {
+      if (hasAnsweredCurrent) return;
+      clearChallengeTimer();
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      if (!card) return;
+
+      hasAnsweredCurrent = true;
+      lastSelectedIdx = -1;
+      lastTimedOut = true;
+
+      answersHistory.push({ qIndex: currentIdx, selectedIdx: -1, isCorrect: false, timedOut: true });
+      renderCurrentQuestion(true);
+    }
+
+    function nextQuestion() {
+      if (!hasAnsweredCurrent) return;
+      cancelSpeech();
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+
+      if (currentIdx + 1 >= sessionDeck.length) finishSession();
+      else {
+        currentIdx++;
+        renderCurrentQuestion(false);
+      }
+    }
+
+    // =========================================================================
+    // 9. HYBRID RESULT SCREEN, TROPHY SPRING-POP, WHATSAPP & TELEMETRY
+    // =========================================================================
+    function computeSubtopicBreakdown() {
+      const map = new Map();
+      sessionDeck.forEach((card, qIdx) => {
+        const sid = card.subtopic_id || 'umum';
+        if (!map.has(sid)) {
+          map.set(sid, {
+            id: sid,
+            label: card.subtopic_label || { bm: 'Umum', en: 'General' },
+            correct: 0,
+            total: 0
+          });
+        }
+        const entry = map.get(sid);
+        entry.total++;
+        const ans = answersHistory.find((a) => a.qIndex === qIdx);
+        if (ans && ans.isCorrect) entry.correct++;
+      });
+      return Array.from(map.values());
+    }
+
+    function finishSession() {
+      cancelSpeech();
+      clearChallengeTimer();
+      clearAllModalTimers();
+      closeCorrectionModal();
+      closeNotesModal();
+      totalDurationSeconds = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+
+      const subtopicStats = computeSubtopicBreakdown().map((s) => ({
+        subtopic_id: s.id,
+        correct: s.correct,
+        total: s.total,
+        percentage: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0
+      }));
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('ds_attempts') || '[]');
+        existing.push({
+          topic_slug: topicData && topicData.meta ? topicData.meta.id : 'sr-quiz',
+          grade_level: topicData && topicData.meta ? getBiText(topicData.meta.grade, 'bm') : 'Sekolah Rendah',
+          mode: currentMode,
+          score,
+          total: sessionDeck.length,
+          duration_seconds: totalDurationSeconds,
+          subtopic_breakdown: subtopicStats,
+          completed_at: new Date().toISOString()
+        });
+        localStorage.setItem('ds_attempts', JSON.stringify(existing));
+      } catch (e) {}
+
+      showView('result');
+      renderResultScreen();
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}m ${s}s` : `${s}s`;
+    }
+
+    function renderResultScreen() {
+      const isBM = currentLang === 'bm';
+      const total = sessionDeck.length || 1;
+      const pct = Math.round((score / total) * 100);
+      const wrongCount = total - score;
+      const avgSec = Math.round(totalDurationSeconds / total);
+      const isHighAchievement = score >= 16 || (total < 20 && pct >= 80);
+
+      const trophyBox = el('resTrophyBox');
+      if (trophyBox) {
+        trophyBox.innerHTML = isHighAchievement ? SVG_ICONS.trophy : (pct >= 60 ? SVG_ICONS.star : SVG_ICONS.award);
+        trophyBox.classList.remove('spring-pop');
+        if (isHighAchievement) {
+          void trophyBox.offsetWidth;
+          trophyBox.classList.add('spring-pop');
+        }
+      }
+
+      setText('resModeTag', currentMode === 'challenge'
+        ? (isBM ? `Mod Cabaran (${timerSecondsSetting}s)` : `Challenge Mode (${timerSecondsSetting}s)`)
+        : (isBM ? 'Mod Latihan' : 'Practice Mode'));
+      setText('resHeading', isHighAchievement
+        ? (isBM ? 'Cemerlang! Tahniah!' : 'Excellent! Well Done!')
+        : (isBM ? 'Sesi Latihan Selesai' : 'Quiz Session Complete'));
+      const identity = topicData ? resolveChapterIdentity(topicData.meta, currentLang) : { gradeText: '', chapterText: '', chapterTitleText: '' };
+      setText('resSubMsg', [identity.gradeText, identity.chapterText, identity.chapterTitleText].filter(Boolean).join(' • '));
+      setText('resScoreBig', `${score} / ${total}`);
+      setText('resAccuracyTag', isBM ? `${pct}% Ketepatan` : `${pct}% Accuracy`);
+
+      setText('lblStatCorrect', isBM ? 'Betul' : 'Correct');
+      setText('lblStatWrong', isBM ? 'Salah / Tamat' : 'Wrong / Timeout');
+      setText('lblStatTime', isBM ? 'Jumlah Masa' : 'Total Time');
+      setText('lblStatAvg', isBM ? 'Purata / Soalan' : 'Avg / Question');
+
+      setText('valStatCorrect', String(score));
+      setText('valStatWrong', String(wrongCount));
+      setText('valStatTime', formatDuration(totalDurationSeconds));
+      setText('valStatAvg', `${avgSec}s`);
+
+      setText('txtBtnPlayAgain', isBM ? 'Jana Semula' : 'Regenerate');
+      setText('txtBtnSwitchModeResult', isBM ? 'Ubah Mod / Masa' : 'Change Mode / Timer');
+      setText('txtBtnShareWA', isBM ? 'Kongsi ke WhatsApp' : 'Share on WhatsApp');
+      setText('txtBtnResultDash', isBM ? '← Lobi Sekolah' : '← School Lobby');
+
+      setText('subtopicMasteryTitle', isBM ? 'Tahap Penguasaan Mengikut Subtopik' : 'Mastery by Subtopic');
+      setText('subtopicMasterySubtitle', isBM ? 'Berdasarkan soalan dalam sesi ini' : 'Based on questions in this session');
+
+      const subList = el('subtopicMasteryList');
+      if (subList) {
+        subList.innerHTML = '';
+        computeSubtopicBreakdown().forEach((item) => {
+          const itemPct = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
+          let barColor = 'bg-amber-500';
+          let badgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+          let statusLabel = isBM ? 'Sederhana' : 'Developing';
+
+          if (itemPct >= 80) {
+            barColor = 'bg-emerald-600';
+            badgeCls = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+            statusLabel = isBM ? 'Menguasai' : 'Mastered';
+          } else if (itemPct < 50) {
+            barColor = 'bg-rose-600';
+            badgeCls = 'bg-rose-50 text-rose-800 border-rose-200';
+            statusLabel = isBM ? 'Perlu Ulang Kaji' : 'Needs Review';
+          }
+
+          const row = document.createElement('div');
+          row.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2';
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-slate-900">${escapeHtml(getBiText(item.label, currentLang))}</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono-math text-sm font-extrabold text-slate-900">${item.correct} / ${item.total}</span>
+                <span class="font-mono-math text-xs font-bold text-slate-500">(${itemPct}%)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${badgeCls}">${escapeHtml(statusLabel)}</span>
+              </div>
+            </div>
+            <div class="h-2.5 w-full bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%;"></div>
+            </div>
+          `;
+          subList.appendChild(row);
+        });
+      }
+
+      const mistakes = answersHistory.filter((a) => !a.isCorrect);
+      const revBox = el('reviewMistakesBox');
+      const revList = el('reviewMistakesList');
+      const btnJump = el('btnJumpMistakes');
+
+      if (btnJump) {
+        btnJump.classList.toggle('hidden', mistakes.length === 0);
+        btnJump.classList.toggle('inline-flex', mistakes.length > 0);
+        setText('txtBtnJumpMistakes', isBM ? `Semak Kesilapan (${mistakes.length})` : `Review Mistakes (${mistakes.length})`);
+      }
+
+      if (revBox && revList) {
+        if (mistakes.length === 0) {
+          revBox.classList.add('hidden');
+        } else {
+          revBox.classList.remove('hidden');
+          setText('reviewMistakesTitle', isBM ? 'Semak Kesilapan & Langkah Penyelesaian' : 'Mistake Review & Step-by-Step Solutions');
+          setText('reviewMistakesCount', isBM ? `${mistakes.length} soalan` : `${mistakes.length} questions`);
+
+          revList.innerHTML = '';
+          mistakes.forEach((m) => {
+            const card = sessionDeck[m.qIndex];
+            if (!card) return;
+            const userAnsText = m.selectedIdx >= 0
+              ? `${LETTERS[m.selectedIdx]} (${formatOptionDisplayForSummary(card.options[m.selectedIdx], currentLang)})`
+              : (isBM ? 'Masa Tamat' : "Time's Up");
+            const correctAnsText = `${LETTERS[card.correctIdx]} (${formatOptionDisplayForSummary(card.options[card.correctIdx], currentLang)})`;
+
+            const item = document.createElement('div');
+            item.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5';
+
+            const topRow = document.createElement('div');
+            topRow.className = 'flex flex-wrap items-start justify-between gap-3';
+
+            const leftDiv = document.createElement('div');
+            leftDiv.className = 'space-y-1 flex-1 min-w-0';
+            leftDiv.innerHTML = `
+              <p class="text-sm font-extrabold text-slate-900">${m.qIndex + 1}. ${formatRichMathHTML(getBiText(card.prompt, currentLang))}</p>
+              <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+                <span class="text-rose-700">${isBM ? 'Jawapan kamu' : 'Your answer'}: <span class="font-mono-math">${formatRichMathHTML(userAnsText)}</span></span>
+                <span class="text-slate-300">•</span>
+                <span class="text-emerald-700">${isBM ? 'Tepat' : 'Correct'}: <span class="font-mono-math">${formatRichMathHTML(correctAnsText)}</span></span>
+              </div>
+            `;
+
+            const stepBtn = document.createElement('button');
+            stepBtn.type = 'button';
+            stepBtn.className = 'px-3.5 py-1.5 rounded-xl border text-xs font-extrabold sr-accent-pill shrink-0 hover:opacity-90 transition cursor-pointer';
+            stepBtn.textContent = isBM ? '2 Kaedah →' : '2 Methods →';
+            stepBtn.addEventListener('click', () => openCorrectionModal(m.qIndex));
+
+            topRow.appendChild(leftDiv);
+            topRow.appendChild(stepBtn);
+
+            const expBox = document.createElement('p');
+            expBox.className = 'text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-xl p-3 leading-relaxed';
+            expBox.innerHTML = formatRichMathHTML(getBiText(card.explain, currentLang));
+
+            item.appendChild(topRow);
+            item.appendChild(expBox);
+            revList.appendChild(item);
+          });
+        }
+      }
+    }
+
+    function shareWhatsApp() {
+      const isBM = currentLang === 'bm';
+      const identity = topicData ? resolveChapterIdentity(topicData.meta, currentLang) : { gradeText: '', chapterText: '', chapterTitleText: '' };
+      const modTitle = [identity.gradeText, identity.chapterText, identity.chapterTitleText].filter(Boolean).join(' • ');
+      const modeLabel = currentMode === 'challenge'
+        ? (isBM ? `Mod Cabaran (${timerSecondsSetting}s)` : `Challenge Mode (${timerSecondsSetting}s)`)
+        : (isBM ? 'Mod Latihan' : 'Practice Mode');
+      const total = sessionDeck.length || 20;
+      const timeStr = formatDuration(totalDurationSeconds);
+
+      const weakSubtopics = computeSubtopicBreakdown().filter((s) => {
+        const p = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+        return p < 80;
+      });
+
+      const lines = isBM
+        ? [
+            `Keputusan Kuiz DigiSchool.my`,
+            `Modul: ${modTitle}`,
+            `Mod: ${modeLabel}`,
+            `Skor: ${score} / ${total}`,
+            `Masa: ${timeStr}`
+          ]
+        : [
+            `DigiSchool.my Quiz Result`,
+            `Module: ${modTitle}`,
+            `Mode: ${modeLabel}`,
+            `Score: ${score} / ${total}`,
+            `Time: ${timeStr}`
+          ];
+
+      if (weakSubtopics.length > 0) {
+        lines.push(isBM ? 'Subtopik perlu perhatian (< 80%):' : 'Subtopics needing attention (< 80%):');
+        weakSubtopics.forEach((w) => {
+          const p = w.total > 0 ? Math.round((w.correct / w.total) * 100) : 0;
+          lines.push(`- ${getBiText(w.label, currentLang)} (${w.correct}/${w.total}, ${p}%)`);
+        });
+      }
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    }
+
+    // =========================================================================
+    // 10. UPGRADED NOTA KONSEP MODAL (QUICK NAV + 6 DISTINCT COGNITIVE BLOCKS)
+    // =========================================================================
+    function openNotesModal() {
+      if (currentView === 'quiz' && currentMode === 'challenge') return;
+      renderNotesModalBody();
+      const m = el('notesModal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeNotesModal() {
+      const m = el('notesModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function renderNotesModalBody() {
+      if (!topicData || !topicData.meta || !topicData.meta.notes) return;
+      const isBM = currentLang === 'bm';
+      const notes = topicData.meta.notes;
+
+      const cleanTitle = getBiText(notes.title, currentLang).replace(/^📖\s*/, '');
+      setText('notesModalTitle', cleanTitle);
+      setText('notesModalSubtitle', getBiText(topicData.meta.subtitle, currentLang));
+      setText('btnCloseNotesBottom', isBM ? 'Faham, Mula Latihan' : 'Got It, Start Practice');
+
+      const nav = el('notesQuickNav');
+      const body = el('notesModalBody');
+      if (!body) return;
+      body.innerHTML = '';
+
+      const sections = Array.isArray(notes.sections) ? notes.sections : [];
+
+      if (nav) {
+        nav.innerHTML = '';
+        if (sections.length > 1) {
+          nav.classList.remove('hidden');
+          sections.forEach((sec, idx) => {
+            const rawHeading = getBiText(sec.heading, currentLang).replace(/^\d+\.\s*/, '');
+            const shortLbl = rawHeading.length > 26 ? rawHeading.slice(0, 24).trim() + '…' : rawHeading;
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'note-nav-pill px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-bold text-slate-700 cursor-pointer';
+            pill.textContent = `${idx + 1}. ${shortLbl}`;
+            pill.addEventListener('click', () => {
+              const target = el(`note-sec-${idx}`);
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            nav.appendChild(pill);
+          });
+        } else {
+          nav.classList.add('hidden');
+        }
+      }
+
+      sections.forEach((sec, idx) => {
+        const card = document.createElement('article');
+        card.id = `note-sec-${idx}`;
+        card.className = 'p-5 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-3.5 min-w-0';
+
+        const headRow = document.createElement('div');
+        headRow.className = 'flex items-center gap-2.5';
+        const numBadge = document.createElement('span');
+        numBadge.className = 'font-mono-math w-7 h-7 rounded-lg text-xs font-extrabold inline-flex items-center justify-center shrink-0 sr-grade-badge';
+        numBadge.textContent = String(idx + 1);
+
+        const h4 = document.createElement('h4');
+        h4.className = 'font-display text-sm sm:text-base font-extrabold text-slate-900 min-w-0';
+        const headingClean = getBiText(sec.heading, currentLang).replace(/^\d+\.\s*/, '');
+        h4.innerHTML = formatRichMathHTML(headingClean);
+        headRow.appendChild(numBadge);
+        headRow.appendChild(h4);
+        card.appendChild(headRow);
+
+        const safeSvg = getLocalizedSvg(sec.svg, currentLang);
+        if (safeSvg) {
+          const svgWrap = document.createElement('div');
+          svgWrap.className = 'bg-slate-50 border border-slate-200/90 rounded-xl p-3 flex justify-center overflow-x-auto min-w-0';
+          svgWrap.innerHTML = safeSvg;
+          card.appendChild(svgWrap);
+        }
+
+        if (Array.isArray(sec.body)) {
+          sec.body.forEach((para) => {
+            const p = document.createElement('p');
+            p.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed font-medium';
+            p.innerHTML = formatRichMathHTML(getBiText(para, currentLang));
+            card.appendChild(p);
+          });
+        } else if (sec.body) {
+          const pBody = document.createElement('p');
+          pBody.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed font-medium';
+          pBody.innerHTML = formatRichMathHTML(getBiText(sec.body, currentLang));
+          card.appendChild(pBody);
+        }
+
+        const examplesList = Array.isArray(sec.examples) ? sec.examples : (sec.example ? [sec.example] : []);
+        if (examplesList.length > 0) {
+          const exWrap = document.createElement('div');
+          exWrap.className = 'rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 p-3.5 space-y-2';
+          exWrap.style.borderLeftColor = 'var(--accent)';
+          const exLabel = document.createElement('div');
+          exLabel.className = 'text-[10px] font-extrabold uppercase tracking-wider';
+          exLabel.style.color = 'var(--accent-text)';
+          exLabel.textContent = isBM ? 'Contoh Konkrit' : 'Worked Example';
+          exWrap.appendChild(exLabel);
+
+          examplesList.forEach((exItem) => {
+            const rawEx = getBiText(exItem, currentLang).replace(/^(Contoh|Example)\s*:\s*/i, '');
+            const exP = document.createElement('p');
+            exP.className = 'text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed';
+            exP.innerHTML = formatRichMathHTML(rawEx);
+            exWrap.appendChild(exP);
+          });
+          card.appendChild(exWrap);
+        }
+
+        if (sec.tip) {
+          const rawTip = getBiText(sec.tip, currentLang).replace(/^(Petua|Tip)\s*:\s*/i, '');
+          const tipBox = document.createElement('div');
+          tipBox.className = 'p-3.5 rounded-xl bg-sky-50/85 border border-sky-200 text-xs sm:text-sm text-sky-950 leading-relaxed flex items-start gap-2.5';
+          tipBox.innerHTML = `${SVG_ICONS.bulb}<div class="min-w-0"><span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 block mb-0.5">${isBM ? 'Petua & Aplikasi' : 'Tip & Application'}</span><span class="font-semibold">${formatRichMathHTML(rawTip)}</span></div>`;
+          card.appendChild(tipBox);
+        }
+
+        if (sec.highlight) {
+          const rawHl = getBiText(sec.highlight, currentLang);
+          const hlBox = document.createElement('div');
+          hlBox.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 leading-relaxed flex items-start gap-2.5';
+          hlBox.innerHTML = `${SVG_ICONS.alert}<div class="min-w-0"><span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block mb-0.5">${isBM ? 'Peringatan Penting' : 'Key Reminder'}</span><span class="font-extrabold">${formatRichMathHTML(rawHl)}</span></div>`;
+          card.appendChild(hlBox);
+        }
+
+        body.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 11. 2-METHOD STEP-BY-STEP CORRECTION MODAL (NO AUTO-ADVANCE ON CLOSE)
+    // =========================================================================
+    function openCorrectionModal(qIdx) {
+      clearAllModalTimers();
+      modalQuestionIdx = safeIndex(qIdx, sessionDeck.length);
+      modalMethod = 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      const m = el('correctionModal');
+      if (m) m.classList.remove('hidden');
+      renderModalStep(false);
+    }
+
+    function closeCorrectionModal() {
+      clearAllModalTimers();
+      const m = el('correctionModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function selectModalMethod(methodNum) {
+      clearAllModalTimers();
+      modalMethod = methodNum === 2 ? 2 : 1;
+      modalStepIdx = 0;
+      isTypewriterPaused = false;
+      renderModalStep(false);
+    }
+
+    function togglePauseTypewriter() {
+      isTypewriterPaused = !isTypewriterPaused;
+      const isBM = currentLang === 'bm';
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? 'Sambung' : 'Resume') : (isBM ? 'Jeda' : 'Pause'));
+      if (isTypewriterPaused) {
+        clearAllModalTimers();
+      } else {
+        if (currentTypedCharIdx < currentFullStepText.length) startTypewriterInterval();
+        else scheduleAutoNextStep();
+      }
+    }
+
+    function skipTypewriter() {
+      clearAllModalTimers();
+      currentTypedCharIdx = currentFullStepText.length;
+      const out = el('modalTypewriterText');
+      if (out) out.innerHTML = formatRichMathHTML(currentFullStepText);
+      if (!isTypewriterPaused) scheduleAutoNextStep();
+    }
+
+    function buildFallbackStepSvg(card, stepIdx, stepsLen) {
+      const isBM = currentLang === 'bm';
+      const eqLabel = getBiText(card.prompt, currentLang);
+      const shortPrompt = eqLabel.length > 58 ? eqLabel.slice(0, 55) + '...' : eqLabel;
+      const esc = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return `<svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;">
+        <rect x="6" y="6" width="428" height="108" rx="12" fill="#0f172a"/>
+        <text x="220" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#fbbf24">${isBM ? `KAEDAH ${modalMethod} • LANGKAH ${stepIdx + 1}/${stepsLen}` : `METHOD ${modalMethod} • STEP ${stepIdx + 1}/${stepsLen}`}</text>
+        <text x="220" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">${esc(shortPrompt)}</text>
+      </svg>`;
+    }
+
+    function renderModalStep(instantText) {
+      clearAllModalTimers();
+      const card = sessionDeck[safeIndex(modalQuestionIdx, sessionDeck.length)];
+      if (!card || !card.methods) return;
+
+      const methodObj = modalMethod === 2 ? card.methods.m2 : card.methods.m1;
+      const stepsArr = methodObj && Array.isArray(methodObj.steps) ? methodObj.steps : [];
+      if (stepsArr.length === 0) return;
+
+      const isBM = currentLang === 'bm';
+      modalStepIdx = Math.max(0, Math.min(modalStepIdx, stepsArr.length - 1));
+
+      setText('modalErrBadge', isBM ? 'Semak Jalan Kira 2 Kaedah' : '2-Method Solution Walkthrough');
+      setText('btnReplayAll', isBM ? 'Ulang Animasi' : 'Replay All');
+      setText('btnReplayStep', isBM ? 'Ulang Langkah' : 'Replay Step');
+      setText('btnSkipText', isBM ? 'Langkau' : 'Skip');
+      setText('btnPauseResume', isTypewriterPaused ? (isBM ? 'Sambung' : 'Resume') : (isBM ? 'Jeda' : 'Pause'));
+      setText('btnCloseModalBottom', isBM ? 'Faham, Tutup' : 'Got It, Close');
+
+      const ctxBox = el('modalQuestionContext');
+      if (ctxBox) {
+        const ansEntry = answersHistory.find((a) => a.qIndex === modalQuestionIdx);
+        let pickedHtml = '';
+        if (ansEntry) {
+          const pickedTxt = ansEntry.selectedIdx >= 0 && card.options[ansEntry.selectedIdx]
+            ? `${LETTERS[ansEntry.selectedIdx]} (${formatOptionDisplayForSummary(card.options[ansEntry.selectedIdx], currentLang)})`
+            : (isBM ? 'Masa Tamat' : "Time's Up");
+          pickedHtml = `<span class="font-bold text-rose-700">${isBM ? 'Jawapan dipilih' : 'Selected answer'}: <span class="font-mono-math underline">${formatRichMathHTML(pickedTxt)}</span></span>`;
+        }
+        ctxBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-900">${isBM ? `Soalan ${modalQuestionIdx + 1}` : `Question ${modalQuestionIdx + 1}`} • ${escapeHtml(getBiText(card.subtopic_label, currentLang))}</span>
+            ${pickedHtml}
+          </div>
+          <p class="font-bold text-slate-800 leading-snug">${formatRichMathHTML(getBiText(card.prompt, currentLang))}</p>
+        `;
+      }
+
+      const t1 = el('tabMethod1');
+      const t2 = el('tabMethod2');
+      if (t1 && t2) {
+        t1.textContent = getBiText(card.methods.m1.title, currentLang);
+        t2.textContent = getBiText(card.methods.m2.title, currentLang);
+        t1.className = modalMethod === 1
+          ? 'method-tab active px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-extrabold text-left cursor-pointer'
+          : 'method-tab px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 text-xs sm:text-sm font-extrabold text-left cursor-pointer';
+        t2.className = modalMethod === 2
+          ? 'method-tab active px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-extrabold text-left cursor-pointer'
+          : 'method-tab px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 text-xs sm:text-sm font-extrabold text-left cursor-pointer';
+      }
+
+      const pillsRow = el('stepPillsRow');
+      if (pillsRow) {
+        pillsRow.innerHTML = '';
+        stepsArr.forEach((_, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `step-pill px-3 py-1 rounded-xl border text-xs font-extrabold cursor-pointer ${idx === modalStepIdx ? 'active' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
+          pill.textContent = isBM ? `Langkah ${idx + 1}` : `Step ${idx + 1}`;
+          pill.addEventListener('click', () => {
+            clearAllModalTimers();
+            modalStepIdx = idx;
+            isTypewriterPaused = false;
+            renderModalStep(false);
+          });
+          pillsRow.appendChild(pill);
+        });
+      }
+
+      const stepObj = stepsArr[modalStepIdx];
+      const stage = el('modalSvgStage');
+      if (stage) {
+        const localizedSvg = stepObj ? getLocalizedSvg(stepObj.svg, currentLang) : '';
+        stage.innerHTML = localizedSvg || buildFallbackStepSvg(card, modalStepIdx, stepsArr.length);
+      }
+
+      setText('activeStepTitle', isBM ? `Kaedah ${modalMethod} • Langkah ${modalStepIdx + 1} / ${stepsArr.length}` : `Method ${modalMethod} • Step ${modalStepIdx + 1} / ${stepsArr.length}`);
+      currentFullStepText = stepObj ? (isBM ? stepObj.bm : stepObj.en) : '';
+
+      const out = el('modalTypewriterText');
+      if (!out) return;
+      if (instantText) {
+        currentTypedCharIdx = currentFullStepText.length;
+        out.innerHTML = formatRichMathHTML(currentFullStepText);
+        return;
+      }
+
+      currentTypedCharIdx = 0;
+      out.innerHTML = '<span class="cursor-blink"></span>';
+      if (!isTypewriterPaused) startTypewriterInterval();
+    }
+
+    function startTypewriterInterval() {
+      clearAllModalTimers();
+      typewriterTimer = setInterval(() => {
+        if (isTypewriterPaused) return;
+        const out = el('modalTypewriterText');
+        if (!out) { clearAllModalTimers(); return; }
+        if (currentTypedCharIdx < currentFullStepText.length) {
+          currentTypedCharIdx++;
+          out.innerHTML = `${formatRichMathHTML(currentFullStepText.slice(0, currentTypedCharIdx))}<span class="cursor-blink"></span>`;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          out.innerHTML = formatRichMathHTML(currentFullStepText);
+          scheduleAutoNextStep();
+        }
+      }, 24);
+    }
+
+    function scheduleAutoNextStep() {
+      clearAllModalTimers();
+      if (isTypewriterPaused) return;
+      const card = sessionDeck[safeIndex(modalQuestionIdx, sessionDeck.length)];
+      if (!card || !card.methods) return;
+      const methodObj = modalMethod === 2 ? card.methods.m2 : card.methods.m1;
+      const stepsArr = methodObj && Array.isArray(methodObj.steps) ? methodObj.steps : [];
+      if (modalStepIdx < stepsArr.length - 1) {
+        autoAdvanceStepTimer = setTimeout(() => {
+          if (!isTypewriterPaused) {
+            modalStepIdx++;
+            renderModalStep(false);
+          }
+        }, 2300);
+      }
+    }
+
+    // =========================================================================
+    // 12. TWO-LAYER SCROLLABLE SCRATCHPAD ENGINE (SR TEMPLATES + EQUATION)
+    // =========================================================================
+    function toggleScratchpad() {
+      scratchOpen = !scratchOpen;
+      const drawer = el('scratchpadDrawer');
+      if (!drawer) return;
+
+      if (scratchOpen) {
+        drawer.classList.remove('hidden');
+        const curKey = `${sessionStartTime}_${currentIdx}`;
+        const isNewQ = lastScratchQuestionKey !== curKey;
+        lastScratchQuestionKey = curKey;
+        requestAnimationFrame(() => setupTwoLayerScratchpad(isNewQ));
+      } else {
+        drawer.classList.add('hidden');
+      }
+      updateStaticTexts();
+    }
+
+    function scrollScratchpadTo(pos) {
+      const vp = el('scratchViewport');
+      if (!vp) return;
+      vp.scrollTo({ top: pos === 'bottom' ? vp.scrollHeight : 0, behavior: 'smooth' });
+    }
+
+    function setPenColor(color, eraserMode) {
+      penColor = color;
+      isEraser = Boolean(eraserMode);
+
+      const pAcc = el('btnPenAccent');
+      const pRed = el('btnPenRed');
+      const pBlk = el('btnPenBlack');
+      const pEr = el('btnEraser');
+
+      [pAcc, pRed, pBlk].forEach((b) => {
+        if (b) b.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900', 'ring-rose-600', 'scale-110');
+      });
+      if (pEr) pEr.classList.remove('bg-amber-100', 'border-amber-500', 'text-amber-950');
+
+      if (isEraser && pEr) pEr.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      else if (color === '#e11d48' && pRed) pRed.classList.add('ring-2', 'ring-offset-1', 'ring-rose-600', 'scale-110');
+      else if (color === '#0f172a' && pBlk) pBlk.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+      else if (pAcc) pAcc.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-110');
+    }
+
+    function clearScratchpad() {
+      const d = el('drawCanvas');
+      if (!d) return;
+      const ctx = d.getContext('2d');
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, d.width, d.height);
+      ctx.restore();
+    }
+
+    function setupTwoLayerScratchpad(clearUserInk) {
+      const vp = el('scratchViewport');
+      const stage = el('scratchStage');
+      const tplCanvas = el('templateCanvas');
+      const drawCanvas = el('drawCanvas');
+      const drawer = el('scratchpadDrawer');
+      if (!stage || !tplCanvas || !drawCanvas || !drawer || drawer.classList.contains('hidden')) return;
+
+      const stageHeight = 680;
+      stage.style.height = `${stageHeight}px`;
+      const rail = el('scratchScrollRail');
+      if (rail) rail.style.height = `${stageHeight}px`;
+
+      const cssW = Math.max(180, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = stageHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let savedInk = null;
+      let savedCssW = cssW;
+      if (!clearUserInk && drawCanvas.width > 0 && drawCanvas.height > 0) {
+        const prevDpr = parseFloat(drawCanvas.dataset.dpr || String(dpr)) || dpr;
+        savedCssW = drawCanvas.width / prevDpr;
+        savedInk = document.createElement('canvas');
+        savedInk.width = drawCanvas.width;
+        savedInk.height = drawCanvas.height;
+        savedInk.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      tplCanvas.width = cssW * dpr;
+      tplCanvas.height = cssH * dpr;
+      drawCanvas.width = cssW * dpr;
+      drawCanvas.height = cssH * dpr;
+      drawCanvas.dataset.dpr = String(dpr);
+
+      const tCtx = tplCanvas.getContext('2d');
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dCtx = drawCanvas.getContext('2d');
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (savedInk) dCtx.drawImage(savedInk, 0, 0, savedCssW, cssH);
+      if (clearUserInk && vp) vp.scrollTop = 0;
+
+      drawScratchTemplateLayer(tCtx, cssW, cssH);
+    }
+
+    function drawPlaceValueColumns(ctx, cssW, headers, accentHex, topY) {
+      const pad = Math.min(20, Math.max(10, Math.floor(cssW * 0.04)));
+      const tableW = Math.max(140, cssW - pad * 2);
+      const colW = tableW / headers.length;
+      const headerH = 32;
+      const bodyH = 220;
+
+      ctx.save();
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(pad, topY, tableW, headerH);
+      ctx.strokeRect(pad, topY, tableW, headerH + bodyH);
+
+      ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.textAlign = 'center';
+      headers.forEach((h, i) => {
+        const cx = pad + colW * i + colW / 2;
+        ctx.fillText(h, cx, topY + 21, colW - 8);
+        if (i > 0) {
+          ctx.beginPath();
+          ctx.moveTo(pad + colW * i, topY);
+          ctx.lineTo(pad + colW * i, topY + headerH + bodyH);
+          ctx.stroke();
+        }
+      });
+
+      const lineY = topY + headerH + 150;
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pad + 6, lineY); ctx.lineTo(pad + tableW - 6, lineY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad + 6, lineY + 46); ctx.lineTo(pad + tableW - 6, lineY + 46); ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawScratchTemplateLayer(ctxArg, cssWArg, cssHArg) {
+      const tplCanvas = el('templateCanvas');
+      const stage = el('scratchStage');
+      if (!tplCanvas || !stage) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = cssWArg || Math.max(180, Math.floor(stage.getBoundingClientRect().width));
+      const cssH = cssHArg || parseInt(stage.style.height || '680', 10);
+      const ctx = ctxArg || tplCanvas.getContext('2d');
+      if (!ctxArg) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = 24; x < cssW; x += 24) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke();
+      }
+      for (let y = 24; y < cssH; y += 24) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke();
+      }
+
+      const isBM = currentLang === 'bm';
+      const hintEl = el('scratchHint');
+
+      if (currentMode === 'challenge') {
+        if (hintEl) {
+          hintEl.textContent = isBM
+            ? 'Mod Cabaran: Ruang grid kosong untuk jalan kira kamu.'
+            : 'Challenge Mode: Blank grid for your own working steps.';
+        }
+        return;
+      }
+
+      const card = sessionDeck[safeIndex(currentIdx, sessionDeck.length)];
+      const tplType = card ? (card.scratchTemplate || '') : '';
+      const eqText = card ? getBiText(card.scratchEquation || '', currentLang).trim() : '';
+      const accentHex = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#059669';
+      const pad = Math.min(20, Math.max(10, Math.floor(cssW * 0.04)));
+      const boxW = Math.max(140, cssW - pad * 2);
+
+      if (hintEl) {
+        hintEl.textContent = isBM
+          ? 'Susun jalan kira kamu langkah demi langkah di ruangan panduan bawah.'
+          : 'Organise your working steps neatly in the guide area below.';
+      }
+
+      let curTop = 14;
+      if (eqText) {
+        ctx.save();
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(pad, curTop, boxW, 56);
+        ctx.strokeRect(pad, curTop, boxW, 56);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isBM ? 'SOALAN / PERSAMAAN:' : 'GIVEN / EQUATION:', pad + 12, curTop + 18, boxW - 24);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText(eqText, pad + 12, curTop + 42, boxW - 24);
+        ctx.restore();
+        curTop += 70;
+      }
+
+      if (tplType === 'puluh-sa') {
+        drawPlaceValueColumns(ctx, cssW, isBM ? ['Puluh', 'Sa'] : ['Tens', 'Ones'], accentHex, curTop);
+      } else if (tplType === 'ratus-puluh-sa') {
+        drawPlaceValueColumns(ctx, cssW, isBM ? ['Ratus', 'Puluh', 'Sa'] : ['Hundreds', 'Tens', 'Ones'], accentHex, curTop);
+      } else if (tplType === 'bentuk-lazim') {
+        drawPlaceValueColumns(ctx, cssW, isBM ? ['PR', 'Ribu', 'Ratus', 'Puluh', 'Sa'] : ['TTh', 'Th', 'H', 'T', 'O'], accentHex, curTop);
+      } else if (tplType === 'rm-sen') {
+        drawPlaceValueColumns(ctx, cssW, ['RM', 'sen'], accentHex, curTop);
+      } else if (tplType === 'tukar-unit') {
+        ctx.save();
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 1.5;
+        const halfW = (boxW - 36) / 2;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(pad, curTop, halfW, 74);
+        ctx.strokeRect(pad, curTop, halfW, 74);
+        ctx.fillRect(pad + halfW + 36, curTop, halfW, 74);
+        ctx.strokeRect(pad + halfW + 36, curTop, halfW, 74);
+        ctx.fillStyle = '#334155';
+        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBM ? 'Unit Asal' : 'Original Unit', pad + halfW / 2, curTop + 22, halfW - 12);
+        ctx.fillText(isBM ? 'Unit Baharu' : 'Target Unit', pad + halfW + 36 + halfW / 2, curTop + 22, halfW - 12);
+        ctx.font = '800 18px "JetBrains Mono", monospace';
+        ctx.fillStyle = accentHex;
+        ctx.fillText('→', pad + halfW + 18, curTop + 46);
+        ctx.restore();
+      } else if (tplType === 'pecahan-bar') {
+        ctx.save();
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 1.5;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(pad, curTop + 10, boxW, 44);
+        ctx.strokeRect(pad, curTop + 10, boxW, 44);
+        const segs = 8;
+        for (let i = 1; i < segs; i++) {
+          const sx = pad + (boxW / segs) * i;
+          ctx.beginPath(); ctx.moveTo(sx, curTop + 10); ctx.lineTo(sx, curTop + 54); ctx.stroke();
+        }
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isBM ? 'Lorekkan bahagian jalur di atas atau tulis kiraan di bawah:' : 'Shade the bar above or write your working below:', pad, curTop + 78, boxW);
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(pad, curTop, boxW, cssH - curTop - 20);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isBM ? 'RUANG JALAN KIRA:' : 'WORKING SPACE:', pad + 12, curTop + 22, boxW - 24);
+        ctx.restore();
+      }
+    }
+
+    function bindCanvasEvents() {
+      const drawCanvas = el('drawCanvas');
+      if (!drawCanvas) return;
+      const ctx = drawCanvas.getContext('2d');
+
+      function getCoords(e) {
+        const r = drawCanvas.getBoundingClientRect();
+        const dpr = parseFloat(drawCanvas.dataset.dpr || '1') || 1;
+        const logicalW = drawCanvas.width / dpr;
+        const logicalH = drawCanvas.height / dpr;
+        return {
+          x: (e.clientX - r.left) * (logicalW / Math.max(1, r.width)),
+          y: (e.clientY - r.top) * (logicalH / Math.max(1, r.height))
+        };
+      }
+
+      drawCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        if (drawCanvas.setPointerCapture) drawCanvas.setPointerCapture(e.pointerId);
+        const p = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+
+      drawCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const p = getCoords(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (isEraser) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.lineWidth = currentStage === 'tahap1' ? 3.2 : 2.6;
+          ctx.strokeStyle = penColor;
+        }
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+
+      const stopDraw = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        ctx.closePath();
+        ctx.globalCompositeOperation = 'source-over';
+      };
+
+      drawCanvas.addEventListener('pointerup', stopDraw);
+      drawCanvas.addEventListener('pointercancel', stopDraw);
+      drawCanvas.addEventListener('pointerleave', stopDraw);
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION & EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      const btnBM = el('btnLangBM');
+      const btnEN = el('btnLangEN');
+      if (btnBM) btnBM.addEventListener('click', () => setLanguage('bm'));
+      if (btnEN) btnEN.addEventListener('click', () => setLanguage('en'));
+
+      // Front Screen Bindings
+      const pCard = el('introModePracticeCard');
+      const cCard = el('introModeChallengeCard');
+      if (pCard) pCard.addEventListener('click', () => selectIntroMode('practice'));
+      if (cCard) cCard.addEventListener('click', () => selectIntroMode('challenge'));
+
+      document.querySelectorAll('.timer-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setTimerSeconds(btn.getAttribute('data-sec'));
+          selectIntroMode('challenge');
+        });
+      });
+
+      const btnMinus = el('btnTimerMinus');
+      const btnPlus = el('btnTimerPlus');
+      const inputTimer = el('inputCustomTimer');
+      if (btnMinus) btnMinus.addEventListener('click', () => { setTimerSeconds(timerSecondsSetting - 5); selectIntroMode('challenge'); });
+      if (btnPlus) btnPlus.addEventListener('click', () => { setTimerSeconds(timerSecondsSetting + 5); selectIntroMode('challenge'); });
+      if (inputTimer) {
+        inputTimer.addEventListener('change', () => {
+          setTimerSeconds(inputTimer.value);
+          selectIntroMode('challenge');
+        });
+      }
+
+      const btnStartMain = el('btnStartQuizMain');
+      const btnIntroNotes = el('btnIntroNotes');
+      if (btnStartMain) btnStartMain.addEventListener('click', startQuiz);
+      if (btnIntroNotes) btnIntroNotes.addEventListener('click', openNotesModal);
+
+      // Header Quiz Controls
+      const btnBackIntro = el('btnBackToIntro');
+      if (btnBackIntro) btnBackIntro.addEventListener('click', openIntroScreen);
+
+      const btnMP = el('btnModePractice');
+      const btnMC = el('btnModeChallenge');
+      if (btnMP) btnMP.addEventListener('click', () => switchMode('practice'));
+      if (btnMC) btnMC.addEventListener('click', () => switchMode('challenge'));
+
+      const btnNotes = el('btnHeaderNotes');
+      if (btnNotes) btnNotes.addEventListener('click', openNotesModal);
+
+      const btnRegen = el('btnHeaderRegen');
+      if (btnRegen) btnRegen.addEventListener('click', startQuiz);
+
+      const btnAudio = el('btnReadAudio');
+      if (btnAudio) btnAudio.addEventListener('click', toggleReadQuestionAudio);
+
+      const btnDismissNotice = el('btnDismissAudioNotice');
+      if (btnDismissNotice) btnDismissNotice.addEventListener('click', hideAudioNotice);
+
+      const btnNext = el('btnNextQuestion');
+      if (btnNext) btnNext.addEventListener('click', nextQuestion);
+
+      const btnPlayAgain = el('btnPlayAgain');
+      if (btnPlayAgain) btnPlayAgain.addEventListener('click', startQuiz);
+
+      const btnSwitchRes = el('btnSwitchModeResult');
+      if (btnSwitchRes) btnSwitchRes.addEventListener('click', openIntroScreen);
+
+      const btnJumpMis = el('btnJumpMistakes');
+      if (btnJumpMis) {
+        btnJumpMis.addEventListener('click', () => {
+          const box = el('reviewMistakesBox');
+          if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      const btnWA = el('btnShareWhatsApp');
+      if (btnWA) btnWA.addEventListener('click', shareWhatsApp);
+
+      ['btnCloseNotes', 'btnCloseNotesBottom'].forEach((id) => {
+        const b = el(id);
+        if (b) b.addEventListener('click', closeNotesModal);
+      });
+
+      const btnOpenSteps = el('btnOpenSteps');
+      if (btnOpenSteps) btnOpenSteps.addEventListener('click', () => openCorrectionModal(currentIdx));
+
+      const t1 = el('tabMethod1');
+      const t2 = el('tabMethod2');
+      if (t1) t1.addEventListener('click', () => selectModalMethod(1));
+      if (t2) t2.addEventListener('click', () => selectModalMethod(2));
+
+      ['btnCloseModalTop', 'btnCloseModalBottom'].forEach((id) => {
+        const b = el(id);
+        if (b) b.addEventListener('click', closeCorrectionModal);
+      });
+
+      const btnPause = el('btnPauseResume');
+      if (btnPause) btnPause.addEventListener('click', togglePauseTypewriter);
+
+      const btnRepStep = el('btnReplayStep');
+      if (btnRepStep) {
+        btnRepStep.addEventListener('click', () => {
+          clearAllModalTimers();
+          isTypewriterPaused = false;
+          renderModalStep(false);
+        });
+      }
+
+      const btnRepAll = el('btnReplayAll');
+      if (btnRepAll) {
+        btnRepAll.addEventListener('click', () => {
+          clearAllModalTimers();
+          modalStepIdx = 0;
+          isTypewriterPaused = false;
+          renderModalStep(false);
+        });
+      }
+
+      const btnSkip = el('btnSkipText');
+      if (btnSkip) btnSkip.addEventListener('click', skipTypewriter);
+
+      const btnScratch = el('btnToggleScratch');
+      if (btnScratch) btnScratch.addEventListener('click', toggleScratchpad);
+
+      const btnPenAcc = el('btnPenAccent');
+      const btnPenRed = el('btnPenRed');
+      const btnPenBlk = el('btnPenBlack');
+      const btnEr = el('btnEraser');
+      const btnClr = el('btnClearScratch');
+      const btnTop = el('btnScratchTop');
+      const btnBot = el('btnScratchBottom');
+
+      if (btnPenAcc) {
+        btnPenAcc.addEventListener('click', () => {
+          const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#059669';
+          setPenColor(acc, false);
+        });
+      }
+      if (btnPenRed) btnPenRed.addEventListener('click', () => setPenColor('#e11d48', false));
+      if (btnPenBlk) btnPenBlk.addEventListener('click', () => setPenColor('#0f172a', false));
+      if (btnEr) btnEr.addEventListener('click', () => setPenColor('#ffffff', true));
+      if (btnClr) btnClr.addEventListener('click', clearScratchpad);
+      if (btnTop) btnTop.addEventListener('click', () => scrollScratchpadTo('top'));
+      if (btnBot) btnBot.addEventListener('click', () => scrollScratchpadTo('bottom'));
+
+      bindCanvasEvents();
+
+      if ('speechSynthesis' in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      window.addEventListener('resize', () => {
+        if (scratchOpen) setupTwoLayerScratchpad(false);
+      });
+
+      window.addEventListener('beforeunload', cancelSpeech);
+    }
+
+    async function initApp() {
+      bindEvents();
+      await loadTopicData();
+      showView('intro');
+      updateStaticTexts();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

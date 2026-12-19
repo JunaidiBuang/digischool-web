@@ -262,6 +262,24 @@
       display: block;
     }
 
+    .note-inline-svg {
+      margin-top: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .note-inline-svg svg {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+    }
+
+    #notesModalBody code,
+    #notesModalBody span.font-mono-math.bg-slate-100 {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
     /* Gentle Cartoon Float Animation on Cover */
     @keyframes gentleBob {
       0%, 100% { transform: translateY(0); }
@@ -414,6 +432,13 @@
       background-color: var(--accent);
       color: #ffffff;
       border-color: var(--accent-dark);
+    }
+
+    #modalSvgStage svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
     }
 
     .audio-speaking {
@@ -914,7 +939,7 @@
         </div>
 
         <div id="stepPillsRow" class="flex flex-wrap items-center gap-2"></div>
-        <div id="modalSvgStage" class="rounded-2xl overflow-hidden bg-slate-900 p-2 flex items-center justify-center min-w-0"></div>
+        <div id="modalSvgStage" class="rounded-2xl overflow-x-auto bg-slate-900 p-2 flex items-center justify-center min-w-0 shrink-0"></div>
 
         <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3047,8 +3072,15 @@
           card.appendChild(pBody);
         }
 
+        const hasExampleLines = sec.exampleLines && Array.isArray(sec.exampleLines[currentLang]) && sec.exampleLines[currentLang].length > 0;
+        const exampleLinesList = hasExampleLines
+          ? sec.exampleLines[currentLang]
+          : (sec.exampleLines && Array.isArray(sec.exampleLines[isBM ? 'en' : 'bm']) && sec.exampleLines[isBM ? 'en' : 'bm'].length > 0
+            ? sec.exampleLines[isBM ? 'en' : 'bm']
+            : []);
         const examplesList = Array.isArray(sec.examples) ? sec.examples : (sec.example ? [sec.example] : []);
-        if (examplesList.length > 0) {
+        const safeExampleSvg = getLocalizedSvg(sec.exampleSvg, currentLang);
+        if (exampleLinesList.length > 0 || examplesList.length > 0 || safeExampleSvg) {
           const exWrap = document.createElement('div');
           exWrap.className = 'rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 p-3.5 space-y-2';
           exWrap.style.borderLeftColor = 'var(--accent)';
@@ -3058,13 +3090,34 @@
           exLabel.textContent = isBM ? 'Contoh Konkrit' : 'Worked Example';
           exWrap.appendChild(exLabel);
 
-          examplesList.forEach((exItem) => {
-            const rawEx = getBiText(exItem, currentLang).replace(/^(Contoh|Example)\s*:\s*/i, '');
-            const exP = document.createElement('p');
-            exP.className = 'text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed';
-            exP.innerHTML = formatRichMathHTML(rawEx);
-            exWrap.appendChild(exP);
-          });
+          if (exampleLinesList.length > 0) {
+            const linesWrap = document.createElement('div');
+            linesWrap.className = 'space-y-1.5';
+            exampleLinesList.forEach((lineItem) => {
+              const lineDiv = document.createElement('div');
+              lineDiv.className = 'text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed';
+              lineDiv.innerHTML = formatRichMathHTML(String(lineItem == null ? '' : lineItem));
+              linesWrap.appendChild(lineDiv);
+            });
+            exWrap.appendChild(linesWrap);
+          } else {
+            examplesList.forEach((exItem) => {
+              const rawEx = getBiText(exItem, currentLang).replace(/^(Contoh|Example)\s*:\s*/i, '');
+              const exP = document.createElement('p');
+              exP.className = 'text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed';
+              exP.innerHTML = formatRichMathHTML(rawEx);
+              exWrap.appendChild(exP);
+            });
+          }
+
+          if (safeExampleSvg) {
+            const exSvgWrap = document.createElement('div');
+            exSvgWrap.className = 'note-inline-svg';
+            exSvgWrap.style.marginTop = '10px';
+            exSvgWrap.style.textAlign = 'center';
+            exSvgWrap.innerHTML = safeExampleSvg;
+            exWrap.appendChild(exSvgWrap);
+          }
           card.appendChild(exWrap);
         }
 
@@ -3076,11 +3129,14 @@
           card.appendChild(tipBox);
         }
 
-        if (sec.highlight) {
-          const rawHl = getBiText(sec.highlight, currentLang);
+        const safeHighlightSvg = getLocalizedSvg(sec.highlightSvg, currentLang);
+        if (sec.highlight || safeHighlightSvg) {
+          const rawHl = sec.highlight ? getBiText(sec.highlight, currentLang) : '';
           const hlBox = document.createElement('div');
           hlBox.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 leading-relaxed flex items-start gap-2.5';
-          hlBox.innerHTML = `${SVG_ICONS.alert}<div class="min-w-0"><span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block mb-0.5">${isBM ? 'Peringatan Penting' : 'Key Reminder'}</span><span class="font-extrabold">${formatRichMathHTML(rawHl)}</span></div>`;
+          const hlTextHtml = rawHl ? `<span class="font-extrabold">${formatRichMathHTML(rawHl)}</span>` : '';
+          const hlSvgHtml = safeHighlightSvg ? `<div class="note-inline-svg" style="margin-top: 10px; text-align: center;">${safeHighlightSvg}</div>` : '';
+          hlBox.innerHTML = `${SVG_ICONS.alert}<div class="min-w-0 flex-1"><span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block mb-0.5">${isBM ? 'Peringatan Penting' : 'Key Reminder'}</span>${hlTextHtml}${hlSvgHtml}</div>`;
           card.appendChild(hlBox);
         }
 

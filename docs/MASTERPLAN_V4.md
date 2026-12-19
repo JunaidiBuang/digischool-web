@@ -1,6 +1,6 @@
-# MASTERPLAN INDUK & SPESIFIKASI TEKNIKAL (v4.0)
+# MASTERPLAN INDUK & SPESIFIKASI TEKNIKAL (v4.2)
 **DigiSchool.my — Sekolah Digital Interaktif (KSSR, KSSM, Peperiksaan & KAFA)**
-*Single Source of Truth • Override v1.0, v2.0 & v3.0*
+*Single Source of Truth • Override v1.0, v2.0, v3.0, v4.0 & v4.1*
 
 ---
 
@@ -21,7 +21,8 @@
   - `index.html` — Halaman Utama (*Landing Page* + Kalkulator Harga Telus + Kod Promo Alumni).
   - `dashboard.html` — Lobi Sekolah (*Student Dashboard* + Penukar Profil Anak + Kredit Percuma/Pro).
   - `manifest.json` & `sw.js` — Sokongan pemasangan aplikasi skrin utama (*Add to Home Screen*).
-  - `Kuiz/*.html` — Semua modul kuiz Sekolah Rendah dibina sebagai **Single-File Self-Contained HTML** dengan pautan balik ke `../dashboard.html` serta penyimpanan rekod ke `localStorage` (`ds_attempts`, termasuk `duration_seconds`) dan Supabase (`quiz_attempts`).
+  - `Kuiz/*.html` — Modul kuiz Sekolah Rendah (Tahun 1–3) dibina sebagai **Single-File Self-Contained HTML** dengan pautan balik ke `../dashboard.html` serta penyimpanan rekod ke `localStorage` (`ds_attempts`, termasuk `duration_seconds`) dan Supabase (`quiz_attempts`).
+  - `quiz-engine-sr.html` + `data-sr/*.json` — Modul kuiz Sekolah Rendah (Tahun 4–6) menggunakan seni bina **Enjin + JSON** (`quiz-engine-sr.html` membaca `data-sr/*.json`), dengan alat semakan `scripts/verify-sr-json.js`.
   - `quiz-engine-sm.html` + `data-sm/*.json` — Modul kuiz Sekolah Menengah (KSSM) menggunakan seni bina **Enjin + JSON** (enjin berpusat `quiz-engine-sm.html` membaca fail data berasingan `data-sm/*.json`), dengan alat semakan `semak-sm.html` dan `scripts/verify-sm-json.js`.
 - **Aliran Autentikasi & Profil Telefon (Web Utama):**
   - Pengguna log masuk atau mendaftar akaun menggunakan **emel terlebih dahulu**.
@@ -78,8 +79,8 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 2. **Rajah & Animasi SVG Bab:** Penjana SVG khusus bab (*Zero Answer-Leak*: tidak memaparkan jawapan terus, label jawapan dalam kurungan, atau rumus terus pada kad soalan).
 3. **Templat Awal Kertas Conteng Bab (Bahasa Mesra Murid):** Susunan kotak/lajur/jalur/garis panduan pada `templateCanvas` dalam Mod Latihan yang membantu murid merangka kiraan tanpa membocorkan jawapan (dan bertukar kepada grid kosong dalam Mod Cabaran). **Penting:** Pada teks antara muka dan arahan Kertas Conteng yang dibaca murid, **jangan guna frasa teknikal** seperti *"tanpa bocor jawapan"*; tulis arahan yang natural dan jelas untuk kanak-kanak.
 4. **Nota Konsep Bergambar SVG Lengkap Silibus (`📖 Nota Konsep`):** Wajib menyertakan ringkasan rumus/perkaitan serta **contoh bergambar rajah SVG untuk semua subtopik utama bab tersebut mengikut skop silibus tahap masing-masing** *(contohnya bagi Pecahan Tahun 3: pecahan wajar, pecahan tak wajar, pecahan setara, bentuk termudah, serta tambah/tolak penyebut sama sahaja — tanpa menyamakan penyebut berbeza; bagi Perpuluhan & Peratus: sertakan kotak **Petua** `BM | EN` dengan contoh menukar `1/100` kepada `0.01` menerangkan 2 sifar pada `100` dan pergerakan titik 2 tempat ke kiri, pasangan pendaraban ke penyebut 100 seperti `2 × 50 = 100`, `4 × 25 = 100`, `10 × 10 = 100`, serta pergerakan titik `× 100` / `÷ 100`)*, berserta amaran penting yang di-*bold* dan di-*highlight*.
-5. **Modal Pembetulan 2 Kaedah (`4–5` Langkah atau `N + 1` *Baby Steps* Operasi Berdigit):**
-   - **Kaedah 1** (Visual Konkrit / Bentuk Lazim berperingkat dengan sorotan SVG selari mengikut formula `N + 1` langkah bagi bilangan digit/nilai tempat operasi, seperti 3 digit = 4 langkah, 4 digit = 5 langkah, 5 digit = 6 langkah) & **Kaedah 2** (Garis Nombor / Sifir / Faktor Sepunya / Cerakinan / Model Bar / Semakan Songsangan / Pembina Nilai Tempat).
+5. **Modal Pembetulan 2 Kaedah (4 Langkah Konsep / `4–6` Langkah Dinamik Bentuk Lazim):**
+   - **Kaedah 1** (Visual Konkrit / Bentuk Lazim berperingkat dengan sorotan SVG selari mengikut bilangan lajur nilai tempat operasi + 1 langkah pengesahan akhir hijau, iaitu `4–6` langkah bagi Bentuk Lazim berbilang digit) & **Kaedah 2** (Garis Nombor / Sifir / Faktor Sepunya / Cerakinan / Model Bar / Semakan Songsangan / Pembina Nilai Tempat).
    - **Perincian Langkah Perpuluhan, Perseratus & Tukaran Peratus:** Tutorial perpuluhan/perseratus tidak boleh melompat terus kepada jawapan akhir — terangkan dahulu bilangan petak perseratus serta sebab tiada baris penuh `10` (kerana `10` petak = `1` persepuluh) apabila `< 10`, diikuti langkah meletakkan titik perpuluhan dan mengisi nilai tempat (`Sa`, `Persepuluh`, `Perseratus`) secara berperingkat; bagi tukaran pecahan kepada peratus (seperti `3/4`), nyatakan pasangan pendaraban ke penyebut `100` secara terang (`4 × 25 = 100` serta pengangka didarab dengan `25` supaya nilai kekal setara).
    - *Typewriter* langkah demi langkah selaras dengan sorotan SVG tanpa teks bertindih, butang **⏸ Jeda / ▶ Sambung**, **↻ Ulang Langkah**, **↻ Ulang Animasi**, dan berhenti pada langkah terakhir. Apabila modal ditutup, kekal pada soalan semasa supaya murid menekan butang **`Soalan Seterusnya →`** secara manual.
    - **Keselarasan Nilai & Konteks Soalan Asal serta Jawapan Dipilih:** Pastikan semua nilai langkah pengiraan dan sorotan SVG bagi kedua-dua kaedah **sentiasa selari dengan nilai soalan yang dijana** (termasuk kad berparameter dinamik). Wajib masukkan semula teks/konteks soalan asal serta paparkan secara jelas **`Jawapan dipilih: [jawapan yang diklik murid]`** (`Selected answer`) di dalam modal pembetulan supaya murid sentiasa nampak konteks penuh dan kesilapan sendiri ketika meneliti langkah penyelesaian.
@@ -108,7 +109,47 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 
 ---
 
-## 4. Piawaian Pencegahan Ralat Kod & Semakan Kendiri Pra-Hantar (*Pre-Delivery Checklist*)
+## 4. Piawaian Pedagogi Buku Teks, Petunjuk (*Clue*), Had Langkah & Algoritma Bentuk Lazim (v4.2)
+1. **Kaedah 1 (`methods.m1`) Wajib Kaedah Teras Buku Teks / Bentuk Lazim:** Bagi semua modul operasi nombor (Sekolah Rendah dan pengiraan asas Sekolah Menengah), `methods.m1` wajib menggunakan **Bentuk Lazim** yang terpakai secara konsisten untuk semua nombor. Helah congak atau strategi alternatif hanya dibenarkan pada `methods.m2` (maksimum 1 kaedah alternatif; dilarang meletakkan dua kaedah congak serentak).
+2. **Hapus Had "Tepat 4 Langkah" bagi Bentuk Lazim Berbilang Digit:**
+   - Kekalkan **4 langkah** sebagai piawaian bagi topik algebra, geometri, atau konsep bukan pengiraan bertingkat.
+   - Bagi **Bentuk Lazim berbilang digit** (terutamanya bahagi panjang 4–5 digit dan darab 2 digit), **WAJIB gunakan bilangan langkah dinamik (`4` hingga `6` langkah)** mengikut bilangan lajur nilai tempat operasi + 1 langkah pengesahan akhir (hijau).
+   - **DILARANG KERAS** memampatkan dua lajur nilai tempat (contohnya Puluh & Sa sekaligus seperti `72 ÷ 6 = 12`) ke dalam satu langkah semata-mata untuk memaksa had 4 langkah.
+3. **Algoritma Bentuk Lazim KSSR Sebenar (Digit demi Digit — Haramkan Tolak Blok):**
+   - **Bahagi Panjang:** Wajib mengikut algoritma buku teks KSSR Semakan secara ketat — proses **dari kiri ke kanan, turun 1 digit demi 1 digit** pada setiap langkah:
+     * **DILARANG** guna kaedah tolak blok nilai penuh seperti `30 072 − 30 000 = 72`. Wajib tulis hasil darab separa sejajar tepat di bawah digit yang sedang dibahagi sahaja (contohnya `− 30` tepat di bawah `30`).
+     * **Wajib paparkan langkah Sifar Tengah (`0 ÷ pembahagi = 0`)** secara eksplisit apabila digit yang diturunkan lebih kecil daripada pembahagi (contohnya `0` pada lajur Ratus bagi `30 072 ÷ 6`) supaya murid melihat asal-usul digit `0` pada hasil bahagi `5 012`.
+   - **Tambah, Tolak & Darab:** Wajib bergerak **dari kanan ke kiri** (`Sa → Puluh → Ratus → Ribu → Puluh Ribu`), satu lajur demi satu lajur (atau pecahan lajur yang sejajar), lengkap dengan tanda `+1` bawa atas atau coretan pinjam tepat pada lajur berkenaan.
+4. **Larangan Label KBAT Palsu:** Tajuk seperti `STRATEGI KBAT` atau `KBAT` dilarang pada soalan pengiraan rutin; label tersebut hanya dibenarkan untuk soalan penyelesaian masalah harian bukan rutin atau menaakul mengikut DSKP & buku teks KSSR/KSSM.
+5. **Polisi Petunjuk (*Clue*) Lurus & Sifar Kebocoran:** Petunjuk Mod Latihan mesti ringkas, lurus, dan membimbing langkah mula mengikut buku teks. Dilarang menulis petunjuk *hipster* (helah pecah nombor pelik yang tidak praktikal untuk semua kes) dan dilarang membocorkan penukaran operasi atau persamaan separa siap (seperti `= 600 × 4`).
+
+---
+
+## 5. Piawaian Kotak SVG Besar, Grid Lajur Monospace Tetap & Visual *Typewriter* (v4.2)
+1. **Asingkan Templat Visual Mengikut Sifat Topik:** Dilarang memaksa topik pengiraan bertingkat atau rajah kompleks menggunakan kotak teks mendatar kecil `440×162` gaya algebra asas.
+2. **Grid Lajur Monospace Tetap (Anti-Melayang & Anti-Lompat):**
+   - Bagi **SEMUA** rajah Bentuk Lazim (`+`, `−`, `×`, `÷`), setiap digit **WAJIB** dipetakan pada **Grid Lajur Tetap** menggunakan fon monospace (`JetBrains Mono`) dengan **1 koordinat `x` tetap bagi setiap lajur nilai tempat** (jarak seragam tetap `Δx`, contohnya `18px–22px` antara pusat lajur) yang **TIDAK BERUBAH dari Langkah 1 hingga Langkah terakhir**.
+   - **Peraturan Penjajaran Ketat:**
+     * Setiap digit pada nombor asal, hasil bahagi di atas bumbung, hasil tolak separa, baki, dan digit bawa atas/pinjam **WAJIB** menggunakan `x` lajur masing-masing (contohnya dalam `30 072 ÷ 6`, digit `5` pada Langkah 1 WAJIB duduk tepat pada koordinat `x` lajur ke-2 di atas angka `0` pertama — kekal di kedudukan piksel yang sama hingga `5 012` lengkap).
+     * **DILARANG KERAS** menggunakan satu elemen `<text text-anchor="middle">` berpusat untuk hasil bahagi separa (yang menyebabkan digit `5` melayang ke kiri pada Langkah 1 lalu melompat ke kanan pada Langkah akhir).
+3. **Spesifikasi Kotak SVG Besar (`viewBox="0 0 440 220"` hingga `280`, responsif `width:100%;max-width:440px;height:auto;`):** Wajib digunakan apabila rajah memerlukan susunan menegak atau bertingkat supaya rumah bahagi bertingkat ke bawah muat sepenuhnya, lega, tiada `overflow`, dan tiada teks bertindih:
+   - **Sekolah Rendah (SR):** Bentuk Lazim menegak (`+`, `−`, `×` dengan lajur nilai tempat berjajar kanan, `+1` bawa atas, coretan pinjam, hasil darab separa), Rumah Pembahagian sebenar (`pembahagi ) nombor`) dengan langkah tolak & turun digit bertingkat ke bawah, model bar pecahan/masalah harian, serta carta penukaran unit.
+   - **Sekolah Menengah (SM):** Pembahagian berulang FSTB/GSTK, garis nombor ketaksamaan berganda, langkah kembangan/pemfaktoran algebra bertingkat, satah Cartes/graf fungsi, serta rajah sudut/geometri.
+4. **Prinsip Progresif (*Visual Typewriter*):** Setiap langkah (`Langkah 1` hingga langkah terakhir, `4` hingga `6` langkah mengikut bilangan lajur) mesti mendedahkan perkembangan jalan kira secara berperingkat (digit, pinjam, baki, turun digit, atau sorotan sebutan satu persatu) selari **1-ke-1** dengan teks *typewriter* di bawah, dan berakhir dengan sorotan hijau pada jawapan akhir.
+
+---
+
+## 6. Kawalan Kualiti Pra-*Sprint*, Pembina Bergrid & Pengesah Automatik (v4.2)
+1. **Pembina SVG Bergrid (Deterministik) & Semakan *Pilot*:** Apabila menjana atau membaiki modul Bentuk Lazim (`+`, `−`, `×`, `÷`), jana rajah SVG langkah menggunakan **fungsi/skrip pembina bergrid (deterministik)** yang mengira koordinat `x` dan `y` daripada matriks digit/lajur secara automatik — **BUKAN** menaip koordinat `<text>` satu persatu secara manual bagi setiap soalan. Sahkan **1–2 soalan *pilot*** terlebih dahulu sebelum menjana soalan secara pukal (*sprint*).
+2. **Penyelarasan `scripts/verify-sr-json.js` & `quiz-engine-sr.html` serta Kunci Pengesah Pedagogi:**
+   - Benarkan `steps.length >= 4` (`4` hingga `6+` langkah) untuk Bentuk Lazim tanpa menandakannya sebagai ralat.
+   - Tambah amaran/ralat sekiranya dikesan kaedah tolak blok nilai penuh dalam bahagi panjang (contohnya `- 30000` atau `- 60000` untuk pembahagi 1 digit) atau penggunaan `text-anchor="middle"` pada digit hasil bahagi separa yang tidak selari dengan grid lajur.
+   - Skrip pengesah (`verify-sr-json.js` dan `verify-sm-json.js`) turut memeriksa bebas label KBAT palsu pada soalan rutin, bebas kebocoran `=` dalam `clue`, serta pematuhan `methods.m1` Bentuk Lazim.
+3. **Piawaian Nota Bab Terkini:** Kekalkan format **Soalan di Atas Kad** (sepanduk soalan pada kad visual SVG Nota Bab) dan **`exampleLines`** (`1 tingkat 1 ayat`) sebagai piawaian untuk semua modul baharu.
+
+---
+
+## 7. Piawaian Pencegahan Ralat Kod & Semakan Kendiri Pra-Hantar (*Pre-Delivery Checklist*)
 1. **Permulaan Selamat:** Balut permulaan dalam `window.addEventListener('DOMContentLoaded', ...)` dengan semakan kewujudan elemen DOM (`if (!el) return;`) sebelum manipulasi.
 2. **Pembersihan Pemasa:** Jalankan `clearInterval()` dan `clearTimeout()` pada baris pertama setiap fungsi penukaran soalan, mod, penutupan modal, atau pertukaran langkah modal bagi mengelakkan teks *typewriter* bertindih atau pemasa bergerak dua kali ganda laju.
 3. **Kapsyen, Paksi & Label SVG Anti-Potong:** Gunakan pembungkus lencana berpusat (`x="220"`, lebar maksimum `340–390px` dalam `viewBox="0 0 440 ..."`) dan `maxWidth` pada `fillText()` kanvas supaya teks tidak terkeluar bingkai pada skrin telefon. Pastikan semua label paksi/unit lengkap (termasuk paksi `x` dan `y` pada grid koordinat) serta kedudukan lencana/label tidak bertindih atau terpotong.
@@ -121,7 +162,7 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 
 ---
 
-## 5. Pengajaran Audit & Keselarasan Soalan–Rajah–Silibus
+## 8. Pengajaran Audit & Keselarasan Soalan–Rajah–Silibus
 - **Variasi Pool & Kombinasi Mencukupi:** Pastikan variasi kombinasi jam, waktu, hari, bulan, kategori data, atau aktiviti mencukupi (minimum `24–30+` senario) dan dikocok dengan *Fisher-Yates* supaya soalan tidak berulang dalam kitaran 20 soalan.
 - **Keselarasan Soalan & Rajah (Slot `?` / `[ ? ]`):** Elemen visual/rajah wajib sepadan dengan teks soalan — jika nilai kategori tertentu belum diketahui dalam soalan, sediakan slot/penanda seperti `?` atau `[ ? ]` pada rajah (legenda/sektor carta pai, piktograf, carta palang, kalendar, atau jadual) tanpa membocorkan jawapannya secara langsung.
 - **Tafsiran Data & Had Silibus Tahun 3:** Soalan wajib menguji bacaan dan tafsiran data mengikut tahap silibus semasa (bukan sekadar pengiraan operasi asas yang semua angkanya sudah tertulis penuh), serta **tidak melangkaui silibus** (contohnya tidak mengaitkan peratus `%` pada carta pai mudah Tahun 3, dan tidak menyamakan penyebut berbeza dalam tambah/tolak pecahan Tahun 3).
@@ -129,7 +170,7 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
 
 ---
 
-## 6. Status Kemajuan Semasa, Senarai Fail Legasi & Hala Tuju Pengembangan
+## 9. Status Kemajuan Semasa, Senarai Fail Legasi & Hala Tuju Pengembangan
 - **Tahun 1 — Kelompok 2 (8 Modul, Tema Biru Langit `#0284c7`) — LULUS & Diseragamkan ke Piawaian v4.0 (`docs/LAPORAN_KELOMPOK2_V4.md`):**
   - `Kuiz/kuiz_nombor_tahun1.html` (Bab 1: Nombor Bulat hingga 100 — 28 kad unik)
   - `Kuiz/kuiz_bundar_tahun1.html` (Bab 1: Bundarkan kepada Puluh Terdekat — 26 kad unik)
@@ -167,7 +208,10 @@ Bahagian ini disesuaikan khusus mengikut silibus dan objektif pembelajaran setia
   - Penyeragaman gaya huruf `l` *cursive* (`.lit-cursive` / `<tspan class="lit-cursive">`) pada semua unit `l` dan `ml`.
   - Pelengkapan label paksi `x` dan `y` (grid koordinat) serta pencegahan lencana/label SVG bertindih atau terpotong.
   - Keselarasan soalan & rajah (penanda `?` / `[ ? ]` bagi kategori belum diketahui, bebas kebocoran jawapan), tafsiran data mengikut tahap silibus (tanpa peratus pada carta pai mudah Tahun 3), serta penapisan 4 pilihan unik bebas artefak dan susunan DOM + Kertas Conteng 2 lapisan boleh skrol.
-- **Matematik Tahun 4 (Permulaan):** `Kuiz/kuiz_nombor_bundar_tahun4.html` *(Siap v4.0)*.
+- **Matematik Tahun 4 (Enjin SR + JSON & Single-File):**
+  - `Kuiz/kuiz_nombor_bundar_tahun4.html` *(Siap v4.0)*.
+  - **Enjin & Pengesah SR:** `quiz-engine-sr.html`, `scripts/verify-sr-json.js`.
+  - **Modul JSON Tahun 4 (`data-sr/`):** `data-sr/sample-sr.json`, `data-sr/t4-bab1a-nombor-bundar.json`, `data-sr/t4-bab1b-operasi-asas.json`, `data-sr/t4-bab1c-operasi-bergabung-anu.json`.
 - **Sekolah Menengah (KSSM — Seni Bina `Enjin + JSON`):**
   - **Enjin & Alat Semakan:** `quiz-engine-sm.html` (termasuk penapisan `mode: "challenge"` / `challengeOnly: true`), `semak-sm.html`, `scripts/verify-sm-json.js`.
   - **Modul JSON Tingkatan 1 (`data-sm/`):**

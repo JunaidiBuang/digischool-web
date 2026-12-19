@@ -73,7 +73,7 @@ function validateSvgMarkup(rawSvg) {
   if (!/^<svg\b/i.test(trimmed) || !/<\/svg>\s*$/i.test(trimmed)) {
     return { ok: false, reason: 'Markup SVG mesti bermula dengan <svg> dan berakhir dengan </svg>' };
   }
-  if (/<script\b|<foreignObject\b|javascript:|on\w+\s*=/i.test(trimmed)) {
+  if (/<script\b|<foreignObject\b|javascript:|<[^>]*\bon\w+\s*=/i.test(trimmed)) {
     return { ok: false, reason: 'SVG mengandungi tag/atribut tidak selamat (<script>, foreignObject, atau event handler)' };
   }
   // Check for unescaped ampersands (XML validity)
@@ -421,6 +421,107 @@ function validateMetaAndNotes(data) {
   return { errors, warnings };
 }
 
+function validateLongDivisionSvgAndSteps(mObj, mKey, qLabel) {
+  const errors = [];
+  const warnings = [];
+  const mTitle = getBiFields(mObj.title);
+  const isLongDivMethod = /bahagi panjang|long division/i.test(`${mTitle.bm} ${mTitle.en}`);
+
+  mObj.steps.forEach((step, sIdx) => {
+    if (!isPlainObject(step)) return;
+    const sLabel = `${qLabel}.methods.${mKey}.steps[${sIdx}]`;
+    const bmSvg = isPlainObject(step.svg) && typeof step.svg.bm === 'string' ? step.svg.bm : '';
+    const enSvg = isPlainObject(step.svg) && typeof step.svg.en === 'string' ? step.svg.en : '';
+    const hasDivRoof = /<path[^>]*d="M\s*[\d.]+\s+[\d.]+\s+Q[^"]*L\s*[\d.]+\s+[\d.]+"/.test(bmSvg) ||
+      /<path[^>]*d="M\s*[\d.]+\s+[\d.]+\s+H\s*[\d.]+"/.test(bmSvg);
+
+    if (!isLongDivMethod && !hasDivRoof) return;
+
+    // Inspect divisor in SVG to avoid false positives if divisor >= 1000
+    let divisorNum = 0;
+    const divMatch = bmSvg.match(/<text[^>]*\by="(?:9[0-9]|10[0-9])"[^>]*text-anchor="end"[^>]*>(\d+)<\/text>/);
+    if (divMatch) divisorNum = parseInt(divMatch[1], 10) || 0;
+
+    // (a) Block subtraction in step prose or SVG text (e.g. - 30000, - 60 000)
+    if (divisorNum < 1000) {
+      const textSurfaces = [
+        { name: 'bm', val: String(step.bm || '') },
+        { name: 'en', val: String(step.en || '') },
+        { name: 'svg.bm', val: stripSvgTags(bmSvg) },
+        { name: 'svg.en', val: stripSvgTags(enSvg) }
+      ];
+      textSurfaces.forEach(({ name, val }) => {
+        const mBlock = val.match(/(?:^|[\s(])[−\-]\s*([1-9]\d{0,2}(?:\s?000){1,2}|[1-9]\d{3,})\b/);
+        if (mBlock) {
+          const digitsOnly = mBlock[1].replace(/\s+/g, '');
+          if (digitsOnly.length >= 4 && Number(digitsOnly) >= 1000) {
+            errors.push(`${sLabel}.${name}: Kaedah tolak blok nilai penuh ("${mBlock[0].trim()}") dikesan pada bahagi panjang; gunakan tolak separa digit demi digit KSSR.`);
+          }
+        }
+      });
+
+      // Also check SVG subtraction rows made of individual <text> digits on the same y coordinate
+      if (hasDivRoof && bmSvg) {
+        const textNodes = [];
+        const nodeRe = /<text\b([^>]*)>([^<]*)<\/text>/g;
+        let nm;
+        while ((nm = nodeRe.exec(bmSvg)) !== null) {
+          const attrs = nm[1];
+          const content = nm[2].trim();
+          const xM = attrs.match(/\bx="([\d.]+)"/);
+          const yM = attrs.match(/\by="([\d.]+)"/);
+          if (xM && yM) {
+            textNodes.push({ x: parseFloat(xM[1]), y: parseFloat(yM[1]), content, attrs });
+          }
+        }
+        const byY = new Map();
+        textNodes.forEach((n) => {
+          if (n.x >= 235) return; // left panel only
+          const yKey = Math.round(n.y);
+          if (!byY.has(yKey)) byY.set(yKey, []);
+          byY.get(yKey).push(n);
+        });
+        byY.forEach((row) => {
+          row.sort((a, b) => a.x - b.x);
+          const joined = row.map((r) => r.content).join('');
+          const rowBlock = joined.match(/^[−\-]([1-9]\d{3,})$/);
+          if (rowBlock && Number(rowBlock[1]) >= 1000) {
+            errors.push(`${sLabel}.svg.bm: Baris tolak blok nilai penuh ("${joined}") dikesan dalam rajah bahagi panjang.`);
+          }
+        });
+      }
+    }
+
+    // (b) Centered <text text-anchor="middle"> for partial quotients above division roof
+    if (hasDivRoof && bmSvg) {
+      const qNodeRe = /<text\b([^>]*)>([^<]*)<\/text>/g;
+      let qm;
+      let warnedLegacyAnchor = false;
+      while ((qm = qNodeRe.exec(bmSvg)) !== null) {
+        const attrs = qm[1];
+        const content = qm[2].trim();
+        if (!/text-anchor="middle"/i.test(attrs)) continue;
+        const xM = attrs.match(/\bx="([\d.]+)"/);
+        const yM = attrs.match(/\by="([\d.]+)"/);
+        if (!xM || !yM) continue;
+        const xVal = parseFloat(xM[1]);
+        const yVal = parseFloat(yM[1]);
+        if (xVal < 235 && yVal > 38 && yVal < 85 && /^\d[\d\s]*$/.test(content)) {
+          const compactDigits = content.replace(/\s+/g, '');
+          if (compactDigits.length >= 2) {
+            errors.push(`${sLabel}.svg.bm: Penggunaan satu elemen <text text-anchor="middle"> berpusat untuk hasil bahagi separa ("${content}") yang tidak dipetakan pada grid lajur.`);
+          } else if (!warnedLegacyAnchor) {
+            warnedLegacyAnchor = true;
+            warnings.push(`${sLabel}.svg.bm: Digit hasil bahagi menggunakan text-anchor="middle"; disyorkan guna grid lajur tetap dengan text-anchor="end".`);
+          }
+        }
+      }
+    }
+  });
+
+  return { errors, warnings };
+}
+
 function validateMethodObject(methods, qLabel) {
   const errors = [];
   const warnings = [];
@@ -439,8 +540,9 @@ function validateMethodObject(methods, qLabel) {
     if (!getBiFields(mObj.title).valid) {
       errors.push(`${qLabel}.methods.${mKey}.title: Tajuk kaedah mesti mempunyai \`bm\` dan \`en\`.`);
     }
+    // Masterplan v4.2: benarkan 4 hingga 6+ langkah dinamik bagi Bentuk Lazim berbilang digit
     if (!Array.isArray(mObj.steps) || mObj.steps.length < 4) {
-      errors.push(`${qLabel}.methods.${mKey}.steps: Wajib mempunyai sekurang-kurangnya 4 langkah baby steps (kini: ${Array.isArray(mObj.steps) ? mObj.steps.length : 0}).`);
+      errors.push(`${qLabel}.methods.${mKey}.steps: Wajib mempunyai sekurang-kurangnya 4 langkah baby steps (4–6+ langkah bagi Bentuk Lazim; kini: ${Array.isArray(mObj.steps) ? mObj.steps.length : 0}).`);
       return;
     }
     mObj.steps.forEach((step, sIdx) => {
@@ -465,6 +567,10 @@ function validateMethodObject(methods, qLabel) {
         });
       }
     });
+
+    const divChecks = validateLongDivisionSvgAndSteps(mObj, mKey, qLabel);
+    errors.push(...divChecks.errors);
+    warnings.push(...divChecks.warnings);
   });
 
   if (isPlainObject(methods.m1) && isPlainObject(methods.m2)) {
@@ -478,7 +584,7 @@ function validateMethodObject(methods, qLabel) {
   return { errors, warnings };
 }
 
-function validateQuestionCard(q, idx, { isGenerated = false, prefixOverride = null } = {}) {
+function validateQuestionCard(q, idx, { isGenerated = false, prefixOverride = null, isBasicOpsModule = false, isCoreArithModule = false } = {}) {
   const errors = [];
   const warnings = [];
   const qId = isNonEmptyString(q && q.id) ? q.id.trim() : `#${idx + 1}`;
@@ -507,8 +613,20 @@ function validateQuestionCard(q, idx, { isGenerated = false, prefixOverride = nu
 
   // Optional SR fields validation
   if (q.clue !== undefined && q.clue !== null) {
-    if (!getBiFields(q.clue).valid) {
+    const clueBi = getBiFields(q.clue);
+    if (!clueBi.valid) {
       errors.push(`${qLabel}.clue: Jika disediakan, mesti mengandungi \`bm\` dan \`en\` tidak kosong.`);
+    } else {
+      // (1) Detect leaked equations / '=' / ready-made inverse pairs or operation conversions inside clue
+      if (clueBi.bm.includes('=') || clueBi.en.includes('=')) {
+        errors.push(`${qLabel}.clue: Dikesan tanda "=" (kebocoran persamaan/operasi siap) dalam medan \`clue\`. Gunakan klu permulaan ringkas tanpa "=".`);
+      }
+      if (/songsang\s+[+−\-]\s*\d|inverse\s+(of\s+)?[+−\-]\s*\d/i.test(clueBi.bm) || /songsang\s+[+−\-]\s*\d|inverse\s+(of\s+)?[+−\-]\s*\d/i.test(clueBi.en)) {
+        errors.push(`${qLabel}.clue: Dikesan pasangan songsangan operasi siap dalam medan \`clue\`.`);
+      }
+      if (/\bmaka\b[^.!?]*\d+\s*[×÷]\s*\d+|\bso\b[^.!?]*\d+\s*[×÷]\s*\d+/i.test(clueBi.bm) || /\bso\b[^.!?]*\d+\s*[×÷]\s*\d+/i.test(clueBi.en)) {
+        errors.push(`${qLabel}.clue: Dikesan penukaran operasi siap dalam medan \`clue\`.`);
+      }
     }
   }
 
@@ -593,6 +711,71 @@ function validateQuestionCard(q, idx, { isGenerated = false, prefixOverride = nu
   const methodRes = validateMethodObject(q.methods, qLabel);
   errors.push(...methodRes.errors);
   warnings.push(...methodRes.warnings);
+
+  // (2) Detect strategy/working leaks on question visual card SVG (not Correction Modal)
+  const qSvgBm = isPlainObject(q.svg) && typeof q.svg.bm === 'string' ? q.svg.bm : (typeof q.svg === 'string' ? q.svg : '');
+  const qSvgEn = isPlainObject(q.svg) && typeof q.svg.en === 'string' ? q.svg.en : '';
+  const qSvgTextBm = stripSvgTags(qSvgBm);
+  const qSvgTextEn = stripSvgTags(qSvgEn);
+  if (/\bUndur\s*:|\bSongsang\b|\bSongsangkan\b|\bOperasi\s+Songsang\b/i.test(qSvgTextBm) || /\bReverse\s*:|\bInvert\w*/i.test(qSvgTextEn)) {
+    errors.push(`${qLabel}.svg: Kebocoran kata kunci strategi/jalan kerja ("Undur:" / "Songsang" / "Reverse:" / "Invert") dikesan pada kad visual soalan.`);
+  }
+  if (/=\s*[a-z]\b|\b[a-z]\s*=\s*(?:Jumlah|Total|[\d\s]+)\s*[+−\-×÷]/i.test(qSvgTextBm) || /=\s*[a-z]\b|\b[a-z]\s*=\s*(?:Jumlah|Total|[\d\s]+)\s*[+−\-×÷]/i.test(qSvgTextEn)) {
+    errors.push(`${qLabel}.svg: Kebocoran persamaan siap disusun semula (cth. "= m" atau "k = ...") dikesan pada kad visual soalan.`);
+  }
+
+  // (3) Detect fake STRATEGI KBAT / KBAT labels on routine calculation cards
+  const isRoutineCalcPrompt = /^(Hitung|Cari hasil|Cari beza|Cari jumlah|Cari nilai|Apakah nombor yang perlu diisi|Diberi\s+[a-z]\s*[+−\-]|Calculate|Find the value|Find the sum|Find the difference|What number goes)\b/i.test(prompt.bm) ||
+    /^(Calculate|Find the value|Find the sum|Find the difference|What number)\b/i.test(prompt.en);
+  if (/STRATEGI\s+KBAT/i.test(qSvgBm) || /HOTS\s+STRATEGY/i.test(qSvgEn)) {
+    errors.push(`${qLabel}.svg: Label palsu "STRATEGI KBAT" / "HOTS STRATEGY" dikesan pada kad visual soalan.`);
+  }
+  if (isRoutineCalcPrompt) {
+    if (/\(KBAT\)/i.test(qSvgBm) || /\(HOTS\)/i.test(qSvgEn)) {
+      errors.push(`${qLabel}.svg: Label "(KBAT)" / "(HOTS)" tidak sesuai pada soalan pengiraan rutin.`);
+    }
+    const clueBm = isPlainObject(q.clue) ? String(q.clue.bm || '') : '';
+    const clueEn = isPlainObject(q.clue) ? String(q.clue.en || '') : '';
+    if (/STRATEGI\s+KBAT|\bKBAT\b/i.test(clueBm) || /HOTS\s+STRATEGY|\bHOTS\b/i.test(clueEn)) {
+      warnings.push(`${qLabel}.clue: Label KBAT/HOTS tidak sesuai pada soalan pengiraan rutin.`);
+    }
+  }
+
+  // (4) Detect informal textbook slang abbreviations like 6k, 1k, 10k, 14.5k
+  const allCardStrings = [];
+  collectStrings(q, qLabel, allCardStrings);
+  allCardStrings.forEach(({ path: sp, value: sv }) => {
+    const cleanText = sv.startsWith('<svg') ? stripSvgTags(sv) : sv;
+    const slangMatch = cleanText.match(/\b\d+(?:\.\d+)?k\b/);
+    if (slangMatch) {
+      errors.push(`${sp}: Singkatan tidak formal "${slangMatch[0]}" dikesan; tulis nilai penuh (cth. "6 000" atau "6 ribu").`);
+    }
+  });
+
+  // (5) Enforce Bentuk Lazim / Bahagi Panjang & reject old 162px 2-box templates on methods.m1 for core arithmetic modules
+  const enforceBentukLazim = isBasicOpsModule || isCoreArithModule;
+  if (enforceBentukLazim && isPlainObject(q.methods) && isPlainObject(q.methods.m1)) {
+    const isConceptualNoCalc = /tanpa mengira bentuk lazim|keluarga fakta|^diberi\s+[\d\s]+[+−\-×÷]|apakah anu dalam situasi|ayat matematik manakah/i.test(prompt.bm);
+    if (!isConceptualNoCalc) {
+      const m1Title = getBiFields(q.methods.m1.title);
+      const m2Title = isPlainObject(q.methods.m2) ? getBiFields(q.methods.m2.title) : { bm: '', en: '' };
+      const hasBentukLazimM1 = /bentuk lazim|bahagi panjang/i.test(m1Title.bm) || /vertical form|long division/i.test(m1Title.en);
+      const hasBentukLazimM2 = /bentuk lazim|bahagi panjang/i.test(m2Title.bm) || /vertical form|long division/i.test(m2Title.en);
+      if (!hasBentukLazimM1) {
+        errors.push(`${qLabel}.methods.m1: Modul operasi/anu wajib menggunakan Bentuk Lazim / Bahagi Panjang sebagai Kaedah 1 (kini: "${m1Title.bm}").`);
+      }
+      if (!hasBentukLazimM1 && !hasBentukLazimM2) {
+        errors.push(`${qLabel}.methods: Kedua-dua Kaedah 1 dan Kaedah 2 tiada Bentuk Lazim.`);
+      }
+      const m1Steps = Array.isArray(q.methods.m1.steps) ? q.methods.m1.steps : [];
+      m1Steps.forEach((st, sIdx) => {
+        const sBm = isPlainObject(st && st.svg) && typeof st.svg.bm === 'string' ? st.svg.bm : '';
+        if (/viewBox="0 0 440 162"/i.test(sBm)) {
+          errors.push(`${qLabel}.methods.m1.steps[${sIdx}].svg: Masih menggunakan templat kotak mendatar lama (440x162); gunakan rajah Bentuk Lazim menegak.`);
+        }
+      });
+    }
+  }
 
   if (!isGenerated) {
     const artRes = scanArtifacts(q, qLabel, { allowTemplates: false });
@@ -702,7 +885,7 @@ function estimateGeneratorCapacity(params) {
   return total;
 }
 
-function validateGenerator(gen, gIdx) {
+function validateGenerator(gen, gIdx, { isBasicOpsModule = false, isCoreArithModule = false } = {}) {
   const errors = [];
   const warnings = [];
   const gId = isNonEmptyString(gen && gen.id) ? gen.id.trim() : `gen-${gIdx}`;
@@ -723,6 +906,22 @@ function validateGenerator(gen, gIdx) {
   const artRes = scanArtifacts(gen, gLabel, { allowTemplates: true });
   errors.push(...artRes.errors);
   warnings.push(...artRes.warnings);
+
+  // Check Object.keys dependency ordering in gen.params
+  const paramKeysOrdered = Object.keys(gen.params);
+  const declaredSoFar = new Set();
+  paramKeysOrdered.forEach((pKey) => {
+    const spec = gen.params[pKey];
+    if (isPlainObject(spec) && typeof spec.expr === 'string') {
+      const refs = spec.expr.match(/\b[a-zA-Z_][a-zA-Z0-9_]*\b/g) || [];
+      refs.forEach((ref) => {
+        if (!declaredSoFar.has(ref) && paramKeysOrdered.includes(ref)) {
+          errors.push(`${gLabel}.params.${pKey}: Ungkapan merujuk parameter "${ref}" sebelum "${ref}" ditakrifkan mengikut urutan Object.keys.`);
+        }
+      });
+    }
+    declaredSoFar.add(pKey);
+  });
 
   // Check template variable references
   const strings = [];
@@ -821,7 +1020,9 @@ function validateGenerator(gen, gIdx) {
       };
       const cardRes = validateQuestionCard(sampleCard, gIdx, {
         isGenerated: false,
-        prefixOverride: `${gLabel} (sampel Cartesian)`
+        prefixOverride: `${gLabel} (sampel Cartesian)`,
+        isBasicOpsModule,
+        isCoreArithModule
       });
       errors.push(...cardRes.errors);
       warnings.push(...cardRes.warnings);
@@ -893,8 +1094,12 @@ function verifyFile(filePath, minQuestions, recommendedQuestions = DEFAULT_RECOM
   const answerIndexCounts = [0, 0, 0, 0];
   let duplicateCount = 0;
 
+  const metaIdStr = isPlainObject(data.meta) ? `${data.meta.id || ''} ${getBiFields(data.meta.title).bm} ${getBiFields(data.meta.chapterTitle).bm}` : '';
+  const isBasicOpsModule = /operasi[- ]?asas|basic[- ]?operations/i.test(`${relPath} ${metaIdStr}`);
+  const isCoreArithModule = isBasicOpsModule || /operasi[- ]?bergabung|anu|mixed[- ]?operations|unknown/i.test(`${relPath} ${metaIdStr}`);
+
   staticQuestions.forEach((q, idx) => {
-    const res = validateQuestionCard(q, idx);
+    const res = validateQuestionCard(q, idx, { isBasicOpsModule, isCoreArithModule });
     errors.push(...res.errors);
     warnings.push(...res.warnings);
 
@@ -956,7 +1161,7 @@ function verifyFile(filePath, minQuestions, recommendedQuestions = DEFAULT_RECOM
   let totalGeneratorComboSpace = 0;
   let totalCartesianTrials = 0;
   generators.forEach((gen, gIdx) => {
-    const gRes = validateGenerator(gen, gIdx);
+    const gRes = validateGenerator(gen, gIdx, { isBasicOpsModule, isCoreArithModule });
     errors.push(...gRes.errors);
     warnings.push(...gRes.warnings);
     generatedSlotCount += gRes.count;
